@@ -35,6 +35,7 @@ class Document(HTMLParser):
         self.in_h1 = False
         self.links = []
         self.link_texts = []
+        self.refresh_targets = []
         self.feed(source)
 
     def handle_starttag(self, tag, attrs):
@@ -47,6 +48,8 @@ class Document(HTMLParser):
             self.meta[attrs["name"]] = attrs.get("content", "")
             if attrs["name"].lower() == "robots":
                 self.robots.append(attrs.get("content", ""))
+        if tag == "meta" and attrs.get("http-equiv", "").lower() == "refresh":
+            self.refresh_targets.append(attrs.get("content", ""))
         if tag == "link" and attrs.get("rel") == "canonical":
             self.meta["canonical"] = attrs.get("href", "")
         if tag == "a" and attrs.get("href"):
@@ -107,6 +110,7 @@ class StaticCatalogTests(unittest.TestCase):
             source = target.read_text()
             document = Document(source)
             self.assertEqual(document.meta.get("canonical"), url, url)
+            self.assertEqual(document.robots, ["index, follow, max-image-preview:large"], url)
             self.assertTrue(document.title.strip(), f"Missing title: {url}")
             self.assertTrue(document.meta.get("description", "").strip(), f"Missing description: {url}")
             self.assertTrue("".join(document.h1).strip(), f"Missing h1: {url}")
@@ -130,6 +134,29 @@ class StaticCatalogTests(unittest.TestCase):
             source = (BUILD / route).read_text()
             links = set(Document(source).links)
             self.assertTrue(required.issubset(links), f"{route} must link directly to catalogue and comparisons")
+
+    def test_sitemap_is_capped_and_contains_only_flagship_comparisons(self):
+        from comparison_engine import TOP_COMPARISONS
+        sitemap_path = BUILD / "sitemap.xml"
+        urls = [node.text or "" for node in ET.parse(sitemap_path).getroot().findall("{*}url/{*}loc")]
+        self.assertLessEqual(len(urls), 130)
+        required = {
+            f"{ORIGIN}/", f"{ORIGIN}/catalog/", f"{ORIGIN}/compare/",
+            f"{ORIGIN}/calculator/", f"{ORIGIN}/lounges/",
+            f"{ORIGIN}/guides/", f"{ORIGIN}/guides/news/",
+        }
+        self.assertTrue(required.issubset(set(urls)))
+        expected_comparisons = {f"{ORIGIN}/compare/{row['slug']}/" for row in TOP_COMPARISONS}
+        actual_comparisons = {url for url in urls if url.startswith(f"{ORIGIN}/compare/") and url != f"{ORIGIN}/compare/"}
+        self.assertEqual(actual_comparisons, expected_comparisons)
+        self.assertFalse(any(url.endswith("/compare/") and "-vs-" in url for url in urls))
+        card_urls = [url for url in urls if url.startswith(f"{ORIGIN}/cards/")]
+        priority_card_ids = {card_id for row in TOP_COMPARISONS for card_id in (row["cardA"], row["cardB"])}
+        self.assertTrue(priority_card_ids.issubset({url.rstrip("/").split("/")[-1] for url in card_urls}))
+        for url in urls:
+            self.assertTrue(url.endswith("/"), url)
+            self.assertNotIn("#", url)
+            self.assertNotIn("?", url)
 
     def test_comparison_routes_reject_malformed_or_unknown_parameters(self):
         known = {"sbi-cashback-sbi": {}, "hdfc-millennia-credit-card": {}}
@@ -406,7 +433,8 @@ class StaticCatalogTests(unittest.TestCase):
         from comparison_engine import TOP_COMPARISONS
         from urllib.parse import parse_qs
         source = (BUILD / 'compare/index.html').read_text()
-        listing = re.search(r'<ul>(.*?)</ul>', source, re.S).group(1)
+        listings = re.findall(r'<ul>(.*?)</ul>', source, re.S)
+        listing = next(block for block in listings if all('/compare/' + row['slug'] + '/' in block for row in TOP_COMPARISONS))
         links = Document(listing).links
         self.assertEqual(links[:len(TOP_COMPARISONS)], [ORIGIN + '/compare/' + row['slug'] + '/' for row in TOP_COMPARISONS])
         for path in self.pages:
@@ -512,15 +540,92 @@ class StaticCatalogTests(unittest.TestCase):
 
     def test_sitemap_and_robots_cover_generated_pages(self):
         sitemap = (BUILD / "sitemap.xml").read_text()
-        for doc in self.documents.values():
-            self.assertIn(f"<loc>{doc.meta['canonical']}</loc>", sitemap)
         locations = re.findall(r"<loc>([^<]+)</loc>", sitemap)
         self.assertEqual(len(locations), len(set(locations)))
+        for url in locations:
+            path = BUILD / (urlparse(url).path.strip("/") + "/index.html")
+            if urlparse(url).path == "/":
+                path = BUILD / "index.html"
+            self.assertTrue(path.is_file(), f"Sitemap URL has no static HTML target: {url}")
+            self.assertEqual(Document(path.read_text()).meta.get("canonical"), url)
         robots = (BUILD / "robots.txt").read_text()
         self.assertIn(f"Sitemap: {ORIGIN}/sitemap.xml", robots)
         self.assertIn("Allow: /", robots)
+        sitemap_urls = {node.text or "" for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")}
         for path, document in self.documents.items():
-            self.assertFalse(any("noindex" in value.lower() for value in document.robots), path)
+            relative = path.relative_to(BUILD).parent.as_posix()
+            route_url = f"{ORIGIN}/{relative}/"
+            expected = (["index, follow, max-image-preview:large"] if route_url in sitemap_urls else ["noindex, follow"])
+            self.assertEqual(document.robots, expected, path)
+
+    def test_generated_public_pages_have_no_meta_refresh_or_redirect_config(self):
+        html_files = [path for path in BUILD.rglob("*.html") if "go" not in path.relative_to(BUILD).parts]
+        for path in html_files:
+            document = Document(path.read_text())
+            self.assertFalse(document.refresh_targets, f"Meta refresh redirect in {path}: {document.refresh_targets}")
+        redirect_names = {"_redirects", "vercel.json", "netlify.toml"}
+        redirect_files = [path for root in (ROOT, BUILD) for path in root.rglob("*")
+                          if path.is_file() and path.name in redirect_names]
+        self.assertEqual(redirect_files, [], f"Unreviewed host redirect configuration found: {redirect_files}")
+
+    def test_robots_indexability_boundary_matches_sitemap_exactly(self):
+        sitemap_urls = {node.text or "" for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")}
+        pages = self.pages + [BUILD / "index.html"]
+        for path in pages:
+            relative = path.relative_to(BUILD).parent.as_posix()
+            route_url = f"{ORIGIN}/" if relative == "." else f"{ORIGIN}/{relative}/"
+            if route_url in sitemap_urls:
+                self.assertEqual(self.documents.get(path, Document(path.read_text())).robots,
+                                 ["index, follow, max-image-preview:large"], route_url)
+            elif "/go/" not in route_url:
+                self.assertEqual(self.documents.get(path, Document(path.read_text())).robots,
+                                 ["noindex, follow"], route_url)
+        alias = BUILD / "compare" / "hdfc-millennia-vs-sbi-cashback" / "index.html"
+        self.assertEqual(Document(alias.read_text()).robots, ["noindex, follow"])
+        key = (ROOT / "scripts/data/indexnow-key.txt").read_text().strip()
+        key_file = BUILD / f"{key}.txt"
+        self.assertEqual(key_file.read_text().strip(), key)
+
+    def test_navigation_data_uses_directory_trailing_slashes(self):
+        navigation = json.loads((ROOT / "frontend/src/data/mainNavigation.json").read_text())
+        for item in navigation:
+            href = item.get("href", "")
+            self.assertTrue(href == "/" or href.endswith("/"), item)
+
+    def test_internal_generated_links_use_trailing_slashes_for_directory_pages(self):
+        host = urlparse(ORIGIN).netloc
+        sitemap_paths = {urlparse(url).path for url in re.findall(r"<loc>([^<]+)</loc>", (BUILD / "sitemap.xml").read_text())}
+        for path in self.pages + [BUILD / "index.html"]:
+            for href in Document(path.read_text()).links:
+                parsed = urlparse(href)
+                if parsed.scheme not in ("", "https") or parsed.netloc not in ("", host) or not parsed.path:
+                    continue
+                target = BUILD / parsed.path.lstrip("/") / "index.html"
+                if parsed.path == "/":
+                    target = BUILD / "index.html"
+                if target.is_file():
+                    self.assertTrue(parsed.path == "/" or parsed.path.endswith("/"), f"Missing trailing slash in {path}: {href}")
+                if parsed.path in sitemap_paths:
+                    self.assertTrue(parsed.path == "/" or parsed.path.endswith("/"), href)
+
+    def test_high_priority_pages_link_to_related_comparisons_and_cards(self):
+        for relative in ("index.html", "catalog/index.html", "compare/index.html"):
+            source = (BUILD / relative).read_text()
+            block = re.search(r'<section class="discovery-links">(.*?)</section>', source, re.S)
+            self.assertIsNotNone(block, relative)
+            links = Document(block.group(1)).links
+            self.assertGreaterEqual(len(links), 8, relative)
+            self.assertLessEqual(len(links), 12, relative)
+            self.assertTrue(any("/compare/" in link for link in links), relative)
+            self.assertTrue(any("/cards/" in link for link in links), relative)
+        for card_id in CARD_IDS:
+            source = (BUILD / "cards" / card_id / "index.html").read_text()
+            self.assertIn('class="discovery-links"', source, card_id)
+            block = re.search(r'<section class="discovery-links">(.*?)</section>', source, re.S)
+            self.assertIsNotNone(block, card_id)
+            self.assertGreaterEqual(len(Document(block.group(1)).links), 8, card_id)
+            self.assertLessEqual(len(Document(block.group(1)).links), 12, card_id)
+            self.assertIn("Popular cards in this category", block.group(1), card_id)
 
     def test_news_archive_and_each_advisory_are_static_sitemap_pages(self):
         sitemap = (BUILD / "sitemap.xml").read_text()

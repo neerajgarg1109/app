@@ -48,6 +48,9 @@ def load_cards():
 CARDS, CATALOG_SOURCE = load_cards()
 BUILD.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(ROOT / "scripts/templates/public-footer.js", BUILD / "public-footer.js")
+INDEXNOW_KEY = (ROOT / "scripts/data/indexnow-key.txt").read_text().strip()
+if not re.fullmatch(r"[A-Fa-f0-9-]{8,128}", INDEXNOW_KEY):
+    raise ValueError("IndexNow key must be 8–128 hexadecimal characters or dashes")
 
 
 def slug(value):
@@ -178,7 +181,23 @@ def card_application_cta(card, placement):
 
 def matching_comparisons(card):
     links = ''.join(f'<li><a href="{ORIGIN}/compare/{comparison_slug}/">{html.escape(cards_by_id[left]["name"])} vs {html.escape(cards_by_id[right]["name"])}</a></li>' for comparison_slug,left,right in card_comparisons[card['id']])
-    return f'<h3>Compare before deciding</h3><ul>{links}</ul>' if links else f'<h3>Compare before deciding</h3><p>No maintained head-to-head comparison is published for this card yet. <a href="{ORIGIN}/compare/">Browse card comparisons</a>.</p>'
+    return f'<h3>Top related comparisons</h3><ul>{links}</ul>' if links else f'<h3>Top related comparisons</h3><p>No maintained head-to-head comparison is published for this card yet. <a href="{ORIGIN}/compare/">Browse card comparisons</a>.</p>'
+
+
+def discovery_links(cards, *, comparisons=TOP_COMPARISONS[:4], card_limit=4, exclude_id=None, card_heading="Popular cards to explore"):
+    """Render a compact, contextual link block for the highest-value routes."""
+    comparison_html = ''.join(
+        f'<li><a href="{ORIGIN}/compare/{row["slug"]}/">{html.escape(cards_by_id[row["cardA"]]["name"])} vs {html.escape(cards_by_id[row["cardB"]]["name"])}</a></li>'
+        for row in comparisons if row['cardA'] in cards_by_id and row['cardB'] in cards_by_id
+    )
+    selected = [card for card in cards if card['id'] != exclude_id][:card_limit]
+    card_html = ''.join(
+        f'<li><a href="{ORIGIN}/cards/{html.escape(card["id"])}/">{html.escape(card["name"])}</a></li>'
+        for card in selected
+    )
+    comparisons_section = f'<h2>Top related comparisons</h2><ul>{comparison_html}</ul>' if comparisons else ''
+    return (f'<section class="discovery-links">{comparisons_section}'
+            f'<h2>{html.escape(card_heading)}</h2><ul>{card_html}</ul></section>')
 
 
 def editorial_analysis(card):
@@ -300,6 +319,18 @@ for card in CARDS:
     related_categories = [category for category in CATEGORIES if category_match(card, category)
                           and category_counts[category['id']] >= 3]
     body += product_research(card, related_categories, ORIGIN, slug(issuer))
+    popular_in_category = [candidate for candidate in CARDS if candidate['id'] != card['id']
+                           and related_categories and category_match(candidate, related_categories[0])]
+    if len(popular_in_category) < 8:
+        shared_interests = set(card.get('bestFor') or [])
+        popular_in_category.extend(candidate for candidate in CARDS
+                                   if candidate['id'] != card['id'] and candidate not in popular_in_category
+                                   and shared_interests.intersection(candidate.get('bestFor') or []))
+    if len(popular_in_category) < 8:
+        popular_in_category.extend(candidate for candidate in CARDS
+                                   if candidate['id'] != card['id'] and candidate not in popular_in_category)
+    body += discovery_links(popular_in_category, comparisons=[], card_limit=8,
+                            card_heading="Popular cards in this category")
     # The verdict is shown in the page body; do not expose the catalog's
     # neutral 4.0 placeholder as a Review rating.
     review_body = (editorial.get("verdict") or editorial.get("summary")
@@ -392,7 +423,7 @@ comparison_posts.sort(key=lambda post: (0, priority_order[post['slug']]) if post
 comparison_links = [f'<li><a href="{post["url"]}">{html.escape(post["title"])}</a></li>' for post in comparison_posts]
 
 compare_description = f"Browse {len(comparison_canonicals)} maintained Indian credit card comparisons with fees, reward scenarios, exclusions and issuer sources."
-compare_body = f'<h1>Indian credit card comparisons</h1><p>{html.escape(compare_description)}</p><p class="muted">Priority matchups and maintained editorial pairings. Estimates do not guarantee approval or savings.</p><ul>{"".join(comparison_links)}</ul>'
+compare_body = f'<h1>Indian credit card comparisons</h1><p>{html.escape(compare_description)}</p><p class="muted">Priority matchups and maintained editorial pairings. Estimates do not guarantee approval or savings.</p>{discovery_links(CARDS, comparisons=TOP_COMPARISONS[:8], card_limit=4)}<ul>{"".join(comparison_links)}</ul>'
 write(Path('compare'), page('Compare Indian credit cards side by side | CardIQ',compare_description,f'{ORIGIN}/compare/',f'{ORIGIN}/#/cards?mode=compare',compare_body))
 
 # Static-host bridge: the backend makes the authoritative destination decision and records placement.
@@ -510,6 +541,7 @@ issuer_links = "".join(f'<li><a href="{ORIGIN}/issuers/{slug(issuer)}/">{html.es
 catalog_body = f'''<h1>Explore Indian credit cards</h1><p>Browse CardIQ’s sourced catalogue by use case or issuer. Each card page brings together fees, rewards, important limitations, source links and a transparent editorial view.</p>
 <p><a class="cta" href="{ORIGIN}/calculator/">Estimate annual card value</a></p>
 <p><a href="{ORIGIN}/compare/">Head-to-head comparisons</a> · <a href="{ORIGIN}/updates/">Catalogue updates</a> · <a href="{ORIGIN}/lounges/">Airport lounge cards</a> · <a href="{ORIGIN}/restricted-cards/">Restricted-access cards</a> · <a href="{ORIGIN}/guides/">Credit card guides</a></p>
+{discovery_links(CARDS, comparisons=TOP_COMPARISONS[:8], card_limit=4)}
 <h2>Browse by category</h2><ul>{category_links}</ul><h2>Browse by issuer</h2><ul>{issuer_links}</ul><h2>All cards</h2>{card_links(CARDS, "catalog")}'''
 catalog_description = f"Browse {len(CARDS)} Indian credit cards by category and issuer, with sourced fees, benefits, limitations and editorial guidance."
 write(Path("catalog"), page("Indian credit card catalogue | CardIQ", catalog_description, f"{ORIGIN}/catalog/", f"{ORIGIN}/#/cards", catalog_body))
@@ -541,23 +573,64 @@ reward_calculator_body = f'''<h1>Reward &amp; transfer partner calculator</h1>
 <p class="muted">Values are estimates based on listed catalogue terms. Actual earning rates, caps, exclusions and transfer availability depend on the card and issuer; confirm current terms before spending.</p>'''
 write(Path("reward-calculator"), page("Reward & Transfer Calculator for credit card holders | CardIQ", "Compare estimated points, cashback and airline or hotel transfer values for a transaction on cards you already hold.", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/reward-calculator/", reward_calculator_body))
 
-sitemap_urls = [f"{ORIGIN}/", f"{ORIGIN}/catalog/", f"{ORIGIN}/methodology/", f"{ORIGIN}/calculator/", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/compare/", f"{ORIGIN}/updates/", f"{ORIGIN}/lounges/", f"{ORIGIN}/restricted-cards/", f"{ORIGIN}/guides/", f"{ORIGIN}/guides/news/"]
-sitemap_urls += [f"{ORIGIN}/guides/{guide_slug}/" for guide_slug, *_ in guides]
-sitemap_urls += [f"{ORIGIN}/guides/{guide_slug}/" for guide_slug in editorial_guide_slugs + closure_guide_slugs]
-sitemap_urls += [post["url"] for post in news_posts]
-sitemap_urls += [f'{ORIGIN}/cards/{card["id"]}/' for card in CARDS]
-sitemap_urls += [f'{ORIGIN}/issuers/{slug(issuer)}/' for issuer in issuers]
-sitemap_urls += [f'{ORIGIN}/categories/{category["id"]}/' for category in published_categories]
-sitemap_urls += comparison_canonicals
-sitemap_urls += [f'{ORIGIN}/updates/{verified_on}/' for verified_on in verification_dates]
+sitemap_core_urls = [f"{ORIGIN}/", f"{ORIGIN}/catalog/", f"{ORIGIN}/methodology/", f"{ORIGIN}/calculator/", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/compare/", f"{ORIGIN}/updates/", f"{ORIGIN}/lounges/", f"{ORIGIN}/restricted-cards/", f"{ORIGIN}/guides/", f"{ORIGIN}/guides/news/"]
+sitemap_guide_urls = [f"{ORIGIN}/guides/{guide_slug}/" for guide_slug, *_ in guides]
+sitemap_guide_urls += [f"{ORIGIN}/guides/{guide_slug}/" for guide_slug in editorial_guide_slugs + closure_guide_slugs]
+sitemap_news_urls = [post["url"] for post in news_posts]
+priority_comparison_urls = [f'{ORIGIN}/compare/{row["slug"]}/' for row in TOP_COMPARISONS]
+
+# CardIQ currently has 276 active catalog records. Keeping every card detail
+# page plus the required hubs, guides, advisories and flagship comparisons in
+# one 130-URL sitemap is mathematically impossible. Preserve every detail page
+# and its crawlable catalog link, while listing the best sourced, currently
+# applicable card pages first within the sitemap cap.
+priority_card_ids = {card_id for row in TOP_COMPARISONS for card_id in (row['cardA'], row['cardB'])}
+def sitemap_card_score(card):
+    editorial = card.get('editorial') or {}
+    return (
+        card['id'] in priority_card_ids,
+        card.get('active', True) and card.get('applicationsOpen', True),
+        bool(editorial.get('summary') and editorial.get('verdict')),
+        len(card.get('sourceUrls') or []),
+        len(card.get('highlights') or []),
+        str(card.get('verifiedOn') or ''),
+    )
+
+sitemap_urls = list(dict.fromkeys(sitemap_core_urls + sitemap_guide_urls + sitemap_news_urls + priority_comparison_urls))
+card_slots = max(0, 130 - len(sitemap_urls))
+selected_sitemap_cards = sorted(
+    (card for card in CARDS if card.get('active', True)),
+    key=lambda card: sitemap_card_score(card), reverse=True,
+)[:card_slots]
+sitemap_urls += [f'{ORIGIN}/cards/{card["id"]}/' for card in selected_sitemap_cards]
 (BUILD / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(f"  <url><loc>{html.escape(url)}</loc></url>" for url in sitemap_urls) + "\n</urlset>\n")
 (BUILD / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n")
 homepage = BUILD / "index.html"
 home_source = homepage.read_text().replace("%REACT_APP_PUBLIC_APP_URL%", ORIGIN)
 home_source = re.sub(r'<noscript><h1>.*?</noscript>', '<noscript>Enable JavaScript for the personalised finder. The research links below work without it.</noscript>', home_source, count=1, flags=re.S)
 home_source = re.sub(r'<div id="root">.*?</div><!--cardiq-prerender-end-->', '<div id="root"></div>', home_source, count=1, flags=re.S)
-home_source = home_source.replace('<div id="root"></div>', '<div id="root">' + render_homepage_copy(CARDS, ORIGIN) + '</div><!--cardiq-prerender-end-->', 1)
+home_source = home_source.replace('<div id="root"></div>', '<div id="root">' + render_homepage_copy(CARDS, ORIGIN, discovery_links(CARDS, comparisons=TOP_COMPARISONS[:4], card_limit=4)) + '</div><!--cardiq-prerender-end-->', 1)
 homepage.write_text(home_source)
+
+# Make the sitemap the explicit indexability boundary. Evaluate a generated
+# page by its requested path, not its canonical: reverse aliases must remain
+# noindex even when they point at a sitemap-listed canonical comparison.
+sitemap_url_set = set(sitemap_urls)
+for document_path in BUILD.rglob("index.html"):
+    relative = document_path.relative_to(BUILD).parent.as_posix()
+    route_path = "/" if relative == "." else f"/{relative}/"
+    route_url = f"{ORIGIN}{route_path}"
+    if route_path.startswith("/go/"):
+        continue  # Partner hand-off pages intentionally remain noindex,nofollow.
+    directive = ("index, follow, max-image-preview:large"
+                 if route_url in sitemap_url_set else "noindex, follow")
+    source = document_path.read_text()
+    source = re.sub(r'<meta\s+name=["\']robots["\'][^>]*>\s*', "", source, flags=re.I)
+    source = source.replace("</head>", f'<meta name="robots" content="{directive}"></head>', 1)
+    document_path.write_text(source)
+
+# IndexNow uses a public, host-verification key file at the site root.
+(BUILD / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n")
 (BUILD / "catalog-manifest.json").write_text(json.dumps({
     "source": CATALOG_SOURCE, "origin": ORIGIN, "card_ids": [card["id"] for card in CARDS], "comparison_urls": comparison_canonicals, "priority_comparisons": [row["slug"] for row in TOP_COMPARISONS],
 }, indent=2))

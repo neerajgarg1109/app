@@ -9,6 +9,7 @@ import CustomerNav from "./CustomerNav";
 import FeaturedCards from "./FeaturedCards";
 import HOME_COPY from "../data/homeCopy.json";
 import CARD_NEWS from "../data/cardNews.json";
+import TOP_COMPARISON_LINKS from "../data/topComparisonLinks.json";
 
 const ICONS = { ShieldCheck, Timer, BellOff };
 
@@ -139,6 +140,14 @@ export default function Landing({ onStart, onResume, resumeStep, savedResult }) 
       </section>
 
       <FeaturedCards cards={catalogCards} updates={cardUpdates} placements={featuredPlacements} news={CARD_NEWS} />
+
+      <section className="ciq-container ciq-container--wide mt-12" aria-labelledby="homepage-discovery-title">
+        <h2 id="homepage-discovery-title" className="font-display text-2xl font-extrabold" style={{ color: "var(--ciq-ink)" }}>Explore popular cards and comparisons</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {TOP_COMPARISON_LINKS.map((item) => <a key={item.slug} href={`${process.env.PUBLIC_URL}/compare/${item.slug}/`} className="rounded-xl border bg-white p-4 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>{item.label}</a>)}
+          {catalogCards.slice(0, 4).map((card) => <a key={card.id} href={`${process.env.PUBLIC_URL}/cards/${card.id}/`} className="rounded-xl border bg-white p-4 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>{card.name} card details</a>)}
+        </div>
+      </section>
 
       <section className="ciq-container ciq-container--wide mt-20 pt-2 lg:mt-28 lg:pt-4">
         <div className="text-center">

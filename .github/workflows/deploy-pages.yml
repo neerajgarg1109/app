@@ -19,6 +19,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow_key: ${{ steps.indexnow.outputs.value }}
     defaults:
       run:
         working-directory: frontend
@@ -47,6 +49,9 @@ jobs:
         env:
           CARDIQ_CATALOG_API_URL: ${{ format('{0}/api/cards', vars.CARDIQ_BACKEND_URL || 'https://api.findmybest.cards') }}
           CARDIQ_PUBLIC_ORIGIN: https://findmybest.cards
+      - name: Set IndexNow key output
+        id: indexnow
+        run: echo "value=$(cat ../scripts/data/indexnow-key.txt)" >> "$GITHUB_OUTPUT"
       - run: python3 ../scripts/test_static_catalog_pages.py
         env:
           CARDIQ_PUBLIC_ORIGIN: https://findmybest.cards
@@ -72,3 +77,11 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - uses: actions/checkout@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      - name: Notify IndexNow about deployed sitemap URLs
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: ${{ needs.build.outputs.indexnow_key }}
+        run: python3 scripts/submit_indexnow.py --origin https://findmybest.cards --key "$INDEXNOW_KEY"
