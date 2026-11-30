@@ -8,7 +8,8 @@ import sys
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import unquote, urlparse
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
@@ -30,6 +31,8 @@ class Document(HTMLParser):
         self.in_link = False
         self.meta = {}
         self.robots = []
+        self.h1 = []
+        self.in_h1 = False
         self.links = []
         self.link_texts = []
         self.feed(source)
@@ -38,6 +41,8 @@ class Document(HTMLParser):
         attrs = dict(attrs)
         if tag == "title":
             self.in_title = True
+        if tag == "h1":
+            self.in_h1 = True
         if tag == "meta" and attrs.get("name"):
             self.meta[attrs["name"]] = attrs.get("content", "")
             if attrs["name"].lower() == "robots":
@@ -52,12 +57,16 @@ class Document(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        if tag == "h1":
+            self.in_h1 = False
         if tag == "a":
             self.in_link = False
 
     def handle_data(self, data):
         if self.in_title:
             self.title += data
+        if self.in_h1:
+            self.h1.append(data)
         if self.in_link and self.link_texts:
             self.link_texts[-1] += data
 
@@ -68,6 +77,60 @@ def generated_pages():
 
 
 class StaticCatalogTests(unittest.TestCase):
+    def test_every_sitemap_url_resolves_to_unique_indexable_canonical_html(self):
+        sitemap_path = BUILD / "sitemap.xml"
+        robots_path = BUILD / "robots.txt"
+        self.assertTrue(sitemap_path.is_file())
+        self.assertTrue(robots_path.is_file())
+
+        robots = robots_path.read_text()
+        robots_lines = {line.strip() for line in robots.splitlines()}
+        self.assertIn("User-agent: *", robots_lines)
+        self.assertIn("Allow: /", robots_lines)
+        self.assertIn(f"Sitemap: {ORIGIN}/sitemap.xml", robots_lines)
+
+        xml_root = ET.parse(sitemap_path).getroot()
+        sitemap_urls = [node.text or "" for node in xml_root.findall("{*}url/{*}loc")]
+        self.assertTrue(sitemap_urls)
+        self.assertEqual(len(sitemap_urls), len(set(sitemap_urls)), "Sitemap contains duplicate URLs")
+
+        titles = {}
+        for url in sitemap_urls:
+            parsed = urlparse(url)
+            self.assertEqual(parsed.scheme, "https", url)
+            self.assertEqual(parsed.netloc, urlparse(ORIGIN).netloc, url)
+            self.assertFalse(parsed.query or parsed.fragment, url)
+            relative = unquote(parsed.path).strip("/")
+            target = BUILD / relative / "index.html" if relative else BUILD / "index.html"
+            self.assertTrue(target.is_file(), f"Sitemap URL has no generated HTML: {url}")
+
+            source = target.read_text()
+            document = Document(source)
+            self.assertEqual(document.meta.get("canonical"), url, url)
+            self.assertTrue(document.title.strip(), f"Missing title: {url}")
+            self.assertTrue(document.meta.get("description", "").strip(), f"Missing description: {url}")
+            self.assertTrue("".join(document.h1).strip(), f"Missing h1: {url}")
+            schema_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
+            self.assertTrue(schema_blocks, f"Missing structured data: {url}")
+            for schema in schema_blocks:
+                json.loads(schema)
+            self.assertFalse(
+                any("noindex" in directive.lower() for directive in document.robots),
+                f"Sitemap page is marked noindex: {url}",
+            )
+            self.assertNotIn('name="robots" content="noindex', source.lower(), url)
+            titles.setdefault(document.title.strip(), []).append(url)
+
+        duplicates = {title: urls for title, urls in titles.items() if len(urls) > 1}
+        self.assertFalse(duplicates, f"Duplicate sitemap page titles: {duplicates}")
+
+    def test_homepage_and_hubs_link_directly_to_catalogue_and_comparisons(self):
+        required = {f"{ORIGIN}/catalog/", f"{ORIGIN}/compare/"}
+        for route in ("index.html", "catalog/index.html", "compare/index.html", "guides/index.html"):
+            source = (BUILD / route).read_text()
+            links = set(Document(source).links)
+            self.assertTrue(required.issubset(links), f"{route} must link directly to catalogue and comparisons")
+
     def test_comparison_routes_reject_malformed_or_unknown_parameters(self):
         known = {"sbi-cashback-sbi": {}, "hdfc-millennia-credit-card": {}}
         self.assertTrue(valid_comparison_route("sbi-cashback-sbi-vs-hdfc-millennia", "sbi-cashback-sbi", "hdfc-millennia-credit-card", known))
