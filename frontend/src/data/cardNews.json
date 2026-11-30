@@ -1,5 +1,19 @@
 [
   {
+    "id": "rbl-utility-rent-benefits-dec-2026",
+    "cardName": "RBL Bank credit cards",
+    "issuer": "RBL Bank",
+    "headline": "RBL restores rewards on eligible utility and rent spends",
+    "summary": "From 1 Dec 2026, transactions classified as utility (MCC 4900) or rent (MCC 6513) become eligible for card-specific rewards or cashback, milestones, spend-based lounge access and annual-fee waivers. RBL also removes the existing 1% transaction fee on these MCCs.",
+    "status": "upcoming",
+    "statusLabel": "Effective 1 Dec 2026",
+    "availabilityNote": "The merchant must report the transaction under MCC 4900 or 6513. Reward rates, caps and qualifying thresholds continue to depend on the RBL card variant.",
+    "sourceUrl": "https://webassets.rbl.bank.in/document/credit-cards/faqs-rewards-reinstatement-1126.pdf",
+    "sourceLabel": "RBL Bank",
+    "verifiedOn": "2026-11-30",
+    "active": true
+  },
+  {
     "id": "hdfc-bizblack-changes-dec-2026",
     "cardName": "HDFC BizBlack Metal Credit Card",
     "issuer": "HDFC Bank",
