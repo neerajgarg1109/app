@@ -210,15 +210,45 @@ class StaticCatalogTests(unittest.TestCase):
     def test_legacy_sbi_hdfc_comparison_slug_resolves_to_preferred_canonical(self):
         alias = BUILD / "compare" / "sbi-cashback-sbi-vs-hdfc-millennia" / "index.html"
         self.assertTrue(alias.is_file())
-        document = Document(alias.read_text())
-        self.assertEqual(document.meta["canonical"], f"{ORIGIN}/compare/sbi-cashback-vs-hdfc-millennia/")
+        source = alias.read_text()
+        document = Document(source)
+        canonical = f"{ORIGIN}/compare/sbi-cashback-vs-hdfc-millennia/"
+        self.assertEqual(document.meta["canonical"], canonical)
+        self.assertEqual(document.robots, ["noindex, follow"])
+        self.assertEqual(document.refresh_targets, [f"0; url={canonical}"])
+        target = BUILD / "compare" / "sbi-cashback-vs-hdfc-millennia" / "index.html"
+        self.assertTrue(target.is_file())
+        self.assertEqual(Document(target.read_text()).meta["canonical"], canonical)
         self.assertNotIn(f"<loc>{ORIGIN}/compare/sbi-cashback-sbi-vs-hdfc-millennia/</loc>", (BUILD / "sitemap.xml").read_text())
+        for path in generated_pages():
+            if path != alias:
+                self.assertNotIn("/compare/sbi-cashback-sbi-vs-hdfc-millennia", path.read_text(), path)
+
+    def test_six_gsc_comparison_urls_have_safe_trailing_slash_targets(self):
+        slugs = (
+            "hdfc-infinia-vs-axis-magnus",
+            "hdfc-regalia-gold-vs-axis-atlas",
+            "tata-neu-infinity-vs-sbi-cashback",
+            "axis-atlas-vs-amex-platinum-travel",
+            "airtel-axis-vs-swiggy-hdfc",
+            "sbi-cashback-sbi-vs-hdfc-millennia",
+        )
+        for slug in slugs:
+            with self.subTest(slug=slug):
+                path = BUILD / "compare" / slug / "index.html"
+                self.assertTrue(path.is_file(), f"Missing static slash-route target: {path}")
+                doc = Document(path.read_text())
+                expected = ("sbi-cashback-vs-hdfc-millennia"
+                            if slug == "sbi-cashback-sbi-vs-hdfc-millennia" else slug)
+                self.assertEqual(doc.meta.get("canonical"), f"{ORIGIN}/compare/{expected}/")
+                if slug != "sbi-cashback-sbi-vs-hdfc-millennia":
+                    self.assertFalse(doc.refresh_targets, f"Unexpected redirect loop/fallback on {slug}")
 
     def test_airtel_swiggy_alias_uses_exact_catalog_cards_and_preferred_canonical(self):
         alias = BUILD / "compare" / "airtel-axis-vs-swiggy-hdfc" / "index.html"
         self.assertTrue(alias.is_file())
         document = Document(alias.read_text())
-        self.assertEqual(document.meta["canonical"], f"{ORIGIN}/compare/hdfc-swiggy-vs-airtel-axis/")
+        self.assertEqual(document.meta["canonical"], f"{ORIGIN}/compare/airtel-axis-vs-swiggy-hdfc/")
         self.assertNotIn(f"<loc>{ORIGIN}/compare/airtel-axis-vs-swiggy-hdfc/</loc>", (BUILD / "sitemap.xml").read_text())
 
     def test_reverse_comparison_slugs_resolve_to_the_maintained_canonical(self):
@@ -560,9 +590,13 @@ class StaticCatalogTests(unittest.TestCase):
 
     def test_generated_public_pages_have_no_meta_refresh_or_redirect_config(self):
         html_files = [path for path in BUILD.rglob("*.html") if "go" not in path.relative_to(BUILD).parts]
+        approved_legacy_refresh = BUILD / "compare" / "sbi-cashback-sbi-vs-hdfc-millennia" / "index.html"
         for path in html_files:
             document = Document(path.read_text())
-            self.assertFalse(document.refresh_targets, f"Meta refresh redirect in {path}: {document.refresh_targets}")
+            if path == approved_legacy_refresh:
+                self.assertEqual(document.refresh_targets, [f"0; url={ORIGIN}/compare/sbi-cashback-vs-hdfc-millennia/"])
+            else:
+                self.assertFalse(document.refresh_targets, f"Meta refresh redirect in {path}: {document.refresh_targets}")
         redirect_names = {"_redirects", "vercel.json", "netlify.toml"}
         redirect_files = [path for root in (ROOT, BUILD) for path in root.rglob("*")
                           if path.is_file() and path.name in redirect_names]

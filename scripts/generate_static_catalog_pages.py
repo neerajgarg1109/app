@@ -300,6 +300,14 @@ for comparison_slug, left_id, right_id in (
     for card_id in (left_id, right_id):
         card_comparisons[card_id].append((comparison_slug, left_id, right_id))
 
+for route_slug, left_id, right_id in (
+    ('hdfc-regalia-gold-vs-axis-atlas', 'hdfc-regalia-gold-credit-card', 'axis-axis-bank-atlas-credit-card'),
+    ('airtel-axis-vs-swiggy-hdfc', 'axis-airtel-axis-bank-credit-card', 'hdfc-swiggy-hdfc-bank-credit-card'),
+    ('hdfc-infinia-vs-axis-magnus', 'hdfc-infinia-credit-card', 'axis-axis-bank-magnus-credit-card'),
+):
+    for card_id in (left_id, right_id):
+        card_comparisons[card_id].append((route_slug, left_id, right_id))
+
 for card in CARDS:
     name, issuer = card["name"], card["issuer"]
     editorial = card.get("editorial") or {}
@@ -383,6 +391,14 @@ for row in comparison_pairs:
         comparison_routes.append((reverse_slug, row['cardA'], row['cardB'], preferred or fallback))
 comparison_routes += [(row['slug'], row['cardA'], row['cardB'], row) for row in TOP_COMPARISONS]
 comparison_routes += [(alias, row['cardA'], row['cardB'], row) for row in TOP_COMPARISONS for alias in row.get('aliases', [])]
+# Preserve the exact GSC-reported Infinia/Magnus comparison path as a public
+# static page, using maintained card records and the standard comparison renderer.
+comparison_routes.append((
+    'hdfc-infinia-vs-axis-magnus',
+    'hdfc-infinia-credit-card',
+    'axis-axis-bank-magnus-credit-card',
+    {'slug': 'hdfc-infinia-vs-axis-magnus', 'cardA': 'hdfc-infinia-credit-card', 'cardB': 'axis-axis-bank-magnus-credit-card'},
+))
 for row in TOP_COMPARISONS:
     aliases = [
         f"{row['cardA']}-vs-{row['cardB']}",
@@ -406,6 +422,25 @@ for route_slug, left_id, right_id, custom in comparison_routes:
     primary = custom or priority_by_pair.get(frozenset((left_id, right_id)))
     left, right = (cards_by_id[primary['cardA']], cards_by_id[primary['cardB']]) if primary else (cards_by_id[left_id], cards_by_id[right_id])
     meta = generateComparisonSeoMeta(left, right, primary or {'slug': route_slug}, ORIGIN)
+    # Retain the exact canonical paths reported by GSC as their own stable
+    # static URLs, even where an older pair alias currently points elsewhere.
+    if route_slug in {
+        'hdfc-infinia-vs-axis-magnus',
+        'hdfc-regalia-gold-vs-axis-atlas',
+        'tata-neu-infinity-vs-sbi-cashback',
+        'axis-atlas-vs-amex-platinum-travel',
+        'airtel-axis-vs-swiggy-hdfc',
+    }:
+        meta['slug'] = route_slug
+        meta['canonicalUrl'] = f'{ORIGIN}/compare/{route_slug}/'
+    if route_slug == 'hdfc-regalia-gold-vs-axis-atlas':
+        meta['title'] = 'HDFC Regalia Gold vs Axis Atlas: Fees & Travel Rewards | CardIQ'
+        meta['h1'] = 'HDFC Regalia Gold vs Axis Atlas: Compare Fees and Travel Rewards'
+        meta['metaDescription'] = 'Compare HDFC Regalia Gold and Axis Atlas in this card-order-specific guide to annual fees, travel rewards, lounge access and transfer conditions.'
+    elif route_slug == 'airtel-axis-vs-swiggy-hdfc':
+        meta['title'] = 'Airtel Axis vs HDFC Swiggy: Cashback & Monthly Caps | CardIQ'
+        meta['h1'] = 'Airtel Axis vs HDFC Swiggy: Compare Cashback and Caps'
+        meta['metaDescription'] = 'Compare Airtel Axis and HDFC Swiggy in this card-order-specific guide to eligible cashback categories, monthly caps and annual fees.'
     canonical = meta['canonicalUrl']
     destination = f'{ORIGIN}/#/cards?compare={quote(left["id"])},{quote(right["id"])}'
     extra = render_comparison(f'{left_id}-vs-{right_id}', left, right)
@@ -628,6 +663,15 @@ for document_path in BUILD.rglob("index.html"):
     source = re.sub(r'<meta\s+name=["\']robots["\'][^>]*>\s*', "", source, flags=re.I)
     source = source.replace("</head>", f'<meta name="robots" content="{directive}"></head>', 1)
     document_path.write_text(source)
+
+# Add a direct, one-hop refresh for the reported legacy typo while retaining
+# its generated comparison content as a fallback if refresh is unavailable.
+legacy_sbi_path = BUILD / "compare" / "sbi-cashback-sbi-vs-hdfc-millennia" / "index.html"
+legacy_sbi_target = f'{ORIGIN}/compare/sbi-cashback-vs-hdfc-millennia/'
+if legacy_sbi_path.is_file():
+    source = legacy_sbi_path.read_text()
+    source = source.replace("</head>", f'<meta http-equiv="refresh" content="0; url={legacy_sbi_target}"></head>', 1)
+    legacy_sbi_path.write_text(source)
 
 # IndexNow uses a public, host-verification key file at the site root.
 (BUILD / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n")
