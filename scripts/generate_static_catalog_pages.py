@@ -37,7 +37,7 @@ def load_cards():
             with urlopen(catalog_url, timeout=30) as response:
                 cards = json.load(response)
             if not isinstance(cards, list) or not cards:
-                raise RuntimeError("The configured CardIQ catalog API returned no cards")
+                raise RuntimeError("The configured FindMyBest.cards catalog API returned no cards")
             return cards, catalog_url
         except Exception as error:
             print(f"Live catalog unavailable ({error}); using the repository fallback.", file=sys.stderr)
@@ -63,7 +63,7 @@ def reverse_comparison_slug(value):
 
 
 def social_links(title, canonical):
-    text = quote(f"{title} — CardIQ", safe="")
+    text = quote(f"{title} — FindMyBest.cards", safe="")
     url = quote(canonical, safe="")
     return f'''<section class="share"><h2>Share this page</h2><p>Send these sourced details to someone comparing cards.</p><div class="share-links">
 <a href="https://wa.me/?text={text}%20{url}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -75,7 +75,7 @@ def social_links(title, canonical):
 
 def page(title, description, canonical, destination, body, image_url=None, structured_data=None, head_extra=""):
     image_meta = f'<meta property="og:image" content="{html.escape(image_url, quote=True)}"><meta name="twitter:card" content="summary_large_image">' if image_url else '<meta name="twitter:card" content="summary">'
-    schema = structured_data or {"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": description, "url": canonical, "inLanguage": "en-IN"}
+    schema = structured_data or {"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": description, "url": canonical, "inLanguage": "en-IN", "publisher": {"@type": "Organization", "name": "FindMyBest.cards", "url": f"{ORIGIN}/", "email": "hi@findmybest.cards"}}
     schema_markup = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
     return f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -85,9 +85,9 @@ def page(title, description, canonical, destination, body, image_url=None, struc
 {font_links()}{head_extra}
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(description, quote=True)}">
 <link rel="canonical" href="{html.escape(canonical, quote=True)}">
-<meta property="og:title" content="{html.escape(title, quote=True)}"><meta property="og:description" content="{html.escape(description, quote=True)}"><meta property="og:url" content="{html.escape(canonical, quote=True)}"><meta property="og:type" content="website">{image_meta}<script type="application/ld+json">{schema_markup}</script>
+<meta property="og:title" content="{html.escape(title, quote=True)}"><meta property="og:description" content="{html.escape(description, quote=True)}"><meta property="og:url" content="{html.escape(canonical, quote=True)}"><meta property="og:type" content="website"><meta property="og:site_name" content="FindMyBest.cards">{image_meta}<script type="application/ld+json">{schema_markup}</script>
 <style>body{{margin:0;background:#f8f7ff;color:#172033;font:16px/1.55 Inter,Arial,sans-serif}}header,main,footer{{max-width:960px;margin:auto;padding:24px}}header{{max-width:1280px;display:flex;justify-content:space-between;align-items:center;gap:16px}}header nav{{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}}a{{color:#4538c8}}.brand{{font-size:22px;font-weight:800;text-decoration:none}}.nav-action{{border:1px solid #d8d5e8;border-radius:999px;background:white;color:#4538c8;padding:8px 13px;font:700 14px Inter,Arial,sans-serif;text-decoration:none;cursor:pointer}}h1{{font-size:38px;line-height:1.15}}.cta{{display:inline-block;background:#5b4ff0;color:white;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:700}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}}.card,.share{{background:white;border:1px solid #e4e2f1;border-radius:16px;padding:16px}}.share{{margin-top:24px}}.share-links{{display:flex;flex-wrap:wrap;gap:8px}}.share-links a,.share-links button{{border:1px solid #d8d5e8;border-radius:10px;background:white;color:#4538c8;padding:9px 12px;font:600 14px Inter,Arial,sans-serif;text-decoration:none;cursor:pointer}}.muted{{color:#5d6478}}li{{margin:7px 0}}@media(max-width:600px){{header{{align-items:flex-start}}header nav{{gap:8px}}header nav>a:last-child{{display:none}}h1{{font-size:32px}}}}{MAIN_NAV_CSS}{SEO_CSS}{FOOTER_CSS}</style></head>
-<body><header><a class="brand" href="{ORIGIN}/">cardIQ</a><button class="nav-action" type="button" onclick="history.length &gt; 1 ? history.back() : location.href='{ORIGIN}/'">← Back</button></header>{render_navigation(ORIGIN, canonical)}<main>{body}{social_links(title, canonical)}<p><a class="cta" href="{html.escape(destination, quote=True)}">Explore and compare in CardIQ</a></p></main>{render_footer(ORIGIN)}<script type="text/javascript">var cId = '334577';(function(d, t){{var s = document.createElement('script');s.type = 'text/javascript';s.async = true;s.src = (document.location.protocol == 'https:' ? 'https://cdn0.cuelinks.com/js/' : 'http://cdn0.cuelinks.com/js/') + 'cuelinksv2.js';document.getElementsByTagName('body')[0].appendChild(s);}}());</script></body></html>'''
+<body><header><a class="brand" href="{ORIGIN}/">FindMyBest.cards</a><button class="nav-action" type="button" onclick="history.length &gt; 1 ? history.back() : location.href='{ORIGIN}/'">← Back</button></header>{render_navigation(ORIGIN, canonical)}<main>{body}{social_links(title, canonical)}<p><a class="cta" href="{html.escape(destination, quote=True)}">Explore and compare in FindMyBest.cards</a></p></main>{render_footer(ORIGIN)}<script type="text/javascript">var cId = '334577';(function(d, t){{var s = document.createElement('script');s.type = 'text/javascript';s.async = true;s.src = (document.location.protocol == 'https:' ? 'https://cdn0.cuelinks.com/js/' : 'http://cdn0.cuelinks.com/js/') + 'cuelinksv2.js';document.getElementsByTagName('body')[0].appendChild(s);}}());</script></body></html>'''
 
 
 def write(relative, contents):
@@ -210,12 +210,12 @@ def editorial_analysis(card):
         )
         alternatives_section = matching_comparisons(card) + (f'<h3>Other cards to consider</h3><ul>{alternatives}</ul>' if alternatives else '')
         return (
-            f'<section><h2>CardIQ editorial view</h2><h3>Our take</h3><p>{html.escape(explicit_fee_tax(stored["summary"]))}</p>'
+            f'<section><h2>FindMyBest.cards editorial view</h2><h3>Our take</h3><p>{html.escape(explicit_fee_tax(stored["summary"]))}</p>'
             f'<div class="grid"><div class="card"><h3>Who it suits</h3><ul>{list_html(stored.get("idealFor", []))}</ul></div>'
             f'<div class="card"><h3>Key strengths</h3><ul>{list_html(stored.get("strengths", []))}</ul></div></div>'
             f'<h3>Trade-offs to understand</h3><ul>{list_html(stored.get("tradeoffs", []))}</ul>'
-            f'<h3>CardIQ verdict</h3><p>{html.escape(explicit_fee_tax(stored["verdict"]))}</p><p>{card_application_cta(card, "card_page_verdict")}</p>{alternatives_section}'
-            '<p class="muted">This CardIQ editorial assessment is maintained separately from issuer facts and commercial links. CardIQ may earn a commission from some applications. Verify current terms before applying.</p></section>'
+            f'<h3>FindMyBest.cards verdict</h3><p>{html.escape(explicit_fee_tax(stored["verdict"]))}</p><p>{card_application_cta(card, "card_page_verdict")}</p>{alternatives_section}'
+            '<p class="muted">This FindMyBest.cards editorial assessment is maintained separately from issuer facts and commercial links. FindMyBest.cards may earn a commission from some applications. Verify current terms before applying.</p></section>'
         )
     labels = {"cashback": "cashback", "shopping": "shopping", "online": "online purchases", "travel": "travel", "dining": "dining", "lounge": "airport lounge access", "rewards": "reward points", "forex": "international spending", "fuel": "fuel", "grocery": "groceries", "upi": "UPI payments", "secured": "building credit"}
     interests = [labels.get(tag, tag.replace("-", " ")) for tag in (card.get("bestFor") or [])[:3]]
@@ -237,7 +237,7 @@ def editorial_analysis(card):
     if not think_twice:
         think_twice.append("Most of your spending falls outside the card's eligible reward categories.")
     list_html = lambda items: "".join(f"<li>{html.escape(item)}</li>" for item in items)
-    return f'<section><h2>CardIQ editorial view</h2><h3>CardIQ verdict</h3><p>{html.escape(verdict)}</p><p>{card_application_cta(card, "card_page_verdict")}</p>{matching_comparisons(card)}<div class="grid"><div class="card"><h3>A good fit when</h3><ul>{list_html(good_fit)}</ul></div><div class="card"><h3>Think twice when</h3><ul>{list_html(think_twice[:2])}</ul></div></div><p class="muted">This analysis is derived from the sourced fees, rewards and conditions on this page. It is not approval advice or a paid ranking.</p></section>'
+    return f'<section><h2>FindMyBest.cards editorial view</h2><h3>FindMyBest.cards verdict</h3><p>{html.escape(verdict)}</p><p>{card_application_cta(card, "card_page_verdict")}</p>{matching_comparisons(card)}<div class="grid"><div class="card"><h3>A good fit when</h3><ul>{list_html(good_fit)}</ul></div><div class="card"><h3>Think twice when</h3><ul>{list_html(think_twice[:2])}</ul></div></div><p class="muted">This analysis is derived from the sourced fees, rewards and conditions on this page. It is not approval advice or a paid ranking.</p></section>'
 
 
 if os.environ.get("CARDIQ_PRESERVE_GENERATED") != "true":
@@ -311,7 +311,7 @@ for route_slug, left_id, right_id in (
 for card in CARDS:
     name, issuer = card["name"], card["issuer"]
     editorial = card.get("editorial") or {}
-    description = editorial.get("summary") or f'{name}: {card.get("rewardLine", "")}. Annual fee: {card.get("annualFee", "Not specified")}. Sourced card details from CardIQ.'
+    description = editorial.get("summary") or f'{name}: {card.get("rewardLine", "")}. Annual fee: {card.get("annualFee", "Not specified")}. Sourced card details from FindMyBest.cards.'
     description = explicit_fee_tax(description)
     route = f'{ORIGIN}/#/cards/{quote(card["id"])}'
     facts = "".join(f"<li>{html.escape(item)}</li>" for item in card.get("highlights", []))
@@ -349,23 +349,23 @@ for card in CARDS:
     )
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": f"{name} review", "description": description, "url": canonical, "inLanguage": "en-IN", "dateModified": card.get("verifiedOn")},
-        {"@type": ["CreditCard", "FinancialProduct"], "name": name, "brand": {"@type": "BankOrCreditUnion", "name": issuer}, "provider": {"@type": "Organization", "name": issuer}, "areaServed": "IN", "feesAndCommissionsSpecification": fee_specification, "description": description, "url": canonical, "review": {"@type": "Review", "reviewBody": review_body, "author": {"@type": "Organization", "name": "CardIQ"}, "publisher": {"@type": "Organization", "name": "CardIQ"}}, **({"image": image_url} if image_url else {})},
+        {"@type": ["CreditCard", "FinancialProduct"], "name": name, "brand": {"@type": "BankOrCreditUnion", "name": issuer}, "provider": {"@type": "Organization", "name": issuer}, "areaServed": "IN", "feesAndCommissionsSpecification": fee_specification, "description": description, "url": canonical, "review": {"@type": "Review", "reviewBody": review_body, "author": {"@type": "Organization", "name": "FindMyBest.cards", "url": f"{ORIGIN}/", "email": "hi@findmybest.cards"}, "publisher": {"@type": "Organization", "name": "FindMyBest.cards", "url": f"{ORIGIN}/", "email": "hi@findmybest.cards"}}, **({"image": image_url} if image_url else {})},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Credit cards", "item": f"{ORIGIN}/catalog/"},
             {"@type": "ListItem", "position": 2, "name": issuer, "item": f"{ORIGIN}/issuers/{slug(issuer)}/"},
             {"@type": "ListItem", "position": 3, "name": name, "item": canonical},
         ]},
     ]}
-    write(Path("cards") / card["id"], page(f"{name} review: Fees & Rewards | CardIQ" if len(name) <= 33 else f"{name} review | CardIQ", description, canonical, route, body, image_url=image_url, structured_data=schema, head_extra='<style>.card-page-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:18px}.card-page-sticky{display:none}@media(max-width:640px){body{padding-bottom:110px}.card-page-sticky{display:block;position:fixed;bottom:0;left:0;right:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -3px 15px #0002}.card-page-sticky a{display:block;text-align:center}}</style>'))
+    write(Path("cards") / card["id"], page(f"{name} review: Fees & Rewards | FindMyBest.cards" if len(name) <= 33 else f"{name} review | FindMyBest.cards", description, canonical, route, body, image_url=image_url, structured_data=schema, head_extra='<style>.card-page-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:18px}.card-page-sticky{display:none}@media(max-width:640px){body{padding-bottom:110px}.card-page-sticky{display:block;position:fixed;bottom:0;left:0;right:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -3px 15px #0002}.card-page-sticky a{display:block;text-align:center}}</style>'))
 
 issuers = sorted({card["issuer"] for card in CARDS})
 for issuer in issuers:
     matches = [card for card in CARDS if card["issuer"] == issuer]
     count = len(matches)
-    description = f"Compare {count} currently catalogued {issuer} credit cards, fees, rewards and sourced benefits on CardIQ."
+    description = f"Compare {count} currently catalogued {issuer} credit cards, fees, rewards and sourced benefits on FindMyBest.cards."
     destination = f'{ORIGIN}/#/cards?issuer={quote(issuer)}'
     body = f'<h1>{html.escape(issuer)} credit cards</h1><p>{html.escape(description)}</p>{card_links(matches, "issuers-" + slug(issuer))}'
-    write(Path("issuers") / slug(issuer), page(f"{issuer} credit cards | CardIQ", description, f'{ORIGIN}/issuers/{slug(issuer)}/', destination, body))
+    write(Path("issuers") / slug(issuer), page(f"{issuer} credit cards | FindMyBest.cards", description, f'{ORIGIN}/issuers/{slug(issuer)}/', destination, body))
 
 published_categories = []
 for category in CATEGORIES:
@@ -376,7 +376,7 @@ for category in CATEGORIES:
     description = category["description"]
     destination = f'{ORIGIN}/#/cards?category={category["id"]}'
     body = f'<h1>{html.escape(category_title(category))} in India</h1><p>{html.escape(description)}</p>{category_research(category["id"], ORIGIN)}<p class="muted">{len(matches)} matching cards · Details checked against issuer or official partner sources.</p>{card_links(matches, "categories-" + category["id"])}'
-    write(Path("categories") / category["id"], page(f'{category_title(category)} in India | CardIQ', description, f'{ORIGIN}/categories/{category["id"]}/', destination, body))
+    write(Path("categories") / category["id"], page(f'{category_title(category)} in India | FindMyBest.cards', description, f'{ORIGIN}/categories/{category["id"]}/', destination, body))
 
 comparison_links = []
 comparison_posts = []
@@ -434,11 +434,11 @@ for route_slug, left_id, right_id, custom in comparison_routes:
         meta['slug'] = route_slug
         meta['canonicalUrl'] = f'{ORIGIN}/compare/{route_slug}/'
     if route_slug == 'hdfc-regalia-gold-vs-axis-atlas':
-        meta['title'] = 'HDFC Regalia Gold vs Axis Atlas: Fees & Travel Rewards | CardIQ'
+        meta['title'] = 'HDFC Regalia Gold vs Axis Atlas: Fees & Travel Rewards | FindMyBest.cards'
         meta['h1'] = 'HDFC Regalia Gold vs Axis Atlas: Compare Fees and Travel Rewards'
         meta['metaDescription'] = 'Compare HDFC Regalia Gold and Axis Atlas in this card-order-specific guide to annual fees, travel rewards, lounge access and transfer conditions.'
     elif route_slug == 'airtel-axis-vs-swiggy-hdfc':
-        meta['title'] = 'Airtel Axis vs HDFC Swiggy: Cashback & Monthly Caps | CardIQ'
+        meta['title'] = 'Airtel Axis vs HDFC Swiggy: Cashback & Monthly Caps | FindMyBest.cards'
         meta['h1'] = 'Airtel Axis vs HDFC Swiggy: Compare Cashback and Caps'
         meta['metaDescription'] = 'Compare Airtel Axis and HDFC Swiggy in this card-order-specific guide to eligible cashback categories, monthly caps and annual fees.'
     canonical = meta['canonicalUrl']
@@ -459,32 +459,32 @@ comparison_links = [f'<li><a href="{post["url"]}">{html.escape(post["title"])}</
 
 compare_description = f"Browse {len(comparison_canonicals)} maintained Indian credit card comparisons with fees, reward scenarios, exclusions and issuer sources."
 compare_body = f'<h1>Indian credit card comparisons</h1><p>{html.escape(compare_description)}</p><p class="muted">Priority matchups and maintained editorial pairings. Estimates do not guarantee approval or savings.</p>{discovery_links(CARDS, comparisons=TOP_COMPARISONS[:8], card_limit=4)}<ul>{"".join(comparison_links)}</ul>'
-write(Path('compare'), page('Compare Indian credit cards side by side | CardIQ',compare_description,f'{ORIGIN}/compare/',f'{ORIGIN}/#/cards?mode=compare',compare_body))
+write(Path('compare'), page('Compare Indian credit cards side by side | FindMyBest.cards',compare_description,f'{ORIGIN}/compare/',f'{ORIGIN}/#/cards?mode=compare',compare_body))
 
 # Static-host bridge: the backend makes the authoritative destination decision and records placement.
 api_origin = os.environ.get('CARDIQ_API_ORIGIN', 'https://api.findmybest.cards').rstrip('/')
 for card in CARDS:
     endpoint = f'{api_origin}/api/go/{card["id"]}'
     script_target = json.dumps(endpoint).replace('<','\\u003c')
-    write(Path('go') / card['id'], f'<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Continue to the issuer | CardIQ</title></head><body><h1>Continue to {html.escape(card["name"])}</h1><p>The issuer decides eligibility and approval. CardIQ may earn a commission through a partner link.</p><a href="{html.escape(endpoint,quote=True)}" rel="sponsored nofollow noopener">Continue to issuer</a><script>location.replace({script_target}+location.search)</script><noscript><p>Use the link above to continue. Placement tracking is unavailable without JavaScript.</p></noscript></body></html>')
+    write(Path('go') / card['id'], f'<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Continue to the issuer | FindMyBest.cards</title></head><body><h1>Continue to {html.escape(card["name"])}</h1><p>The issuer decides eligibility and approval. FindMyBest.cards may earn a commission through a partner link.</p><a href="{html.escape(endpoint,quote=True)}" rel="sponsored nofollow noopener">Continue to issuer</a><script>location.replace({script_target}+location.search)</script><noscript><p>Use the link above to continue. Placement tracking is unavailable without JavaScript.</p></noscript></body></html>')
 
 # A verification history is useful and accurate; it must not be presented as a launch date.
 verification_dates = sorted({card.get("verifiedOn") for card in CARDS if card.get("verifiedOn")}, reverse=True)
 update_links = []
 for verified_on in verification_dates:
     matches = [card for card in CARDS if card.get("verifiedOn") == verified_on]
-    description = f"See {len(matches)} Indian credit card records whose issuer or official-partner details CardIQ checked on {verified_on}."
+    description = f"See {len(matches)} Indian credit card records whose issuer or official-partner details FindMyBest.cards checked on {verified_on}."
     body = f'<h1>Card details checked on {html.escape(verified_on)}</h1><p>{html.escape(description)}</p><p class="muted">This is a verification date, not necessarily a product launch or benefit-change date.</p>{card_links(matches, "updates-" + verified_on)}'
-    write(Path("updates") / verified_on, page(f"Credit card catalogue checks: {verified_on} | CardIQ", description, f"{ORIGIN}/updates/{verified_on}/", f"{ORIGIN}/#/cards?sort=recent", body))
+    write(Path("updates") / verified_on, page(f"Credit card catalogue checks: {verified_on} | FindMyBest.cards", description, f"{ORIGIN}/updates/{verified_on}/", f"{ORIGIN}/#/cards?sort=recent", body))
     update_links.append(f'<li><a href="{ORIGIN}/updates/{verified_on}/">{html.escape(verified_on)} — {len(matches)} card records checked</a></li>')
-updates_description = "Follow CardIQ’s dated Indian credit card catalogue checks without confusing verification dates with card launch dates."
-updates_body = f'<h1>CardIQ catalogue updates</h1><p>{html.escape(updates_description)}</p><ul>{"".join(update_links)}</ul>'
-write(Path("updates"), page("Indian credit card catalogue updates | CardIQ", updates_description, f"{ORIGIN}/updates/", f"{ORIGIN}/#/cards?sort=recent", updates_body))
+updates_description = "Follow FindMyBest.cards’s dated Indian credit card catalogue checks without confusing verification dates with card launch dates."
+updates_body = f'<h1>FindMyBest.cards catalogue updates</h1><p>{html.escape(updates_description)}</p><ul>{"".join(update_links)}</ul>'
+write(Path("updates"), page("Indian credit card catalogue updates | FindMyBest.cards", updates_description, f"{ORIGIN}/updates/", f"{ORIGIN}/#/cards?sort=recent", updates_body))
 
 lounge_cards = [card for card in CARDS if has_current_lounge(card)]
 lounge_description = f"Explore {len(lounge_cards)} Indian credit cards whose sourced catalogue details mention airport lounge access or lounge benefits."
 lounge_body = f'<h1>Airport lounge credit cards in India</h1><p>{html.escape(lounge_description)}</p><p class="muted">Access rules can depend on airport, terminal, network, spend thresholds and quarterly limits. Confirm current eligibility in the linked issuer terms before travelling.</p>{card_links(lounge_cards, "lounges")}'
-write(Path("lounges"), page("Airport lounge credit cards in India | CardIQ", lounge_description, f"{ORIGIN}/lounges/", f"{ORIGIN}/#/cards?category=travel", lounge_body))
+write(Path("lounges"), page("Airport lounge credit cards in India | FindMyBest.cards", lounge_description, f"{ORIGIN}/lounges/", f"{ORIGIN}/#/cards?category=travel", lounge_body))
 
 restricted_cards = [(card, access) for card in CARDS
                     if (access := restricted_access(card)) and access["accessType"] == "invite-only"]
@@ -495,18 +495,18 @@ restricted_columns = "".join(
 )
 restricted_description = f"Research {len(restricted_cards)} invitation-only Indian credit cards with issuer-confirmed invitation requirements."
 restricted_body = f'''<h1>Invite-only credit cards in India</h1><p>{html.escape(restricted_description)}</p>
-<p class="muted">These cards are excluded from CardIQ’s general quiz because access cannot be assumed. An invitation, relationship or listed customer segment does not guarantee approval; the issuing bank decides eligibility.</p><div class="grid">{restricted_columns}</div>'''
-write(Path("restricted-cards"), page("Invite-only credit cards in India | CardIQ", restricted_description, f"{ORIGIN}/restricted-cards/", f"{ORIGIN}/#/restricted-cards", restricted_body))
+<p class="muted">These cards are excluded from FindMyBest.cards’s general quiz because access cannot be assumed. An invitation, relationship or listed customer segment does not guarantee approval; the issuing bank decides eligibility.</p><div class="grid">{restricted_columns}</div>'''
+write(Path("restricted-cards"), page("Invite-only credit cards in India | FindMyBest.cards", restricted_description, f"{ORIGIN}/restricted-cards/", f"{ORIGIN}/#/restricted-cards", restricted_body))
 
 guides = [
-    ("new-credit-cards", "New credit cards and benefit changes in India", "Follow sourced Indian credit card launches, fee revisions, reward changes and discontinued benefits without confusing publication dates with launch dates.", f"{ORIGIN}/updates/", "Use CardIQ’s dated change log to verify what changed, when it takes effect and which issuer source supports it."),
-    ("invite-only-credit-cards", "Invite-only credit cards in India", "Understand invitation-only and relationship-restricted Indian credit cards, their access routes and why exclusivity does not guarantee approval.", f"{ORIGIN}/restricted-cards/", "CardIQ separates invitation-only products from partner-channel and profession-restricted cards so customers can research the real access requirement."),
+    ("new-credit-cards", "New credit cards and benefit changes in India", "Follow sourced Indian credit card launches, fee revisions, reward changes and discontinued benefits without confusing publication dates with launch dates.", f"{ORIGIN}/updates/", "Use FindMyBest.cards’s dated change log to verify what changed, when it takes effect and which issuer source supports it."),
+    ("invite-only-credit-cards", "Invite-only credit cards in India", "Understand invitation-only and relationship-restricted Indian credit cards, their access routes and why exclusivity does not guarantee approval.", f"{ORIGIN}/restricted-cards/", "FindMyBest.cards separates invitation-only products from partner-channel and profession-restricted cards so customers can research the real access requirement."),
     ("close-credit-card-india", "How to close a credit card in India", "Learn the RBI closure timeline, delay penalty, steps to make a written request and how to escalate if your issuer does not close the account.", f"{ORIGIN}/#/help/issuers", "Pay or transfer outstanding balances, redeem rewards that may expire, use the issuer’s official closure channel and retain the closure acknowledgement. Never share an OTP, PIN or CVV with a caller."),
 ]
 guide_posts = []
 for guide_slug, guide_title, guide_description, destination, guidance in guides:
     canonical = f"{ORIGIN}/guides/{guide_slug}/"
-    guide_body = f'<h1>{html.escape(guide_title)}</h1><p>{html.escape(guide_description)}</p><h2>What to do next</h2><p>{html.escape(guidance)}</p><p class="muted">Issuer terms and official service channels remain authoritative. CardIQ does not provide approval or legal advice.</p>'
+    guide_body = f'<h1>{html.escape(guide_title)}</h1><p>{html.escape(guide_description)}</p><h2>What to do next</h2><p>{html.escape(guidance)}</p><p class="muted">Issuer terms and official service channels remain authoritative. FindMyBest.cards does not provide approval or legal advice.</p>'
     topic = "Card updates" if guide_slug == "new-credit-cards" else "Access & eligibility" if guide_slug == "invite-only-credit-cards" else "Card management"
     guide_posts.append({"slug": guide_slug, "title": guide_title, "description": guide_description, "url": canonical, "destination": destination, "body": guide_body, "category": topic})
 
@@ -527,14 +527,14 @@ for guide_slug, guide_title, category_id, guidance in editorial_guides:
     matches = [card for card in CARDS if card.get("active", True) and card.get("applicationsOpen", True) and not restricted_access(card) and category_match(card, definition) and shortlist_matches(card, category_id)]
     matches.sort(key=lambda card: (-len(card.get("sourceUrls") or []), -len(card.get("highlights") or []), -float(card.get("rating") or 0), card["name"]))
     shortlist = matches[:12]
-    description = f"CardIQ’s sourced shortlist of {len(shortlist)} {category_title(definition).lower()} in India, with fees, benefits and important trade-offs to verify."
+    description = f"FindMyBest.cards’s sourced shortlist of {len(shortlist)} {category_title(definition).lower()} in India, with fees, benefits and important trade-offs to verify."
     canonical = f"{ORIGIN}/guides/{guide_slug}/"
     destination = f"{ORIGIN}/#/cards?category={category_id}"
     body = f'''<h1>{html.escape(guide_title)}</h1><p>{html.escape(description)}</p>
 <h2>How to choose</h2><p>{html.escape(guidance)}</p>
 {choosing_section(category_id)}
 <p class="muted">This is an editorial shortlist, not a personalised recommendation or approval ranking. Eligible cards are ordered by the completeness of their maintained sources and decision-critical details—not from best to worst. No issuer can pay to improve its position.</p>
-{card_links(shortlist, guide_slug)}<h2>Check before applying</h2><ul><li>Confirm the current fee, waiver threshold and applicable GST.</li><li>Check reward caps, excluded transactions and redemption value.</li><li>Open the card page to review dated issuer sources and CardIQ’s trade-offs.</li></ul>'''
+{card_links(shortlist, guide_slug)}<h2>Check before applying</h2><ul><li>Confirm the current fee, waiver threshold and applicable GST.</li><li>Check reward caps, excluded transactions and redemption value.</li><li>Open the card page to review dated issuer sources and FindMyBest.cards’s trade-offs.</li></ul>'''
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": guide_title, "description": description, "url": canonical, "inLanguage": "en-IN"},
         {"@type": "ItemList", "name": guide_title, "itemListElement": [
@@ -552,7 +552,7 @@ for support in ISSUER_SUPPORT:
     product_name = issuer if issuer.lower().endswith("card") else f"{issuer} credit card"
     guide_slug = f'close-{slug(issuer)}-credit-card'
     canonical = f"{ORIGIN}/guides/{guide_slug}/"
-    description = f"How to close {product_name} using official support and closure guidance checked by CardIQ on {support['checkedOn']}."
+    description = f"How to close {product_name} using official support and closure guidance checked by FindMyBest.cards on {support['checkedOn']}."
     phone = f'<li><strong>Customer care:</strong> <a href="tel:{html.escape(support["phone"].replace(" ", ""), quote=True)}">{html.escape(support["phone"])}</a></li>' if support.get("phone") else ""
     email = f'<li><strong>Email:</strong> <a href="mailto:{html.escape(support["email"], quote=True)}">{html.escape(support["email"])}</a></li>' if support.get("email") else ""
     closure = f'<li><a href="{html.escape(support["closureUrl"], quote=True)}">Official {html.escape(issuer)} closure guidance</a></li>' if support.get("closureUrl") else ""
@@ -565,7 +565,7 @@ for support in ISSUER_SUPPORT:
 
 for post in guide_posts:
     write(Path("guides") / post["slug"], render_blog_article(post, guide_posts, ORIGIN, social_links(post["title"], post["url"])))
-write(Path("guides"), render_blog_index(guide_posts + comparison_posts, ORIGIN, social_links("CardIQ Journal", f"{ORIGIN}/guides/")))
+write(Path("guides"), render_blog_index(guide_posts + comparison_posts, ORIGIN, social_links("FindMyBest.cards Journal", f"{ORIGIN}/guides/")))
 news_archive_html, news_posts = render_news_archive(ORIGIN, social_links("Credit card news and rule updates", f"{ORIGIN}/guides/news/"))
 write(Path("guides") / "news", news_archive_html)
 for news_post in news_posts:
@@ -573,31 +573,31 @@ for news_post in news_posts:
 
 category_links = "".join(f'<li><a href="{ORIGIN}/categories/{category["id"]}/">{html.escape(category_title(category))}</a></li>' for category in published_categories)
 issuer_links = "".join(f'<li><a href="{ORIGIN}/issuers/{slug(issuer)}/">{html.escape(issuer)} credit cards</a></li>' for issuer in issuers)
-catalog_body = f'''<h1>Explore Indian credit cards</h1><p>Browse CardIQ’s sourced catalogue by use case or issuer. Each card page brings together fees, rewards, important limitations, source links and a transparent editorial view.</p>
+catalog_body = f'''<h1>Explore Indian credit cards</h1><p>Browse FindMyBest.cards’s sourced catalogue by use case or issuer. Each card page brings together fees, rewards, important limitations, source links and a transparent editorial view.</p>
 <p><a class="cta" href="{ORIGIN}/calculator/">Estimate annual card value</a></p>
 <p><a href="{ORIGIN}/compare/">Head-to-head comparisons</a> · <a href="{ORIGIN}/updates/">Catalogue updates</a> · <a href="{ORIGIN}/lounges/">Airport lounge cards</a> · <a href="{ORIGIN}/restricted-cards/">Restricted-access cards</a> · <a href="{ORIGIN}/guides/">Credit card guides</a></p>
 {discovery_links(CARDS, comparisons=TOP_COMPARISONS[:8], card_limit=4)}
 <h2>Browse by category</h2><ul>{category_links}</ul><h2>Browse by issuer</h2><ul>{issuer_links}</ul><h2>All cards</h2>{card_links(CARDS, "catalog")}'''
 catalog_description = f"Browse {len(CARDS)} Indian credit cards by category and issuer, with sourced fees, benefits, limitations and editorial guidance."
-write(Path("catalog"), page("Indian credit card catalogue | CardIQ", catalog_description, f"{ORIGIN}/catalog/", f"{ORIGIN}/#/cards", catalog_body))
+write(Path("catalog"), page("Indian credit card catalogue | FindMyBest.cards", catalog_description, f"{ORIGIN}/catalog/", f"{ORIGIN}/#/cards", catalog_body))
 
-methodology_body = '''<h1>How CardIQ researches and ranks credit cards</h1>
-<p>CardIQ helps Indian customers compare credit cards and understand the trade-offs before visiting an issuer. We may earn revenue when a customer continues to an application, but payment does not improve a card’s match score or editorial treatment.</p>
+methodology_body = '''<h1>How FindMyBest.cards researches and ranks credit cards</h1>
+<p>FindMyBest.cards helps Indian customers compare credit cards and understand the trade-offs before visiting an issuer. We may earn revenue when a customer continues to an application, but payment does not improve a card’s match score or editorial treatment.</p>
 <h2>Sources and updates</h2><p>Fees, rewards, caps, exclusions and availability are documented from issuing-bank pages, key-fact statements, terms, and official co-brand partner pages. Every card shows its source links and the date its details were checked. Issuer terms remain authoritative.</p>
-<h2>Editorial analysis</h2><p>CardIQ maintains a structured editorial assessment for every card: our take, who it suits, key strengths, trade-offs, verdict and useful alternatives. Editors review this layer when material card facts change. It does not use customer contact information, represent approval odds or replace financial advice.</p>
+<h2>Editorial analysis</h2><p>FindMyBest.cards maintains a structured editorial assessment for every card: our take, who it suits, key strengths, trade-offs, verdict and useful alternatives. Editors review this layer when material card facts change. It does not use customer contact information, represent approval odds or replace financial advice.</p>
 <h2>Recommendations and revenue</h2><p>Quiz matches use customer-selected priorities and catalogue attributes. Issuers cannot pay to increase a match score. Application approval, credit limits and final product terms are decided by the issuing bank.</p>
 <h2>Corrections</h2><p>Benefits can change. Customers should verify the linked issuer terms before applying and can <a href="mailto:hi@findmybest.cards">email our editorial team</a> to report outdated information.</p>
 <p class="muted">Methodology reviewed 17 October 2026.</p>'''
-write(Path("methodology"), page("CardIQ editorial methodology and disclosures", "Learn how CardIQ sources card facts, generates editorial analysis, ranks recommendations and separates issuer revenue from match scores.", f"{ORIGIN}/methodology/", f"{ORIGIN}/#/cards", methodology_body))
+write(Path("methodology"), page("FindMyBest.cards editorial methodology and disclosures", "Learn how FindMyBest.cards sources card facts, generates editorial analysis, ranks recommendations and separates issuer revenue from match scores.", f"{ORIGIN}/methodology/", f"{ORIGIN}/#/cards", methodology_body))
 
 calculator_body = f'''<h1>Credit card value calculator for India</h1>
 <p>Estimate annual rewards after annual fees using your monthly spending. No login required.</p>
 <section class="card" aria-label="Card value calculator">
 <script>function resizeCardIqCalculator(frame){{const doc=frame.contentDocument;if(!doc)return;const root=doc.getElementById('root');if(!root)return;const resize=()=>{{const content=root.firstElementChild;if(!content)return;const height=Math.ceil(content.getBoundingClientRect().height);if(height>0)frame.style.height=height+'px'}};resize();new ResizeObserver(resize).observe(root);setTimeout(resize,500)}}</script>
-<iframe title="CardIQ credit card value calculator" src="{ORIGIN}/#/calculator?embedded=1" loading="eager" scrolling="no" onload="resizeCardIqCalculator(this)" style="display:block;width:100%;height:760px;overflow:hidden;border:1px solid #e4e2f1;border-radius:16px;background:white"></iframe>
+<iframe title="FindMyBest.cards credit card value calculator" src="{ORIGIN}/#/calculator?embedded=1" loading="eager" scrolling="no" onload="resizeCardIqCalculator(this)" style="display:block;width:100%;height:760px;overflow:hidden;border:1px solid #e4e2f1;border-radius:16px;background:white"></iframe>
 </section>
 <p class="muted">Results are estimates. Reward caps, exclusions, redemption choices and issuer terms can change actual value; confirm current terms with the issuer.</p>'''
-write(Path("calculator"), page("Indian credit card value calculator | CardIQ", "Estimate and compare annual credit card rewards after fees using your monthly spending across common Indian purchase categories.", f"{ORIGIN}/calculator/", f"{ORIGIN}/calculator/", calculator_body))
+write(Path("calculator"), page("Indian credit card value calculator | FindMyBest.cards", "Estimate and compare annual credit card rewards after fees using your monthly spending across common Indian purchase categories.", f"{ORIGIN}/calculator/", f"{ORIGIN}/calculator/", calculator_body))
 
 reward_calculator_body = f'''<h1>Reward &amp; transfer partner calculator</h1>
 <p>Compare estimated transaction rewards for cards you already hold, including illustrative airline and hotel transfer valuations.</p>
@@ -606,7 +606,7 @@ reward_calculator_body = f'''<h1>Reward &amp; transfer partner calculator</h1>
 <iframe title="Reward and transfer partner calculator" src="{ORIGIN}/#/reward-calculator?embedded=1" loading="eager" scrolling="no" onload="resizeRewardCalculator(this)" style="display:block;width:100%;height:760px;overflow:hidden;border:1px solid #e4e2f1;border-radius:16px;background:white"></iframe>
 </section>
 <p class="muted">Values are estimates based on listed catalogue terms. Actual earning rates, caps, exclusions and transfer availability depend on the card and issuer; confirm current terms before spending.</p>'''
-write(Path("reward-calculator"), page("Reward & Transfer Calculator for credit card holders | CardIQ", "Compare estimated points, cashback and airline or hotel transfer values for a transaction on cards you already hold.", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/reward-calculator/", reward_calculator_body))
+write(Path("reward-calculator"), page("Reward & Transfer Calculator for credit card holders | FindMyBest.cards", "Compare estimated points, cashback and airline or hotel transfer values for a transaction on cards you already hold.", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/reward-calculator/", reward_calculator_body))
 
 sitemap_core_urls = [f"{ORIGIN}/", f"{ORIGIN}/catalog/", f"{ORIGIN}/methodology/", f"{ORIGIN}/calculator/", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/compare/", f"{ORIGIN}/updates/", f"{ORIGIN}/lounges/", f"{ORIGIN}/restricted-cards/", f"{ORIGIN}/guides/", f"{ORIGIN}/guides/news/"]
 sitemap_guide_urls = [f"{ORIGIN}/guides/{guide_slug}/" for guide_slug, *_ in guides]
@@ -614,7 +614,7 @@ sitemap_guide_urls += [f"{ORIGIN}/guides/{guide_slug}/" for guide_slug in editor
 sitemap_news_urls = [post["url"] for post in news_posts]
 priority_comparison_urls = [f'{ORIGIN}/compare/{row["slug"]}/' for row in TOP_COMPARISONS]
 
-# CardIQ currently has 276 active catalog records. Keeping every card detail
+# FindMyBest.cards currently has 276 active catalog records. Keeping every card detail
 # page plus the required hubs, guides, advisories and flagship comparisons in
 # one 130-URL sitemap is mathematically impossible. Preserve every detail page
 # and its crawlable catalog link, while listing the best sourced, currently

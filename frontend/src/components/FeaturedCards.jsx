@@ -52,8 +52,8 @@ export default function FeaturedCards({ cards = [], updates = [], placements = n
       {promotions.length > 0 && <FeatureSection
         id="promoted-cards"
         eyebrow="Promoted cards"
-        title="Offers from CardIQ partners"
-        description="Clearly labelled paid placements from issuers or partners working with CardIQ. Promotion never changes match scores, ratings or editorial conclusions."
+        title="Offers from FindMyBest.cards partners"
+        description="Clearly labelled paid placements from issuers or partners working with FindMyBest.cards. Promotion never changes match scores, ratings or editorial conclusions."
         features={promotions}
       />}
     </div>
@@ -109,7 +109,7 @@ function FeatureSection({ id, eyebrow, title, description, features, updatesLink
                 </div>
               </div>
             </div>
-            {commercial && <p className="mt-4 border-t pt-3 text-[11px] leading-relaxed" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink-soft)" }}>Promoted placement. CardIQ may earn a commission if you apply. This placement does not affect recommendations, ratings or editorial conclusions.</p>}
+            {commercial && <p className="mt-4 border-t pt-3 text-[11px] leading-relaxed" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink-soft)" }}>Promoted placement. FindMyBest.cards may earn a commission if you apply. This placement does not affect recommendations, ratings or editorial conclusions.</p>}
           </article>
         ))}
       </div>

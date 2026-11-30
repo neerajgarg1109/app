@@ -1,7 +1,7 @@
-"""cardIQ catalog seeding and editorial quiz scoring.
+"""FindMyBest.cards catalog seeding and editorial quiz scoring.
 
 Issuer facts and citations live in cards_catalog.json. Scoring attributes are
-cardIQ estimates, not issuer underwriting criteria or approval probabilities.
+FindMyBest.cards estimates, not issuer underwriting criteria or approval probabilities.
 """
 
 import json

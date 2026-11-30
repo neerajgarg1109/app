@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only audit of every sitemap URL in a generated CardIQ build."""
+"""Read-only audit of every sitemap URL in a generated FindMyBest.cards build."""
 import argparse
 from collections import Counter
 from html.parser import HTMLParser

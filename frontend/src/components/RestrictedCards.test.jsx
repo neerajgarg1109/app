@@ -12,7 +12,7 @@ test("explains restricted access without presenting it as approval or an applica
   const container = document.createElement("div"); const root = createRoot(container);
   await act(async () => root.render(<RestrictedCards />)); await act(async () => Promise.resolve());
   expect(container.textContent).toContain("Private Card");
-  expect(container.textContent).toContain("excluded from the CardIQ quiz");
+  expect(container.textContent).toContain("excluded from the FindMyBest.cards quiz");
   expect(container.textContent).toContain("Access is not guaranteed");
   expect(container.textContent).not.toContain("Apply now");
   expect(container.querySelector('a[href="/cards/private"]')).not.toBeNull();

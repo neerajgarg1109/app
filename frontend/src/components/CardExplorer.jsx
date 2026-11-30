@@ -98,7 +98,7 @@ export default function CardExplorer() {
 
   const shareComparison = async () => {
     const url = `${window.location.origin}${window.location.pathname}#/cards?compare=${compareIds.map(encodeURIComponent).join(",")}`;
-    if (navigator.share) await navigator.share({ title: "CardIQ comparison", url });
+    if (navigator.share) await navigator.share({ title: "FindMyBest.cards comparison", url });
     else await navigator.clipboard.writeText(url);
   };
 
@@ -159,7 +159,7 @@ export default function CardExplorer() {
         {loading && <div className="grid min-h-[40vh] place-items-center"><Loader2 className="h-7 w-7 ciq-spin" style={{ color: "var(--ciq-teal)" }} /></div>}
         {error && <div className="mt-8 rounded-2xl border bg-white p-5 text-center text-sm" style={{ borderColor: "var(--ciq-line)" }}>We couldn’t load the catalogue. Please try again.</div>}
         {!loading && !error && <>
-          <div className="mt-4 flex items-center justify-between text-xs" style={{ color: "var(--ciq-ink-soft)" }}><span>{filtered.length} card{filtered.length === 1 ? "" : "s"} found</span><span>Details checked by CardIQ</span></div>
+          <div className="mt-4 flex items-center justify-between text-xs" style={{ color: "var(--ciq-ink-soft)" }}><span>{filtered.length} card{filtered.length === 1 ? "" : "s"} found</span><span>Details checked by FindMyBest.cards</span></div>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {filtered.slice(0, visible).map((card) => {
               const comparing = compareIds.includes(card.id);
@@ -171,7 +171,7 @@ export default function CardExplorer() {
                   <div className="min-w-0 flex-1"><div className="font-display text-sm font-extrabold" style={{ color: "var(--ciq-ink)" }}>{card.name}</div><div className="mt-0.5 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>{card.issuer}</div></div>
                 </div>
                 <p className="mt-3 text-xs font-semibold leading-relaxed" style={{ color: "var(--ciq-ink)" }}>{card.rewardLine}</p>
-                {card.editorial?.summary && <p className="mt-2 line-clamp-3 text-xs leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}><span className="font-bold" style={{ color: "var(--ciq-teal)" }}>CardIQ take: </span>{card.editorial.summary}</p>}
+                {card.editorial?.summary && <p className="mt-2 line-clamp-3 text-xs leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}><span className="font-bold" style={{ color: "var(--ciq-teal)" }}>FindMyBest.cards take: </span>{card.editorial.summary}</p>}
                 <div className="mt-3 flex items-center justify-between gap-3 border-t pt-3 text-xs" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink-soft)" }}><span>{card.annualFee || "Fee not specified"}</span><span className="flex-shrink-0 font-bold" style={{ color: "var(--ciq-teal)" }}>Full details</span></div>
               </Link>
               <button type="button" onClick={() => setOwnedCardId(ownedCardId === card.id ? "" : card.id)} className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-semibold" style={{ borderColor: ownedCardId === card.id ? "var(--ciq-teal-600)" : "var(--ciq-line)", background: ownedCardId === card.id ? "#f2faf7" : "#fff", color: ownedCardId === card.id ? "var(--ciq-teal)" : "var(--ciq-ink)" }}>{ownedCardId === card.id ? <><Check className="h-3.5 w-3.5" /> This is my card</> : "I have this card"}</button>

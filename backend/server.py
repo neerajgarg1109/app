@@ -83,7 +83,7 @@ async def lifespan(_app: FastAPI):
         _link_monitor_task = asyncio.create_task(_link_monitor_loop())
     if os.environ.get("ENABLE_ISSUER_SOURCE_MONITOR", "true").lower() == "true":
         _issuer_source_monitor_task = asyncio.create_task(_issuer_source_monitor_loop())
-    logger.info("cardIQ card catalog seeded")
+    logger.info("FindMyBest.cards card catalog seeded")
     try:
         yield
     finally:
@@ -110,7 +110,7 @@ async def lifespan(_app: FastAPI):
         client.close()
 
 
-app = FastAPI(title="cardIQ API", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="FindMyBest.cards API", version="1.0.0", lifespan=lifespan)
 api_router = APIRouter(prefix="/api")
 
 logger = logging.getLogger(__name__)
@@ -120,7 +120,7 @@ logger = logging.getLogger(__name__)
 async def service_root():
     """Give people opening the API port directly a useful landing response."""
     return {
-        "message": "cardIQ API",
+        "message": "FindMyBest.cards API",
         "version": "v1",
         "api": "/api/",
         "docs": "/docs",
@@ -132,7 +132,7 @@ ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN")
 ADMIN_VIEWER_TOKEN = os.environ.get("ADMIN_VIEWER_TOKEN")
 ADMIN_EDITOR_TOKEN = os.environ.get("ADMIN_EDITOR_TOKEN")
 ADMIN_PUBLISHER_TOKEN = os.environ.get("ADMIN_PUBLISHER_TOKEN")
-PUBLIC_APP_URL = os.environ.get("PUBLIC_APP_URL", "https://cardiq.in").rstrip("/")
+PUBLIC_APP_URL = os.environ.get("PUBLIC_APP_URL", "https://findmybest.cards").rstrip("/")
 
 _SHORTENERS = ("bit.ly", "tinyurl.com", "t.co", "is.gd", "cutt.ly", "goo.gl", "rebrand.ly")
 _CRED_ASK = ("reply with your password", "reply with the code", "send your password", "cvv",
@@ -240,8 +240,8 @@ def _build_recommendation_email(name: str, card: Dict[str, Any], reasons: List[s
         f'style="max-width:520px;background:#ffffff;border-radius:16px;overflow:hidden;'
         f'font-family:Arial,Helvetica,sans-serif">'
         f'<tr><td style="background:#0d9488;padding:20px 24px">'
-        f'<span style="color:#ffffff;font-size:20px;font-weight:800">card'
-        f'<span style="color:#5eead4">IQ</span></span></td></tr>'
+        f'<span style="color:#ffffff;font-size:20px;font-weight:800">FindMyBest'
+        f'<span style="color:#5eead4">.cards</span></span></td></tr>'
         f'<tr><td style="padding:24px">'
         f'<p style="margin:0 0 4px;color:#55615c;font-size:13px">Hi {escape(name)}, here is your best match</p>'
         f'<h1 style="margin:0 0 4px;color:#0f1a17;font-size:24px">{escape(card["name"])}</h1>'
@@ -255,8 +255,8 @@ def _build_recommendation_email(name: str, card: Dict[str, Any], reasons: List[s
         f'<p style="margin:18px 0 6px;font-weight:700;color:#0f1a17">Key benefits</p>'
         f'<ul style="padding-left:18px;margin:0">{benefits}</ul>'
         f'<p style="margin:22px 0 6px;color:#55615c;font-size:12px">This recommendation is based on the answers '
-        f'you shared with cardIQ. We are not sponsored by any bank.</p>'
-        f'<p style="margin:0;color:#888;font-size:12px">Sent by cardIQ. We never ask for your password or card '
+        f'you shared with FindMyBest.cards. We are not sponsored by any bank.</p>'
+        f'<p style="margin:0;color:#888;font-size:12px">Sent by FindMyBest.cards. We never ask for your password or card '
         f'details by email.</p>'
         f'</td></tr></table></td></tr></table>'
     )
@@ -270,18 +270,18 @@ def _build_welcome_email(name: str, card_name: str) -> str:
         f'style="max-width:520px;background:#ffffff;border-radius:16px;overflow:hidden;'
         f'font-family:Arial,Helvetica,sans-serif">'
         f'<tr><td style="background:#0d9488;padding:20px 24px">'
-        f'<span style="color:#ffffff;font-size:20px;font-weight:800">card'
-        f'<span style="color:#5eead4">IQ</span></span></td></tr>'
+        f'<span style="color:#ffffff;font-size:20px;font-weight:800">FindMyBest'
+        f'<span style="color:#5eead4">.cards</span></span></td></tr>'
         f'<tr><td style="padding:24px">'
         f'<h1 style="margin:0 0 8px;color:#0f1a17;font-size:22px">Welcome, {escape(name)}!</h1>'
-        f'<p style="margin:0 0 12px;color:#55615c;font-size:14px">Thanks for using cardIQ. We just '
+        f'<p style="margin:0 0 12px;color:#55615c;font-size:14px">Thanks for using FindMyBest.cards. We just '
         f'matched you with <strong style="color:#0f1a17">{escape(card_name)}</strong> based on your answers '
         f'&mdash; an honest, unbiased pick that fits your life.</p>'
         f'<p style="margin:0 0 12px;color:#55615c;font-size:14px">A full breakdown of your match and its '
         f'benefits is on your results screen. You can revisit it any time.</p>'
         f'<p style="margin:18px 0 6px;color:#55615c;font-size:12px">We are not sponsored by any bank, and '
         f'we will never share your details or spam you with calls.</p>'
-        f'<p style="margin:0;color:#888;font-size:12px">Sent by cardIQ. We never ask for your password or '
+        f'<p style="margin:0;color:#888;font-size:12px">Sent by FindMyBest.cards. We never ask for your password or '
         f'card details by email.</p>'
         f'</td></tr></table></td></tr></table>'
     )
@@ -906,7 +906,7 @@ def _admin_card_doc(payload: AdminCardIn, card_id: str, existing: Optional[dict]
         "id": card_id,
         "palette": (existing or {}).get("palette", ["#172554", "#1e40af"]),
         "accent": (existing or {}).get("accent", "#fbbf24"),
-        "ratingBasis": (existing or {}).get("ratingBasis", "Neutral cardIQ editorial baseline, not a customer or issuer rating."),
+        "ratingBasis": (existing or {}).get("ratingBasis", "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating."),
         "sourceUrls": list(dict.fromkeys([values["applyUrl"], *values["sourceUrls"], *((existing or {}).get("sourceUrls", []))])),
         "verifiedOn": datetime.now(timezone.utc).date().isoformat(),
         "availabilityNote": (existing or {}).get("availabilityNote", "Subject to issuer availability and approval."),
@@ -943,7 +943,7 @@ def _admin_card(card: dict) -> dict:
 # ---------------- Routes ----------------
 @api_router.get("/")
 async def root():
-    return {"message": "cardIQ API"}
+    return {"message": "FindMyBest.cards API"}
 
 
 @api_router.get("/ready")
@@ -1165,8 +1165,8 @@ async def send_card_change_alert(payload: AdminCardAlertSendIn, x_admin_token: O
         unsubscribe_url = f'{PUBLIC_APP_URL}/#/alerts/unsubscribe?token={token}'
         message = (f'<h1>{escape(payload.title)}</h1><p>{escape(payload.summary)}</p>'
                    f'<p><a href="{escape(payload.source_url)}">Check the issuer source</a></p>'
-                   f'<p style="font-size:12px;color:#667">You received this service alert because you asked CardIQ to track {escape(card["name"])} or {escape(card["issuer"])}. '
-                   f'<a href="{escape(unsubscribe_url)}">Unsubscribe</a>. CardIQ will never ask for sensitive banking credentials.</p>')
+                   f'<p style="font-size:12px;color:#667">You received this service alert because you asked FindMyBest.cards to track {escape(card["name"])} or {escape(card["issuer"])}. '
+                   f'<a href="{escape(unsubscribe_url)}">Unsubscribe</a>. FindMyBest.cards will never ask for sensitive banking credentials.</p>')
         try:
             # Keep prior email links valid, and persist the new link before send.
             hashes = [hashlib.sha256(token.encode()).hexdigest()]
@@ -1215,7 +1215,7 @@ async def public_card_updates(limit: int = 50):
             "issuer": card.get("issuer"),
             "card_name": card.get("name"),
             "change_type": "launch",
-            "title": f'{card.get("name")} added to CardIQ',
+            "title": f'{card.get("name")} added to FindMyBest.cards',
             "summary": placement.get("summary") or card.get("tagline") or card.get("rewardLine"),
             "effective_date": None,
             "source_url": source_url,
@@ -1368,7 +1368,7 @@ async def calculate_card_value(payload: ValueCalculatorIn):
             "primaryCategory": primary,
             "feePreference": payload.fee_preference,
             "loungeVisitValue": 700,
-            "model": "CardIQ editorial range",
+            "model": "FindMyBest.cards editorial range",
         },
         "results": scored,
     }
@@ -1509,7 +1509,7 @@ async def submit_quiz(payload: QuizSubmitIn):
             welcome_html = _build_welcome_email(payload.lead.name, top["card"]["name"])
             await send_email(
                 to=payload.lead.email,
-                subject="Welcome to cardIQ — your match is ready",
+                subject="Welcome to FindMyBest.cards — your match is ready",
                 html=welcome_html,
             )
             await db.quiz_results.update_one({"result_id": result_id}, {"$set": {"welcome_sent": True}})
@@ -1613,7 +1613,7 @@ async def email_result(result_id: str):
 
     scored = await scored_result(result)
     top = scored[0]
-    subject = f"Your cardIQ match: {top['card']['name']}"
+    subject = f"Your FindMyBest.cards match: {top['card']['name']}"
     html = _build_recommendation_email(lead.get("name", "there"), top["card"], top["reasons"])
     email_id = await send_email(to=lead["email"], subject=subject, html=html)
     await db.quiz_results.update_one({"result_id": result_id}, {"$set": {"email_sent": True}})
@@ -1637,7 +1637,7 @@ DEFAULT_FOOTER_GROUPS = [
     {"title": "Discover cards", "links": [{"label": "Browse all cards", "url": "/cards"}, {"label": "Card comparisons", "url": "/cards?mode=compare"}, {"label": "New and updated cards", "url": "/updates"}, {"label": "Invite-only cards", "url": "/guides/invite-only-credit-cards/"}]},
     {"title": "Tools", "links": [{"label": "Find my best card", "url": "/"}, {"label": "Annual value calculator", "url": "/calculator"}, {"label": "Reward & Transfer Calculator", "url": "/reward-calculator"}, {"label": "Which card should I use?", "url": "/wallet-optimizer"}, {"label": "Card change alerts", "url": "/alerts"}]},
     {"title": "Help & research", "links": [{"label": "Reviews and editorials", "url": "/guides/"}, {"label": "Issuer contacts", "url": "/help/issuers"}, {"label": "Close a card", "url": "/guides/close-credit-card-india/"}, {"label": "Credit card guides", "url": "/guides/"}]},
-    {"title": "About CardIQ", "links": [{"label": "How recommendations work", "url": "/methodology/"}, {"label": "How CardIQ makes money", "url": "/methodology/"}, {"label": "Card catalogue", "url": "/catalog/"}]},
+    {"title": "About FindMyBest.cards", "links": [{"label": "How recommendations work", "url": "/methodology/"}, {"label": "How FindMyBest.cards makes money", "url": "/methodology/"}, {"label": "Card catalogue", "url": "/catalog/"}]},
 ]
 SITE_CONTENT_VERSION = 4
 
@@ -1660,7 +1660,7 @@ def _upgrade_site_content(content: dict) -> dict:
             **group,
             "links": [
                 ({**link, "label": "Find my best card"} if link.get("label") == "Find my card match"
-                 else {**link, "label": "How CardIQ makes money"} if link.get("label") == "Affiliate disclosure"
+                 else {**link, "label": "How FindMyBest.cards makes money"} if link.get("label") == "Affiliate disclosure"
                  else link)
                 for link in group.get("links", [])
             ],
@@ -1903,7 +1903,7 @@ async def export_admin_cards(format: str = "json", x_admin_token: Optional[str] 
     writer.writeheader()
     for card in cards:
         writer.writerow({key: card.get(key, "") for key in fields})
-    return Response(content=buf.getvalue(), media_type="text/csv", headers={"Content-Disposition": "attachment; filename=cardiq-cards.csv"})
+    return Response(content=buf.getvalue(), media_type="text/csv", headers={"Content-Disposition": "attachment; filename=findmybest-cards.csv"})
 
 
 @api_router.post("/admin/cards-import")
@@ -2194,7 +2194,7 @@ async def admin_leads_csv(token: Optional[str] = None, date_from: Optional[str] 
     return Response(
         content=csv_data,
         media_type="text/csv",
-        headers={"Content-Disposition": "attachment; filename=cardiq-leads.csv"},
+        headers={"Content-Disposition": "attachment; filename=findmybest-leads.csv"},
     )
 
 
@@ -2329,15 +2329,15 @@ def _build_reminder_email(name: str) -> str:
         f'style="max-width:520px;background:#ffffff;border-radius:16px;overflow:hidden;'
         f'font-family:Arial,Helvetica,sans-serif">'
         f'<tr><td style="background:#0d9488;padding:20px 24px">'
-        f'<span style="color:#ffffff;font-size:20px;font-weight:800">card'
-        f'<span style="color:#5eead4">IQ</span></span></td></tr>'
+        f'<span style="color:#ffffff;font-size:20px;font-weight:800">FindMyBest'
+        f'<span style="color:#5eead4">.cards</span></span></td></tr>'
         f'<tr><td style="padding:24px">'
         f'<h1 style="margin:0 0 8px;color:#0f1a17;font-size:22px">You are one step away, {escape(name)}!</h1>'
         f'<p style="margin:0 0 12px;color:#55615c;font-size:14px">You started finding your perfect credit '
-        f'card with cardIQ but did not finish. It only takes about 60 seconds, and your answers are saved.</p>'
+        f'card with FindMyBest.cards but did not finish. It only takes about 60 seconds, and your answers are saved.</p>'
         f'<p style="margin:0 0 12px;color:#55615c;font-size:14px">Come back any time to reveal your single, '
         f'unbiased recommendation.</p>'
-        f'<p style="margin:18px 0 0;color:#888;font-size:12px">Sent by cardIQ. We never ask for your password '
+        f'<p style="margin:18px 0 0;color:#888;font-size:12px">Sent by FindMyBest.cards. We never ask for your password '
         f'or card details by email.</p>'
         f'</td></tr></table></td></tr></table>'
     )
@@ -2353,7 +2353,7 @@ async def send_reminders(x_admin_token: Optional[str] = Header(None)):
     for p in pending:
         try:
             html = _build_reminder_email(p.get("name") or "there")
-            await send_email(to=p["email"], subject="Finish finding your cardIQ match", html=html)
+            await send_email(to=p["email"], subject="Finish finding your FindMyBest.cards match", html=html)
             await db.partial_sessions.update_one(
                 {"email": p["email"]}, {"$set": {"reminder_sent": True}}
             )

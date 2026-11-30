@@ -25,7 +25,7 @@ export default function CustomerFooter() {
       <div className="customer-footer-inner">
         <div className="customer-footer-grid">
           <div className="customer-footer-about">
-            <Link to="/" className="customer-footer-brand" aria-label="CardIQ home"><span className="customer-footer-mark" aria-hidden="true"><span /></span><span>card<span className="customer-footer-iq">IQ</span></span></Link>
+            <Link to="/" className="customer-footer-brand" aria-label="FindMyBest.cards home"><span className="customer-footer-mark" aria-hidden="true"><span /></span><span>FindMyBest<span className="customer-footer-iq">.cards</span></span></Link>
             <p>{CONTENT.description}</p>
           </div>
           {groups.map((group, index) => (
@@ -37,7 +37,7 @@ export default function CustomerFooter() {
             </section>
           ))}
         </div>
-        <div className="customer-footer-notice">© {new Date().getFullYear()} CardIQ. {CONTENT.notice}</div>
+        <div className="customer-footer-notice">© {new Date().getFullYear()} FindMyBest.cards. {CONTENT.notice}</div>
         <div className="footer-contact-note"><p>Found an outdated fee or reward cap? For editorial feedback, corrections, or affiliate network correspondence, reach out to our editorial team at <a href="mailto:hi@findmybest.cards">hi@findmybest.cards</a>.</p></div>
       </div>
     </footer>

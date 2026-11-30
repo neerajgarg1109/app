@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression checks for CardIQ's generated, indexable catalogue pages."""
+"""Regression checks for FindMyBest.cards's generated, indexable catalogue pages."""
 import json
 import html
 import os
@@ -36,12 +36,22 @@ class Document(HTMLParser):
         self.links = []
         self.link_texts = []
         self.refresh_targets = []
+        self.visible_text = []
+        self.jsonld_text = []
+        self.in_script = False
+        self.in_style = False
+        self.in_jsonld = False
         self.feed(source)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "title":
             self.in_title = True
+        if tag == "script":
+            self.in_script = True
+            self.in_jsonld = attrs.get("type", "").lower() == "application/ld+json"
+        if tag == "style":
+            self.in_style = True
         if tag == "h1":
             self.in_h1 = True
         if tag == "meta" and attrs.get("name"):
@@ -60,12 +70,21 @@ class Document(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        if tag == "script":
+            self.in_script = False
+            self.in_jsonld = False
+        if tag == "style":
+            self.in_style = False
         if tag == "h1":
             self.in_h1 = False
         if tag == "a":
             self.in_link = False
 
     def handle_data(self, data):
+        if not self.in_script and not self.in_style:
+            self.visible_text.append(data)
+        if self.in_jsonld:
+            self.jsonld_text.append(data)
         if self.in_title:
             self.title += data
         if self.in_h1:
@@ -80,6 +99,14 @@ def generated_pages():
 
 
 class StaticCatalogTests(unittest.TestCase):
+    def test_generated_public_html_has_no_retired_brand_in_visible_copy_or_schema(self):
+        html_files = list(BUILD.rglob("*.html"))
+        self.assertTrue(html_files)
+        for path in html_files:
+            document = Document(path.read_text())
+            exposed = " ".join([document.title, *document.visible_text, *document.jsonld_text])
+            self.assertNotIn("cardiq", exposed.casefold(), f"Retired brand found in public HTML: {path}")
+
     def test_every_sitemap_url_resolves_to_unique_indexable_canonical_html(self):
         sitemap_path = BUILD / "sitemap.xml"
         robots_path = BUILD / "robots.txt"
@@ -178,8 +205,8 @@ class StaticCatalogTests(unittest.TestCase):
     def test_calculator_routes_have_distinct_metadata_and_clean_canonicals(self):
         sitemap = (BUILD / "sitemap.xml").read_text()
         expected = {
-            "calculator": ("Indian credit card value calculator | CardIQ", "Estimate and compare annual credit card rewards after fees using your monthly spending across common Indian purchase categories."),
-            "reward-calculator": ("Reward & Transfer Calculator for credit card holders | CardIQ", "Compare estimated points, cashback and airline or hotel transfer values for a transaction on cards you already hold."),
+            "calculator": ("Indian credit card value calculator | FindMyBest.cards", "Estimate and compare annual credit card rewards after fees using your monthly spending across common Indian purchase categories."),
+            "reward-calculator": ("Reward & Transfer Calculator for credit card holders | FindMyBest.cards", "Compare estimated points, cashback and airline or hotel transfer values for a transaction on cards you already hold."),
         }
         for route, (title, description) in expected.items():
             url = f"{ORIGIN}/{route}/"
@@ -438,7 +465,7 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertNotRegex(source, r'(?i)₹[\d,]+(?: \+ 18% GST)? (?:annually|annual fee) before GST', str(path))
         for card_id in CARD_IDS:
             source = (BUILD / 'cards' / card_id / 'index.html').read_text()
-            self.assertNotRegex(source, r'Checked [^<]*</p><p>.*?</p><section><h2>CardIQ editorial view', card_id)
+            self.assertNotRegex(source, r'Checked [^<]*</p><p>.*?</p><section><h2>FindMyBest.cards editorial view', card_id)
 
     def test_six_template_regressions(self):
         catalog = (BUILD / 'catalog/index.html').read_text()
@@ -516,11 +543,11 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertEqual({path.parent.name for path in pages}, set(CARD_IDS))
         for path in pages:
             source = path.read_text()
-            self.assertIn("CardIQ editorial view", source)
+            self.assertIn("FindMyBest.cards editorial view", source)
             self.assertIn("Our take", source)
             self.assertIn("Who it suits", source)
             self.assertIn("Trade-offs to understand", source)
-            self.assertIn("CardIQ verdict", source)
+            self.assertIn("FindMyBest.cards verdict", source)
             self.assertIn("Issuer source", source)
             self.assertIn('application/ld+json', source)
             self.assertIn('BreadcrumbList', source)
@@ -542,8 +569,8 @@ class StaticCatalogTests(unittest.TestCase):
             review = product["review"]
             self.assertEqual(review["@type"], "Review", path)
             self.assertTrue(review["reviewBody"], path)
-            self.assertEqual(review["author"]["name"], "CardIQ", path)
-            self.assertEqual(review["publisher"]["name"], "CardIQ", path)
+            self.assertEqual(review["author"]["name"], "FindMyBest.cards", path)
+            self.assertEqual(review["publisher"]["name"], "FindMyBest.cards", path)
             self.assertNotIn("reviewRating", review, path)
             self.assertIn(html.escape(review["reviewBody"]), source, path)
 
@@ -701,7 +728,7 @@ class StaticCatalogTests(unittest.TestCase):
         source = (BUILD / "calculator" / "index.html").read_text().lower()
         for phrase in ("credit card value calculator for india", "annual fees", "reward caps", "no login"):
             self.assertIn(phrase, source)
-        self.assertIn('title="cardiq credit card value calculator"', source)
+        self.assertIn('title="findmybest.cards credit card value calculator"', source)
         self.assertIn(f'src="{ORIGIN}/#/calculator?embedded=1"', source)
         self.assertIn('scrolling="no"', source)
         self.assertIn("resizeobserver", source)
@@ -719,7 +746,7 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn("Key decision", source)
             self.assertIn("Renewal fee + GST", source)
             self.assertIn("Joining fee + GST", source)
-            self.assertIn("CardIQ view", source)
+            self.assertIn("FindMyBest.cards view", source)
             self.assertIn("#/cards?compare=", source)
             self.assertIn('"@type": "ItemList"', source)
 
@@ -738,7 +765,7 @@ class StaticCatalogTests(unittest.TestCase):
 
     def test_restricted_hub_separates_discovery_from_eligibility(self):
         source = (BUILD / "restricted-cards" / "index.html").read_text().lower()
-        for phrase in ("invite-only", "restricted", "excluded from cardiq’s general quiz", "does not guarantee approval", "issuing bank decides"):
+        for phrase in ("invite-only", "restricted", "excluded from findmybest.cards’s general quiz", "does not guarantee approval", "issuing bank decides"):
             self.assertIn(phrase, source)
         self.assertIn(f'{ORIGIN}/#/restricted-cards', source)
 
@@ -795,7 +822,7 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertTrue(articles, path)
             for node in articles:
                 self.assertEqual(node["author"]["url"], f"{ORIGIN}/methodology/")
-                self.assertEqual(node["publisher"]["name"], "CardIQ")
+                self.assertEqual(node["publisher"]["name"], "FindMyBest.cards")
                 self.assertEqual(node["mainEntityOfPage"]["@id"], self.documents[path].meta["canonical"])
             self.assertIn('property="og:type" content="article"', source)
 

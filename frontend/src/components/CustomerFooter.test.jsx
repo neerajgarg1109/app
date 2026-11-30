@@ -8,7 +8,7 @@ jest.mock("react-router-dom", () => ({
   Link: ({ to, children, ...props }) => <a href={to} {...props}>{children}</a>,
   useLocation: () => ({ pathname: mockPathname, search: "" }),
 }));
-jest.mock("./Logo", () => () => <div>CardIQ</div>);
+jest.mock("./Logo", () => () => <div>FindMyBest.cards</div>);
 jest.mock("../api", () => ({ getSiteContent: jest.fn() }));
 global.IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -19,7 +19,7 @@ test("exposes customer discovery, comparison, support and disclosure links", asy
   const root = createRoot(container);
   await act(async () => root.render(<CustomerFooter />));
   const links = Array.from(container.querySelectorAll("a")).map((link) => link.textContent);
-  expect(links).toEqual(expect.arrayContaining(["Browse all cards", "Card comparisons", "Reviews and editorials", "Close a card", "Invite-only cards", "Annual value calculator", "Reward & Transfer Calculator", "How CardIQ makes money"]));
+  expect(links).toEqual(expect.arrayContaining(["Browse all cards", "Card comparisons", "Reviews and editorials", "Close a card", "Invite-only cards", "Annual value calculator", "Reward & Transfer Calculator", "How FindMyBest.cards makes money"]));
   expect(container.querySelector('a[href="/reward-calculator/"]')?.textContent).toBe("Reward & Transfer Calculator");
   expect(container.textContent).not.toContain("may earn a commission");
   await act(async () => root.unmount());
@@ -57,7 +57,7 @@ test("shows the shared footer on customer review pages", async () => {
   const root = createRoot(container);
   await act(async () => root.render(<CustomerFooter />));
   expect(container.querySelector('footer[aria-label="Site footer"]')).not.toBeNull();
-  expect(container.querySelector('a[aria-label="CardIQ home"]').getAttribute("href")).toBe("/");
+  expect(container.querySelector('a[aria-label="FindMyBest.cards home"]').getAttribute("href")).toBe("/");
   expect(container.querySelectorAll("footer section")).toHaveLength(4);
   await act(async () => root.unmount());
 });

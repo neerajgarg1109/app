@@ -112,7 +112,7 @@ describe("Result customer flows", () => {
     expect(sessionStorage.getItem("ciq_contact_prompt_result-1")).toBe("submitted");
   });
 
-  test("submits anonymous CardIQ experience feedback", async () => {
+  test("submits anonymous FindMyBest.cards experience feedback", async () => {
     await act(async () => button(container, "See my result without sharing details")?.click());
     const rating = container.querySelector('button[aria-label="4 out of 5"]');
     await act(async () => rating.click());
@@ -124,7 +124,7 @@ describe("Result customer flows", () => {
     });
     await act(async () => button(container, "Share feedback").click());
     expect(submitExperienceFeedback).toHaveBeenCalledWith(4, "Clear and useful recommendation.", "result-1", "test-card");
-    expect(container.textContent).toContain("Thanks for helping us improve CardIQ.");
+    expect(container.textContent).toContain("Thanks for helping us improve FindMyBest.cards.");
   });
 
   test("records an anonymous application handoff and opens the issuer safely", async () => {
@@ -143,7 +143,7 @@ describe("Result customer flows", () => {
     await act(async () => root.render(<Result scored={[{
       ...scored[0], card: { ...card, applicationLinkType: "partner", affiliateDisclosureRequired: true },
     }]} resultId="result-1" answers={{}} onRestart={jest.fn()} />));
-    expect(container.textContent).toContain("CardIQ may earn a commission. Rankings are unaffected.");
+    expect(container.textContent).toContain("FindMyBest.cards may earn a commission. Rankings are unaffected.");
   });
 
   test("shows every verified top-card detail and opens complete alternate features", async () => {
@@ -155,6 +155,6 @@ describe("Result customer flows", () => {
     expect(container.textContent).toContain("Complete features");
     expect(container.textContent).toContain("Four lounge visits each year.");
     expect(container.textContent).toContain("Low foreign currency markup.");
-    expect(container.textContent).not.toContain("cardIQ rating");
+    expect(container.textContent).not.toContain("FindMyBest.cards rating");
   });
 });

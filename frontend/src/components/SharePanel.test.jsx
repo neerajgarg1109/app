@@ -29,7 +29,7 @@ test("offers social, native and copy sharing while tracking anonymous dimensions
   expect(container.textContent).toContain("Copied");
 
   await act(async () => button("More sharing options").click());
-  expect(nativeShare).toHaveBeenCalledWith(expect.objectContaining({ title: "Cashback Card | CardIQ" }));
+  expect(nativeShare).toHaveBeenCalledWith(expect.objectContaining({ title: "Cashback Card | FindMyBest.cards" }));
 
   await act(async () => root.unmount());
   open.mockRestore();

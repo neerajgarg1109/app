@@ -82,7 +82,7 @@ def card(row):
         "minSpend": "low" if annual <= 500 else "mid",
         "creditReq": "new" if secured else "good",
         "rating": 4.0,
-        "ratingBasis": "Neutral cardIQ editorial baseline, not a customer or issuer rating.",
+        "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
         "applyUrl": url,
         "sourceUrls": [url],
         "verifiedOn": "2026-10-11",

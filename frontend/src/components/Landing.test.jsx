@@ -24,7 +24,7 @@ test("presents the commercial proposition with transparent trust links", async (
   expect(container.textContent).toContain("Clear comparisons. Honest trade-offs. Built around you.");
   expect(container.textContent).not.toContain("Independent.");
   expect(container.textContent).not.toContain("Evidence-led");
-  expect(container.textContent).not.toContain("How CardIQ makes money");
+  expect(container.textContent).not.toContain("How FindMyBest.cards makes money");
   expect(container.textContent).not.toContain("confident recommendation");
   expect(container.textContent).toContain("2 Indian credit cards across 2 banks and issuers");
   expect(container.textContent).toContain("No Sponsored Rankings");
@@ -32,7 +32,7 @@ test("presents the commercial proposition with transparent trust links", async (
   expect(container.textContent).toContain("Head-to-Head Comparisons");
   expect(container.textContent).toContain("The Rupee Calculator");
   expect(container.textContent).toContain("Read credit card guides");
-  expect(container.textContent).not.toContain("More CardIQ tools");
+  expect(container.textContent).not.toContain("More FindMyBest.cards tools");
   expect(container.textContent).not.toContain("Close a card");
   expect(container.textContent).not.toContain("Invite-only cards");
   expect(container.textContent).toContain("Compare Cards");

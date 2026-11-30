@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "backend" / "cards_catalog.json"
 VERIFIED = "2026-10-17"
 ISSUER = "Kotak Mahindra Bank"
-RATING_BASIS = "Neutral cardIQ editorial baseline, not a customer or issuer rating."
+RATING_BASIS = "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating."
 TERMS = "Eligible transactions only; merchant classification, issuer exclusions, reward caps, redemption charges and benefit conditions apply. Check the linked issuer terms before applying."
 
 

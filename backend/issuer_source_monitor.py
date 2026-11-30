@@ -20,7 +20,7 @@ from cards_seed import CARDS
 MAX_SOURCE_BYTES = 5 * 1024 * 1024
 MAX_TEXT_SNAPSHOT = 50_000
 MAX_REDIRECTS = 4
-USER_AGENT = "CardIQ-IssuerSourceMonitor/1.0 (+https://findmybest.cards)"
+USER_AGENT = "FindMyBest.cards-IssuerSourceMonitor/1.0 (+https://findmybest.cards)"
 ALLOWED_SOURCE_HOSTS = frozenset(
     (urlparse(url).hostname or "").lower()
     for card in CARDS

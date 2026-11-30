@@ -33,7 +33,7 @@ export default function SharePanel({ card }) {
 
   return <section className="rounded-2xl border bg-white p-4" style={{ borderColor: "var(--ciq-line)" }}>
     <div className="flex items-center gap-2"><Share2 className="h-4 w-4" style={{ color: "var(--ciq-teal)" }} /><h3 className="font-display text-sm font-bold">Share this card</h3></div>
-    <p className="mt-1 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Send its sourced fees, benefits and CardIQ editorial view.</p>
+    <p className="mt-1 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Send its sourced fees, benefits and FindMyBest.cards editorial view.</p>
     <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
       <ShareButton label="WhatsApp" onClick={() => openChannel("whatsapp")} primary />
       <ShareButton label="X" onClick={() => openChannel("x")} />

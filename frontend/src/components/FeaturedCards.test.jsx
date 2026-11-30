@@ -32,7 +32,7 @@ test("labels paid placement and new launches without changing rankings", async (
   const root = createRoot(container);
   await act(async () => root.render(<FeaturedCards cards={cards} updates={[{ card_id: "launch", change_type: "launch", summary: "Recently launched." }]} />));
   expect(container.textContent).toContain("Partner feature");
-  expect(container.textContent).toContain("Offers from CardIQ partners");
+  expect(container.textContent).toContain("Offers from FindMyBest.cards partners");
   expect(container.textContent).toContain("New launches");
   expect(container.textContent).toContain("Promoted placement");
   expect(container.textContent).toContain("New launch");

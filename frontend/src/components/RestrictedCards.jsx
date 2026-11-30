@@ -33,7 +33,7 @@ export default function RestrictedCards() {
     <main className="ciq-container ciq-container--wide">
       <section className="rounded-3xl p-6 text-white" style={{ background: "linear-gradient(145deg,#33268f,#604ee8 60%,#0e9e98 130%)" }}>
         <LockKeyhole className="h-8 w-8" /><h1 className="mt-4 font-display text-3xl font-extrabold">{filter === "invite-only" ? "Invite-only credit cards in India" : "Restricted-access credit cards in India"}</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85">Invitation-only cards are shown by default. Use the filters to explore other access requirements, such as an existing banking relationship, a defined customer segment, or a partner channel. These other restrictions do not mean a card is invite-only. These cards are excluded from the CardIQ quiz because we cannot verify that you can access them.</p>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85">Invitation-only cards are shown by default. Use the filters to explore other access requirements, such as an existing banking relationship, a defined customer segment, or a partner channel. These other restrictions do not mean a card is invite-only. These cards are excluded from the FindMyBest.cards quiz because we cannot verify that you can access them.</p>
       </section>
 
       <div className="mt-6 flex items-center gap-2 rounded-2xl border bg-white px-4 py-3" style={{ borderColor: "var(--ciq-line)" }}><Search className="h-4 w-4" style={{ color: "var(--ciq-ink-soft)" }} /><input aria-label="Search restricted cards" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search card or issuer" className="w-full bg-transparent text-sm outline-none" /></div>
@@ -47,7 +47,7 @@ export default function RestrictedCards() {
         <p className="mt-3 text-xs" style={{ color: "var(--ciq-ink-soft)" }}><strong>Annual fee:</strong> {card.annualFee}</p>
         <div className="mt-4 flex flex-wrap gap-3"><Link to={`/cards/${card.id}`} className="text-sm font-bold" style={{ color: "var(--ciq-teal)" }}>See full card details</Link>{card.sourceUrls?.[0] && <a href={card.sourceUrls[0]} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-sm font-semibold" style={{ color: "var(--ciq-ink-soft)" }}>Check official access route <ExternalLink className="h-3.5 w-3.5" /></a>}</div>
       </article>)}</div>
-      <aside className="mt-8 rounded-2xl border bg-white p-5 text-sm leading-relaxed" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink-soft)" }}><strong style={{ color: "var(--ciq-ink)" }}>Access is not guaranteed.</strong> Invitations, upgrades and eligibility are controlled by the issuer. CardIQ does not treat restricted access as an approval signal, and the issuer’s current terms remain authoritative.</aside>
+      <aside className="mt-8 rounded-2xl border bg-white p-5 text-sm leading-relaxed" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink-soft)" }}><strong style={{ color: "var(--ciq-ink)" }}>Access is not guaranteed.</strong> Invitations, upgrades and eligibility are controlled by the issuer. FindMyBest.cards does not treat restricted access as an approval signal, and the issuer’s current terms remain authoritative.</aside>
     </main>
   </div>;
 }

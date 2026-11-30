@@ -58,7 +58,7 @@ def record(product):
         "minSpend": spend,
         "creditReq": "excellent" if fee_type == "premium" else "good",
         "rating": 4.0,
-        "ratingBasis": "Neutral cardIQ editorial baseline, not a customer or issuer rating.",
+        "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
         "applyUrl": url,
         "sourceUrls": [url],
         "verifiedOn": "2026-10-11",

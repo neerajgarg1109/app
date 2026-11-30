@@ -100,7 +100,7 @@ def main():
     args = parser.parse_args()
     cards = json.loads(CATALOG.read_text())
     session = requests.Session()
-    session.headers["User-Agent"] = "Mozilla/5.0 cardIQ catalog image verifier"
+    session.headers["User-Agent"] = "Mozilla/5.0 FindMyBest.cards catalog image verifier"
     OUTPUT.mkdir(parents=True, exist_ok=True)
     report_path = ROOT / "docs" / "card-image-import-report.json"
     prior_report = []

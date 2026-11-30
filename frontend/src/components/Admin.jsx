@@ -110,7 +110,7 @@ export default function Admin() {
   const downloadCsv = () => {
     const url = leadsCsvUrl(token, rangeFor(preset));
     const a = document.createElement("a");
-    a.href = url; a.download = "cardiq-leads.csv";
+    a.href = url; a.download = "findmybest-leads.csv";
     document.body.appendChild(a); a.click(); a.remove();
   };
 
@@ -223,7 +223,7 @@ export default function Admin() {
     const data = await exportAdminCards(token, format);
     const blob = format === "csv" ? data : new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob); const a = document.createElement("a");
-    a.href = url; a.download = `cardiq-cards.${format}`; a.click(); URL.revokeObjectURL(url);
+    a.href = url; a.download = `findmybest-cards.${format}`; a.click(); URL.revokeObjectURL(url);
   };
 
   const importCatalog = async (file) => {
@@ -233,7 +233,7 @@ export default function Admin() {
       if (!window.confirm(`${check.cards} cards passed validation. Import them as drafts?`)) return;
       const result = await importAdminCards(token, cards, false);
       setLinkMsg({ type: "success", text: `${result.created} cards imported as drafts.` }); load(token);
-    } catch (e) { setLinkMsg({ type: "error", text: e.response?.data?.detail || "Import failed. Use a valid CardIQ JSON export." }); }
+    } catch (e) { setLinkMsg({ type: "error", text: e.response?.data?.detail || "Import failed. Use a valid FindMyBest.cards JSON export." }); }
   };
 
   const moderateReview = async (review, status) => {
@@ -296,7 +296,7 @@ export default function Admin() {
       const text = await file.text();
       const rows = file.name.toLowerCase().endsWith(".json") ? JSON.parse(text) : parseReconciliationCsv(text);
       const result = await importAdminReconciliation(token, rows.rows || rows);
-      setLinkMsg({ type: "success", text: `Imported ${result.imported} conversion updates; matched ${result.matched} of ${result.received} to CardIQ clicks.` });
+      setLinkMsg({ type: "success", text: `Imported ${result.imported} conversion updates; matched ${result.matched} of ${result.received} to FindMyBest.cards clicks.` });
       await load(token);
     } catch (e) { setLinkMsg({ type: "error", text: e.response?.data?.detail || "Reconciliation import failed." }); }
   };
@@ -308,7 +308,7 @@ export default function Admin() {
           <div className="mx-auto max-w-sm rounded-3xl border bg-white p-6" style={{ borderColor: "var(--ciq-line)" }}>
             <div className="flex justify-center"><Logo size="lg" /></div>
             <div className="mt-5 inline-flex items-center gap-2 text-sm font-semibold" style={{ color: "var(--ciq-ink)" }}>
-              <Lock className="h-4 w-4" style={{ color: "var(--ciq-teal-600)" }} /> cardIQ Admin
+              <Lock className="h-4 w-4" style={{ color: "var(--ciq-teal-600)" }} /> FindMyBest.cards Admin
             </div>
             <input
               type="password"
@@ -539,7 +539,7 @@ export default function Admin() {
         {activeSection === "sources" && <section className="rounded-3xl border bg-white p-4 md:p-5" style={{ borderColor: "var(--ciq-line)" }}>
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div><div className="flex items-center gap-2"><Search className="h-5 w-5" style={{ color: "var(--ciq-teal-600)" }} /><h2 className="font-display text-lg font-extrabold">Issuer source watch</h2></div>
-              <p className="mt-1 max-w-2xl text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Official card terms are checked for content changes, and issuer announcement listings are checked for newly appearing card launches. Signals require editorial review; CardIQ never changes published facts or emails subscribers automatically.</p></div>
+              <p className="mt-1 max-w-2xl text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Official card terms are checked for content changes, and issuer announcement listings are checked for newly appearing card launches. Signals require editorial review; FindMyBest.cards never changes published facts or emails subscribers automatically.</p></div>
             {canPublish && <button onClick={runIssuerSourceCheck} disabled={sending} className="rounded-xl px-3 py-2 text-sm font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>{sending ? "Checking sources…" : "Check sources now"}</button>}
           </div>
           <div className="mt-4 grid gap-2 sm:grid-cols-3">
@@ -810,7 +810,7 @@ function CardEditor({ card, saving, token, onClose, onSave }) {
         <label className={labelClass}>Fee tier<select className={inputClass} value={form.feeType} onChange={(e) => set("feeType", e.target.value)}>{["free", "worth", "premium"].map((v) => <option key={v}>{v}</option>)}</select></label>
         <label className={labelClass}>Minimum spend<select className={inputClass} value={form.minSpend} onChange={(e) => set("minSpend", e.target.value)}>{["low", "mid", "high", "vhigh"].map((v) => <option key={v}>{v}</option>)}</select></label>
         <label className={labelClass}>Credit requirement<select className={inputClass} value={form.creditReq} onChange={(e) => set("creditReq", e.target.value)}>{["new", "fair", "good", "excellent"].map((v) => <option key={v}>{v}</option>)}</select></label>
-        <label className={labelClass}>CardIQ rating<input min="0" max="5" step="0.1" type="number" className={inputClass} value={form.rating} onChange={(e) => set("rating", e.target.value)} /></label>
+        <label className={labelClass}>FindMyBest.cards rating<input min="0" max="5" step="0.1" type="number" className={inputClass} value={form.rating} onChange={(e) => set("rating", e.target.value)} /></label>
         <label className={`${labelClass} sm:col-span-2`}>Best for <span className="font-normal">(comma-separated)</span><input className={inputClass} value={Array.isArray(form.bestFor) ? form.bestFor.join(", ") : form.bestFor} onChange={(e) => set("bestFor", e.target.value)} placeholder="cashback, shopping, online" /></label>
         <label className={`${labelClass} sm:col-span-2`}>Highlights <span className="font-normal">(one per line)</span><textarea rows="4" className={inputClass} value={Array.isArray(form.highlights) ? form.highlights.join("\n") : form.highlights} onChange={(e) => set("highlights", e.target.value)} /></label>
         <label className={labelClass}>Reward currency<input className={inputClass} value={form.rewardCurrency || ""} onChange={(e) => set("rewardCurrency", e.target.value)} placeholder="Cashback, Reward Points, Air Miles" /></label>
@@ -823,8 +823,8 @@ function CardEditor({ card, saving, token, onClose, onSave }) {
         <label className={`${labelClass} sm:col-span-2`}>Fuel benefit<textarea rows="2" className={inputClass} value={form.fuelBenefits || ""} onChange={(e) => set("fuelBenefits", e.target.value)} /></label>
         <label className={`${labelClass} sm:col-span-2`}>Eligibility note<textarea rows="2" className={inputClass} value={form.eligibilityNote || ""} onChange={(e) => set("eligibilityNote", e.target.value)} /></label>
         <div className="sm:col-span-2 rounded-2xl border p-4" style={{ borderColor: "var(--ciq-line)", background: "#f7fbfa" }}>
-          <div className="font-display text-sm font-extrabold">CardIQ editorial</div>
-          <p className="mt-1 text-xs font-normal" style={{ color: "var(--ciq-ink-soft)" }}>CardIQ analysis shown on the card page. Edit this separately from issuer-sourced facts and commercial links.</p>
+          <div className="font-display text-sm font-extrabold">FindMyBest.cards editorial</div>
+          <p className="mt-1 text-xs font-normal" style={{ color: "var(--ciq-ink-soft)" }}>FindMyBest.cards analysis shown on the card page. Edit this separately from issuer-sourced facts and commercial links.</p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <label className={`${labelClass} sm:col-span-2`}>Our take<textarea rows="3" className={inputClass} value={form.editorial.summary} onChange={(e) => setEditorial("summary", e.target.value)} /></label>
             <label className={labelClass}>Who it suits <span className="font-normal">(one per line)</span><textarea rows="5" className={inputClass} value={listText(form.editorial.idealFor)} onChange={(e) => setEditorial("idealFor", e.target.value)} /></label>

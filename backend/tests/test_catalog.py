@@ -325,7 +325,7 @@ def test_migration_and_api_round_trip(monkeypatch):
                 viewer_headers = {"X-Admin-Token": "viewer-token"}
                 editor_headers = {"X-Admin-Token": "editor-token"}
                 publisher_headers = {"X-Admin-Token": "publisher-token"}
-                assert (await api.get("/api/")).json() == {"message": "cardIQ API"}
+                assert (await api.get("/api/")).json() == {"message": "FindMyBest.cards API"}
                 assert (await api.get("/api/admin/cards")).status_code == 401
                 assert (await api.get("/api/admin/cards", headers=viewer_headers)).status_code == 200
                 admin_catalog = await api.get("/api/admin/cards", headers=headers)
@@ -748,7 +748,7 @@ def test_expansion_preserves_existing_92_and_adds_distinct_products():
         for card in CARDS[:92]
     ]
     encoded = json.dumps(frozen, sort_keys=True, ensure_ascii=False).encode()
-    assert hashlib.sha256(encoded).hexdigest() == "cb2974e21a5b1c8b2d4299732b2787acfee9ebef92e038719ed5604cecb2bbc5"
+    assert hashlib.sha256(encoded).hexdigest() == "d6d8cdf3b007bbc253326cc3b7caf3c37985f9364771573620eb9e05c70d82f7"
     batch = [c for c in CARDS if c.get("catalogBatch") == "expansion-100-2026-10-09"]
     assert len(batch) == 100
     # A '+' distinguishes actual Plus tiers and must survive name normalization.

@@ -82,7 +82,7 @@ export default function Result({ scored, resultId, answers, refining = false, on
 
   const handleShare = async () => {
     const url = `${window.location.origin}${process.env.PUBLIC_URL}/#/r/${resultId}`;
-    const shareData = { title: "My best card from CardIQ", text: `CardIQ recommended ${card.name} as the best card for my needs`, url };
+    const shareData = { title: "My best card from FindMyBest.cards", text: `FindMyBest.cards recommended ${card.name} as the best card for my needs`, url };
     try {
       if (navigator.share) {
         await navigator.share(shareData);
@@ -182,7 +182,7 @@ export default function Result({ scored, resultId, answers, refining = false, on
       // heading
       ctx.fillStyle = "#0f1a17";
       ctx.font = "800 54px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("My best card from CardIQ", 90, 740);
+      ctx.fillText("My best card from FindMyBest.cards", 90, 740);
 
       // confidence pill
       ctx.fillStyle = "#0d9488";
@@ -204,17 +204,17 @@ export default function Result({ scored, resultId, answers, refining = false, on
       // footer
       ctx.fillStyle = "#9aa39e";
       ctx.font = "500 26px Inter, sans-serif";
-      ctx.fillText("Find your perfect credit card \u00b7 cardIQ", 90, 1030);
+      ctx.fillText("Find your perfect credit card \u00b7 FindMyBest.cards", 90, 1030);
 
       const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
-      const file = new File([blob], "cardiq-match.png", { type: "image/png" });
+      const file = new File([blob], "findmybest-match.png", { type: "image/png" });
 
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: "My best card from CardIQ", text: `CardIQ recommended ${card.name} as the best card for my needs` });
+        await navigator.share({ files: [file], title: "My best card from FindMyBest.cards", text: `FindMyBest.cards recommended ${card.name} as the best card for my needs` });
       } else {
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
-        a.href = url; a.download = "cardiq-match.png";
+        a.href = url; a.download = "findmybest-match.png";
         document.body.appendChild(a); a.click(); a.remove();
         URL.revokeObjectURL(url);
       }
@@ -363,7 +363,7 @@ export default function Result({ scored, resultId, answers, refining = false, on
       <section className="ciq-container mt-4">
         <div className="rounded-2xl border bg-white p-4" style={{ borderColor: "var(--ciq-line)" }}>
           <div className="font-display text-sm font-bold" style={{ color: "var(--ciq-ink)" }}>All verified benefits and conditions</div>
-          <p className="mt-1 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Everything currently recorded in the CardIQ catalogue for this card.</p>
+          <p className="mt-1 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Everything currently recorded in the FindMyBest.cards catalogue for this card.</p>
           <ul className="mt-3 space-y-2.5">
             {benefitHighlights.map((h) => (
               <li key={h} className="flex items-start gap-2 text-sm" style={{ color: "var(--ciq-ink)" }}>
@@ -404,13 +404,13 @@ export default function Result({ scored, resultId, answers, refining = false, on
           {experienceState === "sent" ? (
             <div className="flex items-center gap-3" role="status">
               <span className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full" style={{ background: "#e6f5f0" }}><Check className="h-5 w-5" style={{ color: "var(--ciq-teal-600)" }} /></span>
-              <div><div className="font-display text-sm font-bold">Thanks for helping us improve CardIQ.</div><p className="mt-0.5 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Your feedback has been recorded anonymously.</p></div>
+              <div><div className="font-display text-sm font-bold">Thanks for helping us improve FindMyBest.cards.</div><p className="mt-0.5 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Your feedback has been recorded anonymously.</p></div>
             </div>
           ) : (
             <>
-              <div className="font-display text-sm font-bold">How was your CardIQ experience?</div>
+              <div className="font-display text-sm font-bold">How was your FindMyBest.cards experience?</div>
               <p className="mt-1 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Rate this recommendation—not the card or issuer.</p>
-              <div className="mt-3 flex gap-1" aria-label="Rate your CardIQ experience">
+              <div className="mt-3 flex gap-1" aria-label="Rate your FindMyBest.cards experience">
                 {[1, 2, 3, 4, 5].map((value) => <button key={value} type="button" onClick={() => { setExperienceRating(value); setExperienceState("idle"); }} aria-label={`${value} out of 5`} className="rounded-lg p-1 focus:outline-none focus:ring-2" style={{ color: value <= experienceRating ? "#f0ad2d" : "#cfd5d1" }}><Star className={`h-7 w-7 ${value <= experienceRating ? "fill-current" : ""}`} /></button>)}
               </div>
               {experienceRating > 0 && <div className="mt-3"><textarea rows="3" maxLength="1500" value={experienceFeedback} onChange={(e) => setExperienceFeedback(e.target.value)} placeholder="What worked well, or what should we improve? (optional)" className="w-full rounded-xl border p-3 text-sm outline-none focus:ring-2" style={{ borderColor: "var(--ciq-line)" }} />{experienceState === "error" && <p className="mt-2 text-xs" style={{ color: "#b4433f" }}>We couldn’t save your feedback. Please try again.</p>}<div className="mt-2 flex items-center justify-between gap-3"><span className="text-[10px]" style={{ color: "var(--ciq-ink-soft)" }}>Anonymous · no contact details required</span><button type="button" onClick={sendExperienceFeedback} disabled={experienceState === "sending"} className="rounded-xl px-4 py-2 text-sm font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>{experienceState === "sending" ? "Sending…" : "Share feedback"}</button></div></div>}
@@ -424,8 +424,8 @@ export default function Result({ scored, resultId, answers, refining = false, on
           <div className="rounded-2xl border p-4 text-left text-xs leading-relaxed" style={{ borderColor: "var(--ciq-line)", background: "#f1f3f0", color: "var(--ciq-ink-soft)" }}>
             <div className="font-display text-xs font-bold uppercase tracking-wide" style={{ color: "var(--ciq-ink)" }}>Important information</div>
             <p className="mt-2">Card details checked {formatCustomerDate(card.verifiedOn)}. Joining fee: {card.joiningFee}. {card.termsNote}</p>
-            <p className="mt-2">CardIQ ranks fit using your answers and our published catalogue facts. Match scores are editorial estimates—not approval odds, customer reviews or paid placements. The issuing bank alone decides eligibility.</p>
-            <p className="mt-2 text-[10px] leading-relaxed">Card images, product names and trademarks belong to their respective owners and are shown only for product identification. CardIQ is a comparison platform and is not endorsed by any issuer unless expressly stated. We may earn a commission from some application links.</p>
+            <p className="mt-2">FindMyBest.cards ranks fit using your answers and our published catalogue facts. Match scores are editorial estimates—not approval odds, customer reviews or paid placements. The issuing bank alone decides eligibility.</p>
+            <p className="mt-2 text-[10px] leading-relaxed">Card images, product names and trademarks belong to their respective owners and are shown only for product identification. FindMyBest.cards is a comparison platform and is not endorsed by any issuer unless expressly stated. We may earn a commission from some application links.</p>
             <a href={card.officialApplyUrl || card.applyUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-semibold underline" style={{ color: "var(--ciq-teal)" }}>Check current issuer terms</a>
             <button onClick={() => setShowReport(true)} className="ml-4 inline-flex items-center gap-1 font-semibold underline" style={{ color: "var(--ciq-ink-soft)" }}><Flag className="h-3 w-3" /> Report outdated information</button>
           </div>
@@ -437,13 +437,13 @@ export default function Result({ scored, resultId, answers, refining = false, on
           <button onClick={() => setShowHandoff(true)} disabled={applicationsUnavailable} className="ciq-press inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)", boxShadow: "0 16px 30px -14px rgba(13,148,136,0.7)" }}>
             {applicationsUnavailable ? "Applications unavailable" : `Apply on ${card.issuer}`} <ExternalLink className="h-5 w-5" />
           </button>
-          {card.affiliateDisclosureRequired && <p className="mt-1.5 text-center text-[9px]" style={{ color: "var(--ciq-ink-soft)" }}>CardIQ may earn a commission. Rankings are unaffected.</p>}
+          {card.affiliateDisclosureRequired && <p className="mt-1.5 text-center text-[9px]" style={{ color: "var(--ciq-ink-soft)" }}>FindMyBest.cards may earn a commission. Rankings are unaffected.</p>}
         </div>
       </div>
 
       {showCompare && <Compare cards={compareCards} onClose={() => setShowCompare(false)} />}
       {selectedAlternate && <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-5" role="dialog" aria-modal="true" aria-label={`${selectedAlternate.name} details`} onClick={() => setSelectedAlternate(null)}><div className="max-h-[94vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-5 sm:rounded-3xl" onClick={(event) => event.stopPropagation()}><div className="sticky top-0 z-10 -mx-1 mb-4 flex items-start justify-between bg-white px-1 pb-2"><div><div className="text-[10px] font-bold uppercase tracking-wide" style={{ color: "var(--ciq-teal)" }}>Alternative recommendation</div><div className="font-display text-xl font-extrabold">{selectedAlternate.name}</div><div className="text-sm" style={{ color: "var(--ciq-ink-soft)" }}>{selectedAlternate.issuer}</div></div><button type="button" onClick={() => setSelectedAlternate(null)} className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full border" style={{ borderColor: "var(--ciq-line)" }} aria-label="Close card details"><X className="h-4 w-4" /></button></div><CardDetails card={selectedAlternate} heading="Complete features" compact /></div></div>}
-      {showHandoff && <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/35 sm:items-center sm:p-5" onClick={() => handoffState !== "working" && setShowHandoff(false)}><div className="w-full max-w-md rounded-t-3xl bg-white p-5 sm:rounded-3xl" onClick={(e) => e.stopPropagation()}><div className="flex items-start justify-between"><div><h2 className="font-display text-xl font-extrabold">Continue to {card.issuer}</h2><p className="mt-1 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>You can apply anonymously, or request one reminder to review the card after 75 days.</p></div><button onClick={() => setShowHandoff(false)} disabled={handoffState === "working"} className="rounded-full border p-2" style={{ borderColor: "var(--ciq-line)" }}><X className="h-4 w-4" /></button></div><button onClick={() => continueToIssuer(false)} disabled={handoffState === "working"} className="mt-5 w-full rounded-2xl border py-3 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>Continue without a reminder</button><div className="my-4 flex items-center gap-3 text-xs" style={{ color: "var(--ciq-ink-soft)" }}><span className="h-px flex-1" style={{ background: "var(--ciq-line)" }} />or<span className="h-px flex-1" style={{ background: "var(--ciq-line)" }} /></div><input type="email" value={reviewEmail} onChange={(e) => setReviewEmail(e.target.value)} placeholder="Email address" className="w-full rounded-2xl border px-3.5 py-3 text-sm outline-none" style={{ borderColor: "var(--ciq-line)" }} /><label className="mt-3 flex items-start gap-2 text-xs" style={{ color: "var(--ciq-ink-soft)" }}><input type="checkbox" className="mt-0.5" checked={reviewConsent} onChange={(e) => setReviewConsent(e.target.checked)} /><span>Email me one review reminder in 75 days. This does not subscribe me to marketing.</span></label>{handoffState === "error" && <p className="mt-2 text-xs" style={{ color: "#b4433f" }}>We couldn’t schedule the reminder. Check the email or continue without one.</p>}<button onClick={() => continueToIssuer(true)} disabled={handoffState === "working" || !reviewConsent || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reviewEmail)} className="mt-4 w-full rounded-2xl py-3 font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>{handoffState === "working" ? "Continuing…" : "Set reminder and continue"}</button><p className="mt-3 text-center text-[10px]" style={{ color: "var(--ciq-ink-soft)" }}>The issuer decides approval. CardIQ never asks for card credentials.</p></div></div>}
+      {showHandoff && <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/35 sm:items-center sm:p-5" onClick={() => handoffState !== "working" && setShowHandoff(false)}><div className="w-full max-w-md rounded-t-3xl bg-white p-5 sm:rounded-3xl" onClick={(e) => e.stopPropagation()}><div className="flex items-start justify-between"><div><h2 className="font-display text-xl font-extrabold">Continue to {card.issuer}</h2><p className="mt-1 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>You can apply anonymously, or request one reminder to review the card after 75 days.</p></div><button onClick={() => setShowHandoff(false)} disabled={handoffState === "working"} className="rounded-full border p-2" style={{ borderColor: "var(--ciq-line)" }}><X className="h-4 w-4" /></button></div><button onClick={() => continueToIssuer(false)} disabled={handoffState === "working"} className="mt-5 w-full rounded-2xl border py-3 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>Continue without a reminder</button><div className="my-4 flex items-center gap-3 text-xs" style={{ color: "var(--ciq-ink-soft)" }}><span className="h-px flex-1" style={{ background: "var(--ciq-line)" }} />or<span className="h-px flex-1" style={{ background: "var(--ciq-line)" }} /></div><input type="email" value={reviewEmail} onChange={(e) => setReviewEmail(e.target.value)} placeholder="Email address" className="w-full rounded-2xl border px-3.5 py-3 text-sm outline-none" style={{ borderColor: "var(--ciq-line)" }} /><label className="mt-3 flex items-start gap-2 text-xs" style={{ color: "var(--ciq-ink-soft)" }}><input type="checkbox" className="mt-0.5" checked={reviewConsent} onChange={(e) => setReviewConsent(e.target.checked)} /><span>Email me one review reminder in 75 days. This does not subscribe me to marketing.</span></label>{handoffState === "error" && <p className="mt-2 text-xs" style={{ color: "#b4433f" }}>We couldn’t schedule the reminder. Check the email or continue without one.</p>}<button onClick={() => continueToIssuer(true)} disabled={handoffState === "working" || !reviewConsent || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reviewEmail)} className="mt-4 w-full rounded-2xl py-3 font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>{handoffState === "working" ? "Continuing…" : "Set reminder and continue"}</button><p className="mt-3 text-center text-[10px]" style={{ color: "var(--ciq-ink-soft)" }}>The issuer decides approval. FindMyBest.cards never asks for card credentials.</p></div></div>}
       {showEmailForm && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/35 p-0 sm:items-center sm:p-5" onClick={() => emailState !== "sending" && dismissContactPrompt()}>
           <div className="w-full max-w-md rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl" onClick={(e) => e.stopPropagation()}>
@@ -459,7 +459,7 @@ export default function Result({ scored, resultId, answers, refining = false, on
               <EmailField icon={Phone} label="Mobile number · Required" value={emailPhone} onChange={setEmailPhone} placeholder="10-digit Indian mobile number" type="tel" inputMode="tel" autoComplete="tel" maxLength={16} error={emailTouched ? contactPhoneError(emailPhone) : ""} />
               <EmailField icon={Mail} label="Email · Required" value={emailAddress} onChange={setEmailAddress} placeholder="you@email.com" type="email" inputMode="email" autoComplete="email" maxLength={254} error={emailTouched ? contactEmailError(emailAddress) : ""} />
             </div>
-            <label className="mt-4 flex items-start gap-2 text-xs leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}><input type="checkbox" className="mt-0.5" checked={contactConsent} onChange={(e) => setContactConsent(e.target.checked)} /><span>I agree that CardIQ may use these details to email my result and contact me about this card application. No unrelated marketing.</span></label>
+            <label className="mt-4 flex items-start gap-2 text-xs leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}><input type="checkbox" className="mt-0.5" checked={contactConsent} onChange={(e) => setContactConsent(e.target.checked)} /><span>I agree that FindMyBest.cards may use these details to email my result and contact me about this card application. No unrelated marketing.</span></label>
             {emailState === "error" && <p className="mt-3 text-sm" style={{ color: "#b4433f" }}>Couldn’t send the email. Please try again.</p>}
             <button onClick={handleEmail} disabled={emailState === "sending"} className="ciq-press mt-5 inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 font-semibold text-white" style={{ background: "var(--ciq-teal-600)" }}>
               {emailState === "sending" ? <><Loader2 className="h-5 w-5 ciq-spin" /> Saving…</> : <><Mail className="h-5 w-5" /> Save and email my result</>}

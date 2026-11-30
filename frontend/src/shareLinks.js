@@ -7,8 +7,8 @@ function publicAppOrigin() {
 
 export function cardShareDetails(card) {
   const url = `${publicAppOrigin()}/cards/${encodeURIComponent(card.id)}/`;
-  const text = `${card.name} by ${card.issuer}: ${card.rewardLine || "fees, benefits and important conditions"} — reviewed on CardIQ`;
-  return { title: `${card.name} | CardIQ`, text, url };
+  const text = `${card.name} by ${card.issuer}: ${card.rewardLine || "fees, benefits and important conditions"} — reviewed on FindMyBest.cards`;
+  return { title: `${card.name} | FindMyBest.cards`, text, url };
 }
 
 export function socialShareUrl(channel, details) {

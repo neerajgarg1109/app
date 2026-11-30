@@ -20,7 +20,7 @@ async def deliver_email(*, to, subject, html, reply_to=None):
     if provider != "resend" or not key or "@" not in sender:
         raise EmailConfigurationError("Configure an email provider and verified sender")
     payload = {
-        "from": formataddr((os.environ.get("EMAIL_FROM_NAME", "CardIQ"), sender)),
+        "from": formataddr((os.environ.get("EMAIL_FROM_NAME", "FindMyBest.cards"), sender)),
         "to": [to], "subject": subject, "html": html,
     }
     address = reply_to or os.environ.get("EMAIL_REPLY_TO")

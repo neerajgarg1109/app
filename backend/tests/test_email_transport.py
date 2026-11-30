@@ -13,7 +13,7 @@ def configured(monkeypatch):
     monkeypatch.setenv("EMAIL_PROVIDER", "resend")
     monkeypatch.setenv("RESEND_API_KEY", "test-key")
     monkeypatch.setenv("EMAIL_FROM_ADDRESS", "hello@example.com")
-    monkeypatch.setenv("EMAIL_FROM_NAME", "CardIQ")
+    monkeypatch.setenv("EMAIL_FROM_NAME", "FindMyBest.cards")
     monkeypatch.delenv("EMAIL_REPLY_TO", raising=False)
 
 
@@ -34,7 +34,7 @@ def test_direct_provider_request_and_message_id(configured, monkeypatch):
         assert str(request.url) == "https://api.resend.com/emails"
         assert request.headers["Authorization"] == "Bearer test-key"
         assert json.loads(request.content) == {
-            "from": "CardIQ <hello@example.com>", "to": ["reader@example.com"],
+            "from": '"FindMyBest.cards" <hello@example.com>', "to": ["reader@example.com"],
             "subject": "Your recommendation", "html": "<p>Result</p>",
             "reply_to": "support@example.com",
         }

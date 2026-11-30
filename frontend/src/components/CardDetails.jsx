@@ -55,7 +55,7 @@ export default function CardDetails({ card, heading = "Card details", compact = 
       {onApply && (
         <div><button type="button" onClick={onApply} disabled={unavailable || !card.applyUrl} className="ciq-press inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>
           {unavailable ? "Applications unavailable" : `Check eligibility on ${card.issuer}`} <ExternalLink className="h-4 w-4" />
-        </button>{card.affiliateDisclosureRequired && <p className="mt-2 text-center text-[10px] leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}>CardIQ may earn a commission if you apply through this link. This does not affect our match score or editorial view.</p>}</div>
+        </button>{card.affiliateDisclosureRequired && <p className="mt-2 text-center text-[10px] leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}>FindMyBest.cards may earn a commission if you apply through this link. This does not affect our match score or editorial view.</p>}</div>
       )}
 
       <section className="rounded-2xl border bg-white p-4" style={{ borderColor: "var(--ciq-line)" }}>
@@ -90,7 +90,7 @@ export default function CardDetails({ card, heading = "Card details", compact = 
         </div>
         <div className="mt-4"><EditorialList title="Other trade-offs" items={editorial.tradeoffs.slice(1)} /></div>
         {editorial.alternatives.length > 0 && <div className="mt-4"><div className="text-xs font-bold">Compare before deciding</div><div className="mt-2 space-y-2">{editorial.alternatives.map((alternative) => <a key={alternative.id} href={`${process.env.PUBLIC_URL}/#/cards/${encodeURIComponent(alternative.id)}`} className="block rounded-xl border p-3" style={{ borderColor: "var(--ciq-line)" }}><div className="text-sm font-bold" style={{ color: "var(--ciq-teal)" }}>{alternative.name}</div><div className="mt-1 text-xs leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}>{alternative.reason}</div></a>)}</div></div>}
-        <p className="mt-4 border-t pt-3 text-[11px] leading-relaxed" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink-soft)" }}>CardIQ editorial analysis is maintained separately from commercial links. Verify current terms before applying.</p>
+        <p className="mt-4 border-t pt-3 text-[11px] leading-relaxed" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink-soft)" }}>FindMyBest.cards editorial analysis is maintained separately from commercial links. Verify current terms before applying.</p>
       </details>
 
       <SharePanel card={card} />

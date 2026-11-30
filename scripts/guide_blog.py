@@ -1,4 +1,4 @@
-"""Presentation for the static CardIQ journal; issuer facts stay in the generator."""
+"""Presentation for the static FindMyBest.cards journal; issuer facts stay in the generator."""
 import html
 import json
 import math
@@ -34,11 +34,17 @@ def cover(post):
         images = ''.join(f'<img src="{escape(item["url"])}" alt="{escape(item["name"])} card" width="240" height="152" loading="lazy" decoding="async">' for item in artwork)
         return f'<div class="cover cover--artwork">{images}</div>'
     labels = {'cashback': 'Everyday rewards', 'travel': 'Miles & moments', 'fuel': 'Everyday journeys', 'rupay': 'Pay your way', 'first': 'A fresh start', 'lifetime': 'Less fee. More value.', 'close': 'A clean slate', 'invite': 'Beyond the invitation', 'updates': 'What’s changing'}
-    return f'<div class="cover cover--{theme(post)}" aria-hidden="true"><span class="cover-kicker">THE CARDIQ JOURNAL</span><div class="cover-orbit"></div><div class="cover-card cover-card--back"></div><div class="cover-card cover-card--front"><span class="cover-chip"></span><span>{labels[theme(post)]}</span><i>cardIQ</i></div></div>'
+    return f'<div class="cover cover--{theme(post)}" aria-hidden="true"><span class="cover-kicker">THE FINDMYBEST.CARDS JOURNAL</span><div class="cover-orbit"></div><div class="cover-card cover-card--back"></div><div class="cover-card cover-card--front"><span class="cover-chip"></span><span>{labels[theme(post)]}</span><i>FindMyBest.cards</i></div></div>'
 
 
 def shell(title, description, canonical, content, origin, schema, script=''):
     styles = (TEMPLATES / 'guide-blog.css').read_text() + MAIN_NAV_CSS + FOOTER_CSS
+    publisher = {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'email': 'hi@findmybest.cards', 'contactPoint': {'@type': 'ContactPoint', 'contactType': 'editorial feedback', 'email': 'hi@findmybest.cards'}}
+    if '@graph' in schema:
+        if not any(node.get('@type') == 'Organization' and node.get('name') == 'FindMyBest.cards' for node in schema['@graph']):
+            schema['@graph'].append(publisher)
+    else:
+        schema.setdefault('publisher', publisher)
     schema_json = json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c')
     nodes = schema.get('@graph', [schema])
     og_type = 'article' if any(node.get('@type') in ('Article', 'BlogPosting', 'NewsArticle') for node in nodes) else 'website'
@@ -47,10 +53,10 @@ def shell(title, description, canonical, content, origin, schema, script=''):
     <meta name="cuelinks-verification" content="VERIFY-CL-XDN19F2J">
 <link rel="icon" href="{origin}/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="{origin}/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="{origin}/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="{origin}/apple-touch-icon.png">
 {font_links()}<title>{escape(title)}</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{escape(canonical)}">
-<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{escape(canonical)}"><meta property="og:type" content="{og_type}"><meta name="twitter:card" content="summary">
+<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{escape(canonical)}"><meta property="og:type" content="{og_type}"><meta property="og:site_name" content="FindMyBest.cards"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">{schema_json}</script><style>{styles}</style></head><body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header wrap"><a class="brand" href="{origin}/"><span class="brand-mark">c</span>cardIQ<span class="brand-divider"></span><span class="brand-journal">Journal</span></a>
+<header class="site-header wrap"><a class="brand" href="{origin}/"><span class="brand-mark">c</span>FindMyBest.cards<span class="brand-divider"></span><span class="brand-journal">Journal</span></a>
 <button type="button" class="back-link" onclick="history.length &gt; 1 ? history.back() : location.href='{origin}/'">← Back</button></header>{render_navigation(origin, canonical, journal=True)}
 <main id="main">{content}</main>
 {render_footer(origin)}{script}<script type="text/javascript">var cId = '334577';(function(d, t){{var s = document.createElement('script');s.type = 'text/javascript';s.async = true;s.src = (document.location.protocol == 'https:' ? 'https://cdn0.cuelinks.com/js/' : 'http://cdn0.cuelinks.com/js/') + 'cuelinksv2.js';document.getElementsByTagName('body')[0].appendChild(s);}}());</script></body></html>'''
@@ -86,7 +92,7 @@ def news_section(origin):
 <div class="post-card-content"><div class="article-meta"><span>{escape(item['statusLabel'])}</span><time datetime="{checked.isoformat()}">Verified {label}</time></div><h3><a href="{escape(item['sourceUrl'])}" target="_blank" rel="noopener noreferrer">{escape(item['headline'])}</a></h3><p>{escape(item['summary'])}</p><p class="news-caveat">{escape(item['availabilityNote'])}</p><a class="read-link" href="{escape(item['sourceUrl'])}" target="_blank" rel="noopener noreferrer">Read at {escape(item['sourceLabel'])} <span aria-hidden="true">↗</span></a></div></article>''')
     if not cards:
         return ''
-    return f'''<section class="top-news" aria-labelledby="news-title"><div class="news-heading"><div><p class="eyebrow">THE LATEST FROM ISSUERS</p><h2 id="news-title">News <span>&amp; rule updates</span></h2><p>Fee, benefit and rewards changes with links to official sources.</p></div><a class="read-link" href="{origin}/guides/news/">View all updates <span aria-hidden="true">→</span></a></div><div class="article-grid">{''.join(cards)}</div><p class="news-disclosure">Dates show when CardIQ checked the source. Issuer terms control; check the notice for your specific card. <span>Editorial corrections: <a href="mailto:hi@findmybest.cards">hi@findmybest.cards</a>.</span></p></section>'''
+    return f'''<section class="top-news" aria-labelledby="news-title"><div class="news-heading"><div><p class="eyebrow">THE LATEST FROM ISSUERS</p><h2 id="news-title">News <span>&amp; rule updates</span></h2><p>Fee, benefit and rewards changes with links to official sources.</p></div><a class="read-link" href="{origin}/guides/news/">View all updates <span aria-hidden="true">→</span></a></div><div class="article-grid">{''.join(cards)}</div><p class="news-disclosure">Dates show when FindMyBest.cards checked the source. Issuer terms control; check the notice for your specific card. <span>Editorial corrections: <a href="mailto:hi@findmybest.cards">hi@findmybest.cards</a>.</span></p></section>'''
 
 
 def render_news_archive(origin, share):
@@ -110,13 +116,13 @@ def render_news_archive(origin, share):
                 'standfirst': description,
                 'schema': {'@context': 'https://schema.org', '@type': 'Article', 'headline': title,
                            'description': description, 'url': canonical, 'dateModified': checked.isoformat(),
-                           'author': {'@type': 'Organization', 'name': 'CardIQ'},
-                           'publisher': {'@type': 'Organization', 'name': 'CardIQ'}}}
+                           'author': {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/methodology/', 'email': 'hi@findmybest.cards'},
+                           'publisher': {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'email': 'hi@findmybest.cards'}}}
         posts.append(post)
         cards.append(f'''<article class="post-card news-card"><div class="post-card-content"><div class="article-meta"><span>{escape(item['statusLabel'])}</span><time datetime="{checked.isoformat()}">Verified {label}</time></div><h2><a href="{canonical}">{escape(title)}</a></h2><p>{escape(description)}</p><a class="read-link" href="{canonical}">Read the update <span aria-hidden="true">→</span></a></div></article>''')
-    content = f'''<section class="journal-hero wrap"><p class="eyebrow">THE CARDIQ JOURNAL</p><h1>Credit card news <span>&amp; rule updates</span></h1><p class="hero-description">Sourced card launches, upcoming changes and issuer notices, with checked dates and links to the original terms.</p></section><div class="wrap journal-content"><section class="article-library"><div class="article-grid">{''.join(cards)}</div><p class="news-disclosure">Issuer terms remain authoritative. Editorial corrections: <a href="mailto:hi@findmybest.cards">hi@findmybest.cards</a>.</p></section><div class="index-share">{share}</div></div>'''
-    schema = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Credit card news and rule updates | CardIQ', 'description': 'Sourced Indian credit card announcements and issuer rule changes.', 'url': f'{origin}/guides/news/', 'hasPart': [{'@type': 'Article', 'headline': p['title'], 'description': p['description'], 'url': p['url']} for p in posts]}
-    return shell('Credit card news & rule updates | CardIQ', 'Sourced Indian credit card announcements and issuer rule changes, with verified dates and links to official notices.', f'{origin}/guides/news/', content, origin, schema, '<script>' + (TEMPLATES / 'guide-blog.js').read_text() + '</script>'), posts
+    content = f'''<section class="journal-hero wrap"><p class="eyebrow">THE FINDMYBEST.CARDS JOURNAL</p><h1>Credit card news <span>&amp; rule updates</span></h1><p class="hero-description">Sourced card launches, upcoming changes and issuer notices, with checked dates and links to the original terms.</p></section><div class="wrap journal-content"><section class="article-library"><div class="article-grid">{''.join(cards)}</div><p class="news-disclosure">Issuer terms remain authoritative. Editorial corrections: <a href="mailto:hi@findmybest.cards">hi@findmybest.cards</a>.</p></section><div class="index-share">{share}</div></div>'''
+    schema = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Credit card news and rule updates | FindMyBest.cards', 'description': 'Sourced Indian credit card announcements and issuer rule changes.', 'url': f'{origin}/guides/news/', 'hasPart': [{'@type': 'Article', 'headline': p['title'], 'description': p['description'], 'url': p['url']} for p in posts]}
+    return shell('Credit card news & rule updates | FindMyBest.cards', 'Sourced Indian credit card announcements and issuer rule changes, with verified dates and links to official notices.', f'{origin}/guides/news/', content, origin, schema, '<script>' + (TEMPLATES / 'guide-blog.js').read_text() + '</script>'), posts
 
 
 def render_index(posts, origin, share):
@@ -126,16 +132,16 @@ def render_index(posts, origin, share):
     filters = '<button type="button" data-filter="all" aria-pressed="true">All articles</button>' + ''.join(f'<button type="button" data-filter="{escape(cat)}" aria-pressed="false">{escape(cat)}</button>' for cat in categories)
     cards = ''.join(article_card(post) for post in ordered)
     description = 'Find the card that fits your spending. Check fees + 18% GST, reward caps and exclusions before you apply.'
-    content = f'''<section class="journal-hero wrap"><p class="eyebrow">THE CARDIQ JOURNAL</p><h1>News, offers <span>&amp; insights</span></h1><p class="hero-description">{description}</p></section>
+    content = f'''<section class="journal-hero wrap"><p class="eyebrow">THE FINDMYBEST.CARDS JOURNAL</p><h1>News, offers <span>&amp; insights</span></h1><p class="hero-description">{description}</p></section>
 <div class="wrap journal-content">
-<section id="all-guides" class="article-library" aria-labelledby="library-title"><div class="library-heading"><div><p class="eyebrow">THE FULL CARDIQ LIBRARY</p><h2 id="library-title">All articles &amp; guides</h2></div><label class="search-label"><span>Search guides</span><input type="search" id="guide-search" placeholder="Search a topic or issuer…" aria-label="Search guides"></label></div>
+<section id="all-guides" class="article-library" aria-labelledby="library-title"><div class="library-heading"><div><p class="eyebrow">THE FULL FINDMYBEST.CARDS LIBRARY</p><h2 id="library-title">All articles &amp; guides</h2></div><label class="search-label"><span>Search guides</span><input type="search" id="guide-search" placeholder="Search a topic or issuer…" aria-label="Search guides"></label></div>
 <div class="topic-filters" role="group" aria-label="Filter guides by topic">{filters}</div><p id="result-count" class="result-count" role="status" aria-live="polite">{len(posts)} articles to explore</p>
 <div class="article-grid">{cards}</div><div id="no-results" class="empty-state" hidden><h3>No guides found</h3><p>Try another topic or issuer.</p><button type="button" id="reset-search">Show all guides</button></div></section>
 {news_section(origin)}
 <section class="editorial-note"><p class="eyebrow">A LITTLE CLARITY GOES A LONG WAY</p><h2>Useful advice, with the fine print.</h2><p>Our guides connect you to maintained card details and official issuer sources. Shortlists are editorial starting points, not approval promises or paid rankings.</p><a class="read-link" href="{origin}/methodology/">How we research cards <span aria-hidden="true">↗</span></a></section><div class="index-share">{share}</div></div>'''
-    schema = {'@context': 'https://schema.org', '@type': 'Blog', 'name': 'CardIQ Journal', 'description': description, 'url': f'{origin}/guides/', 'blogPost': [{'@type': 'BlogPosting', 'headline': p['title'], 'url': p['url'], 'description': p['description']} for p in ordered]}
+    schema = {'@context': 'https://schema.org', '@type': 'Blog', 'name': 'FindMyBest.cards Journal', 'description': description, 'url': f'{origin}/guides/', 'blogPost': [{'@type': 'BlogPosting', 'headline': p['title'], 'url': p['url'], 'description': p['description']} for p in ordered]}
     script = '<script>' + (TEMPLATES / 'guide-blog.js').read_text() + '</script>'
-    return shell('Credit Card Guides & Comparisons in India | CardIQ', description, f'{origin}/guides/', content, origin, schema, script)
+    return shell('Credit Card Guides & Comparisons in India | FindMyBest.cards', description, f'{origin}/guides/', content, origin, schema, script)
 
 
 def render_article(post, posts, origin, share):
@@ -164,17 +170,17 @@ def render_article(post, posts, origin, share):
     related.sort(key=lambda p: p['category'] != post['category'])
     related_cards = ''.join(article_card(p) for p in related[:3])
     action_label = 'Compare fees. Check exclusions. Choose for your usual spending.' if not closing else 'Check your balance. Follow the issuer’s closure process.'
-    content = f'''<article class="reading-wrap"><a class="breadcrumb" href="{back_url}">{back_label}</a><header class="article-header"><p class="eyebrow">{escape(post['category'])}</p><h1>{escape(post['title'])}</h1><p class="standfirst">{escape(explicit_fee_tax(post.get('standfirst', post['description'])))}</p><p class="guide-action-label">{escape(action_label)}</p><div class="byline"><span class="author-mark">c</span><span>By <a href="{origin}/methodology/"><strong>CardIQ editorial</strong></a></span><span>·</span><span>{minutes(post['body'])} min read</span></div></header><div class="prose">{body}</div>
-<div class="article-next"><p>Ready to put this into practice?</p><a class="nav-cta" href="{escape(post['destination'])}">Explore in CardIQ <span aria-hidden="true">↗</span></a></div>{share}</article>
+    content = f'''<article class="reading-wrap"><a class="breadcrumb" href="{back_url}">{back_label}</a><header class="article-header"><p class="eyebrow">{escape(post['category'])}</p><h1>{escape(post['title'])}</h1><p class="standfirst">{escape(explicit_fee_tax(post.get('standfirst', post['description'])))}</p><p class="guide-action-label">{escape(action_label)}</p><div class="byline"><span class="author-mark">c</span><span>By <a href="{origin}/methodology/"><strong>FindMyBest.cards editorial</strong></a></span><span>·</span><span>{minutes(post['body'])} min read</span></div></header><div class="prose">{body}</div>
+<div class="article-next"><p>Ready to put this into practice?</p><a class="nav-cta" href="{escape(post['destination'])}">Explore in FindMyBest.cards <span aria-hidden="true">↗</span></a></div>{share}</article>
 <section class="wrap related-posts" aria-labelledby="related-title"><p class="eyebrow">KEEP EXPLORING</p><h2 id="related-title">A few more good reads</h2><div class="article-grid">{related_cards}</div></section>'''
-    schema = post.get('schema') or {'@context': 'https://schema.org', '@type': 'Article', 'headline': post['title'], 'description': post['description'], 'url': post['url'], 'inLanguage': 'en-IN', 'author': {'@type': 'Organization', 'name': 'CardIQ'}}
+    schema = post.get('schema') or {'@context': 'https://schema.org', '@type': 'Article', 'headline': post['title'], 'description': post['description'], 'url': post['url'], 'inLanguage': 'en-IN', 'author': {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'email': 'hi@findmybest.cards'}}
     nodes = schema.get('@graph', [schema])
     for node in nodes:
         if node.get('@type') in ('Article', 'BlogPosting', 'NewsArticle'):
-            node.setdefault('author', {'@type': 'Organization', 'name': 'CardIQ', 'url': f'{origin}/methodology/'})
-            node['author'].setdefault('url', f'{origin}/methodology/')
-            node.setdefault('publisher', {'@type': 'Organization', 'name': 'CardIQ', 'url': f'{origin}/'})
+            node.setdefault('author', {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/methodology/'})
+            node['author']['url'] = f'{origin}/methodology/'
+            node.setdefault('publisher', {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'email': 'hi@findmybest.cards'})
             node.setdefault('mainEntityOfPage', {'@type': 'WebPage', '@id': post['url']})
             node.setdefault('inLanguage', 'en-IN')
-    title_suffix = ' | CardIQ' if post.get('category') == 'Card updates' else ' | CardIQ Guides'
+    title_suffix = ' | FindMyBest.cards' if post.get('category') == 'Card updates' else ' | FindMyBest.cards Guides'
     return shell(post['title'] + title_suffix, post['description'], post['url'], content, origin, schema)

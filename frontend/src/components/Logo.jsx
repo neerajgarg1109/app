@@ -1,12 +1,12 @@
 import React from "react";
 
 export default function Logo({ size = "md", onClick }) {
-  const dims = size === "lg" ? { box: 40, text: "text-2xl" } : { box: 32, text: "text-xl" };
+  const dims = size === "lg" ? { box: 40, text: "text-xl sm:text-2xl" } : { box: 32, text: "text-lg sm:text-xl" };
   return (
     <button
       onClick={onClick}
       className="flex items-center gap-2 select-none ciq-press"
-      aria-label="cardIQ home"
+      aria-label="FindMyBest.cards home"
     >
       <span
         className="relative grid place-items-center rounded-xl shadow-sm"
@@ -28,8 +28,8 @@ export default function Logo({ size = "md", onClick }) {
           }}
         />
       </span>
-      <span className={`font-display font-extrabold tracking-tight ${dims.text}`} style={{ color: "var(--ciq-ink)" }}>
-        card<span style={{ color: "var(--ciq-teal-600)" }}>IQ</span>
+      <span className={`font-display font-extrabold tracking-tight ${dims.text}`} style={{ color: "var(--ciq-ink)", whiteSpace: "nowrap" }}>
+        <span>FindMyBest</span><span style={{ color: "var(--ciq-teal-600)", fontWeight: 700 }}>.cards</span>
       </span>
     </button>
   );
