@@ -241,17 +241,29 @@ approved_comparison_pairs = sorted({
 })
 if approved_comparison_pairs:
     node = os.environ.get("CARDIQ_NODE_BIN") or shutil.which("node")
-    if not node:
-        raise RuntimeError("Node.js is required to generate the approved comparison routes")
-    generated = subprocess.run(
-        [node, str(ROOT / "scripts" / "generate_comparison_routes.js")],
-        input=json.dumps(approved_comparison_pairs),
-        text=True,
-        capture_output=True,
-        check=True,
-        cwd=ROOT,
-    )
-    comparison_pairs = json.loads(generated.stdout)
+    if node:
+        generated = subprocess.run(
+            [node, str(ROOT / "scripts" / "generate_comparison_routes.js")],
+            input=json.dumps(approved_comparison_pairs),
+            text=True,
+            capture_output=True,
+            check=True,
+            cwd=ROOT,
+        )
+        comparison_pairs = json.loads(generated.stdout)
+    else:
+        # This mirrors utils/comparisons.js, allowing static publishing in
+        # minimal build environments that do not include a Node.js runtime.
+        comparison_pairs = []
+        for pair in approved_comparison_pairs:
+            unique_slugs = list(dict.fromkeys(pair))
+            for index, card_a in enumerate(unique_slugs):
+                for card_b in unique_slugs[index + 1:]:
+                    comparison_pairs.append({
+                        "cardA": card_a,
+                        "cardB": card_b,
+                        "pairSlug": f"{card_a}-vs-{card_b}",
+                    })
 else:
     comparison_pairs = []
 priority_by_pair = {frozenset((row['cardA'], row['cardB'])): row for row in TOP_COMPARISONS}

@@ -20461,7 +20461,10 @@
     "name": "Jupiter Edge+ CSB Bank Mastercard",
     "issuer": "CSB Bank",
     "network": "Mastercard",
-    "palette": ["#272343", "#58456e"],
+    "palette": [
+      "#272343",
+      "#58456e"
+    ],
     "accent": "#f5cc66",
     "annualFee": "No annual fee",
     "annualFeeAmount": 0,
@@ -20478,7 +20481,10 @@
       "Foreign-currency spends do not earn Jewels.",
       "Jewels are reward units; redemption value depends on the selected category and current terms."
     ],
-    "bestFor": ["travel", "international"],
+    "bestFor": [
+      "travel",
+      "international"
+    ],
     "feeType": "worth",
     "minSpend": "mid",
     "creditReq": "good",
@@ -20499,13 +20505,438 @@
     "termsNote": "Official terms list a ₹999 Mastercard add-on joining fee; the live Jupiter page currently advertises a limited-period ₹0 joining offer. Confirm the amount shown in-app before issuance.",
     "editorial": {
       "summary": "The Edge+ Mastercard is a travel-focused add-on for existing Edge+ RuPay cardholders, with zero forex markup and Jupiter travel rewards. Its ₹999 listed joining fee may be waived by the current offer.",
-      "idealFor": ["Existing Edge+ RuPay cardholders who book travel through Jupiter or need a zero-forex add-on."],
-      "strengths": ["Zero forex markup and 25% Jewels on eligible Jupiter flight and hotel bookings."],
-      "tradeoffs": ["Requires an existing Edge+ RuPay card; foreign-currency spends do not earn rewards and the joining fee offer can change."],
+      "idealFor": [
+        "Existing Edge+ RuPay cardholders who book travel through Jupiter or need a zero-forex add-on."
+      ],
+      "strengths": [
+        "Zero forex markup and 25% Jewels on eligible Jupiter flight and hotel bookings."
+      ],
+      "tradeoffs": [
+        "Requires an existing Edge+ RuPay card; foreign-currency spends do not earn rewards and the joining fee offer can change."
+      ],
       "verdict": "Consider the Mastercard add-on for Jupiter travel bookings and international purchases after checking its current joining fee and benefit terms.",
       "alternatives": []
     },
     "imageUrl": "/cards/csb-jupiter-edge-plus-mastercard-ef8c9b8a02.webp",
     "imageSourceUrl": "https://jupiter.money/assets/images/website-v2/l1-pages/credit-card/revamp/mc-card.webp"
+  },
+  {
+    "id": "yes-bank-novio-dual-credit-card",
+    "name": "YES BANK novio Credit Card",
+    "issuer": "YES BANK",
+    "network": "Mastercard + RuPay",
+    "palette": [
+      "#092c56",
+      "#f3b326"
+    ],
+    "accent": "#f3b326",
+    "annualFee": "No annual fee",
+    "annualFeeAmount": 0,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "lifetimeFree": true,
+    "rewardLine": "Earn novio Coins on eligible spends; earn rates, UPI thresholds and redemption conditions apply",
+    "highlights": [
+      "Combines a physical Mastercard and virtual RuPay card under one shared credit limit.",
+      "YES BANK lists no joining or annual fee for the novio card.",
+      "novio advertises partner offers and novio Coins; check current terms, eligible transactions and redemption value before applying."
+    ],
+    "bestFor": [
+      "upi",
+      "shopping",
+      "rewards"
+    ],
+    "feeType": "free",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4,
+    "ratingBasis": "Neutral editorial baseline, not a customer rating.",
+    "applyUrl": "https://yescreditcard.novio.in/",
+    "sourceUrls": [
+      "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards",
+      "https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONT07A77C257C7A4BDD85DB97E51D2B5B8F/native/yesbank_key_fact_statement.pdf",
+      "https://www.novio.in/rupay-credit-card/yes-bank-novio-dual-credit-card/",
+      "https://www.novio.in/newsroom/"
+    ],
+    "verifiedOn": "2026-11-30",
+    "active": true,
+    "applicationsOpen": true,
+    "secured": false,
+    "coBrandPartner": "novio",
+    "availabilityNote": "Apply through novio, subject to eligibility, KYC and YES BANK approval.",
+    "termsNote": "Physical Mastercard and virtual RuPay card share one limit. Reward eligibility, novio Coin value and partner offers are subject to current terms.",
+    "editorial": {
+      "summary": "The YES BANK novio card pairs a physical Mastercard with a virtual RuPay card on one shared limit and carries no joining or annual fee. Check the current novio Coin and offer terms before applying.",
+      "idealFor": [
+        "People who want Mastercard purchases and RuPay UPI access under one credit relationship."
+      ],
+      "strengths": [
+        "Dual-network setup on one shared credit limit.",
+        "No joining or annual fee listed by YES BANK."
+      ],
+      "tradeoffs": [
+        "novio Coin value depends on redemption options and eligibility.",
+        "Applications are distributed through novio and remain subject to issuer approval."
+      ],
+      "verdict": "Consider it if you value having both Mastercard and RuPay access from a single credit limit. Review the current reward schedule and application terms before proceeding.",
+      "alternatives": []
+    }
+  },
+  {
+    "id": "axis-lic-axis-bank-rupay-credit-card",
+    "name": "LIC Axis Bank RuPay Credit Card",
+    "issuer": "Axis Bank",
+    "network": "RuPay",
+    "palette": [
+      "#4c1d95",
+      "#7c3aed"
+    ],
+    "accent": "#2dd4bf",
+    "annualFee": "No annual fee",
+    "annualFeeAmount": 0,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "lifetimeFree": true,
+    "rewardLine": "2 reward points per ₹100 on eligible LIC premiums through LIC platforms and foreign-currency transactions",
+    "highlights": [
+      "Earn 1 reward point per ₹100 on other eligible purchases; exclusions apply.",
+      "RuPay supports eligible credit-card UPI payments.",
+      "Axis lists 8 complimentary domestic lounge visits per calendar year for the Signature variant; confirm variant eligibility and spend conditions."
+    ],
+    "exclusions": [
+      "No reward points on fuel; wallets, EMI and other issuer-defined categories are excluded."
+    ],
+    "bestFor": [
+      "upi",
+      "rewards",
+      "shopping"
+    ],
+    "feeType": "free",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4,
+    "ratingBasis": "Neutral editorial baseline, not a customer rating.",
+    "applyUrl": "https://cug.axisbank.com/cards/credit-card/lic-axis-bank-rupay-credit-card",
+    "sourceUrls": [
+      "https://cug.axisbank.com/cards/credit-card/lic-axis-bank-rupay-credit-card",
+      "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-platinum-credit-card",
+      "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-signature-credit-card"
+    ],
+    "verifiedOn": "2026-11-30",
+    "active": true,
+    "applicationsOpen": true,
+    "secured": false,
+    "coBrandPartner": "LIC",
+    "availabilityNote": "Axis Bank lists an online application route; eligibility and approval are determined by the issuer.",
+    "termsNote": "Axis Bank product page lists nil joining and annual fees. The card is a RuPay variant alongside existing LIC Axis Platinum and Signature products; verify exact variant and benefit conditions during application.",
+    "editorial": {
+      "summary": "The LIC Axis Bank RuPay card combines LIC premium rewards with RuPay UPI support and no joining or annual fee listed by Axis Bank. Confirm the exact variant and any lounge eligibility conditions before applying.",
+      "idealFor": [
+        "LIC policyholders who want a no-fee RuPay card and use eligible LIC payment channels."
+      ],
+      "strengths": [
+        "Accelerated points on eligible LIC premiums and foreign-currency transactions.",
+        "RuPay UPI support and nil listed joining and annual fees."
+      ],
+      "tradeoffs": [
+        "Rewards depend on eligible LIC payment channels and issuer exclusions.",
+        "Lounge benefits may differ by variant and eligibility conditions."
+      ],
+      "verdict": "It may suit LIC policyholders who want RuPay UPI and reward points on eligible LIC premiums without a stated annual fee. Check variant-specific terms before applying.",
+      "alternatives": []
+    }
+  },
+  {
+    "id": "kotak-private-credit-card",
+    "name": "Kotak Private Credit Card",
+    "issuer": "Kotak Mahindra Bank",
+    "network": "Not disclosed",
+    "palette": [
+      "#191919",
+      "#b39a62"
+    ],
+    "accent": "#d6bd7e",
+    "annualFee": "₹49,000 + applicable taxes if private banking eligibility is not maintained",
+    "annualFeeAmount": 49000,
+    "joiningFee": "No joining fee listed",
+    "joiningFeeAmount": 0,
+    "rewardLine": "4 reward points per ₹100 on eligible domestic spends; 1 point per ₹100 on eligible international spends",
+    "highlights": [
+      "Invitation-only for select Kotak Private banking clients; eligible clients may have the annual fee waived.",
+      "0% forex markup on international transactions, as stated in Kotak’s product terms.",
+      "International lounge access for primary and add-on cardholders; one complimentary guest per card per visit."
+    ],
+    "exclusions": [
+      "Rewards are excluded on rent, fuel, wallet loads and online skill-based gaming; other issuer exclusions apply."
+    ],
+    "bestFor": [
+      "travel",
+      "international",
+      "rewards"
+    ],
+    "feeType": "worth",
+    "minSpend": "vhigh",
+    "creditReq": "excellent",
+    "rating": 4,
+    "ratingBasis": "Neutral editorial baseline, not a customer rating.",
+    "applyUrl": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-private-credit-card.html",
+    "sourceUrls": [
+      "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-private-credit-card.html",
+      "https://images.kotak.bank.in/bank/mailers/2026/files/FAQ%27s%20for%20Private%20%20Credit%20Card%20-%20Website.pdf",
+      "https://images.kotak.bank.in/bank/mailers/2026/files/Kotak%20Private%20Credit%20Card_overall%20Terms%20and%20Conditions.pdf"
+    ],
+    "verifiedOn": "2026-11-30",
+    "active": true,
+    "applicationsOpen": true,
+    "secured": false,
+    "availabilityNote": "Invitation-only for select Kotak Private banking clients. Contact your Kotak Relationship Manager; public applications are not available.",
+    "eligibilityNote": "Kotak Private banking relationship and issuer invitation required. Annual fee may apply if eligibility is not maintained.",
+    "termsNote": "Kotak FAQ states a ₹49,000 + tax joining and annual fee, complimentary for eligible Private clients; card terms specify ₹49,000 annual charge if eligibility ceases at renewal. Verify with the Relationship Manager.",
+    "editorial": {
+      "summary": "Kotak Private is an invitation-only premium card for eligible Private banking clients, with accelerated domestic rewards, 0% forex markup and international lounge access. Annual fees depend on continued eligibility.",
+      "idealFor": [
+        "Kotak Private clients who can use international travel benefits and rewards."
+      ],
+      "strengths": [
+        "4 reward points per ₹100 on eligible domestic spends.",
+        "0% forex markup and international lounge access."
+      ],
+      "tradeoffs": [
+        "Invitation-only; there is no public application route.",
+        "A ₹49,000 annual charge may apply if eligibility is not maintained."
+      ],
+      "verdict": "Consider only if Kotak confirms your Private banking eligibility and fee treatment. Compare the travel benefits with your actual usage before accepting an invitation.",
+      "alternatives": []
+    }
+  },
+  {
+    "id": "bandhan-sparks-credit-card",
+    "name": "Bandhan Bank Sparks Credit Card",
+    "issuer": "Bandhan Bank",
+    "network": "Mastercard",
+    "palette": [
+      "#102d62",
+      "#e85b30"
+    ],
+    "accent": "#f3ad42",
+    "annualFee": "₹499 + applicable taxes",
+    "annualFeeAmount": 499,
+    "joiningFee": "No joining fee listed",
+    "joiningFeeAmount": 0,
+    "rewardLine": "2 reward points per ₹200 on eligible spends",
+    "highlights": [
+      "Bandhan Bank launched this variant as part of its four-card portfolio in September 2026.",
+      "Reward points are issued under Bandhan Delights; redemption value and exclusions depend on current issuer terms.",
+      "Check the issuer portal for the exact current benefits, eligibility and fee-waiver conditions."
+    ],
+    "bestFor": [
+      "rewards"
+    ],
+    "feeType": "free",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4,
+    "ratingBasis": "Neutral editorial baseline, not a customer rating.",
+    "applyUrl": "https://creditcards.bandhan.bank.in/",
+    "sourceUrls": [
+      "https://creditcards.bandhan.bank.in/",
+      "https://bandhan.bank.in/sites/default/files/2026-11/Transcript-of-the-Earnings-Call-hosted-by-the-Bank-on-October-28-2026.pdf",
+      "https://uatnew.bandhanbank.com/sites/default/files/2024-02/MITC-Credit-Cards-060224.pdf"
+    ],
+    "verifiedOn": "2026-11-30",
+    "active": true,
+    "applicationsOpen": true,
+    "secured": false,
+    "availabilityNote": "Apply through Bandhan Bank’s credit card portal, subject to its current application availability and issuer approval.",
+    "termsNote": "Fees, rewards and waiver information must be confirmed against the latest variant-specific issuer terms. Publicly indexed MITC and product information may not reflect the newest schedule.",
+    "editorial": {
+      "summary": "Bandhan Bank Sparks is part of the bank’s Mastercard credit card range. Its listed base earn rate is 2 reward points per ₹200 on eligible spends; confirm current fees, exclusions and redemption terms on the issuer portal.",
+      "idealFor": [
+        "Applicants comparing Bandhan Bank’s rewards card range."
+      ],
+      "strengths": [
+        "2 reward points per ₹200 on eligible spends.",
+        "Part of a four-variant portfolio spanning entry-level to premium cardholders."
+      ],
+      "tradeoffs": [
+        "Confirm current reward exclusions, point value and redemption rules with the issuer.",
+        "Fee waiver and benefit conditions can vary by card variant."
+      ],
+      "verdict": "Compare the published annual fee and reward schedule with your regular eligible spending. Confirm the latest terms on Bandhan Bank’s portal before applying.",
+      "alternatives": []
+    }
+  },
+  {
+    "id": "bandhan-ignite-credit-card",
+    "name": "Bandhan Bank Ignite Credit Card",
+    "issuer": "Bandhan Bank",
+    "network": "Mastercard",
+    "palette": [
+      "#102d62",
+      "#e85b30"
+    ],
+    "accent": "#f3ad42",
+    "annualFee": "₹999 + applicable taxes",
+    "annualFeeAmount": 999,
+    "joiningFee": "No joining fee listed",
+    "joiningFeeAmount": 0,
+    "rewardLine": "4 reward points per ₹200 on eligible spends",
+    "highlights": [
+      "Bandhan Bank launched this variant as part of its four-card portfolio in September 2026.",
+      "Reward points are issued under Bandhan Delights; redemption value and exclusions depend on current issuer terms.",
+      "Check the issuer portal for the exact current benefits, eligibility and fee-waiver conditions."
+    ],
+    "bestFor": [
+      "rewards"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4,
+    "ratingBasis": "Neutral editorial baseline, not a customer rating.",
+    "applyUrl": "https://creditcards.bandhan.bank.in/",
+    "sourceUrls": [
+      "https://creditcards.bandhan.bank.in/",
+      "https://bandhan.bank.in/sites/default/files/2026-11/Transcript-of-the-Earnings-Call-hosted-by-the-Bank-on-October-28-2026.pdf",
+      "https://uatnew.bandhanbank.com/sites/default/files/2024-02/MITC-Credit-Cards-060224.pdf"
+    ],
+    "verifiedOn": "2026-11-30",
+    "active": true,
+    "applicationsOpen": true,
+    "secured": false,
+    "availabilityNote": "Apply through Bandhan Bank’s credit card portal, subject to its current application availability and issuer approval.",
+    "termsNote": "Fees, rewards and waiver information must be confirmed against the latest variant-specific issuer terms. Publicly indexed MITC and product information may not reflect the newest schedule.",
+    "editorial": {
+      "summary": "Bandhan Bank Ignite is part of the bank’s Mastercard credit card range. Its listed base earn rate is 4 reward points per ₹200 on eligible spends; confirm current fees, exclusions and redemption terms on the issuer portal.",
+      "idealFor": [
+        "Applicants comparing Bandhan Bank’s rewards card range."
+      ],
+      "strengths": [
+        "4 reward points per ₹200 on eligible spends.",
+        "Part of a four-variant portfolio spanning entry-level to premium cardholders."
+      ],
+      "tradeoffs": [
+        "Confirm current reward exclusions, point value and redemption rules with the issuer.",
+        "Fee waiver and benefit conditions can vary by card variant."
+      ],
+      "verdict": "Compare the published annual fee and reward schedule with your regular eligible spending. Confirm the latest terms on Bandhan Bank’s portal before applying.",
+      "alternatives": []
+    }
+  },
+  {
+    "id": "bandhan-flare-credit-card",
+    "name": "Bandhan Bank Flare Credit Card",
+    "issuer": "Bandhan Bank",
+    "network": "Mastercard",
+    "palette": [
+      "#102d62",
+      "#e85b30"
+    ],
+    "accent": "#f3ad42",
+    "annualFee": "₹2,499 + applicable taxes",
+    "annualFeeAmount": 2499,
+    "joiningFee": "₹2,499 + applicable taxes",
+    "joiningFeeAmount": 2499,
+    "rewardLine": "10 reward points per ₹200 on eligible spends",
+    "highlights": [
+      "Bandhan Bank launched this variant as part of its four-card portfolio in September 2026.",
+      "Reward points are issued under Bandhan Delights; redemption value and exclusions depend on current issuer terms.",
+      "Check the issuer portal for the exact current benefits, eligibility and fee-waiver conditions."
+    ],
+    "bestFor": [
+      "travel",
+      "rewards"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4,
+    "ratingBasis": "Neutral editorial baseline, not a customer rating.",
+    "applyUrl": "https://creditcards.bandhan.bank.in/",
+    "sourceUrls": [
+      "https://creditcards.bandhan.bank.in/",
+      "https://bandhan.bank.in/sites/default/files/2026-11/Transcript-of-the-Earnings-Call-hosted-by-the-Bank-on-October-28-2026.pdf",
+      "https://uatnew.bandhanbank.com/sites/default/files/2024-02/MITC-Credit-Cards-060224.pdf"
+    ],
+    "verifiedOn": "2026-11-30",
+    "active": true,
+    "applicationsOpen": true,
+    "secured": false,
+    "availabilityNote": "Apply through Bandhan Bank’s credit card portal, subject to its current application availability and issuer approval.",
+    "termsNote": "Fees, rewards and waiver information must be confirmed against the latest variant-specific issuer terms. Publicly indexed MITC and product information may not reflect the newest schedule.",
+    "editorial": {
+      "summary": "Bandhan Bank Flare is part of the bank’s Mastercard credit card range. Its listed base earn rate is 10 reward points per ₹200 on eligible spends; confirm current fees, exclusions and redemption terms on the issuer portal.",
+      "idealFor": [
+        "Applicants comparing Bandhan Bank’s rewards card range."
+      ],
+      "strengths": [
+        "10 reward points per ₹200 on eligible spends.",
+        "Part of a four-variant portfolio spanning entry-level to premium cardholders."
+      ],
+      "tradeoffs": [
+        "Confirm current reward exclusions, point value and redemption rules with the issuer.",
+        "Fee waiver and benefit conditions can vary by card variant."
+      ],
+      "verdict": "Compare the published annual fee and reward schedule with your regular eligible spending. Confirm the latest terms on Bandhan Bank’s portal before applying.",
+      "alternatives": []
+    }
+  },
+  {
+    "id": "bandhan-lumina-credit-card",
+    "name": "Bandhan Bank Lumina Credit Card",
+    "issuer": "Bandhan Bank",
+    "network": "Mastercard",
+    "palette": [
+      "#102d62",
+      "#e85b30"
+    ],
+    "accent": "#f3ad42",
+    "annualFee": "₹9,999 + applicable taxes",
+    "annualFeeAmount": 9999,
+    "joiningFee": "₹9,999 + applicable taxes",
+    "joiningFeeAmount": 9999,
+    "rewardLine": "16 reward points per ₹200 on eligible spends",
+    "highlights": [
+      "Bandhan Bank launched this variant as part of its four-card portfolio in September 2026.",
+      "Reward points are issued under Bandhan Delights; redemption value and exclusions depend on current issuer terms.",
+      "Check the issuer portal for the exact current benefits, eligibility and fee-waiver conditions."
+    ],
+    "bestFor": [
+      "travel",
+      "rewards"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4,
+    "ratingBasis": "Neutral editorial baseline, not a customer rating.",
+    "applyUrl": "https://creditcards.bandhan.bank.in/",
+    "sourceUrls": [
+      "https://creditcards.bandhan.bank.in/",
+      "https://bandhan.bank.in/sites/default/files/2026-11/Transcript-of-the-Earnings-Call-hosted-by-the-Bank-on-October-28-2026.pdf",
+      "https://uatnew.bandhanbank.com/sites/default/files/2024-02/MITC-Credit-Cards-060224.pdf"
+    ],
+    "verifiedOn": "2026-11-30",
+    "active": true,
+    "applicationsOpen": true,
+    "secured": false,
+    "availabilityNote": "Apply through Bandhan Bank’s credit card portal, subject to its current application availability and issuer approval.",
+    "termsNote": "Fees, rewards and waiver information must be confirmed against the latest variant-specific issuer terms. Publicly indexed MITC and product information may not reflect the newest schedule.",
+    "editorial": {
+      "summary": "Bandhan Bank Lumina is part of the bank’s Mastercard credit card range. Its listed base earn rate is 16 reward points per ₹200 on eligible spends; confirm current fees, exclusions and redemption terms on the issuer portal.",
+      "idealFor": [
+        "Applicants comparing Bandhan Bank’s rewards card range."
+      ],
+      "strengths": [
+        "16 reward points per ₹200 on eligible spends.",
+        "Part of a four-variant portfolio spanning entry-level to premium cardholders."
+      ],
+      "tradeoffs": [
+        "Confirm current reward exclusions, point value and redemption rules with the issuer.",
+        "Fee waiver and benefit conditions can vary by card variant."
+      ],
+      "verdict": "Compare the published annual fee and reward schedule with your regular eligible spending. Confirm the latest terms on Bandhan Bank’s portal before applying.",
+      "alternatives": []
+    }
   }
 ]
