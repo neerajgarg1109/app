@@ -96,6 +96,22 @@ def make_card(row):
         "DBS Bank India": ["#b5121b", "#e84148"],
         "Bank of India": ["#7d1428", "#d6a74a"],
     }.get(issuer, ["#1e3a8a", "#2563eb"])
+    audience = ", ".join(tags)
+    fee_context = (
+        "with no stated annual membership fee" if annual == 0
+        else f"with a listed annual fee of ₹{annual:,} before applicable taxes"
+    )
+    summary = (
+        f"{name} is issued by {issuer} {fee_context}. Its published proposition is {reward.lower()}. "
+        f"It is most relevant to applicants prioritising {audience}; compare the listed fee against benefits "
+        "you will actually use and check issuer eligibility before applying."
+    )
+    verdict = (
+        f"Consider {name} if {audience} match your regular spending and the issuer confirms your eligibility. "
+        + ("The no-fee structure keeps the holding cost low, but does not remove transaction exclusions or reward caps."
+           if annual == 0 else
+           f"The annual fee is worthwhile only when eligible benefits exceed ₹{annual:,} plus applicable taxes for you.")
+    )
     item = {
         "id": f"{issuer_slug}-{slug(name)}",
         "name": name,
@@ -130,7 +146,23 @@ def make_card(row):
         "recommendationEligible": not bool(eligibility),
         "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
         "catalogBatch": BATCH,
-        "editorial": {"summary": f"{name} is an issuer-listed card for {', '.join(tags)}. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."},
+        "editorial": {
+            "summary": summary,
+            "idealFor": [
+                f"Applicants whose regular spending is concentrated in {audience}.",
+                f"People who can use the published proposition: {reward.lower()}.",
+            ],
+            "strengths": [
+                f"The issuer lists this card for {audience}.",
+                f"Its stated proposition is {reward.lower()}.",
+            ],
+            "tradeoffs": [
+                f"The listed annual fee is {annual_text}; applicable taxes and fee waivers affect the real cost.",
+                "Reward caps, excluded transactions, redemption value and access conditions need checking in the linked issuer terms.",
+            ],
+            "verdict": verdict,
+            "alternatives": [],
+        },
     }
     if eligibility:
         item["eligibilityNote"] = eligibility
@@ -139,11 +171,13 @@ def make_card(row):
 
 def main():
     cards = json.loads(CATALOG.read_text())
-    existing = {card["id"] for card in cards}
-    added = [make_card(row) for row in PRODUCTS if make_card(row)["id"] not in existing]
-    cards.extend(added)
+    batch_cards = [make_card(row) for row in PRODUCTS]
+    by_id = {card["id"]: card for card in batch_cards}
+    existing_ids = {card["id"] for card in cards}
+    cards = [by_id.get(card["id"], card) for card in cards]
+    cards.extend(card for card in batch_cards if card["id"] not in existing_ids)
     CATALOG.write_text(json.dumps(cards, ensure_ascii=False, indent=2) + "\n")
-    print(f"Added {len(added)} cards; catalog now has {len(cards)} cards.")
+    print(f"Added or refreshed {len(batch_cards)} cards; catalog now has {len(cards)} cards.")
 
 
 if __name__ == "__main__":
