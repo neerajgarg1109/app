@@ -1,5 +1,19 @@
 [
   {
+    "id": "axis-vistara-spending-discontinued-dec-2026",
+    "cardName": "Axis Bank Vistara, Vistara Signature and Vistara Infinite",
+    "issuer": "Axis Bank",
+    "headline": "Axis Vistara card spending ends after 15 Dec",
+    "summary": "Axis Bank says the Vistara, Vistara Signature and Vistara Infinite credit cards will be discontinued for spends after 15 Dec 2026, following the Vistara–Air India merger.",
+    "status": "upcoming",
+    "statusLabel": "Spends end after 15 Dec 2026",
+    "availabilityNote": "Check Axis Bank’s notice and contact the bank about any card transition, replacement offer or recurring payments linked to your card.",
+    "sourceUrl": "https://cug.axisbank.com/cards/credit-card/axis-bank-vistara-credit-card",
+    "sourceLabel": "Axis Bank",
+    "verifiedOn": "2026-12-02",
+    "active": true
+  },
+  {
     "id": "sbi-card-transport-fuel-fee-dec-2026",
     "cardName": "SBI Card transport and fuel transaction fees",
     "issuer": "SBI Card",

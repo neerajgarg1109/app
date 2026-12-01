@@ -10,8 +10,9 @@ test("shows only the newest sourced update with an archive link", async () => {
   const root = createRoot(container);
   await act(async () => root.render(<LatestNews items={CARD_NEWS} />));
   expect(container.textContent).toContain("News & rule updates");
-  expect(container.textContent).toContain("SBI Card’s new transport and fuel fees take effect");
-  expect(container.textContent).toContain("Effective 1 Dec 2026");
+  expect(container.textContent).toContain("Axis Vistara card spending ends after 15 Dec");
+  expect(container.textContent).toContain("Spends end after 15 Dec 2026");
+  expect(container.textContent).not.toContain("SBI Card’s new transport and fuel fees take effect");
   expect(container.textContent).not.toContain("RBL restores rewards on eligible utility and rent spends");
   expect(container.textContent).not.toContain("HDFC BizBlack revises tax rewards and 5X spend rules");
   expect(container.textContent).not.toContain("ICICI raises most card replacement fees from 11 Dec");
