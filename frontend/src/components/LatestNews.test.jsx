@@ -10,10 +10,11 @@ test("shows only the newest sourced update with an archive link", async () => {
   const root = createRoot(container);
   await act(async () => root.render(<LatestNews items={CARD_NEWS} />));
   expect(container.textContent).toContain("News & rule updates");
-  expect(container.textContent).toContain("RBL restores rewards on eligible utility and rent spends");
+  expect(container.textContent).toContain("SBI Card’s new transport and fuel fees take effect");
+  expect(container.textContent).toContain("Effective 1 Dec 2026");
+  expect(container.textContent).not.toContain("RBL restores rewards on eligible utility and rent spends");
   expect(container.textContent).not.toContain("HDFC BizBlack revises tax rewards and 5X spend rules");
   expect(container.textContent).not.toContain("ICICI raises most card replacement fees from 11 Dec");
-  expect(container.textContent).not.toContain("SBI Card adds fees above transport and fuel thresholds");
   expect(container.textContent).not.toContain("Tata Neu HDFC cardholders must claim spend-earned NeuCoins");
   expect(container.textContent).not.toContain("ICICI shares details of 1838 Reserve");
   expect(CARD_NEWS.some((item) => item.id === "icici-card-replacement-fee-dec-2026")).toBe(true);
@@ -31,7 +32,7 @@ test("shows only the newest sourced update with an archive link", async () => {
   await act(async () => root.unmount());
 });
 
-test("removes launched and withdrawn announcements from upcoming news", async () => {
+test("removes launched and withdrawn announcements from current news", async () => {
   const container = document.createElement("div");
   const root = createRoot(container);
   await act(async () => root.render(<LatestNews items={[

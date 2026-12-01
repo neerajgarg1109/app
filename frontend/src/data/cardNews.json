@@ -1,16 +1,30 @@
 [
   {
+    "id": "sbi-card-transport-fuel-fee-dec-2026",
+    "cardName": "SBI Card transport and fuel transaction fees",
+    "issuer": "SBI Card",
+    "headline": "SBI Card’s new transport and fuel fees take effect",
+    "summary": "From 1 Dec 2026, a 1% fee applies to each transportation transaction above ₹30,000. If total fuel transactions exceed ₹50,000 in a billing cycle, a 1% fee applies to total fuel spend. SBI identifies covered transactions by MCC, so check the issuer’s terms.",
+    "status": "effective",
+    "statusLabel": "Effective 1 Dec 2026",
+    "availabilityNote": "Transportation MCCs: 4111, 4784 and 4131. Fuel MCCs: 5172, 5541, 5542 and 5983. The issuer’s MITC controls if a transaction is classified differently.",
+    "sourceUrl": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+    "sourceLabel": "SBI Card MITC",
+    "verifiedOn": "2026-12-02",
+    "active": true
+  },
+  {
     "id": "rbl-utility-rent-benefits-dec-2026",
     "cardName": "RBL Bank credit cards",
     "issuer": "RBL Bank",
     "headline": "RBL restores rewards on eligible utility and rent spends",
     "summary": "From 1 Dec 2026, transactions classified as utility (MCC 4900) or rent (MCC 6513) become eligible for card-specific rewards or cashback, milestones, spend-based lounge access and annual-fee waivers. RBL also removes the existing 1% transaction fee on these MCCs.",
-    "status": "upcoming",
+    "status": "effective",
     "statusLabel": "Effective 1 Dec 2026",
     "availabilityNote": "The merchant must report the transaction under MCC 4900 or 6513. Reward rates, caps and qualifying thresholds continue to depend on the RBL card variant.",
     "sourceUrl": "https://webassets.rbl.bank.in/document/credit-cards/faqs-rewards-reinstatement-1126.pdf",
     "sourceLabel": "RBL Bank",
-    "verifiedOn": "2026-11-30",
+    "verifiedOn": "2026-12-02",
     "active": true
   },
   {
@@ -66,20 +80,6 @@
     "availabilityNote": "ICICI’s notice board lists a separate debit-card update also effective 15 Dec. The benefit changes described here are credit-card changes; check ICICI’s linked credit-card notice for your product.",
     "sourceUrl": "https://www.icici.bank.in/about-us/notice-board",
     "sourceLabel": "ICICI Bank notice board",
-    "verifiedOn": "2026-11-15",
-    "active": true
-  },
-  {
-    "id": "sbi-card-transport-fuel-fee-dec-2026",
-    "cardName": "SBI Card transport and fuel transaction fees",
-    "issuer": "SBI Card",
-    "headline": "SBI Card adds fees above transport and fuel thresholds",
-    "summary": "From 1 Dec 2026, a 1% fee applies to transportation transactions above ₹30,000 each (MCC 4111, 4784 and 4131). If aggregate fuel transactions exceed ₹50,000 in a billing cycle, a 1% fee applies to total fuel spend (MCC 5172, 5541, 5542 and 5983).",
-    "status": "upcoming",
-    "statusLabel": "Effective 1 Dec 2026",
-    "availabilityNote": "SBI Card identifies the covered transactions by merchant category code (MCC); consult the issuer notice for scope and terms.",
-    "sourceUrl": "https://www.sbicard.com/en/customer-notices.page",
-    "sourceLabel": "SBI Card",
     "verifiedOn": "2026-11-15",
     "active": true
   },

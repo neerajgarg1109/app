@@ -445,6 +445,13 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertIn(copy['secondaryCta'], source)
         for tool in copy['tools']:
             self.assertIn(html.escape(tool['title']), source)
+        news_items = [item for item in json.loads((ROOT / 'frontend/src/data/cardNews.json').read_text()) if item.get('active')]
+        newest = max(news_items, key=lambda item: item['verifiedOn'])
+        news_section = re.search(r'<section class="top-news".*?</section>', source, re.S)
+        self.assertIsNotNone(news_section)
+        self.assertEqual(news_section.group(0).count('class="post-card news-card"'), 1)
+        self.assertIn(html.escape(newest['headline']), news_section.group(0))
+        self.assertIn(newest['sourceUrl'], news_section.group(0))
         for path in self.pages + [BUILD / 'index.html']:
             text = path.read_text()
             self.assertIn('<meta name="cuelinks-verification" content="VERIFY-CL-XDN19F2J"', text, path)

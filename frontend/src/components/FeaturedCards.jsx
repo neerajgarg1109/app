@@ -30,7 +30,7 @@ export default function FeaturedCards({ cards = [], updates = [], placements = n
   }));
   if (partnerCard && !features.some((item) => item.card.id === partnerCard.id)) features.push({ card: partnerCard, label: "Partner feature", commercial: true, summary: partnerCard.editorial?.summary || partnerCard.rewardLine });
   if (launchCard && !features.some((item) => item.card.id === launchCard.id)) features.push({ card: launchCard, label: "New launch", commercial: false, summary: launch.summary || launchCard.editorial?.summary || launchCard.rewardLine });
-  const hasNews = news.some((item) => item.active && ["upcoming", "announcement"].includes(item.status));
+  const hasNews = news.some((item) => item.active && ["effective", "upcoming", "announcement"].includes(item.status));
   if (!features.length && !hasNews) return null;
   const launches = features.filter((item) => !item.commercial).slice(0, 2);
   const promotions = features.filter((item) => item.commercial).slice(0, 2);

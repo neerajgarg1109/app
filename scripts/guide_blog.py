@@ -84,7 +84,8 @@ def news_items():
 def news_section(origin):
     items = news_items()
     cards = []
-    for item in items[:6]:
+    # Keep the static homepage's notice aligned with the React homepage: one newest update.
+    for item in items[:1]:
         checked = date.fromisoformat(item['verifiedOn'])
         label = checked.strftime('%d %B %Y').lstrip('0')
         post = {'slug': item['id']}

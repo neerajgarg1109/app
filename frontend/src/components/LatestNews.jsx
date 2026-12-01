@@ -5,7 +5,7 @@ import "./HomeHighlights.css";
 
 export default function LatestNews({ items = [] }) {
   const news = items
-    .filter((item) => item.active && ["upcoming", "announcement"].includes(item.status))
+    .filter((item) => item.active && ["effective", "upcoming", "announcement"].includes(item.status))
     .sort((a, b) => (b.verifiedOn || "").localeCompare(a.verifiedOn || ""))
     .slice(0, 1);
   if (!news.length) return null;
