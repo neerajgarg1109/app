@@ -33,7 +33,7 @@ const MORE_INTENTS = [
 const ALL_INTENTS = [...PRIMARY_INTENTS, ...MORE_INTENTS];
 
 export default function Landing({ onStart, onResume, resumeStep, savedResult }) {
-  const [catalogStats, setCatalogStats] = useState({ cards: 276, issuers: 21 });
+  const [catalogStats, setCatalogStats] = useState({ cards: 322, issuers: 29 });
   const [catalogCards, setCatalogCards] = useState([]);
   const [cardUpdates, setCardUpdates] = useState([]);
   const [featuredPlacements, setFeaturedPlacements] = useState(null);

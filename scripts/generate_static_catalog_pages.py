@@ -614,7 +614,7 @@ sitemap_guide_urls += [f"{ORIGIN}/guides/{guide_slug}/" for guide_slug in editor
 sitemap_news_urls = [post["url"] for post in news_posts]
 priority_comparison_urls = [f'{ORIGIN}/compare/{row["slug"]}/' for row in TOP_COMPARISONS]
 
-# FindMyBest.cards currently has 276 active catalog records. Keeping every card detail
+# FindMyBest.cards currently has 322 active catalog records. Keeping every card detail
 # page plus the required hubs, guides, advisories and flagship comparisons in
 # one 130-URL sitemap is mathematically impossible. Preserve every detail page
 # and its crawlable catalog link, while listing the best sourced, currently
