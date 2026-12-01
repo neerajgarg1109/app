@@ -20939,5 +20939,2150 @@
       "verdict": "Compare the published annual fee and reward schedule with your regular eligible spending. Confirm the latest terms on Bandhan Bank’s portal before applying.",
       "alternatives": []
     }
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-easemytrip-credit-card",
+    "name": "Standard Chartered EaseMyTrip Credit Card",
+    "issuer": "Standard Chartered Bank",
+    "tagline": "EaseMyTrip travel discounts and rewards on eligible travel bookings",
+    "network": "Visa",
+    "palette": [
+      "#005e5e",
+      "#00a5a5"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹350 + applicable taxes",
+    "annualFeeAmount": 350,
+    "joiningFee": "₹350 + applicable taxes",
+    "joiningFeeAmount": 350,
+    "rewardLine": "EaseMyTrip travel discounts and rewards on eligible travel bookings",
+    "highlights": [
+      "EaseMyTrip travel discounts and rewards on eligible travel bookings; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "travel",
+      "rewards",
+      "lounge"
+    ],
+    "feeType": "worth",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.sc.bank.in/credit-cards/",
+    "sourceUrls": [
+      "https://www.sc.bank.in/credit-cards/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Standard Chartered Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Standard Chartered EaseMyTrip Credit Card is an issuer-listed card for travel, rewards, lounge. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-smart-credit-card",
+    "name": "Standard Chartered Smart Credit Card",
+    "issuer": "Standard Chartered Bank",
+    "tagline": "Cashback on eligible online and other purchases",
+    "network": "Visa",
+    "palette": [
+      "#005e5e",
+      "#00a5a5"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹499 + applicable taxes",
+    "annualFeeAmount": 499,
+    "joiningFee": "₹499 + applicable taxes",
+    "joiningFeeAmount": 499,
+    "rewardLine": "Cashback on eligible online and other purchases",
+    "highlights": [
+      "Cashback on eligible online and other purchases; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "cashback",
+      "online"
+    ],
+    "feeType": "worth",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.sc.bank.in/credit-cards/",
+    "sourceUrls": [
+      "https://www.sc.bank.in/credit-cards/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Standard Chartered Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Standard Chartered Smart Credit Card is an issuer-listed card for cashback, online. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-digismart-credit-card",
+    "name": "Standard Chartered DigiSmart Credit Card",
+    "issuer": "Standard Chartered Bank",
+    "tagline": "Digital lifestyle offers and benefits on eligible online purchases",
+    "network": "Visa",
+    "palette": [
+      "#005e5e",
+      "#00a5a5"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹588 + applicable taxes",
+    "annualFeeAmount": 588,
+    "joiningFee": "₹588 + applicable taxes",
+    "joiningFeeAmount": 588,
+    "rewardLine": "Digital lifestyle offers and benefits on eligible online purchases",
+    "highlights": [
+      "Digital lifestyle offers and benefits on eligible online purchases; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "online",
+      "shopping"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.sc.bank.in/credit-cards/",
+    "sourceUrls": [
+      "https://www.sc.bank.in/credit-cards/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Standard Chartered Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Standard Chartered DigiSmart Credit Card is an issuer-listed card for online, shopping. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-platinum-rewards-credit-card",
+    "name": "Standard Chartered Platinum Rewards Credit Card",
+    "issuer": "Standard Chartered Bank",
+    "tagline": "Reward points on eligible dining, fuel and other purchases",
+    "network": "Visa",
+    "palette": [
+      "#005e5e",
+      "#00a5a5"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹250 + applicable taxes",
+    "annualFeeAmount": 250,
+    "joiningFee": "₹250 + applicable taxes",
+    "joiningFeeAmount": 250,
+    "rewardLine": "Reward points on eligible dining, fuel and other purchases",
+    "highlights": [
+      "Reward points on eligible dining, fuel and other purchases; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "dining"
+    ],
+    "feeType": "worth",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.sc.bank.in/credit-cards/",
+    "sourceUrls": [
+      "https://www.sc.bank.in/credit-cards/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Standard Chartered Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Standard Chartered Platinum Rewards Credit Card is an issuer-listed card for rewards, dining. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-manhattan-platinum-credit-card",
+    "name": "Standard Chartered Manhattan Platinum Credit Card",
+    "issuer": "Standard Chartered Bank",
+    "tagline": "Cashback on eligible supermarket purchases and reward points",
+    "network": "Mastercard",
+    "palette": [
+      "#005e5e",
+      "#00a5a5"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹999 + applicable taxes",
+    "annualFeeAmount": 999,
+    "joiningFee": "₹999 + applicable taxes",
+    "joiningFeeAmount": 999,
+    "rewardLine": "Cashback on eligible supermarket purchases and reward points",
+    "highlights": [
+      "Cashback on eligible supermarket purchases and reward points; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "cashback",
+      "shopping"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.sc.bank.in/credit-cards/",
+    "sourceUrls": [
+      "https://www.sc.bank.in/credit-cards/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Standard Chartered Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Standard Chartered Manhattan Platinum Credit Card is an issuer-listed card for cashback, shopping. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-supervalue-titanium-credit-card",
+    "name": "Standard Chartered SuperValue Titanium Credit Card",
+    "issuer": "Standard Chartered Bank",
+    "tagline": "Cashback on eligible fuel, telephone and utility spends",
+    "network": "Visa",
+    "palette": [
+      "#005e5e",
+      "#00a5a5"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹750 + applicable taxes",
+    "annualFeeAmount": 750,
+    "joiningFee": "₹750 + applicable taxes",
+    "joiningFeeAmount": 750,
+    "rewardLine": "Cashback on eligible fuel, telephone and utility spends",
+    "highlights": [
+      "Cashback on eligible fuel, telephone and utility spends; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "cashback",
+      "fuel",
+      "utilities"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.sc.bank.in/credit-cards/",
+    "sourceUrls": [
+      "https://www.sc.bank.in/credit-cards/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Standard Chartered Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Standard Chartered SuperValue Titanium Credit Card is an issuer-listed card for cashback, fuel, utilities. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-ultimate-credit-card",
+    "name": "Standard Chartered Ultimate Credit Card",
+    "issuer": "Standard Chartered Bank",
+    "tagline": "Reward points, duty-free cashback and airport lounge access",
+    "network": "Visa",
+    "palette": [
+      "#005e5e",
+      "#00a5a5"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹5,000 + applicable taxes",
+    "annualFeeAmount": 5000,
+    "joiningFee": "₹5,000 + applicable taxes",
+    "joiningFeeAmount": 5000,
+    "rewardLine": "Reward points, duty-free cashback and airport lounge access",
+    "highlights": [
+      "Reward points, duty-free cashback and airport lounge access; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "travel",
+      "lounge",
+      "rewards"
+    ],
+    "feeType": "premium",
+    "minSpend": "high",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.sc.bank.in/credit-cards/",
+    "sourceUrls": [
+      "https://www.sc.bank.in/credit-cards/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Standard Chartered Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Standard Chartered Ultimate Credit Card is an issuer-listed card for travel, lounge, rewards. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-rewards-credit-card",
+    "name": "Standard Chartered Rewards Credit Card",
+    "issuer": "Standard Chartered Bank",
+    "tagline": "Reward points on eligible retail spends and quarterly lounge access",
+    "network": "Visa",
+    "palette": [
+      "#005e5e",
+      "#00a5a5"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹1,000 + applicable taxes",
+    "annualFeeAmount": 1000,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Reward points on eligible retail spends and quarterly lounge access",
+    "highlights": [
+      "Reward points on eligible retail spends and quarterly lounge access; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "lounge"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.sc.bank.in/credit-cards/",
+    "sourceUrls": [
+      "https://www.sc.bank.in/credit-cards/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Standard Chartered Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Standard Chartered Rewards Credit Card is an issuer-listed card for rewards, lounge. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-beyond-credit-card",
+    "name": "Standard Chartered Beyond Credit Card",
+    "issuer": "Standard Chartered Bank",
+    "tagline": "Premium banking rewards and travel privileges",
+    "network": "Visa Infinite",
+    "palette": [
+      "#005e5e",
+      "#00a5a5"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹25,000 + applicable taxes",
+    "annualFeeAmount": 25000,
+    "joiningFee": "₹15,000 + applicable taxes",
+    "joiningFeeAmount": 15000,
+    "rewardLine": "Premium banking rewards and travel privileges",
+    "highlights": [
+      "Premium banking rewards and travel privileges; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "travel",
+      "lounge",
+      "rewards"
+    ],
+    "feeType": "premium",
+    "minSpend": "high",
+    "creditReq": "excellent",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.sc.bank.in/credit-cards/",
+    "sourceUrls": [
+      "https://www.sc.bank.in/credit-cards/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Standard Chartered Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": false,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Standard Chartered Beyond Credit Card is an issuer-listed card for travel, lounge, rewards. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    },
+    "eligibilityNote": "Eligibility and pricing depend on Standard Chartered Priority status."
+  },
+  {
+    "id": "union-bank-of-india-union-bank-visa-gold-credit-card",
+    "name": "Union Bank Visa Gold Credit Card",
+    "issuer": "Union Bank of India",
+    "tagline": "Reward points on eligible purchases",
+    "network": "Visa",
+    "palette": [
+      "#7b1e28",
+      "#cf3037"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹350 + applicable taxes",
+    "annualFeeAmount": 350,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Reward points on eligible purchases",
+    "highlights": [
+      "Reward points on eligible purchases; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards"
+    ],
+    "feeType": "worth",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "sourceUrls": [
+      "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Union Bank of India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Union Bank Visa Gold Credit Card is an issuer-listed card for rewards. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "union-bank-of-india-union-bank-visa-platinum-credit-card",
+    "name": "Union Bank Visa Platinum Credit Card",
+    "issuer": "Union Bank of India",
+    "tagline": "Reward points and Platinum network benefits",
+    "network": "Visa",
+    "palette": [
+      "#7b1e28",
+      "#cf3037"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹450 + applicable taxes",
+    "annualFeeAmount": 450,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Reward points and Platinum network benefits",
+    "highlights": [
+      "Reward points and Platinum network benefits; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "travel"
+    ],
+    "feeType": "worth",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "sourceUrls": [
+      "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Union Bank of India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Union Bank Visa Platinum Credit Card is an issuer-listed card for rewards, travel. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "union-bank-of-india-union-bank-visa-signature-credit-card",
+    "name": "Union Bank Visa Signature Credit Card",
+    "issuer": "Union Bank of India",
+    "tagline": "Premium reward and travel privileges",
+    "network": "Visa Signature",
+    "palette": [
+      "#7b1e28",
+      "#cf3037"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹1,999 + applicable taxes",
+    "annualFeeAmount": 1999,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Premium reward and travel privileges",
+    "highlights": [
+      "Premium reward and travel privileges; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "travel",
+      "rewards",
+      "lounge"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "sourceUrls": [
+      "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Union Bank of India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Union Bank Visa Signature Credit Card is an issuer-listed card for travel, rewards, lounge. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "union-bank-of-india-union-bank-rupay-platinum-credit-card",
+    "name": "Union Bank RuPay Platinum Credit Card",
+    "issuer": "Union Bank of India",
+    "tagline": "Reward points and eligible RuPay UPI payments",
+    "network": "RuPay",
+    "palette": [
+      "#7b1e28",
+      "#cf3037"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹350 + applicable taxes",
+    "annualFeeAmount": 350,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Reward points and eligible RuPay UPI payments",
+    "highlights": [
+      "Reward points and eligible RuPay UPI payments; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "upi"
+    ],
+    "feeType": "worth",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "sourceUrls": [
+      "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Union Bank of India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Union Bank RuPay Platinum Credit Card is an issuer-listed card for rewards, upi. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "union-bank-of-india-union-bank-rupay-select-credit-card",
+    "name": "Union Bank RuPay Select Credit Card",
+    "issuer": "Union Bank of India",
+    "tagline": "Reward points, lounge access and RuPay privileges",
+    "network": "RuPay",
+    "palette": [
+      "#7b1e28",
+      "#cf3037"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹550 + applicable taxes",
+    "annualFeeAmount": 550,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Reward points, lounge access and RuPay privileges",
+    "highlights": [
+      "Reward points, lounge access and RuPay privileges; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "travel",
+      "lounge",
+      "rewards",
+      "upi"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "sourceUrls": [
+      "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Union Bank of India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Union Bank RuPay Select Credit Card is an issuer-listed card for travel, lounge, rewards, upi. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "union-bank-of-india-union-bank-unicorn-rupay-credit-card",
+    "name": "Union Bank UNICORN RuPay Credit Card",
+    "issuer": "Union Bank of India",
+    "tagline": "Accelerated rewards and premium lifestyle benefits",
+    "network": "RuPay",
+    "palette": [
+      "#7b1e28",
+      "#cf3037"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹2,400 + applicable taxes",
+    "annualFeeAmount": 2400,
+    "joiningFee": "₹2,400 + applicable taxes",
+    "joiningFeeAmount": 2400,
+    "rewardLine": "Accelerated rewards and premium lifestyle benefits",
+    "highlights": [
+      "Accelerated rewards and premium lifestyle benefits; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "travel",
+      "dining",
+      "rewards"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "sourceUrls": [
+      "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Union Bank of India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Union Bank UNICORN RuPay Credit Card is an issuer-listed card for travel, dining, rewards. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "union-bank-of-india-union-bank-nexteria-rupay-credit-card",
+    "name": "Union Bank NEXTERIA RuPay Credit Card",
+    "issuer": "Union Bank of India",
+    "tagline": "Premium metal card with family lounge privileges",
+    "network": "RuPay",
+    "palette": [
+      "#7b1e28",
+      "#cf3037"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹12,499 + applicable taxes",
+    "annualFeeAmount": 12499,
+    "joiningFee": "₹12,499 + applicable taxes",
+    "joiningFeeAmount": 12499,
+    "rewardLine": "Premium metal card with family lounge privileges",
+    "highlights": [
+      "Premium metal card with family lounge privileges; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "travel",
+      "lounge",
+      "premium"
+    ],
+    "feeType": "premium",
+    "minSpend": "high",
+    "creditReq": "excellent",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "sourceUrls": [
+      "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Union Bank of India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Union Bank NEXTERIA RuPay Credit Card is an issuer-listed card for travel, lounge, premium. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "union-bank-of-india-union-bank-uni-carbon-rupay-credit-card",
+    "name": "Union Bank UNI-CARBON RuPay Credit Card",
+    "issuer": "Union Bank of India",
+    "tagline": "Fuel savings on eligible HPCL purchases",
+    "network": "RuPay",
+    "palette": [
+      "#7b1e28",
+      "#cf3037"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹550 + applicable taxes",
+    "annualFeeAmount": 550,
+    "joiningFee": "₹499 + applicable taxes",
+    "joiningFeeAmount": 499,
+    "rewardLine": "Fuel savings on eligible HPCL purchases",
+    "highlights": [
+      "Fuel savings on eligible HPCL purchases; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "fuel",
+      "rewards",
+      "upi"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "sourceUrls": [
+      "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Union Bank of India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Union Bank UNI-CARBON RuPay Credit Card is an issuer-listed card for fuel, rewards, upi. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "union-bank-of-india-union-bank-jcb-wellness-credit-card",
+    "name": "Union Bank JCB Wellness Credit Card",
+    "issuer": "Union Bank of India",
+    "tagline": "Wellness, lounge and lifestyle privileges",
+    "network": "RuPay JCB",
+    "palette": [
+      "#7b1e28",
+      "#cf3037"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹999 + applicable taxes",
+    "annualFeeAmount": 999,
+    "joiningFee": "₹999 + applicable taxes",
+    "joiningFeeAmount": 999,
+    "rewardLine": "Wellness, lounge and lifestyle privileges",
+    "highlights": [
+      "Wellness, lounge and lifestyle privileges; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "health",
+      "travel",
+      "lounge"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "sourceUrls": [
+      "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Union Bank of India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Union Bank JCB Wellness Credit Card is an issuer-listed card for health, travel, lounge. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "union-bank-of-india-union-bank-jcb-health-credit-card",
+    "name": "Union Bank JCB Health Credit Card",
+    "issuer": "Union Bank of India",
+    "tagline": "Health and wellness benefits with eligible purchases",
+    "network": "RuPay JCB",
+    "palette": [
+      "#7b1e28",
+      "#cf3037"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹499 + applicable taxes",
+    "annualFeeAmount": 499,
+    "joiningFee": "₹499 + applicable taxes",
+    "joiningFeeAmount": 499,
+    "rewardLine": "Health and wellness benefits with eligible purchases",
+    "highlights": [
+      "Health and wellness benefits with eligible purchases; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "health",
+      "rewards"
+    ],
+    "feeType": "worth",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "sourceUrls": [
+      "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Union Bank of India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Union Bank JCB Health Credit Card is an issuer-listed card for health, rewards. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "union-bank-of-india-union-bank-divaa-icon-rupay-credit-card",
+    "name": "Union Bank Divaa Icon RuPay Credit Card",
+    "issuer": "Union Bank of India",
+    "tagline": "Women-focused card with lifestyle offers and lounge access",
+    "network": "RuPay",
+    "palette": [
+      "#7b1e28",
+      "#cf3037"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹1,499 + applicable taxes",
+    "annualFeeAmount": 1499,
+    "joiningFee": "₹1,499 + applicable taxes",
+    "joiningFeeAmount": 1499,
+    "rewardLine": "Women-focused card with lifestyle offers and lounge access",
+    "highlights": [
+      "Women-focused card with lifestyle offers and lounge access; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "shopping",
+      "travel",
+      "lounge"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.unionbankofindia.bank.in/en/details/divaa-credit-card",
+    "sourceUrls": [
+      "https://www.unionbankofindia.bank.in/en/details/divaa-credit-card"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Union Bank of India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": false,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Union Bank Divaa Icon RuPay Credit Card is an issuer-listed card for shopping, travel, lounge. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    },
+    "eligibilityNote": "Women-focused product; confirm eligibility with Union Bank."
+  },
+  {
+    "id": "canara-bank-canara-bank-rupay-classic-credit-card",
+    "name": "Canara Bank RuPay Classic Credit Card",
+    "issuer": "Canara Bank",
+    "tagline": "Entry-level rewards and standard credit-card privileges",
+    "network": "RuPay",
+    "palette": [
+      "#8b1f2f",
+      "#d9a52e"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "No annual fee",
+    "annualFeeAmount": 0,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Entry-level rewards and standard credit-card privileges",
+    "highlights": [
+      "Entry-level rewards and standard credit-card privileges; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards"
+    ],
+    "feeType": "free",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.canarabank.bank.in/credit-cards",
+    "sourceUrls": [
+      "https://www.canarabank.bank.in/credit-cards"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Canara Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Canara Bank RuPay Classic Credit Card is an issuer-listed card for rewards. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "canara-bank-canara-bank-gold-credit-card",
+    "name": "Canara Bank Gold Credit Card",
+    "issuer": "Canara Bank",
+    "tagline": "Gold-tier card with eligible purchase and travel privileges",
+    "network": "Visa / Mastercard",
+    "palette": [
+      "#8b1f2f",
+      "#d9a52e"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "No annual fee",
+    "annualFeeAmount": 0,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Gold-tier card with eligible purchase and travel privileges",
+    "highlights": [
+      "Gold-tier card with eligible purchase and travel privileges; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "travel"
+    ],
+    "feeType": "free",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.canarabank.bank.in/credit-cards",
+    "sourceUrls": [
+      "https://www.canarabank.bank.in/credit-cards"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Canara Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Canara Bank Gold Credit Card is an issuer-listed card for rewards, travel. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "canara-bank-canara-bank-platinum-credit-card",
+    "name": "Canara Bank Platinum Credit Card",
+    "issuer": "Canara Bank",
+    "tagline": "Platinum-tier rewards and network benefits",
+    "network": "Visa / Mastercard / RuPay",
+    "palette": [
+      "#8b1f2f",
+      "#d9a52e"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "No annual fee",
+    "annualFeeAmount": 0,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Platinum-tier rewards and network benefits",
+    "highlights": [
+      "Platinum-tier rewards and network benefits; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "travel"
+    ],
+    "feeType": "free",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.canarabank.bank.in/credit-cards",
+    "sourceUrls": [
+      "https://www.canarabank.bank.in/credit-cards"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Canara Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Canara Bank Platinum Credit Card is an issuer-listed card for rewards, travel. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "canara-bank-canara-bank-rupay-select-credit-card",
+    "name": "Canara Bank RuPay Select Credit Card",
+    "issuer": "Canara Bank",
+    "tagline": "RuPay Select benefits, eligible rewards and lounge access",
+    "network": "RuPay",
+    "palette": [
+      "#8b1f2f",
+      "#d9a52e"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "No annual fee",
+    "annualFeeAmount": 0,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "RuPay Select benefits, eligible rewards and lounge access",
+    "highlights": [
+      "RuPay Select benefits, eligible rewards and lounge access; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "travel",
+      "lounge",
+      "upi"
+    ],
+    "feeType": "free",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.canarabank.bank.in/pages/Rupay-Select-Credit-Card",
+    "sourceUrls": [
+      "https://www.canarabank.bank.in/pages/Rupay-Select-Credit-Card"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Canara Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Canara Bank RuPay Select Credit Card is an issuer-listed card for rewards, travel, lounge, upi. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "canara-bank-canara-bank-mastercard-world-credit-card",
+    "name": "Canara Bank Mastercard World Credit Card",
+    "issuer": "Canara Bank",
+    "tagline": "World-tier card with eligible travel and purchase privileges",
+    "network": "Mastercard World",
+    "palette": [
+      "#8b1f2f",
+      "#d9a52e"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "No annual fee",
+    "annualFeeAmount": 0,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "World-tier card with eligible travel and purchase privileges",
+    "highlights": [
+      "World-tier card with eligible travel and purchase privileges; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "travel",
+      "lounge",
+      "rewards"
+    ],
+    "feeType": "free",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.canarabank.bank.in/credit-cards",
+    "sourceUrls": [
+      "https://www.canarabank.bank.in/credit-cards"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Canara Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Canara Bank Mastercard World Credit Card is an issuer-listed card for travel, lounge, rewards. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "equitas-small-finance-bank-equitas-tiga-credit-card",
+    "name": "Equitas Tiga Credit Card",
+    "issuer": "Equitas Small Finance Bank",
+    "tagline": "Everyday credit with merchant offers and eligible rewards",
+    "network": "Issuer-selected variant",
+    "palette": [
+      "#6b1c35",
+      "#df4c62"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹500 + applicable taxes",
+    "annualFeeAmount": 500,
+    "joiningFee": "₹500 + applicable taxes",
+    "joiningFeeAmount": 500,
+    "rewardLine": "Everyday credit with merchant offers and eligible rewards",
+    "highlights": [
+      "Everyday credit with merchant offers and eligible rewards; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "shopping"
+    ],
+    "feeType": "worth",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.equitasbank.com/",
+    "sourceUrls": [
+      "https://www.equitasbank.com/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Equitas Small Finance Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Equitas Tiga Credit Card is an issuer-listed card for rewards, shopping. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "equitas-small-finance-bank-equitas-selfe-credit-card",
+    "name": "Equitas Selfe Credit Card",
+    "issuer": "Equitas Small Finance Bank",
+    "tagline": "Credit card for eligible Selfe customers with rewards",
+    "network": "Issuer-selected variant",
+    "palette": [
+      "#6b1c35",
+      "#df4c62"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹1,000 + applicable taxes",
+    "annualFeeAmount": 1000,
+    "joiningFee": "₹1,000 + applicable taxes",
+    "joiningFeeAmount": 1000,
+    "rewardLine": "Credit card for eligible Selfe customers with rewards",
+    "highlights": [
+      "Credit card for eligible Selfe customers with rewards; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "shopping"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.equitasbank.com/",
+    "sourceUrls": [
+      "https://www.equitasbank.com/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Equitas Small Finance Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": false,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Equitas Selfe Credit Card is an issuer-listed card for rewards, shopping. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    },
+    "eligibilityNote": "Application and card access are subject to Equitas customer eligibility."
+  },
+  {
+    "id": "equitas-small-finance-bank-equitas-powermiles-credit-card",
+    "name": "Equitas PowerMiles Credit Card",
+    "issuer": "Equitas Small Finance Bank",
+    "tagline": "Travel-oriented card with eligible mileage benefits",
+    "network": "Issuer-selected variant",
+    "palette": [
+      "#6b1c35",
+      "#df4c62"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹5,000 + applicable taxes",
+    "annualFeeAmount": 5000,
+    "joiningFee": "₹5,000 + applicable taxes",
+    "joiningFeeAmount": 5000,
+    "rewardLine": "Travel-oriented card with eligible mileage benefits",
+    "highlights": [
+      "Travel-oriented card with eligible mileage benefits; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "travel",
+      "airline",
+      "rewards"
+    ],
+    "feeType": "premium",
+    "minSpend": "high",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.equitasbank.com/",
+    "sourceUrls": [
+      "https://www.equitasbank.com/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Equitas Small Finance Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Equitas PowerMiles Credit Card is an issuer-listed card for travel, airline, rewards. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "equitas-small-finance-bank-equitas-command-credit-card",
+    "name": "Equitas Command Credit Card",
+    "issuer": "Equitas Small Finance Bank",
+    "tagline": "Rewards and merchant benefits on eligible purchases",
+    "network": "Issuer-selected variant",
+    "palette": [
+      "#6b1c35",
+      "#df4c62"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹1,000 + applicable taxes",
+    "annualFeeAmount": 1000,
+    "joiningFee": "₹1,000 + applicable taxes",
+    "joiningFeeAmount": 1000,
+    "rewardLine": "Rewards and merchant benefits on eligible purchases",
+    "highlights": [
+      "Rewards and merchant benefits on eligible purchases; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "shopping"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.equitasbank.com/",
+    "sourceUrls": [
+      "https://www.equitasbank.com/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Equitas Small Finance Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "Equitas Command Credit Card is an issuer-listed card for rewards, shopping. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "karur-vysya-bank-kvb-visa-platinum-credit-card",
+    "name": "KVB Visa Platinum Credit Card",
+    "issuer": "Karur Vysya Bank",
+    "tagline": "Reward points and Visa Platinum privileges",
+    "network": "Visa Platinum",
+    "palette": [
+      "#7c2028",
+      "#d59a35"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹599 + applicable taxes",
+    "annualFeeAmount": 599,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Reward points and Visa Platinum privileges",
+    "highlights": [
+      "Reward points and Visa Platinum privileges; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "shopping"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.kvb.co.in/",
+    "sourceUrls": [
+      "https://www.kvb.co.in/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Karur Vysya Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "KVB Visa Platinum Credit Card is an issuer-listed card for rewards, shopping. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "karur-vysya-bank-kvb-visa-signature-credit-card",
+    "name": "KVB Visa Signature Credit Card",
+    "issuer": "Karur Vysya Bank",
+    "tagline": "Reward points and Visa Signature privileges",
+    "network": "Visa Signature",
+    "palette": [
+      "#7c2028",
+      "#d59a35"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹999 + applicable taxes",
+    "annualFeeAmount": 999,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Reward points and Visa Signature privileges",
+    "highlights": [
+      "Reward points and Visa Signature privileges; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "travel",
+      "lounge"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.kvb.co.in/",
+    "sourceUrls": [
+      "https://www.kvb.co.in/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Karur Vysya Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "KVB Visa Signature Credit Card is an issuer-listed card for rewards, travel, lounge. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "dbs-bank-india-dbs-spark5-credit-card",
+    "name": "DBS Spark5 Credit Card",
+    "issuer": "DBS Bank India",
+    "tagline": "Cash Points and accelerated rewards on eligible spends",
+    "network": "Visa",
+    "palette": [
+      "#b5121b",
+      "#e84148"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹499 + applicable taxes",
+    "annualFeeAmount": 499,
+    "joiningFee": "₹499 + applicable taxes",
+    "joiningFeeAmount": 499,
+    "rewardLine": "Cash Points and accelerated rewards on eligible spends",
+    "highlights": [
+      "Cash Points and accelerated rewards on eligible spends; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "shopping"
+    ],
+    "feeType": "worth",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.dbs.bank.in/in/credit-cards/spark.html",
+    "sourceUrls": [
+      "https://www.dbs.bank.in/in/credit-cards/spark.html"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to DBS Bank India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "DBS Spark5 Credit Card is an issuer-listed card for rewards, shopping. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "dbs-bank-india-dbs-spark10-credit-card",
+    "name": "DBS Spark10 Credit Card",
+    "issuer": "DBS Bank India",
+    "tagline": "Enhanced Cash Points and lounge privileges on eligible spends",
+    "network": "Visa",
+    "palette": [
+      "#b5121b",
+      "#e84148"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹999 + applicable taxes",
+    "annualFeeAmount": 999,
+    "joiningFee": "₹999 + applicable taxes",
+    "joiningFeeAmount": 999,
+    "rewardLine": "Enhanced Cash Points and lounge privileges on eligible spends",
+    "highlights": [
+      "Enhanced Cash Points and lounge privileges on eligible spends; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "shopping",
+      "lounge"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.dbs.bank.in/in/credit-cards/spark.html",
+    "sourceUrls": [
+      "https://www.dbs.bank.in/in/credit-cards/spark.html"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to DBS Bank India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "DBS Spark10 Credit Card is an issuer-listed card for rewards, shopping, lounge. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "dbs-bank-india-dbs-spark20-credit-card",
+    "name": "DBS Spark20 Credit Card",
+    "issuer": "DBS Bank India",
+    "tagline": "Accelerated Cash Points and travel privileges on eligible spends",
+    "network": "Visa",
+    "palette": [
+      "#b5121b",
+      "#e84148"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹1,499 + applicable taxes",
+    "annualFeeAmount": 1499,
+    "joiningFee": "₹1,499 + applicable taxes",
+    "joiningFeeAmount": 1499,
+    "rewardLine": "Accelerated Cash Points and travel privileges on eligible spends",
+    "highlights": [
+      "Accelerated Cash Points and travel privileges on eligible spends; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "travel",
+      "lounge"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.dbs.bank.in/in/credit-cards/spark.html",
+    "sourceUrls": [
+      "https://www.dbs.bank.in/in/credit-cards/spark.html"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to DBS Bank India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "DBS Spark20 Credit Card is an issuer-listed card for rewards, travel, lounge. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "dbs-bank-india-dbs-superx-credit-card",
+    "name": "DBS SuperX Credit Card",
+    "issuer": "DBS Bank India",
+    "tagline": "Digital rewards and eligible lifestyle offers",
+    "network": "Visa",
+    "palette": [
+      "#b5121b",
+      "#e84148"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹1,499 + applicable taxes",
+    "annualFeeAmount": 1499,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Digital rewards and eligible lifestyle offers",
+    "highlights": [
+      "Digital rewards and eligible lifestyle offers; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "online"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.dbs.bank.in/in/credit-cards/",
+    "sourceUrls": [
+      "https://www.dbs.bank.in/in/credit-cards/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to DBS Bank India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "DBS SuperX Credit Card is an issuer-listed card for rewards, online. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "dbs-bank-india-dbs-superx-plus-credit-card",
+    "name": "DBS SuperX Plus Credit Card",
+    "issuer": "DBS Bank India",
+    "tagline": "Enhanced digital rewards and eligible lifestyle privileges",
+    "network": "Visa",
+    "palette": [
+      "#b5121b",
+      "#e84148"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹2,999 + applicable taxes",
+    "annualFeeAmount": 2999,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Enhanced digital rewards and eligible lifestyle privileges",
+    "highlights": [
+      "Enhanced digital rewards and eligible lifestyle privileges; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "online",
+      "travel"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.dbs.bank.in/in/credit-cards/",
+    "sourceUrls": [
+      "https://www.dbs.bank.in/in/credit-cards/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to DBS Bank India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "DBS SuperX Plus Credit Card is an issuer-listed card for rewards, online, travel. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "dbs-bank-india-dbs-vantage-credit-card",
+    "name": "DBS Vantage Credit Card",
+    "issuer": "DBS Bank India",
+    "tagline": "Premium travel and lifestyle benefits for eligible affluent customers",
+    "network": "Visa Infinite",
+    "palette": [
+      "#b5121b",
+      "#e84148"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹50,000 + applicable taxes",
+    "annualFeeAmount": 50000,
+    "joiningFee": "₹50,000 + applicable taxes",
+    "joiningFeeAmount": 50000,
+    "rewardLine": "Premium travel and lifestyle benefits for eligible affluent customers",
+    "highlights": [
+      "Premium travel and lifestyle benefits for eligible affluent customers; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "travel",
+      "lounge",
+      "premium"
+    ],
+    "feeType": "premium",
+    "minSpend": "high",
+    "creditReq": "excellent",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.dbs.bank.in/in/credit-cards/",
+    "sourceUrls": [
+      "https://www.dbs.bank.in/in/credit-cards/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to DBS Bank India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": false,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "DBS Vantage Credit Card is an issuer-listed card for travel, lounge, premium. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    },
+    "eligibilityNote": "Fees and eligibility vary by DBS Treasures relationship tier."
+  },
+  {
+    "id": "bank-of-india-boi-rupay-platinum-credit-card",
+    "name": "BOI RuPay Platinum Credit Card",
+    "issuer": "Bank of India",
+    "tagline": "RuPay benefits and rewards on eligible purchases",
+    "network": "RuPay",
+    "palette": [
+      "#7d1428",
+      "#d6a74a"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "No annual fee",
+    "annualFeeAmount": 0,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "RuPay benefits and rewards on eligible purchases",
+    "highlights": [
+      "RuPay benefits and rewards on eligible purchases; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "upi"
+    ],
+    "feeType": "free",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://bankofindia.bank.in/credit-card/",
+    "sourceUrls": [
+      "https://bankofindia.bank.in/credit-card/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Bank of India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "BOI RuPay Platinum Credit Card is an issuer-listed card for rewards, upi. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "bank-of-india-boi-rupay-bharat-credit-card",
+    "name": "BOI RuPay Bharat Credit Card",
+    "issuer": "Bank of India",
+    "tagline": "RuPay rewards and eligible domestic travel privileges",
+    "network": "RuPay",
+    "palette": [
+      "#7d1428",
+      "#d6a74a"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹400 + applicable taxes",
+    "annualFeeAmount": 400,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "RuPay rewards and eligible domestic travel privileges",
+    "highlights": [
+      "RuPay rewards and eligible domestic travel privileges; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "travel",
+      "upi"
+    ],
+    "feeType": "worth",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://bankofindia.bank.in/credit-card/rupay-bharat",
+    "sourceUrls": [
+      "https://bankofindia.bank.in/credit-card/rupay-bharat"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Bank of India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "BOI RuPay Bharat Credit Card is an issuer-listed card for rewards, travel, upi. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "bank-of-india-boi-rupay-select-credit-card",
+    "name": "BOI RuPay Select Credit Card",
+    "issuer": "Bank of India",
+    "tagline": "RuPay Select lifestyle and travel privileges",
+    "network": "RuPay",
+    "palette": [
+      "#7d1428",
+      "#d6a74a"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹800 + applicable taxes",
+    "annualFeeAmount": 800,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "RuPay Select lifestyle and travel privileges",
+    "highlights": [
+      "RuPay Select lifestyle and travel privileges; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "travel",
+      "lounge",
+      "rewards",
+      "upi"
+    ],
+    "feeType": "worth",
+    "minSpend": "mid",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://bankofindia.bank.in/credit-card/",
+    "sourceUrls": [
+      "https://bankofindia.bank.in/credit-card/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Bank of India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "BOI RuPay Select Credit Card is an issuer-listed card for travel, lounge, rewards, upi. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "bank-of-india-boi-swadhan-rupay-platinum-credit-card",
+    "name": "BOI SwaDhan RuPay Platinum Credit Card",
+    "issuer": "Bank of India",
+    "tagline": "Fixed-deposit-backed RuPay credit card",
+    "network": "RuPay",
+    "palette": [
+      "#7d1428",
+      "#d6a74a"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "No annual fee",
+    "annualFeeAmount": 0,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Fixed-deposit-backed RuPay credit card",
+    "highlights": [
+      "Fixed-deposit-backed RuPay credit card; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "secured",
+      "credit-building",
+      "upi"
+    ],
+    "feeType": "free",
+    "minSpend": "low",
+    "creditReq": "new",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://bankofindia.bank.in/credit-card/",
+    "sourceUrls": [
+      "https://bankofindia.bank.in/credit-card/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Bank of India availability, eligibility and approval.",
+    "secured": true,
+    "active": true,
+    "recommendationEligible": false,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "BOI SwaDhan RuPay Platinum Credit Card is an issuer-listed card for secured, credit-building, upi. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    },
+    "eligibilityNote": "Secured card; issuance depends on the bank's deposit and eligibility rules."
+  },
+  {
+    "id": "bank-of-india-boi-visa-gold-credit-card",
+    "name": "BOI Visa Gold Credit Card",
+    "issuer": "Bank of India",
+    "tagline": "Visa Gold card with rewards on eligible purchases",
+    "network": "Visa",
+    "palette": [
+      "#7d1428",
+      "#d6a74a"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹300 + applicable taxes",
+    "annualFeeAmount": 300,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Visa Gold card with rewards on eligible purchases",
+    "highlights": [
+      "Visa Gold card with rewards on eligible purchases; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards"
+    ],
+    "feeType": "worth",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://bankofindia.bank.in/credit-card/",
+    "sourceUrls": [
+      "https://bankofindia.bank.in/credit-card/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Bank of India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "BOI Visa Gold Credit Card is an issuer-listed card for rewards. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "bank-of-india-boi-visa-platinum-credit-card",
+    "name": "BOI Visa Platinum Credit Card",
+    "issuer": "Bank of India",
+    "tagline": "Visa Platinum benefits and rewards on eligible purchases",
+    "network": "Visa",
+    "palette": [
+      "#7d1428",
+      "#d6a74a"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "₹500 + applicable taxes",
+    "annualFeeAmount": 500,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Visa Platinum benefits and rewards on eligible purchases",
+    "highlights": [
+      "Visa Platinum benefits and rewards on eligible purchases; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "travel"
+    ],
+    "feeType": "worth",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://bankofindia.bank.in/credit-card/",
+    "sourceUrls": [
+      "https://bankofindia.bank.in/credit-card/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to Bank of India availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "BOI Visa Platinum Credit Card is an issuer-listed card for rewards, travel. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "idbi-bank-lic-idbi-bank-lumine-rupay-platinum-credit-card",
+    "name": "LIC IDBI Bank Lumine RuPay Platinum Credit Card",
+    "issuer": "IDBI Bank",
+    "tagline": "LIC premium rewards on an IDBI Bank RuPay Platinum card",
+    "network": "RuPay Platinum",
+    "palette": [
+      "#1e3a8a",
+      "#2563eb"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "No annual fee",
+    "annualFeeAmount": 0,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "LIC premium rewards on an IDBI Bank RuPay Platinum card",
+    "highlights": [
+      "LIC premium rewards on an IDBI Bank RuPay Platinum card; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "upi"
+    ],
+    "feeType": "free",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.liccards.in/",
+    "sourceUrls": [
+      "https://www.liccards.in/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to IDBI Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "LIC IDBI Bank Lumine RuPay Platinum Credit Card is an issuer-listed card for rewards, upi. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "idbi-bank-lic-idbi-bank-eclat-rupay-select-credit-card",
+    "name": "LIC IDBI Bank Eclat RuPay Select Credit Card",
+    "issuer": "IDBI Bank",
+    "tagline": "LIC premium rewards with RuPay Select privileges",
+    "network": "RuPay Select",
+    "palette": [
+      "#1e3a8a",
+      "#2563eb"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "No annual fee",
+    "annualFeeAmount": 0,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "LIC premium rewards with RuPay Select privileges",
+    "highlights": [
+      "LIC premium rewards with RuPay Select privileges; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "travel",
+      "lounge",
+      "upi"
+    ],
+    "feeType": "free",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.liccards.in/",
+    "sourceUrls": [
+      "https://www.liccards.in/"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to IDBI Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "LIC IDBI Bank Eclat RuPay Select Credit Card is an issuer-listed card for rewards, travel, lounge, upi. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
+  },
+  {
+    "id": "idfc-first-bank-lic-idfc-first-classic-credit-card",
+    "name": "LIC IDFC FIRST Classic Credit Card",
+    "issuer": "IDFC FIRST Bank",
+    "tagline": "Rewards on eligible LIC premium payments and everyday purchases",
+    "network": "Issuer-selected variant",
+    "palette": [
+      "#1e3a8a",
+      "#2563eb"
+    ],
+    "accent": "#fbbf24",
+    "annualFee": "No annual fee",
+    "annualFeeAmount": 0,
+    "joiningFee": "No joining fee",
+    "joiningFeeAmount": 0,
+    "rewardLine": "Rewards on eligible LIC premium payments and everyday purchases",
+    "highlights": [
+      "Rewards on eligible LIC premium payments and everyday purchases; eligibility, caps, exclusions and redemption conditions apply.",
+      "Fees are shown from the issuer's published schedule; check the live application terms before applying.",
+      "Approval, card network and benefits remain subject to issuer terms."
+    ],
+    "bestFor": [
+      "rewards",
+      "shopping"
+    ],
+    "feeType": "free",
+    "minSpend": "low",
+    "creditReq": "good",
+    "rating": 4.0,
+    "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
+    "applyUrl": "https://www.idfcfirst.bank.in/credit-card/lic-classic-credit-card",
+    "sourceUrls": [
+      "https://www.idfcfirst.bank.in/credit-card/lic-classic-credit-card"
+    ],
+    "verifiedOn": "2026-12-02",
+    "applicationsOpen": true,
+    "availabilityNote": "Subject to IDFC FIRST Bank availability, eligibility and approval.",
+    "secured": false,
+    "active": true,
+    "recommendationEligible": true,
+    "termsNote": "Eligible transactions only; issuer exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
+    "catalogBatch": "issuer-directory-expansion-2026-12-02",
+    "editorial": {
+      "summary": "LIC IDFC FIRST Classic Credit Card is an issuer-listed card for rewards, shopping. Review the issuer's current fee schedule, eligibility criteria and benefit terms before applying."
+    }
   }
 ]
