@@ -99,6 +99,17 @@ def generated_pages():
 
 
 class StaticCatalogTests(unittest.TestCase):
+    def test_static_page_headers_use_shared_findmybest_brand_mark(self):
+        for path in generated_pages():
+            source = path.read_text()
+            self.assertIn('class="public-brand"', source, f"Missing FindMyBest.cards wordmark: {path}")
+            self.assertIn('class="public-brand-mark"', source, f"Missing brand icon: {path}")
+        homepage = (BUILD / "index.html").read_text()
+        self.assertIn("FindMyBest", homepage)
+        react_logo = (ROOT / "frontend/src/components/Logo.jsx").read_text()
+        self.assertIn("FindMyBest", react_logo)
+        self.assertIn("#6d5dfc", react_logo)
+
     def test_generated_public_html_has_no_retired_brand_in_visible_copy_or_schema(self):
         html_files = list(BUILD.rglob("*.html"))
         self.assertTrue(html_files)
