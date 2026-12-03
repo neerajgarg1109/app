@@ -638,6 +638,25 @@ class StaticCatalogTests(unittest.TestCase):
             expected = (["index, follow, max-image-preview:large"] if route_url in sitemap_urls else ["noindex, follow"])
             self.assertEqual(document.robots, expected, path)
 
+    def test_outbound_handoff_pages_are_noindex_nofollow_and_absent_from_sitemap(self):
+        sitemap_urls = {
+            node.text or ""
+            for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")
+        }
+        handoff_pages = sorted((BUILD / "go").rglob("index.html"))
+        self.assertTrue(handoff_pages, "Expected generated /go/ handoff pages")
+        for path in handoff_pages:
+            relative = path.relative_to(BUILD).parent.as_posix()
+            expected_url = f"{ORIGIN}/{relative}/"
+            document = Document(path.read_text())
+            self.assertEqual(document.robots, ["noindex, nofollow"], expected_url)
+            self.assertEqual(document.canonicals, [expected_url], expected_url)
+            self.assertNotIn(expected_url, sitemap_urls, expected_url)
+        self.assertFalse(
+            any(urlparse(url).path.startswith("/go/") for url in sitemap_urls),
+            "Sitemap must not contain outbound handoff URLs",
+        )
+
     def test_phase_one_full_build_indexing_hygiene(self):
         sitemap_path = BUILD / "sitemap.xml"
         robots_text = (BUILD / "robots.txt").read_text()
@@ -668,7 +687,7 @@ class StaticCatalogTests(unittest.TestCase):
             # The affiliate hand-off pages are intentionally noindex,nofollow;
             # all other generated documents must use the sitemap boundary.
             if route_path.startswith("/go/"):
-                self.assertEqual(document.robots, ["noindex,nofollow"], route_url)
+                self.assertEqual(document.robots, ["noindex, nofollow"], route_url)
             elif route_url in sitemap_set:
                 self.assertEqual(document.robots, ["index, follow, max-image-preview:large"], route_url)
             else:
@@ -846,7 +865,7 @@ class StaticCatalogTests(unittest.TestCase):
                     if urlparse(link).path.startswith('/go/'):
                         target = BUILD / urlparse(link).path.strip('/') / 'index.html'
                         self.assertTrue(target.is_file(), link)
-                        self.assertIn('noindex,nofollow', target.read_text())
+                        self.assertIn('content="noindex, nofollow"', target.read_text())
                     else:
                         self.assertIn(link.split("?", 1)[0], generated, f"Broken generated link in {path}: {link}")
 
