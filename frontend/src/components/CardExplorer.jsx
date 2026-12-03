@@ -165,7 +165,7 @@ export default function CardExplorer() {
               const comparing = compareIds.includes(card.id);
               const compareFull = compareIds.length >= 3 && !comparing;
               return <article key={card.id} className="rounded-2xl border bg-white p-4 text-left" style={{ borderColor: comparing ? "var(--ciq-teal-600)" : "var(--ciq-line)" }}>
-              <Link to={`/cards/${encodeURIComponent(card.id)}`} className="ciq-press block">
+              <Link to={`/cards/${encodeURIComponent(card.id)}/`} className="ciq-press block">
                 <div className="flex items-start gap-3">
                   <div className="w-20 flex-shrink-0"><CreditCardVisual card={card} size="thumbnail" /></div>
                   <div className="min-w-0 flex-1"><div className="font-display text-sm font-extrabold" style={{ color: "var(--ciq-ink)" }}>{card.name}</div><div className="mt-0.5 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>{card.issuer}</div></div>

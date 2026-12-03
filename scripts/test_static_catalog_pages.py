@@ -30,6 +30,8 @@ class Document(HTMLParser):
         self.in_title = False
         self.in_link = False
         self.meta = {}
+        self.canonicals = []
+        self.descriptions = []
         self.robots = []
         self.h1 = []
         self.in_h1 = False
@@ -56,12 +58,15 @@ class Document(HTMLParser):
             self.in_h1 = True
         if tag == "meta" and attrs.get("name"):
             self.meta[attrs["name"]] = attrs.get("content", "")
+            if attrs["name"].lower() == "description":
+                self.descriptions.append(attrs.get("content", ""))
             if attrs["name"].lower() == "robots":
                 self.robots.append(attrs.get("content", ""))
         if tag == "meta" and attrs.get("http-equiv", "").lower() == "refresh":
             self.refresh_targets.append(attrs.get("content", ""))
         if tag == "link" and attrs.get("rel") == "canonical":
             self.meta["canonical"] = attrs.get("href", "")
+            self.canonicals.append(attrs.get("href", ""))
         if tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
             self.link_texts.append("")
@@ -632,6 +637,114 @@ class StaticCatalogTests(unittest.TestCase):
             route_url = f"{ORIGIN}/{relative}/"
             expected = (["index, follow, max-image-preview:large"] if route_url in sitemap_urls else ["noindex, follow"])
             self.assertEqual(document.robots, expected, path)
+
+    def test_phase_one_full_build_indexing_hygiene(self):
+        sitemap_path = BUILD / "sitemap.xml"
+        robots_text = (BUILD / "robots.txt").read_text()
+        sitemap_urls = [node.text or "" for node in ET.parse(sitemap_path).getroot().findall("{*}url/{*}loc")]
+        sitemap_set = set(sitemap_urls)
+        self.assertLessEqual(len(sitemap_urls), 130)
+        self.assertIn(f"Sitemap: {ORIGIN}/sitemap.xml", robots_text)
+        self.assertIn("Allow: /", robots_text)
+        self.assertFalse(re.search(r"^\s*Disallow:\s*\S", robots_text, re.I | re.M), robots_text)
+
+        sitemap_titles, sitemap_descriptions = [], []
+        html_files = sorted(BUILD.rglob("*.html"))
+        self.assertTrue(html_files)
+        alias_paths = set()
+        for comparison_path in (BUILD / "compare").glob("*/index.html"):
+            comparison_doc = Document(comparison_path.read_text())
+            relative = comparison_path.relative_to(BUILD).parent.as_posix()
+            route_url = f"{ORIGIN}/{relative}/"
+            if comparison_doc.meta.get("canonical") != route_url:
+                alias_paths.add(urlparse(route_url).path)
+
+        for path in html_files:
+            document = Document(path.read_text())
+            relative = path.relative_to(BUILD)
+            route_path = "/" if relative.as_posix() == "index.html" else f"/{relative.parent.as_posix()}/"
+            route_url = f"{ORIGIN}{route_path}"
+
+            # The affiliate hand-off pages are intentionally noindex,nofollow;
+            # all other generated documents must use the sitemap boundary.
+            if route_path.startswith("/go/"):
+                self.assertEqual(document.robots, ["noindex,nofollow"], route_url)
+            elif route_url in sitemap_set:
+                self.assertEqual(document.robots, ["index, follow, max-image-preview:large"], route_url)
+            else:
+                self.assertEqual(document.robots, ["noindex, follow"], route_url)
+
+            self.assertEqual(len(document.canonicals), 1, f"Expected one canonical: {route_url}")
+            canonical = document.canonicals[0]
+            parsed_canonical = urlparse(canonical)
+            self.assertEqual(parsed_canonical.scheme, "https", route_url)
+            self.assertEqual(parsed_canonical.netloc, urlparse(ORIGIN).netloc, route_url)
+            self.assertTrue(parsed_canonical.path.endswith("/"), route_url)
+            self.assertFalse(parsed_canonical.query or parsed_canonical.fragment, route_url)
+            canonical_relative = unquote(parsed_canonical.path).strip("/")
+            canonical_file = BUILD / canonical_relative / "index.html" if canonical_relative else BUILD / "index.html"
+            self.assertTrue(canonical_file.is_file(), f"Canonical target is missing: {canonical}")
+            if route_url in sitemap_set:
+                self.assertEqual(canonical, route_url)
+                self.assertEqual(document.robots, ["index, follow, max-image-preview:large"], route_url)
+                self.assertTrue(document.title.strip(), route_url)
+                self.assertEqual(len(document.descriptions), 1, route_url)
+                self.assertTrue(document.descriptions[0].strip(), route_url)
+                self.assertTrue("".join(document.h1).strip(), route_url)
+                self.assertTrue(document.jsonld_text, f"Missing static JSON-LD: {route_url}")
+                for schema_text in document.jsonld_text:
+                    json.loads(schema_text)
+                sitemap_titles.append(document.title.strip())
+                sitemap_descriptions.append(document.descriptions[0].strip())
+                self.assertNotIn("noindex", " ".join(document.robots).lower(), route_url)
+            if route_path.startswith("/cards/") and route_url not in sitemap_set:
+                self.assertEqual(document.robots, ["noindex, follow"], route_url)
+            if route_path.startswith("/compare/") and canonical != route_url:
+                self.assertEqual(document.robots, ["noindex, follow"], route_url)
+
+            exposed = " ".join([document.title, *document.visible_text, *document.jsonld_text])
+            self.assertNotIn("cardiq", exposed.casefold(), f"Retired brand in {route_url}")
+
+            for href in document.links:
+                parsed = urlparse(href)
+                if parsed.scheme not in ("", "https") or parsed.netloc not in ("", urlparse(ORIGIN).netloc):
+                    continue
+                path_part = parsed.path
+                if not path_part or path_part == "/":
+                    continue
+                if not path_part.startswith(("/cards/", "/compare/", "/guides/", "/catalog", "/calculator", "/reward-calculator")):
+                    continue
+                if Path(path_part).suffix:
+                    continue
+                self.assertTrue(path_part.endswith("/"), f"Internal route link lacks trailing slash in {route_url}: {href}")
+                if path_part.startswith("/compare/"):
+                    self.assertNotIn(path_part, alias_paths, f"Internal link points to reverse/alias comparison in {route_url}: {href}")
+
+        self.assertEqual(len(sitemap_urls), len(sitemap_set), "Sitemap has duplicate URLs")
+        self.assertEqual(len(sitemap_titles), len(set(sitemap_titles)), "Sitemap has duplicate titles")
+        self.assertEqual(len(sitemap_descriptions), len(set(sitemap_descriptions)), "Sitemap has duplicate descriptions")
+
+        # React Link elements render anchors too; keep their generated card
+        # destinations on the same directory URL shape as static canonicals.
+        for source_path in (ROOT / "frontend" / "src").rglob("*.jsx"):
+            if source_path.name.endswith(".test.jsx"):
+                continue
+            source = source_path.read_text()
+            attributes = re.finditer(r"\b(?:to|href)\s*=\s*(?:[\"']([^\"']*)[\"']|\{`([^`]*)`\})", source)
+            for match in attributes:
+                value = match.group(1) if match.group(1) is not None else match.group(2)
+                value = value.replace("${process.env.PUBLIC_URL}", "")
+                if "/#/" in value:
+                    if "/#/cards/" in value:
+                        card_route = value.split("/#/cards/", 1)[1].split("?", 1)[0]
+                        self.assertTrue(card_route.endswith("/"), f"React card route lacks trailing slash in {source_path}: {value}")
+                    continue  # HashRouter state is not a direct public directory URL.
+                route = value.split("?", 1)[0].split("#", 1)[0]
+                if not route.startswith(("/cards/", "/compare/", "/guides/", "/catalog", "/calculator", "/reward-calculator")):
+                    continue
+                if Path(route).suffix:
+                    continue
+                self.assertTrue(route.endswith("/"), f"React internal route lacks trailing slash in {source_path}: {value}")
 
     def test_generated_public_pages_have_no_meta_refresh_or_redirect_config(self):
         html_files = [path for path in BUILD.rglob("*.html") if "go" not in path.relative_to(BUILD).parts]

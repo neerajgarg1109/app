@@ -467,7 +467,10 @@ api_origin = os.environ.get('CARDIQ_API_ORIGIN', 'https://api.findmybest.cards')
 for card in CARDS:
     endpoint = f'{api_origin}/api/go/{card["id"]}'
     script_target = json.dumps(endpoint).replace('<','\\u003c')
-    write(Path('go') / card['id'], f'<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Continue to the issuer | FindMyBest.cards</title></head><body><h1>Continue to {html.escape(card["name"])}</h1><p>The issuer decides eligibility and approval. FindMyBest.cards may earn a commission through a partner link.</p><a href="{html.escape(endpoint,quote=True)}" rel="sponsored nofollow noopener">Continue to issuer</a><script>location.replace({script_target}+location.search)</script><noscript><p>Use the link above to continue. Placement tracking is unavailable without JavaScript.</p></noscript></body></html>')
+    go_canonical = f'{ORIGIN}/go/{card["id"]}/'
+    go_title = f'Continue to {card["name"]} | FindMyBest.cards'
+    go_description = f'Continue from FindMyBest.cards to the official {card["name"]} application page.'
+    write(Path('go') / card['id'], f'<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(go_title)}</title><meta name="description" content="{html.escape(go_description, quote=True)}"><link rel="canonical" href="{html.escape(go_canonical, quote=True)}"></head><body><h1>Continue to {html.escape(card["name"])}</h1><p>The issuer decides eligibility and approval. FindMyBest.cards may earn a commission through a partner link.</p><a href="{html.escape(endpoint,quote=True)}" rel="sponsored nofollow noopener">Continue to issuer</a><script>location.replace({script_target}+location.search)</script><noscript><p>Use the link above to continue. Placement tracking is unavailable without JavaScript.</p></noscript></body></html>')
 
 # A verification history is useful and accurate; it must not be presented as a launch date.
 verification_dates = sorted({card.get("verifiedOn") for card in CARDS if card.get("verifiedOn")}, reverse=True)

@@ -15,7 +15,7 @@ test("explains restricted access without presenting it as approval or an applica
   expect(container.textContent).toContain("excluded from the FindMyBest.cards quiz");
   expect(container.textContent).toContain("Access is not guaranteed");
   expect(container.textContent).not.toContain("Apply now");
-  expect(container.querySelector('a[href="/cards/private"]')).not.toBeNull();
+  expect(container.querySelector('a[href="/cards/private/"]')).not.toBeNull();
   await act(async () => root.unmount());
 });
 

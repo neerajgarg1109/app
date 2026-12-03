@@ -31,7 +31,7 @@ export default function CardUpdates() {
           <h2 className="mt-3 font-display text-lg font-extrabold">{item.title}</h2>
           <p className="mt-1 text-xs font-semibold" style={{ color: "var(--ciq-teal)" }}>{item.card_name} · {item.issuer}</p>
           <p className="mt-3 text-sm leading-relaxed">{item.summary}</p>
-          <div className="mt-4 flex gap-3"><Link to={`/cards/${item.card_id}`} className="text-sm font-semibold underline">Card details</Link><a href={item.source_url} target="_blank" rel="noreferrer" className="text-sm font-semibold underline">Official source <ExternalLink className="inline h-3.5 w-3.5" /></a></div>
+          <div className="mt-4 flex gap-3"><Link to={`/cards/${item.card_id}/`} className="text-sm font-semibold underline">Card details</Link><a href={item.source_url} target="_blank" rel="noreferrer" className="text-sm font-semibold underline">Official source <ExternalLink className="inline h-3.5 w-3.5" /></a></div>
         </article>)}
       </div>
     </main>
