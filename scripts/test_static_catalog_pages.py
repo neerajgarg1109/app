@@ -179,6 +179,54 @@ class StaticCatalogTests(unittest.TestCase):
             links = set(Document(source).links)
             self.assertTrue(required.issubset(links), f"{route} must link directly to catalogue and comparisons")
 
+    def test_topic_clusters_and_trust_signals_are_present_on_public_hubs(self):
+        sitemap = (BUILD / "sitemap.xml").read_text()
+        for route in ("index.html", "catalog/index.html", "compare/index.html", "guides/news/index.html"):
+            source = (BUILD / route).read_text()
+            self.assertIn("Explore credit card topics", source, route)
+            self.assertIn("cashback", source.lower(), route)
+            self.assertIn("travel", source.lower(), route)
+            self.assertIn("shopping", source.lower(), route)
+            self.assertIn(f'href="{ORIGIN}/calculator/"', source, route)
+            self.assertIn(f'href="{ORIGIN}/reward-calculator/"', source, route)
+            self.assertIn(f'href="{ORIGIN}/methodology/"', source, route)
+        self.assertEqual(len(re.findall(r"<loc>", sitemap)), 130)
+
+    def test_flagship_card_pages_link_to_relevant_peers_comparisons_and_tools(self):
+        urls = [node.text or "" for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")]
+        card_urls = [url for url in urls if "/cards/" in url]
+        self.assertGreaterEqual(len(card_urls), 70)
+        for url in card_urls:
+            card_id = url.rstrip("/").split("/")[-1]
+            source = (BUILD / "cards" / card_id / "index.html").read_text()
+            self.assertIn('class="card-topic-links"', source, card_id)
+            self.assertIn("Similar cards to consider", source, card_id)
+            self.assertIn(f'href="{ORIGIN}/cards/', source, card_id)
+            self.assertIn(f'href="{ORIGIN}/compare/', source, card_id)
+            self.assertIn(f'href="{ORIGIN}/calculator/?card={card_id}"', source, card_id)
+            self.assertIn(f'href="{ORIGIN}/reward-calculator/"', source, card_id)
+            self.assertIn(f'href="{ORIGIN}/methodology/"', source, card_id)
+
+    def test_flagship_comparisons_link_to_both_cards_peers_and_tools(self):
+        from comparison_engine import TOP_COMPARISONS
+        for row in TOP_COMPARISONS:
+            source = (BUILD / "compare" / row["slug"] / "index.html").read_text()
+            for card_id in (row["cardA"], row["cardB"]):
+                self.assertIn(f'href="{ORIGIN}/cards/{card_id}/"', source, row["slug"])
+            self.assertIn("Related comparisons and card research", source, row["slug"])
+            self.assertIn(f'href="{ORIGIN}/calculator/?card={row["cardA"]}"', source, row["slug"])
+            self.assertIn(f'href="{ORIGIN}/reward-calculator/"', source, row["slug"])
+            self.assertIn(f'href="{ORIGIN}/methodology/"', source, row["slug"])
+
+    def test_generated_internal_route_links_use_canonical_trailing_slashes(self):
+        route_prefixes = ("/cards/", "/compare/", "/guides/", "/catalog", "/calculator", "/reward-calculator", "/categories/", "/lounges/", "/methodology/")
+        for path, document in self.documents.items():
+            for link in document.links:
+                parsed = urlparse(link)
+                if parsed.netloc != urlparse(ORIGIN).netloc or not parsed.path.startswith(route_prefixes):
+                    continue
+                self.assertTrue(parsed.path.endswith("/"), f"Non-canonical internal route link in {path}: {link}")
+
     def test_sitemap_is_capped_and_contains_only_flagship_comparisons(self):
         from comparison_engine import TOP_COMPARISONS
         sitemap_path = BUILD / "sitemap.xml"

@@ -37,6 +37,14 @@ test("presents the commercial proposition with transparent trust links", async (
   expect(container.textContent).not.toContain("Invite-only cards");
   expect(container.textContent).toContain("Compare Cards");
   expect(container.textContent).toContain("Guides & News");
+  const topicLinks = Array.from(container.querySelectorAll('a[href]')).map((link) => link.getAttribute("href"));
+  expect(topicLinks).toContain("/categories/cashback/");
+  expect(topicLinks).toContain("/lounges/");
+  expect(topicLinks).toContain("/categories/online-shopping/");
+  expect(topicLinks).toContain("/compare/");
+  expect(topicLinks).toContain("/calculator/");
+  expect(topicLinks).toContain("/reward-calculator/");
+  expect(topicLinks).toContain("/methodology/");
   expect(container.textContent.match(/Find my best card/g)).toHaveLength(1);
   expect(container.textContent).not.toContain("Search and explore all cards");
   const closureLink = Array.from(container.querySelectorAll("a")).find((link) => link.textContent === "Close a card");

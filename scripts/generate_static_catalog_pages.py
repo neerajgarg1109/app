@@ -202,6 +202,52 @@ def discovery_links(cards, *, comparisons=TOP_COMPARISONS[:4], card_limit=4, exc
             f'<h2>{html.escape(card_heading)}</h2><ul>{card_html}</ul></section>')
 
 
+def topic_cluster_links(*, card_limit=3, comparison_limit=3, include_guides=True):
+    """Connect high-intent hubs through stable, descriptive canonical routes."""
+    clusters = [
+        ("Cashback cards", {"cashback"}, "cashback", "/categories/cashback/"),
+        ("Travel and lounge cards", {"travel", "lounge", "forex"}, "travel", "/categories/travel/"),
+        ("Shopping and UPI cards", {"shopping", "online", "upi", "grocery"}, "shopping and UPI", "/categories/online-shopping/"),
+    ]
+    sections = []
+    for label, tags, anchor, hub in clusters:
+        matches = [card for card in CARDS if card.get("active", True)
+                   and set(card.get("bestFor") or []).intersection(tags)]
+        matches.sort(key=lambda card: (not card.get("applicationsOpen", True), card["id"]))
+        links = "".join(
+            f'<li><a href="{ORIGIN}/cards/{quote(card["id"])}/">{html.escape(card.get("shortName") or card["name"])}: fees, rewards and key conditions</a></li>'
+            for card in matches[:card_limit]
+        )
+        sections.append(f'<section><h3>{label}</h3><p><a href="{ORIGIN}{hub}">Explore the {anchor} card hub</a></p><ul>{links}</ul></section>')
+    comparison_links = "".join(
+        f'<li><a href="{ORIGIN}/compare/{quote(row["slug"])}/">Compare {html.escape(cards_by_id[row["cardA"]].get("shortName") or cards_by_id[row["cardA"]]["name"])} with {html.escape(cards_by_id[row["cardB"]].get("shortName") or cards_by_id[row["cardB"]]["name"])}: fees and rewards</a></li>'
+        for row in TOP_COMPARISONS[:comparison_limit]
+        if row["cardA"] in cards_by_id and row["cardB"] in cards_by_id
+    )
+    sections.append(f'<section><h3>Card-vs-card comparisons</h3><p><a href="{ORIGIN}/compare/">Browse the comparison hub by card pair</a></p><ul>{comparison_links}</ul></section>')
+    sections.append(f'<section><h3>Fees and reward calculators</h3><ul><li><a href="{ORIGIN}/calculator/">Estimate annual card value after fees and GST</a></li><li><a href="{ORIGIN}/reward-calculator/">Compare points, cashback and transfer values</a></li></ul></section>')
+    if include_guides:
+        sections.append(f'<section><h3>Issuer changes and research</h3><ul><li><a href="{ORIGIN}/guides/news/">Read verified card news and rule updates</a></li><li><a href="{ORIGIN}/methodology/">See how card facts and reward values are researched</a></li></ul></section>')
+    return '<section class="topic-clusters" aria-label="Explore credit card topics"><h2>Explore card topics</h2><div class="grid">' + ''.join(sections) + '</div></section>'
+
+
+def editorial_trust_links():
+    return (f'<aside class="editorial-trust"><p>Fees and reward estimates use dated catalogue records and linked issuer terms. Points and miles are not treated as cash without a documented redemption value; net value includes applicable annual fee and 18% GST.</p>'
+            f'<p><a href="{ORIGIN}/methodology/">Read our sourcing and value methodology</a> · <a href="mailto:hi@findmybest.cards">Send a correction to the editorial team</a></p></aside>')
+
+
+def card_context_links(card, peers):
+    peer_html = "".join(
+        f'<li><a href="{ORIGIN}/cards/{quote(peer["id"])}/">Consider {html.escape(peer.get("shortName") or peer["name"])} as an alternative</a></li>'
+        for peer in peers[:4] if peer["id"] != card["id"]
+    )
+    return f'''<section class="card-topic-links" aria-label="Related card research"><h2>Compare alternatives and estimate value</h2>
+<p><a href="{ORIGIN}/compare/">Explore maintained head-to-head comparisons for fees and rewards</a></p>
+<h3>Similar cards to consider</h3><ul>{peer_html}</ul>
+<p><a href="{ORIGIN}/calculator/?card={quote(card["id"])}">Estimate {html.escape(card.get("shortName") or card["name"])} value after fees</a> · <a href="{ORIGIN}/reward-calculator/">Compare points and transfer values</a></p>
+{editorial_trust_links()}</section>'''
+
+
 def editorial_analysis(card):
     stored = card.get("editorial") or {}
     if stored.get("summary") and stored.get("verdict"):
@@ -424,6 +470,7 @@ for card in CARDS:
                                    if candidate['id'] != card['id'] and candidate not in popular_in_category)
     body += discovery_links(popular_in_category, comparisons=[], card_limit=8,
                             card_heading="Popular cards in this category")
+    body += card_context_links(card, popular_in_category)
     # The verdict is shown in the page body; do not expose the catalog's
     # neutral 4.0 placeholder as a Review rating.
     review_body = (editorial.get("verdict") or editorial.get("summary")
@@ -545,7 +592,7 @@ comparison_posts.sort(key=lambda post: (0, priority_order[post['slug']]) if post
 comparison_links = [f'<li><a href="{post["url"]}">{html.escape(post["title"])}</a></li>' for post in comparison_posts]
 
 compare_description = f"Browse {len(comparison_canonicals)} maintained Indian credit card comparisons with fees, reward scenarios, exclusions and issuer sources."
-compare_body = f'<h1>Indian credit card comparisons</h1><p>{html.escape(compare_description)}</p><p class="muted">Priority matchups and maintained editorial pairings. Estimates do not guarantee approval or savings.</p>{discovery_links(CARDS, comparisons=TOP_COMPARISONS[:8], card_limit=4)}<ul>{"".join(comparison_links)}</ul>'
+compare_body = f'<h1>Indian credit card comparisons</h1><p>{html.escape(compare_description)}</p><p class="muted">Priority matchups and maintained editorial pairings. Estimates do not guarantee approval or savings.</p>{topic_cluster_links(card_limit=3, comparison_limit=8)}{discovery_links(CARDS, comparisons=TOP_COMPARISONS[:8], card_limit=4)}<ul>{"".join(comparison_links)}</ul>{editorial_trust_links()}'
 write(Path('compare'), page('Compare Indian credit cards side by side | FindMyBest.cards',compare_description,f'{ORIGIN}/compare/',f'{ORIGIN}/#/cards?mode=compare',compare_body))
 
 # Static-host bridge: the backend makes the authoritative destination decision and records placement.
@@ -666,9 +713,11 @@ issuer_links = "".join(f'<li><a href="{ORIGIN}/issuers/{slug(issuer)}/">{html.es
 catalog_body = f'''<h1>Explore Indian credit cards</h1><p>Browse FindMyBest.cards’s sourced catalogue by use case or issuer. Each card page brings together fees, rewards, important limitations, source links and a transparent editorial view.</p>
 <p><a class="cta" href="{ORIGIN}/calculator/">Estimate annual card value</a></p>
 <p><a href="{ORIGIN}/compare/">Head-to-head comparisons</a> · <a href="{ORIGIN}/updates/">Catalogue updates</a> · <a href="{ORIGIN}/lounges/">Airport lounge cards</a> · <a href="{ORIGIN}/restricted-cards/">Restricted-access cards</a> · <a href="{ORIGIN}/guides/">Credit card guides</a></p>
+{topic_cluster_links(card_limit=4, comparison_limit=6)}
 {discovery_links(CARDS, comparisons=TOP_COMPARISONS[:8], card_limit=4)}
 <h2>Browse by category</h2><ul>{category_links}</ul><h2>Browse by issuer</h2><ul>{issuer_links}</ul><h2>All cards</h2>{card_links(CARDS, "catalog")}'''
 catalog_description = f"Browse {len(CARDS)} Indian credit cards by category and issuer, with sourced fees, benefits, limitations and editorial guidance."
+catalog_body += editorial_trust_links()
 write(Path("catalog"), page("Indian credit card catalogue | FindMyBest.cards", catalog_description, f"{ORIGIN}/catalog/", f"{ORIGIN}/#/cards", catalog_body))
 
 methodology_body = '''<h1>How FindMyBest.cards researches and ranks credit cards</h1>
@@ -734,7 +783,10 @@ homepage = BUILD / "index.html"
 home_source = homepage.read_text().replace("%REACT_APP_PUBLIC_APP_URL%", ORIGIN)
 home_source = re.sub(r'<noscript><h1>.*?</noscript>', '<noscript>Enable JavaScript for the personalised finder. The research links below work without it.</noscript>', home_source, count=1, flags=re.S)
 home_source = re.sub(r'<div id="root">.*?</div><!--cardiq-prerender-end-->', '<div id="root"></div>', home_source, count=1, flags=re.S)
-home_source = home_source.replace('<div id="root"></div>', '<div id="root">' + render_homepage_copy(CARDS, ORIGIN, discovery_links(CARDS, comparisons=TOP_COMPARISONS[:4], card_limit=4)) + '</div><!--cardiq-prerender-end-->', 1)
+home_discovery = (discovery_links(CARDS, comparisons=TOP_COMPARISONS[:4], card_limit=4)
+                  + topic_cluster_links(card_limit=3, comparison_limit=6)
+                  + editorial_trust_links())
+home_source = home_source.replace('<div id="root"></div>', '<div id="root">' + render_homepage_copy(CARDS, ORIGIN, home_discovery) + '</div><!--cardiq-prerender-end-->', 1)
 homepage.write_text(home_source)
 
 # Make the sitemap the explicit indexability boundary. Evaluate a generated

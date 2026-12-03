@@ -149,6 +149,19 @@ export default function Landing({ onStart, onResume, resumeStep, savedResult }) 
         </div>
       </section>
 
+      <section className="ciq-container ciq-container--wide mt-8" aria-labelledby="topic-clusters-title">
+        <h2 id="topic-clusters-title" className="font-display text-2xl font-extrabold" style={{ color: "var(--ciq-ink)" }}>Explore credit card topics</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <a href={`${process.env.PUBLIC_URL}/categories/cashback/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Cashback cards</strong><span>Compare cashback rates, annual fees and monthly reward caps.</span></a>
+          <a href={`${process.env.PUBLIC_URL}/lounges/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Travel and lounge cards</strong><span>Check lounge access, spend criteria and travel rewards.</span></a>
+          <a href={`${process.env.PUBLIC_URL}/categories/online-shopping/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Shopping and UPI cards</strong><span>Explore co-branded shopping, online and UPI card benefits.</span></a>
+          <a href={`${process.env.PUBLIC_URL}/compare/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Card-vs-card comparisons</strong><span>See side-by-side fees, rewards and issuer conditions.</span></a>
+          <a href={`${process.env.PUBLIC_URL}/calculator/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Annual fee and reward calculator</strong><span>Estimate net card value after eligible fees and GST.</span></a>
+          <a href={`${process.env.PUBLIC_URL}/reward-calculator/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Points and transfer calculator</strong><span>Compare illustrative reward and travel-transfer values.</span></a>
+        </div>
+        <p className="mt-3 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Our card facts come from dated issuer sources. <a href={`${process.env.PUBLIC_URL}/methodology/`} className="font-semibold underline">Read the research and value methodology</a>.</p>
+      </section>
+
       <section className="ciq-container ciq-container--wide mt-20 pt-2 lg:mt-28 lg:pt-4">
         <div className="text-center">
           <div className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--ciq-teal)" }}>Start with what you need</div>
