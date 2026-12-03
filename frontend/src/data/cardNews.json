@@ -1,5 +1,47 @@
 [
   {
+    "id": "axis-atlas-magnus-terms-revised-2027",
+    "cardName": "Axis Bank ATLAS, MAGNUS and MAGNUS for BURGUNDY",
+    "issuer": "Axis Bank",
+    "headline": "Axis announces 2027 ATLAS and MAGNUS changes",
+    "summary": "Axis Bank published phased revisions for ATLAS, MAGNUS and MAGNUS for BURGUNDY, effective 1 Jan, 1 Apr and 1 Jul 2027. From January, ATLAS transfer ratios change to 2 EDGE Miles per Group A partner mile and 1:1 for Group B; the MAGNUS variants’ accelerated rewards become 24 points per ₹200 above ₹1.5 lakh monthly, with caps. MAGNUS for BURGUNDY also gets lower transfer ratios and limits. From April, MAGNUS points cannot be pooled across Axis products. From July, annual fees rise to ₹10,000 (ATLAS), ₹15,000 (MAGNUS) and ₹40,000 (MAGNUS for BURGUNDY), with revised MAGNUS waiver criteria.",
+    "status": "upcoming",
+    "statusLabel": "Phased changes from 1 Jan 2027",
+    "availabilityNote": "MAGNUS for BURGUNDY’s new transfer ratios are 5 EDGE Reward Points to 2 Group A partner points and 5:3 for Group B, with annual transfer limits of 1.5 lakh and 6 lakh EDGE points. MAGNUS fee waivers require qualifying relationship or salary-program criteria; check the relevant Axis notice for your card and renewal date.",
+    "sourceUrl": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-axis-atlas-credit-card.pdf",
+    "sourceLabel": "Axis Bank official terms",
+    "officialSources": [
+      {
+        "label": "ATLAS revised terms",
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-axis-atlas-credit-card.pdf"
+      },
+      {
+        "label": "MAGNUS revised terms",
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-magnus-credit-card.pdf"
+      },
+      {
+        "label": "MAGNUS for BURGUNDY revised terms",
+        "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-magnus-burgundy-credit-card.pdf"
+      }
+    ],
+    "details": [
+      {
+        "heading": "From 1 January 2027",
+        "body": "ATLAS transfers change to 2 EDGE Miles for 1 Group A partner mile or point, and 1 EDGE Mile for 1 Group B partner mile. MAGNUS and MAGNUS for BURGUNDY earn 24 EDGE Reward Points per ₹200 on eligible monthly spending above ₹1.5 lakh, subject to monthly bonus caps and credit-limit-linked restrictions. MAGNUS for BURGUNDY transfers change to 5:2 for Group A and 5:3 for Group B; annual transfer limits fall to 1.5 lakh Group A and 6 lakh Group B EDGE points."
+      },
+      {
+        "heading": "From 1 April 2027",
+        "body": "Points earned on MAGNUS and MAGNUS for BURGUNDY can no longer be combined with points from other Axis cards or products for redemption or miles transfer."
+      },
+      {
+        "heading": "From 1 July 2027",
+        "body": "The annual fees become ₹10,000 for ATLAS, ₹15,000 for MAGNUS and ₹40,000 for MAGNUS for BURGUNDY, plus applicable taxes. The notices also set new MAGNUS waiver conditions: ₹30 lakh qualifying Total Relationship Value for MAGNUS, and ₹75 lakh for MAGNUS for BURGUNDY, generally maintained for at least 9 of the preceding 12 months. Eligible MAGNUS salary-program customers have a separate waiver path."
+      }
+    ],
+    "verifiedOn": "2026-12-03",
+    "active": true
+  },
+  {
     "id": "axis-vistara-spending-discontinued-dec-2026",
     "cardName": "Axis Bank Vistara, Vistara Signature and Vistara Infinite",
     "issuer": "Axis Bank",

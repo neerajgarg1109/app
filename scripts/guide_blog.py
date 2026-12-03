@@ -108,10 +108,14 @@ def render_news_archive(origin, share):
         canonical = f'{origin}/guides/news/{slug}/'
         title = item['headline']
         description = item['summary']
+        details = item.get('details') or [{'heading': 'What changed', 'body': item['summary']}]
+        detail_sections = ''.join(f'<section><h2>{escape(detail["heading"])}</h2><p>{escape(detail["body"])}</p></section>' for detail in details)
+        official_sources = item.get('officialSources') or [{'label': item['sourceLabel'], 'url': item['sourceUrl']}]
+        source_links = ''.join(f'<li><a href="{escape(source["url"])}" target="_blank" rel="noopener noreferrer">{escape(source["label"])}</a></li>' for source in official_sources)
         body = f'''<h1>{escape(title)}</h1><p>{escape(description)}</p>
 <p class="muted">{escape(item['availabilityNote'])}</p>
-<h2>What changed</h2><p>{escape(item['summary'])}</p>
-<h2>Issuer source</h2><p><a href="{escape(item['sourceUrl'])}" target="_blank" rel="noopener noreferrer">Read the official notice from {escape(item['sourceLabel'])}</a></p>
+{detail_sections}
+<h2>Issuer source</h2><ul>{source_links}</ul>
 <p class="muted">Checked {label}. Issuer terms control; verify the notice for your card. To suggest a correction, email <a href="mailto:hi@findmybest.cards">hi@findmybest.cards</a>.</p>'''
         post = {'slug': slug, 'title': title, 'description': description, 'url': canonical,
                 'destination': item['sourceUrl'], 'body': body, 'category': 'Card updates',
