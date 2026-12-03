@@ -6,7 +6,7 @@ from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 from html import escape
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 from financial_copy import fee_copy, explicit_fee_tax
 
 DATA = Path(__file__).with_name('data')
@@ -116,6 +116,12 @@ def generateComparisonSeoMeta(cardA, cardB, customOverride=None, origin='https:/
         title = f'{a} vs {b}'
         if len(title) >= 65:
             a = a[:27].rstrip(); b = b[:27].rstrip(); title = f'{a} vs {b}'
+    elif len(title) > 67:
+        # Maintained custom titles can age past the snippet budget too. Keep the
+        # matchup and intent while dropping its redundant fee formula.
+        title = f'{a} vs {b}: fees & rewards'
+        if len(title) > 67:
+            title = f'{a} vs {b}'
     return {'title': title, 'metaDescription': f'Compare {a} and {b}: eligible rewards, fee waivers, exclusions and lounge conditions. See dated issuer sources and a spending scenario.', 'h1': custom.get('h1', f'{a} vs {b}: fees, rewards and conditions'), 'canonicalUrl': f'{origin.rstrip("/")}/compare/{slug}/', 'slug': slug}
 
 
@@ -204,6 +210,69 @@ def render_comparison_page(left, right, meta, cards, custom=None, extra=''):
     if threshold and not 'cashback' in reward_text:
         lead = f'Can your usual spending reach the {money(threshold).removesuffix(".00")} annual fee-waiver threshold?'
     verdict = f'<section id="verdict" class="comparison-block"><h2>10-second FindMyBest.cards verdict</h2><p class="muted">Key decision</p><h3>{escape(lead)}</h3><p>{escape(note)}</p><div class="grid">{boxes}</div><p class="muted">Issuer MITC link checked: {escape(mitc_dates)} | No Sponsored Ranking. Issuer record checked: {escape(dates)}. Link checks confirm document availability, not a complete re-audit of every product rule.</p><p>FindMyBest.cards may earn a commission from a live partner application link. Compensation does not determine this comparison.</p></section>'
+
+    # Static profile verdicts use maintained model inputs only. Unknown categories
+    # remain explicitly unranked; lounge visits are never assigned a cash value.
+    shared_categories = [key for key in ('online', 'dining', 'groceries', 'travel', 'utilities', 'croma-online')
+                         if rules_for(left).get(key) and rules_for(right).get(key)]
+    quick_rows = []
+    for profile, monthly, category in (
+        ('Low spend', 10000, shared_categories[0] if shared_categories else None),
+        ('Mid spend', 30000, shared_categories[0] if shared_categories else None),
+        ('High spend', 75000, shared_categories[0] if shared_categories else None),
+    ):
+        if category:
+            a, b = estimate(left, monthly=monthly, category=category), estimate(right, monthly=monthly, category=category)
+            if a['net'] is not None and b['net'] is not None:
+                if round(a['net'], 2) == round(b['net'], 2):
+                    quick = 'Tie in this modelled scenario'
+                else:
+                    quick = short_name(left) if a['net'] > b['net'] else short_name(right)
+                detail = (f'At ₹{monthly:,}/month in {CATEGORIES.get(category, category)}, estimated net annual value '
+                          f'is {money(a["net"])} for {short_name(left)} and {money(b["net"])} for {short_name(right)}, '
+                          'after renewal fee and GST, applying only maintained reward rules and caps.')
+            else:
+                quick = 'No verified rupee winner'
+                detail = 'At least one fee or reward input is unknown, so this profile is not ranked.'
+        else:
+            quick = 'No verified rupee winner'
+            detail = 'The two maintained card records do not contain comparable reward rules for the same spending category.'
+        quick_rows.append(f'<tr><th scope="row">{profile}</th><td>{escape(quick)}</td><td>{escape(detail)}</td></tr>')
+
+    lounge_tags = [bool(set(c.get('bestFor') or []).intersection({'travel', 'lounge', 'forex'})) for c in (left, right)]
+    if lounge_tags[0] != lounge_tags[1]:
+        travel_fit = short_name(left if lounge_tags[0] else right) + ' is more travel-oriented in the recorded card profile; confirm visit caps and any spend threshold.'
+    else:
+        travel_fit = 'No sole lounge/travel winner is established from category tags alone. Compare the sourced lounge visit limits and qualifying-spend rules below; lounge visits are not assigned a rupee value.'
+    quick_rows.append(f'<tr><th scope="row">Lounge / travel</th><td>{escape("Conditional travel fit")}</td><td>{escape(travel_fit)}</td></tr>')
+    quick_table = f'''<section class="comparison-block" aria-labelledby="quick-winner-title"><h2 id="quick-winner-title">Quick winner verdict by spend profile</h2>
+<p>Static results are scenario-specific. A named winner appears only when both cards have maintained, comparable reward inputs; an unranked row means the available record does not support a fair cash comparison.</p>
+<div class="table-scroll" role="region" aria-label="Quick winner verdict by spend profile" tabindex="0"><table><caption>Illustrative renewal-year comparison after annual fee and GST</caption><thead><tr><th scope="col">Spend profile</th><th scope="col">Quick verdict</th><th scope="col">Why / scenario limits</th></tr></thead><tbody>{''.join(quick_rows)}</tbody></table></div></section>'''
+
+    fee_rows = []
+    for card in (left, right):
+        fee_amount = card.get('annualFeeAmount')
+        fee_gst = money(fee_amount * 1.18) if fee_amount is not None else 'not verified'
+        threshold_value = waiver(card)
+        threshold_text = money(threshold_value) + ' eligible annual spend' if threshold_value is not None else 'not verified / not applicable'
+        sample = estimate(card, monthly=20000, category='online')
+        net_value = money(sample['net']) if sample['net'] is not None else 'not estimated from maintained inputs'
+        assumption = ASSUMPTIONS.get(card['id'], 'Reward rate, cap or redemption value needs issuer-specific inputs; no cash estimate is invented.')
+        fee_rows.append(f'<tr><th scope="row">{escape(short_name(card))}</th><td>{escape(fee_gst)}</td><td>{escape(threshold_text)}</td><td>{escape(net_value)}</td><td>{escape(assumption)}</td></tr>')
+    break_even = f'''<section class="comparison-block" aria-labelledby="break-even-title"><h2 id="break-even-title">Break-even and fee-waiver math</h2>
+<p>Annual fee totals include 18% GST. The online illustration uses ₹20,000 monthly spend and renewal-year waiver rules; it is shown only when the record supports a cash-equivalent calculation. Reward-eligible and waiver-eligible transactions may differ.</p>
+<div class="table-scroll" role="region" aria-label="Comparison fee and net value math" tabindex="0"><table><caption>Annual fee hurdle and modelled net online value</caption><thead><tr><th scope="col">Card</th><th scope="col">Annual fee + GST</th><th scope="col">Renewal waiver threshold</th><th scope="col">Net at ₹20,000/month</th><th scope="col">Model basis</th></tr></thead><tbody>{''.join(fee_rows)}</tbody></table></div>
+<p>Where a cash value is not modelled, calculate your own redemption value from the issuer programme. Do not treat points or miles as rupees at face value.</p></section>'''
+
+    related = [row for row in TOP_COMPARISONS
+               if row.get('slug') != pair and ({row.get('cardA'), row.get('cardB')} & {left['id'], right['id']})]
+    related_links = ''.join(f'<li><a href="{origin}/compare/{escape(row["slug"])}/">Compare {escape(short_name(next(c for c in cards if c["id"] == row["cardA"]))) if any(c["id"] == row["cardA"] for c in cards) else escape(row["cardA"])} and {escape(short_name(next(c for c in cards if c["id"] == row["cardB"]))) if any(c["id"] == row["cardB"] for c in cards) else escape(row["cardB"])}</a></li>' for row in related[:3])
+    if not related_links:
+        related_links = f'<li><a href="{origin}/compare/">Browse all maintained Indian credit card comparisons</a></li>'
+    research_links = f'''<section class="comparison-block" aria-labelledby="related-research-title"><h2 id="related-research-title">Related comparisons and card research</h2>
+<ul><li><a href="{origin}/cards/{escape(left['id'])}/">Read the {escape(short_name(left))} card review and issuer conditions</a></li>
+<li><a href="{origin}/cards/{escape(right['id'])}/">Read the {escape(short_name(right))} card review and issuer conditions</a></li>{related_links}</ul>
+<p><a href="{origin}/calculator/?card={quote(left['id'])}">Estimate {escape(short_name(left))} annual value</a> · <a href="{origin}/calculator/?card={quote(right['id'])}">Estimate {escape(short_name(right))} annual value</a> · <a href="{origin}/reward-calculator/">Compare points and transfer values</a></p></section>'''
     models=[]; outputs=''
     for c in (left,right):
         profile={'id':c['id'],'name':short_name(c),'rules':rules_for(c),'annualFee':c.get('annualFeeAmount'),'joiningFee':c.get('joiningFeeAmount'),'waiver':waiver(c),'apply':go_link(c,pair,'calculator_winner_cta',origin)};models.append(profile)
@@ -233,7 +302,7 @@ def render_comparison_page(left, right, meta, cards, custom=None, extra=''):
         alternatives += [c for c in cards if c['id'] in ['icici-amazon-pay-credit-card', 'csb-jupiter-edge-rupay'] and c['id'] not in {left['id'],right['id']} and c not in alternatives]
     fallback='<section id="alternatives" class="comparison-block"><h2>Application unsuccessful? Explore FD-backed and no-annual-fee alternatives</h2><p><strong>Check the entry requirements before you apply.</strong> Compare the deposit commitment, fees and issuer eligibility.</p><p>A secured or no-annual-fee card may be worth checking. These are not guaranteed or statistically high-approval offers. KYC, deposit, income and issuer conditions still apply.</p><div class="grid">'+''.join(f'<article class="card">{artwork(c)}<h3>{escape(c["name"])}</h3><p>{escape(fee_copy(c))}</p><p>{escape(c.get("eligibilityNote") or c.get("availabilityNote") or "Subject to issuer approval.")}</p><p>{escape(known_text(c, ["fixed deposit", "fd-backed", "secured"], ""))}</p>{cta(c,pair,"fallback_footer_ltf",origin)}</article>' for c in alternatives[:2])+'</div></section>'
     sticky=f'<div class="comparison-sticky">{cta(left,pair,"sticky_mobile_bar",origin,short_name(left))}{cta(right,pair,"sticky_mobile_bar",origin,short_name(right))}</div>'
-    body=f'<nav aria-label="Breadcrumb"><a href="{origin}/">Home</a> / <a href="{origin}/compare/">Compare cards</a></nav><h1>{escape(meta["h1"])}</h1><p>{escape(meta["metaDescription"])}</p>'+verdict+calculator+exclusions+fallback+sticky
+    body=f'<nav aria-label="Breadcrumb"><a href="{origin}/">Home</a> / <a href="{origin}/compare/">Compare cards</a></nav><h1>{escape(meta["h1"])}</h1><p>{escape(meta["metaDescription"])}</p>'+verdict+quick_table+break_even+calculator+exclusions+fallback+research_links+sticky
     graph=[{'@type':'Organization','@id':origin+'/#organization','name':'FindMyBest.cards','url':origin+'/','email':'hi@findmybest.cards','contactPoint':{'@type':'ContactPoint','contactType':'editorial feedback','email':'hi@findmybest.cards'}},{'@type':'WebSite','@id':origin+'/#website','name':'FindMyBest.cards','url':origin+'/'},{'@type':'WebPage','@id':meta['canonicalUrl'],'url':meta['canonicalUrl'],'name':meta['title'],'description':meta['metaDescription'],'isPartOf':{'@id':origin+'/#website'}},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':name,'item':url} for i,(name,url) in enumerate([('Home',origin+'/'),('Compare Cards',origin+'/compare/'),(short_name(left)+' vs '+short_name(right),meta['canonicalUrl'])],1)]},{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i,'name':c['name'],'url':f'{origin}/cards/{c["id"]}/'} for i,c in enumerate((left,right),1)]},{'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in faq]}]
     for c in (left,right):
         node={'@type':'FinancialProduct','@id':f'{origin}/cards/{c["id"]}/#product','name':c['name'],'brand':{'@type':'Organization','name':c['issuer']},'feesAndCommissionsSpecification':fee_copy(c),'url':f'{origin}/cards/{c["id"]}/'}

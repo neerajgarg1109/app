@@ -76,7 +76,7 @@ def audit(build):
         if len(page.description) != 1 or not page.description[0]: errors.append(f'Missing/duplicate description: {url}')
         if page.headings != 1: errors.append(f'Expected one H1: {url}, found {page.headings}')
         if not page.schemas: errors.append(f'Missing structured data: {url}')
-        if len(page.title) > 70: warnings.append(f'Long title ({len(page.title)} characters): {url}')
+        if len(page.title) > 67: warnings.append(f'Long title ({len(page.title)} characters): {url}')
         titles.append(page.title)
         descriptions.extend(page.description)
         for link in page.links:

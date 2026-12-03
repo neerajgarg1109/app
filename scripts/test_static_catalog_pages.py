@@ -155,6 +155,7 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertEqual(document.meta.get("canonical"), url, url)
             self.assertEqual(document.robots, ["index, follow, max-image-preview:large"], url)
             self.assertTrue(document.title.strip(), f"Missing title: {url}")
+            self.assertLessEqual(len(document.title.strip()), 67, f"Sitemap title exceeds 67 characters ({len(document.title.strip())}): {url}")
             self.assertTrue(document.meta.get("description", "").strip(), f"Missing description: {url}")
             self.assertTrue("".join(document.h1).strip(), f"Missing h1: {url}")
             schema_blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
@@ -222,7 +223,7 @@ class StaticCatalogTests(unittest.TestCase):
         sitemap = (BUILD / "sitemap.xml").read_text()
         expected = {
             "calculator": ("Indian credit card value calculator | FindMyBest.cards", "Estimate and compare annual credit card rewards after fees using your monthly spending across common Indian purchase categories."),
-            "reward-calculator": ("Reward & Transfer Calculator for credit card holders | FindMyBest.cards", "Compare estimated points, cashback and airline or hotel transfer values for a transaction on cards you already hold."),
+            "reward-calculator": ("Credit card rewards & transfer calculator | FindMyBest.cards", "Compare estimated points, cashback and airline or hotel transfer values for a transaction on cards you already hold."),
         }
         for route, (title, description) in expected.items():
             url = f"{ORIGIN}/{route}/"
@@ -578,6 +579,16 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertNotIn('\"@type\": \"Product\"', source)
             self.assertNotRegex(source.lower(), r"likely to meet|guaranteed approval|approval odds")
 
+    def test_every_card_has_fee_aware_spend_scenarios_and_mitc_watchouts(self):
+        for card_id in CARD_IDS:
+            source = (BUILD / "cards" / card_id / "index.html").read_text()
+            self.assertIn("Who should get it—and who should skip it?", source, card_id)
+            self.assertIn("Indian spend math: annual value after fees", source, card_id)
+            self.assertIn("Utilities / rent", source, card_id)
+            self.assertIn("Key MITC watchouts, caps and access conditions", source, card_id)
+            self.assertIn("Estimate this card's annual value using your spending", source, card_id)
+            self.assertIn("last checked", source.lower(), card_id)
+
     def test_every_card_has_financial_product_and_written_review_schema(self):
         pages = list((BUILD / "cards").glob("*/index.html"))
         self.assertEqual(len(pages), len(CARD_IDS))
@@ -899,6 +910,13 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn("FindMyBest.cards view", source)
             self.assertIn("#/cards?compare=", source)
             self.assertIn('"@type": "ItemList"', source)
+            for phrase in (
+                "Quick winner verdict by spend profile", "Low spend", "Mid spend", "High spend",
+                "Lounge / travel", "Break-even and fee-waiver math", "Related comparisons and card research",
+            ):
+                self.assertIn(phrase, source, path)
+            self.assertIn("/calculator/?card=", source, path)
+            self.assertIn("/reward-calculator/", source, path)
 
     def test_updates_distinguish_verification_from_launch_dates(self):
         pages = list((BUILD / "updates").glob("*/index.html"))

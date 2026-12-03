@@ -24,6 +24,7 @@ from seo_content import CSS as SEO_CSS, product_facts, product_research, categor
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 from restricted_access import restricted_access
+from cards_seed import card_economics_profile
 BUILD = Path(os.environ.get("CARDIQ_BUILD_DIR", ROOT / "frontend" / "build"))
 CATEGORIES = json.loads((ROOT / "frontend" / "src" / "data" / "cardCategories.json").read_text())
 ISSUER_SUPPORT = json.loads((ROOT / "frontend" / "src" / "data" / "issuerSupport.json").read_text())
@@ -241,6 +242,89 @@ def editorial_analysis(card):
     return f'<section><h2>FindMyBest.cards editorial view</h2><h3>FindMyBest.cards verdict</h3><p>{html.escape(verdict)}</p><p>{card_application_cta(card, "card_page_verdict")}</p>{matching_comparisons(card)}<div class="grid"><div class="card"><h3>A good fit when</h3><ul>{list_html(good_fit)}</ul></div><div class="card"><h3>Think twice when</h3><ul>{list_html(think_twice[:2])}</ul></div></div><p class="muted">This analysis is derived from the sourced fees, rewards and conditions on this page. It is not approval advice or a paid ranking.</p></section>'
 
 
+def indian_spend_analysis(card):
+    """Render fee-aware, source-bounded spend scenarios without assigning cash value to points."""
+    economics = card_economics_profile(card)
+    fee = card.get("annualFeeAmount")
+    fee_with_tax = round(fee * 1.18) if fee is not None else None
+    waiver = economics.get("feeWaiverThreshold")
+    tags = set(card.get("bestFor") or [])
+    category_labels = {
+        "online": "online shopping", "shopping": "online and retail shopping",
+        "cashback": "eligible cashback categories", "upi": "eligible UPI / RuPay payments",
+        "grocery": "groceries", "dining": "dining and food delivery",
+        "travel": "flights, hotels and travel", "lounge": "airport lounge use",
+        "fuel": "fuel", "rewards": "issuer reward points", "forex": "international spending",
+        "secured": "building credit with a secured card",
+    }
+    priorities = list(dict.fromkeys(category_labels.get(tag, tag.replace("-", " ")) for tag in (card.get("bestFor") or [])))
+    priority_copy = ", ".join(priorities[:3]) or "the card's documented benefits"
+    if fee is None:
+        annual_cost = "Annual fee is not verified in the maintained record; use the issuer's current offer."
+    elif fee == 0:
+        annual_cost = "The listed annual fee is ₹0; verify whether the offer is lifetime-free and check other charges."
+    else:
+        annual_cost = f"The listed renewal fee is ₹{fee:,} plus 18% GST (about ₹{fee_with_tax:,} total)."
+        if waiver:
+            annual_cost += f" The record lists a renewal-fee waiver at ₹{waiver:,} eligible annual spend; waiver-eligible spend may differ from reward-eligible spend."
+
+    get_it = f"Consider it when your normal spending is concentrated in {priority_copy} and the rewards or benefits you personally redeem justify the cost. {annual_cost}"
+    exclusions = list(dict.fromkeys([*(card.get("exclusions") or []), *(card.get("highlights") or [])]))
+    caution = next((line for line in exclusions if re.search(r"fuel|rent|wallet|government|utility|utilities|insurance|MCC|exclude|cap|limit", line, re.I)), None)
+    skip_it = "Skip or compare alternatives when most of your spend falls outside the listed reward categories, or when you would pay the fee without using enough benefits to recover it."
+    if caution:
+        skip_it += " " + caution
+
+    monthly_spend = 10000
+    annual_spend = monthly_spend * 12
+    fee_number = fee_with_tax or 0
+    scenarios = []
+    for rate in (1, 2, 5):
+        gross = round(annual_spend * rate / 100)
+        net = gross - fee_number if fee is not None else None
+        net_copy = f"₹{net:,}" if net is not None else "not calculated (fee unknown)"
+        scenarios.append(f"<tr><th scope=\"row\">{rate}% illustrative effective value</th><td>₹{gross:,} gross value</td><td>{net_copy} after listed annual fee and GST</td></tr>")
+
+    # Build a compact, card-specific reading of the five requested spend buckets.
+    bucket_specs = [
+        ("Online shopping", {"online", "shopping", "cashback"}),
+        ("UPI / groceries", {"upi", "grocery", "cashback"}),
+        ("Dining / food delivery", {"dining", "cashback", "shopping"}),
+        ("Flights / hotels", {"travel", "lounge", "forex", "rewards"}),
+    ]
+    reward_line = card.get("rewardLine") or ""
+    bucket_rows = []
+    for label, matching_tags in bucket_specs:
+        if tags.intersection(matching_tags):
+            treatment = f"Relevant to the recorded priorities. Reward wording: {reward_line or 'not supplied'}; apply merchant eligibility, caps and redemption rules."
+        else:
+            treatment = "Not listed as a primary use in the maintained card record; do not assume an accelerated rate."
+        bucket_rows.append(f"<tr><th scope=\"row\">{label}</th><td>₹10,000 monthly (₹1,20,000 annually)</td><td>{html.escape(treatment)}</td></tr>")
+    exclusion_lines = [line for line in exclusions if re.search(r"utility|utilities|rent|MCC 4900|MCC 6513", line, re.I)]
+    utility_text = " ".join(exclusion_lines) or "Utility and rent treatment is not confirmed in the structured record. Check the issuer's MITC and merchant MCC before counting this spend."
+    bucket_rows.append(f"<tr><th scope=\"row\">Utilities / rent</th><td>₹10,000 monthly (₹1,20,000 annually)</td><td>{html.escape(utility_text)}</td></tr>")
+
+    watchouts = [line for line in exclusions if re.search(r"cap|limit|lounge|MCC|exclude|minimum|waiv|threshold|not earn", line, re.I)]
+    watchouts.extend(card.get("loungeBenefits") or [])
+    watchouts = list(dict.fromkeys(watchouts))[:5]
+    if not watchouts:
+        watchouts = ["No structured cap, lounge threshold or MCC exclusion was found in this record. Treat missing details as unverified and check the linked issuer terms."]
+    watchout_html = "".join(f"<li>{html.escape(line)}</li>" for line in watchouts)
+    updated = html.escape(card.get("verifiedOn") or "date not supplied")
+    calculator = f'{ORIGIN}/calculator/?card={quote(card["id"])}'
+    if any(tag in tags for tag in ("rewards", "travel", "forex")) and not any(tag in tags for tag in ("cashback", "online")):
+        calculator = f'{ORIGIN}/reward-calculator/?card={quote(card["id"])}'
+    return f'''<section class="card-decision" aria-labelledby="card-decision-title"><h2 id="card-decision-title">Who should get it—and who should skip it?</h2>
+<div class="grid"><article class="card"><h3>Consider it if</h3><p>{html.escape(get_it)}</p></article><article class="card"><h3>Skip or compare if</h3><p>{html.escape(skip_it)}</p></article></div>
+<h3>Indian spend math: annual value after fees</h3><p>Example basket: ₹10,000 a month in one eligible Indian spend bucket (₹1,20,000 a year). The table below applies illustrative effective reward values; these percentages are arithmetic scenarios, not this card's promised earn rates. Points and miles are not converted to cash unless the linked issuer redemption terms support that value.</p>
+<div class="table-scroll" role="region" aria-label="Illustrative annual spend and net value" tabindex="0"><table><caption>Fee break-even illustration for ₹10,000 monthly eligible spend</caption><thead><tr><th scope="col">Illustrative yield</th><th scope="col">Gross annual value</th><th scope="col">Net after listed annual fee + GST</th></tr></thead><tbody>{''.join(scenarios)}</tbody></table></div>
+<h4>Spend buckets to check against the actual terms</h4><div class="table-scroll" role="region" aria-label="Spend bucket examples" tabindex="0"><table><thead><tr><th scope="col">Indian spend bucket</th><th scope="col">Example spend</th><th scope="col">What the record supports</th></tr></thead><tbody>{''.join(bucket_rows)}</tbody></table></div>
+<p>{html.escape(annual_cost)} Break-even is the rupee value you need to redeem, not a claim that the card earns that value.</p>
+<h3>Key MITC watchouts, caps and access conditions</h3><ul>{watchout_html}</ul>
+<p class="muted">Card record last checked {updated}. A checked date does not mean every issuer clause was re-audited on that date.</p>
+<p><a href="{calculator}">Estimate this card's annual value using your spending</a> · <a href="{ORIGIN}/reward-calculator/">Compare reward and transfer values</a></p></section>'''
+
+
 if os.environ.get("CARDIQ_PRESERVE_GENERATED") != "true":
     clean_generated_routes()
 cards_by_id = {card["id"]: card for card in CARDS}
@@ -317,7 +401,7 @@ for card in CARDS:
     route = f'{ORIGIN}/#/cards/{quote(card["id"])}'
     facts = "".join(f"<li>{html.escape(item)}</li>" for item in card.get("highlights", []))
     sources = "".join(f'<li><a href="{html.escape(url, quote=True)}">Issuer source {index + 1}: {html.escape(url.split("/")[2])}</a></li>' for index, url in enumerate(card.get("sourceUrls", [])))
-    body = f'<h1>{html.escape(name)}</h1><p class="muted">{html.escape(issuer)} · Checked {html.escape(card.get("verifiedOn", "date unavailable"))}</p>{editorial_analysis(card)}<h2>Benefits, limits and conditions</h2><ul>{facts}</ul><h2>Sources</h2><ul>{sources}</ul>'
+    body = f'<h1>{html.escape(name)}</h1><p class="muted">{html.escape(issuer)} · Checked {html.escape(card.get("verifiedOn", "date unavailable"))}</p>{indian_spend_analysis(card)}{editorial_analysis(card)}<h2>Benefits, limits and conditions</h2><ul>{facts}</ul><h2>Sources</h2><ul>{sources}</ul>'
     image_url = f'{ORIGIN}{card["imageUrl"]}' if card.get("imageUrl", "").startswith("/") else card.get("imageUrl")
     canonical = f'{ORIGIN}/cards/{card["id"]}/'
     fee_box = product_facts(card, ORIGIN, restricted_access(card))
@@ -357,7 +441,9 @@ for card in CARDS:
             {"@type": "ListItem", "position": 3, "name": name, "item": canonical},
         ]},
     ]}
-    write(Path("cards") / card["id"], page(f"{name} review: Fees & Rewards | FindMyBest.cards" if len(name) <= 33 else f"{name} review | FindMyBest.cards", description, canonical, route, body, image_url=image_url, structured_data=schema, head_extra='<style>.card-page-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:18px}.card-page-sticky{display:none}@media(max-width:640px){body{padding-bottom:110px}.card-page-sticky{display:block;position:fixed;bottom:0;left:0;right:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -3px 15px #0002}.card-page-sticky a{display:block;text-align:center}}</style>'))
+    concise_name = re.sub(r"\s+Credit Card$", "", name, flags=re.I).strip()
+    card_title = f"{concise_name} | FindMyBest.cards"
+    write(Path("cards") / card["id"], page(card_title, description, canonical, route, body, image_url=image_url, structured_data=schema, head_extra='<style>.card-page-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:18px}.card-page-sticky{display:none}@media(max-width:640px){body{padding-bottom:110px}.card-page-sticky{display:block;position:fixed;bottom:0;left:0;right:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -3px 15px #0002}.card-page-sticky a{display:block;text-align:center}}</style>'))
 
 issuers = sorted({card["issuer"] for card in CARDS})
 for issuer in issuers:
@@ -610,7 +696,7 @@ reward_calculator_body = f'''<h1>Reward &amp; transfer partner calculator</h1>
 <iframe title="Reward and transfer partner calculator" src="{ORIGIN}/#/reward-calculator?embedded=1" loading="eager" scrolling="no" onload="resizeRewardCalculator(this)" style="display:block;width:100%;height:760px;overflow:hidden;border:1px solid #e4e2f1;border-radius:16px;background:white"></iframe>
 </section>
 <p class="muted">Values are estimates based on listed catalogue terms. Actual earning rates, caps, exclusions and transfer availability depend on the card and issuer; confirm current terms before spending.</p>'''
-write(Path("reward-calculator"), page("Reward & Transfer Calculator for credit card holders | FindMyBest.cards", "Compare estimated points, cashback and airline or hotel transfer values for a transaction on cards you already hold.", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/reward-calculator/", reward_calculator_body))
+write(Path("reward-calculator"), page("Credit card rewards & transfer calculator | FindMyBest.cards", "Compare estimated points, cashback and airline or hotel transfer values for a transaction on cards you already hold.", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/reward-calculator/", reward_calculator_body))
 
 sitemap_core_urls = [f"{ORIGIN}/", f"{ORIGIN}/catalog/", f"{ORIGIN}/methodology/", f"{ORIGIN}/calculator/", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/compare/", f"{ORIGIN}/updates/", f"{ORIGIN}/lounges/", f"{ORIGIN}/restricted-cards/", f"{ORIGIN}/guides/", f"{ORIGIN}/guides/news/"]
 sitemap_guide_urls = [f"{ORIGIN}/guides/{guide_slug}/" for guide_slug, *_ in guides]
