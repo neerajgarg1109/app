@@ -75,10 +75,11 @@ def social_links(title, canonical):
 </div></section>'''
 
 
-def page(title, description, canonical, destination, body, image_url=None, structured_data=None, head_extra=""):
+def page(title, description, canonical, destination, body, image_url=None, structured_data=None, head_extra="", include_affiliate=True):
     image_meta = f'<meta property="og:image" content="{html.escape(image_url, quote=True)}"><meta name="twitter:card" content="summary_large_image">' if image_url else '<meta name="twitter:card" content="summary">'
     schema = structured_data or {"@context": "https://schema.org", "@type": "WebPage", "name": title, "description": description, "url": canonical, "inLanguage": "en-IN", "publisher": {"@type": "Organization", "name": "FindMyBest.cards", "url": f"{ORIGIN}/", "email": "hi@findmybest.cards"}}
     schema_markup = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
+    affiliate_script = '''<script type="text/javascript">var cId = '334577';(function(d, t){var s = document.createElement('script');s.type = 'text/javascript';s.async = true;s.src = (document.location.protocol == 'https:' ? 'https://cdn0.cuelinks.com/js/' : 'http://cdn0.cuelinks.com/js/') + 'cuelinksv2.js';document.getElementsByTagName('body')[0].appendChild(s);})();</script>''' if include_affiliate else ""
     return f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="mitgo-verification" content="afed6872-2cee-4593-b36a-278c25c18a21" />
@@ -89,7 +90,7 @@ def page(title, description, canonical, destination, body, image_url=None, struc
 <link rel="canonical" href="{html.escape(canonical, quote=True)}">
 <meta property="og:title" content="{html.escape(title, quote=True)}"><meta property="og:description" content="{html.escape(description, quote=True)}"><meta property="og:url" content="{html.escape(canonical, quote=True)}"><meta property="og:type" content="website"><meta property="og:site_name" content="FindMyBest.cards">{image_meta}<script type="application/ld+json">{schema_markup}</script>
 <style>body{{margin:0;background:#f8f7ff;color:#172033;font:16px/1.55 Inter,Arial,sans-serif}}header,main,footer{{max-width:960px;margin:auto;padding:24px}}header{{max-width:1280px;display:flex;justify-content:space-between;align-items:center;gap:16px}}header nav{{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}}a{{color:#4538c8}}.nav-action{{border:1px solid #d8d5e8;border-radius:999px;background:white;color:#4538c8;padding:8px 13px;font:700 14px Inter,Arial,sans-serif;text-decoration:none;cursor:pointer}}h1{{font-size:38px;line-height:1.15}}.cta{{display:inline-block;background:#5b4ff0;color:white;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:700}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}}.card,.share{{background:white;border:1px solid #e4e2f1;border-radius:16px;padding:16px}}.share{{margin-top:24px}}.share-links{{display:flex;flex-wrap:wrap;gap:8px}}.share-links a,.share-links button{{border:1px solid #d8d5e8;border-radius:10px;background:white;color:#4538c8;padding:9px 12px;font:600 14px Inter,Arial,sans-serif;text-decoration:none;cursor:pointer}}.muted{{color:#5d6478}}li{{margin:7px 0}}@media(max-width:600px){{header{{align-items:flex-start}}header nav{{gap:8px}}header nav>a:last-child{{display:none}}h1{{font-size:32px}}}}{BRAND_CSS}{MAIN_NAV_CSS}{SEO_CSS}{FOOTER_CSS}</style></head>
-<body><header>{render_brand(ORIGIN)}<button class="nav-action" type="button" onclick="history.length &gt; 1 ? history.back() : location.href='{ORIGIN}/'">← Back</button></header>{render_navigation(ORIGIN, canonical)}<main>{body}{social_links(title, canonical)}<p><a class="cta" href="{html.escape(destination, quote=True)}">Explore and compare in FindMyBest.cards</a></p></main>{render_footer(ORIGIN)}<script type="text/javascript">var cId = '334577';(function(d, t){{var s = document.createElement('script');s.type = 'text/javascript';s.async = true;s.src = (document.location.protocol == 'https:' ? 'https://cdn0.cuelinks.com/js/' : 'http://cdn0.cuelinks.com/js/') + 'cuelinksv2.js';document.getElementsByTagName('body')[0].appendChild(s);}}());</script></body></html>'''
+<body><header>{render_brand(ORIGIN)}<button class="nav-action" type="button" onclick="history.length &gt; 1 ? history.back() : location.href='{ORIGIN}/'">← Back</button></header>{render_navigation(ORIGIN, canonical)}<main>{body}{social_links(title, canonical)}<p><a class="cta" href="{html.escape(destination, quote=True)}">Explore and compare in FindMyBest.cards</a></p></main>{render_footer(ORIGIN)}{affiliate_script}</body></html>'''
 
 
 def write(relative, contents):
@@ -104,6 +105,7 @@ def clean_generated_routes():
     shutil.rmtree(BUILD / "issuers", ignore_errors=True)
     shutil.rmtree(BUILD / "calculator", ignore_errors=True)
     shutil.rmtree(BUILD / "reward-calculator", ignore_errors=True)
+    shutil.rmtree(BUILD / "mcc-checker", ignore_errors=True)
     shutil.rmtree(BUILD / "compare", ignore_errors=True)
     shutil.rmtree(BUILD / "updates", ignore_errors=True)
     shutil.rmtree(BUILD / "lounges", ignore_errors=True)
@@ -225,7 +227,7 @@ def topic_cluster_links(*, card_limit=3, comparison_limit=3, include_guides=True
         if row["cardA"] in cards_by_id and row["cardB"] in cards_by_id
     )
     sections.append(f'<section><h3>Card-vs-card comparisons</h3><p><a href="{ORIGIN}/compare/">Browse the comparison hub by card pair</a></p><ul>{comparison_links}</ul></section>')
-    sections.append(f'<section><h3>Fees and reward calculators</h3><ul><li><a href="{ORIGIN}/calculator/">Estimate annual card value after fees and GST</a></li><li><a href="{ORIGIN}/reward-calculator/">Compare points, cashback and transfer values</a></li></ul></section>')
+    sections.append(f'<section><h3>Fees, rewards and merchant codes</h3><ul><li><a href="{ORIGIN}/calculator/">Estimate annual card value after fees and GST</a></li><li><a href="{ORIGIN}/reward-calculator/">Compare points, cashback and transfer values</a></li><li><a href="{ORIGIN}/mcc-checker/">Scan a UPI QR or look up an Indian merchant category code</a></li></ul></section>')
     if include_guides:
         sections.append(f'<section><h3>Issuer changes and research</h3><ul><li><a href="{ORIGIN}/guides/news/">Read verified card news and rule updates</a></li><li><a href="{ORIGIN}/methodology/">See how card facts and reward values are researched</a></li></ul></section>')
     return '<section class="topic-clusters" aria-label="Explore credit card topics"><h2>Explore card topics</h2><div class="grid">' + ''.join(sections) + '</div></section>'
@@ -747,7 +749,17 @@ reward_calculator_body = f'''<h1>Reward &amp; transfer partner calculator</h1>
 <p class="muted">Values are estimates based on listed catalogue terms. Actual earning rates, caps, exclusions and transfer availability depend on the card and issuer; confirm current terms before spending.</p>'''
 write(Path("reward-calculator"), page("Credit card rewards & transfer calculator | FindMyBest.cards", "Compare estimated points, cashback and airline or hotel transfer values for a transaction on cards you already hold.", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/reward-calculator/", reward_calculator_body))
 
-sitemap_core_urls = [f"{ORIGIN}/", f"{ORIGIN}/catalog/", f"{ORIGIN}/methodology/", f"{ORIGIN}/calculator/", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/compare/", f"{ORIGIN}/updates/", f"{ORIGIN}/lounges/", f"{ORIGIN}/restricted-cards/", f"{ORIGIN}/guides/", f"{ORIGIN}/guides/news/"]
+mcc_checker_body = f'''<h1>Indian MCC &amp; QR Code Checker</h1>
+<p>Scan a static UPI or BharatQR code in your browser, paste its text payload, or search common Indian merchant category codes by number or keyword.</p>
+<p class="card"><strong>100% Private:</strong> QR images and live camera frames are decoded locally in your browser. Nothing is uploaded to any server. Camera access is optional; image upload, drag-and-drop, paste and manual lookup remain available.</p>
+<section class="card" aria-label="MCC and QR code checker"><script>function resizeMccChecker(frame){{const doc=frame.contentDocument;if(!doc)return;const root=doc.getElementById('root');if(!root)return;const resize=()=>{{const content=root.firstElementChild;if(!content)return;const height=Math.ceil(content.getBoundingClientRect().height);if(height>0)frame.style.height=height+'px'}};resize();new ResizeObserver(resize).observe(root);setTimeout(resize,500)}}</script>
+<iframe title="On-device Indian MCC and QR Code Checker" allow="camera" src="{ORIGIN}/#/mcc-checker?embedded=1" loading="eager" scrolling="no" onload="resizeMccChecker(this)" style="display:block;width:100%;height:1050px;overflow:hidden;border:1px solid #e4e2f1;border-radius:16px;background:white"></iframe></section>
+<h2>How to read the result</h2><p>UPI payloads may include a merchant category (mc), payee name (pn), VPA (pa), amount (am) and organisation ID (orgid). BharatQR / EMVCo TLV payloads can include MCC tag 52, merchant name tag 59 and city tag 60. Some personal or aggregator QRs omit MCC, and dynamic gateway URLs do not encode the final checkout category.</p>
+<p>Static UPI and BharatQR codes may encode the merchant’s registered MCC. Rare PSP routing differences can change the category presented at settlement. MCC labels follow network references such as the <a href="https://usa.visa.com/content/dam/VCOM/download/merchants/visa-merchant-data-standards-manual.pdf">Visa Merchant Data Standards Manual</a>. The result is indicative; card-specific caps, exclusions, surcharges and issuer terms determine final reward eligibility.</p>
+<p><a href="{ORIGIN}/calculator/">Estimate annual card value after fees</a> · <a href="{ORIGIN}/reward-calculator/">Compare points and transfer values</a> · <a href="{ORIGIN}/compare/">Compare Indian credit cards</a> · <a href="{ORIGIN}/methodology/">Read our card research methodology</a></p>'''
+write(Path("mcc-checker"), page("MCC Checker & QR Lookup | FindMyBest.cards", "Scan UPI and BharatQR codes privately in your browser, or search common Indian merchant category codes by code, merchant or spend category.", f"{ORIGIN}/mcc-checker/", f"{ORIGIN}/mcc-checker/", mcc_checker_body, include_affiliate=False))
+
+sitemap_core_urls = [f"{ORIGIN}/", f"{ORIGIN}/catalog/", f"{ORIGIN}/methodology/", f"{ORIGIN}/calculator/", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/mcc-checker/", f"{ORIGIN}/compare/", f"{ORIGIN}/updates/", f"{ORIGIN}/lounges/", f"{ORIGIN}/restricted-cards/", f"{ORIGIN}/guides/", f"{ORIGIN}/guides/news/"]
 sitemap_guide_urls = [f"{ORIGIN}/guides/{guide_slug}/" for guide_slug, *_ in guides]
 sitemap_guide_urls += [f"{ORIGIN}/guides/{guide_slug}/" for guide_slug in editorial_guide_slugs + closure_guide_slugs]
 sitemap_news_urls = [post["url"] for post in news_posts]

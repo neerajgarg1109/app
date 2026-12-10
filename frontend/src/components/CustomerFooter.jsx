@@ -46,7 +46,7 @@ export default function CustomerFooter() {
 }
 
 function isSpaDestination(url) {
-  return url === "/reward-calculator" || [ "/wallet-optimizer", "/alerts", "/help/issuers", "/cards", "/calculator", "/updates", "/restricted-cards"].some((path) => url.startsWith(path));
+  return url === "/reward-calculator" || url === "/mcc-checker" || url === "/mcc-checker/" || [ "/wallet-optimizer", "/alerts", "/help/issuers", "/cards", "/calculator", "/updates", "/restricted-cards"].some((path) => url.startsWith(path));
 }
 
 function localSpaRoute(url) {
@@ -55,6 +55,7 @@ function localSpaRoute(url) {
   if (url === "/catalog/") return "/cards";
   if (url === "/calculator/") return "/calculator";
   if (url === "/reward-calculator/") return "/reward-calculator";
+  if (url === "/mcc-checker/") return "/mcc-checker";
   if (url === "/lounges/") return "/cards?category=travel";
   if (url === "/guides/" || url.startsWith("/guides/new-credit-cards/")) return "/updates";
   if (url.startsWith("/guides/invite-only-credit-cards/")) return "/restricted-cards";
@@ -70,5 +71,5 @@ function publicDestination(url) {
 }
 
 function footerRoute(url) {
-  return ({"/": "/", "/cards": "/catalog/", "/cards?mode=compare": "/compare/", "/calculator": "/calculator/", "/reward-calculator": "/reward-calculator/", "/updates": "/guides/new-credit-cards/", "/restricted-cards": "/guides/invite-only-credit-cards/"})[url] || url;
+  return ({"/": "/", "/cards": "/catalog/", "/cards?mode=compare": "/compare/", "/calculator": "/calculator/", "/reward-calculator": "/reward-calculator/", "/mcc-checker": "/mcc-checker/", "/updates": "/guides/new-credit-cards/", "/restricted-cards": "/guides/invite-only-credit-cards/"})[url] || url;
 }

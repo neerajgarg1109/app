@@ -8,7 +8,7 @@ const summaryDestination = path.resolve(__dirname, "../public/cards-catalog-summ
 const summaryFields = new Set([
   "id", "name", "issuer", "tagline", "network", "palette", "accent", "annualFee", "annualFeeAmount",
   "joiningFee", "joiningFeeAmount", "lifetimeFree", "rewardLine", "bestFor", "feeType", "minSpend", "creditReq", "rating",
-  "verifiedOn", "applicationsOpen", "secured", "active", "coBrandPartner", "imageUrl",
+  "verifiedOn", "applicationsOpen", "secured", "active", "coBrandPartner", "imageUrl", "highlights", "exclusions", "termsNote",
   "editorial", "recommendationEligible", "applyUrl", "homepagePlacement",
 ]);
 

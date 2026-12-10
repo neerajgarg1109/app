@@ -99,7 +99,7 @@ class Document(HTMLParser):
 
 
 def generated_pages():
-    roots = [BUILD / "cards", BUILD / "issuers", BUILD / "categories", BUILD / "catalog", BUILD / "methodology", BUILD / "calculator", BUILD / "reward-calculator", BUILD / "compare", BUILD / "updates", BUILD / "lounges", BUILD / "restricted-cards", BUILD / "guides"]
+    roots = [BUILD / "cards", BUILD / "issuers", BUILD / "categories", BUILD / "catalog", BUILD / "methodology", BUILD / "calculator", BUILD / "reward-calculator", BUILD / "mcc-checker", BUILD / "compare", BUILD / "updates", BUILD / "lounges", BUILD / "restricted-cards", BUILD / "guides"]
     return [path for root in roots for path in root.rglob("index.html")] + [root / "index.html" for root in roots if (root / "index.html").exists()]
 
 
@@ -189,8 +189,20 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn("shopping", source.lower(), route)
             self.assertIn(f'href="{ORIGIN}/calculator/"', source, route)
             self.assertIn(f'href="{ORIGIN}/reward-calculator/"', source, route)
+            self.assertIn(f'href="{ORIGIN}/mcc-checker/"', source, route)
             self.assertIn(f'href="{ORIGIN}/methodology/"', source, route)
         self.assertEqual(len(re.findall(r"<loc>", sitemap)), 130)
+        self.assertIn(f"<loc>{ORIGIN}/mcc-checker/</loc>", sitemap)
+        mcc_source = (BUILD / "mcc-checker" / "index.html").read_text()
+        self.assertIn(f'<link rel="canonical" href="{ORIGIN}/mcc-checker/">', mcc_source)
+        self.assertIn('allow="camera"', mcc_source)
+        self.assertIn("Nothing is uploaded to any server", mcc_source)
+        self.assertNotIn("cdn0.cuelinks.com", mcc_source)
+        spa_shell = (ROOT / "frontend" / "public" / "index.html").read_text()
+        self.assertIn("!window.location.hash.toLowerCase().startsWith('#/mcc-checker')", spa_shell)
+        self.assertIn("Scan a static UPI or BharatQR code", mcc_source)
+        for tool in ("calculator", "reward-calculator", "compare", "methodology"):
+            self.assertIn(f'href="{ORIGIN}/{tool}/"', mcc_source)
 
     def test_flagship_card_pages_link_to_relevant_peers_comparisons_and_tools(self):
         urls = [node.text or "" for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")]
@@ -219,7 +231,7 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn(f'href="{ORIGIN}/methodology/"', source, row["slug"])
 
     def test_generated_internal_route_links_use_canonical_trailing_slashes(self):
-        route_prefixes = ("/cards/", "/compare/", "/guides/", "/catalog", "/calculator", "/reward-calculator", "/categories/", "/lounges/", "/methodology/")
+        route_prefixes = ("/cards/", "/compare/", "/guides/", "/catalog", "/calculator", "/reward-calculator", "/mcc-checker", "/categories/", "/lounges/", "/methodology/")
         for path, document in self.documents.items():
             for link in document.links:
                 parsed = urlparse(link)
@@ -235,6 +247,7 @@ class StaticCatalogTests(unittest.TestCase):
         required = {
             f"{ORIGIN}/", f"{ORIGIN}/catalog/", f"{ORIGIN}/compare/",
             f"{ORIGIN}/calculator/", f"{ORIGIN}/lounges/",
+            f"{ORIGIN}/mcc-checker/",
             f"{ORIGIN}/guides/", f"{ORIGIN}/guides/news/",
         }
         self.assertTrue(required.issubset(set(urls)))
@@ -520,9 +533,13 @@ class StaticCatalogTests(unittest.TestCase):
         for path in self.pages + [BUILD / 'index.html']:
             text = path.read_text()
             self.assertIn('<meta name="cuelinks-verification" content="VERIFY-CL-XDN19F2J"', text, path)
-            self.assertIn("334577", text, path)
-            self.assertIn("cdn0.cuelinks.com/js/", text, path)
-            self.assertIn("cuelinksv2.js", text, path)
+            if path != BUILD / "mcc-checker" / "index.html":
+                self.assertIn("334577", text, path)
+                self.assertIn("cdn0.cuelinks.com/js/", text, path)
+                self.assertIn("cuelinksv2.js", text, path)
+            else:
+                self.assertNotIn("334577", text, path)
+                self.assertNotIn("cdn0.cuelinks.com/js/", text, path)
             self.assertIn(html.escape(footer['transparency']['body']), text, path)
             self.assertLess(text.index('Our Editorial &amp; Financial Transparency'), text.index('<footer'), path)
         for path in (BUILD / 'compare').glob('*/index.html'):
