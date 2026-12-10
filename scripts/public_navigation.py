@@ -14,6 +14,7 @@ def render_navigation(origin, canonical, journal=False):
     path = urlparse(canonical).path
     active = (
         '/mcc-checker/' if path.startswith('/mcc-checker') else
+        '/wallet-picker/' if path.startswith('/wallet-picker') else
         '/guides/' if path.startswith(('/guides', '/updates', '/restricted-cards')) else
         '/compare/' if path.startswith('/compare') else
         '/reward-calculator/' if path.startswith('/reward-calculator') else

@@ -106,6 +106,7 @@ def clean_generated_routes():
     shutil.rmtree(BUILD / "calculator", ignore_errors=True)
     shutil.rmtree(BUILD / "reward-calculator", ignore_errors=True)
     shutil.rmtree(BUILD / "mcc-checker", ignore_errors=True)
+    shutil.rmtree(BUILD / "wallet-picker", ignore_errors=True)
     shutil.rmtree(BUILD / "compare", ignore_errors=True)
     shutil.rmtree(BUILD / "updates", ignore_errors=True)
     shutil.rmtree(BUILD / "lounges", ignore_errors=True)
@@ -227,7 +228,7 @@ def topic_cluster_links(*, card_limit=3, comparison_limit=3, include_guides=True
         if row["cardA"] in cards_by_id and row["cardB"] in cards_by_id
     )
     sections.append(f'<section><h3>Card-vs-card comparisons</h3><p><a href="{ORIGIN}/compare/">Browse the comparison hub by card pair</a></p><ul>{comparison_links}</ul></section>')
-    sections.append(f'<section><h3>Fees, rewards and merchant codes</h3><ul><li><a href="{ORIGIN}/calculator/">Estimate annual card value after fees and GST</a></li><li><a href="{ORIGIN}/reward-calculator/">Compare points, cashback and transfer values</a></li><li><a href="{ORIGIN}/mcc-checker/">Scan a UPI QR or look up an Indian merchant category code</a></li></ul></section>')
+    sections.append(f'<section><h3>Fees, rewards and merchant tools</h3><ul><li><a href="{ORIGIN}/calculator/">Estimate annual card value after fees and GST</a></li><li><a href="{ORIGIN}/reward-calculator/">Compare points, cashback and transfer values</a></li><li><a href="{ORIGIN}/mcc-checker/">Scan a UPI QR or look up an Indian merchant category code</a></li><li><a href="{ORIGIN}/wallet-picker/">Find the best card in your wallet for a purchase</a></li></ul></section>')
     if include_guides:
         sections.append(f'<section><h3>Issuer changes and research</h3><ul><li><a href="{ORIGIN}/guides/news/">Read verified card news and rule updates</a></li><li><a href="{ORIGIN}/methodology/">See how card facts and reward values are researched</a></li></ul></section>')
     return '<section class="topic-clusters" aria-label="Explore credit card topics"><h2>Explore card topics</h2><div class="grid">' + ''.join(sections) + '</div></section>'
@@ -737,7 +738,7 @@ calculator_body = f'''<h1>Credit card value calculator for India</h1>
 <script>function resizeCardIqCalculator(frame){{const doc=frame.contentDocument;if(!doc)return;const root=doc.getElementById('root');if(!root)return;const resize=()=>{{const content=root.firstElementChild;if(!content)return;const height=Math.ceil(content.getBoundingClientRect().height);if(height>0)frame.style.height=height+'px'}};resize();new ResizeObserver(resize).observe(root);setTimeout(resize,500)}}</script>
 <iframe title="FindMyBest.cards credit card value calculator" src="{ORIGIN}/#/calculator?embedded=1" loading="eager" scrolling="no" onload="resizeCardIqCalculator(this)" style="display:block;width:100%;height:760px;overflow:hidden;border:1px solid #e4e2f1;border-radius:16px;background:white"></iframe>
 </section>
-<p class="muted">Results are estimates. Reward caps, exclusions, redemption choices and issuer terms can change actual value; confirm current terms with the issuer.</p>'''
+<p class="muted">Results are estimates. Reward caps, exclusions, redemption choices and issuer terms can change actual value; confirm current terms with the issuer.</p><p><a href="{ORIGIN}/wallet-picker/">Pick the best card in your wallet for a purchase</a></p>'''
 write(Path("calculator"), page("Indian credit card value calculator | FindMyBest.cards", "Estimate and compare annual credit card rewards after fees using your monthly spending across common Indian purchase categories.", f"{ORIGIN}/calculator/", f"{ORIGIN}/calculator/", calculator_body))
 
 reward_calculator_body = f'''<h1>Reward &amp; transfer partner calculator</h1>
@@ -746,7 +747,7 @@ reward_calculator_body = f'''<h1>Reward &amp; transfer partner calculator</h1>
 <script>function resizeRewardCalculator(frame){{const doc=frame.contentDocument;if(!doc)return;const root=doc.getElementById('root');if(!root)return;const resize=()=>{{const content=root.firstElementChild;if(!content)return;const height=Math.ceil(content.getBoundingClientRect().height);if(height>0)frame.style.height=height+'px'}};resize();new ResizeObserver(resize).observe(root);setTimeout(resize,500)}}</script>
 <iframe title="Reward and transfer partner calculator" src="{ORIGIN}/#/reward-calculator?embedded=1" loading="eager" scrolling="no" onload="resizeRewardCalculator(this)" style="display:block;width:100%;height:760px;overflow:hidden;border:1px solid #e4e2f1;border-radius:16px;background:white"></iframe>
 </section>
-<p class="muted">Values are estimates based on listed catalogue terms. Actual earning rates, caps, exclusions and transfer availability depend on the card and issuer; confirm current terms before spending.</p>'''
+<p class="muted">Values are estimates based on listed catalogue terms. Actual earning rates, caps, exclusions and transfer availability depend on the card and issuer; confirm current terms before spending.</p><p><a href="{ORIGIN}/wallet-picker/">Compare only the cards in your wallet for a specific purchase</a></p>'''
 write(Path("reward-calculator"), page("Credit card rewards & transfer calculator | FindMyBest.cards", "Compare estimated points, cashback and airline or hotel transfer values for a transaction on cards you already hold.", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/reward-calculator/", reward_calculator_body))
 
 mcc_checker_body = f'''<h1>Indian MCC &amp; QR Code Checker</h1>
@@ -756,10 +757,22 @@ mcc_checker_body = f'''<h1>Indian MCC &amp; QR Code Checker</h1>
 <iframe title="On-device Indian MCC and QR Code Checker" allow="camera" src="{ORIGIN}/#/mcc-checker?embedded=1" loading="eager" scrolling="no" onload="resizeMccChecker(this)" style="display:block;width:100%;height:1050px;overflow:hidden;border:1px solid #e4e2f1;border-radius:16px;background:white"></iframe></section>
 <h2>How to read the result</h2><p>UPI payloads may include a merchant category (mc), payee name (pn), VPA (pa), amount (am) and organisation ID (orgid). BharatQR / EMVCo TLV payloads can include MCC tag 52, merchant name tag 59 and city tag 60. Some personal or aggregator QRs omit MCC, and dynamic gateway URLs do not encode the final checkout category.</p>
 <p>Static UPI and BharatQR codes may encode the merchant’s registered MCC. Rare PSP routing differences can change the category presented at settlement. MCC labels follow network references such as the <a href="https://usa.visa.com/content/dam/VCOM/download/merchants/visa-merchant-data-standards-manual.pdf">Visa Merchant Data Standards Manual</a>. The result is indicative; card-specific caps, exclusions, surcharges and issuer terms determine final reward eligibility.</p>
-<p><a href="{ORIGIN}/calculator/">Estimate annual card value after fees</a> · <a href="{ORIGIN}/reward-calculator/">Compare points and transfer values</a> · <a href="{ORIGIN}/compare/">Compare Indian credit cards</a> · <a href="{ORIGIN}/methodology/">Read our card research methodology</a></p>'''
+<p><a href="{ORIGIN}/calculator/">Estimate annual card value after fees</a> · <a href="{ORIGIN}/reward-calculator/">Compare points and transfer values</a> · <a href="{ORIGIN}/wallet-picker/">Pick the best card in your wallet for a purchase</a> · <a href="{ORIGIN}/compare/">Compare Indian credit cards</a> · <a href="{ORIGIN}/methodology/">Read our card research methodology</a></p>'''
 write(Path("mcc-checker"), page("MCC Checker & QR Lookup | FindMyBest.cards", "Scan UPI and BharatQR codes privately in your browser, or search common Indian merchant category codes by code, merchant or spend category.", f"{ORIGIN}/mcc-checker/", f"{ORIGIN}/mcc-checker/", mcc_checker_body, include_affiliate=False))
 
-sitemap_core_urls = [f"{ORIGIN}/", f"{ORIGIN}/catalog/", f"{ORIGIN}/methodology/", f"{ORIGIN}/calculator/", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/mcc-checker/", f"{ORIGIN}/compare/", f"{ORIGIN}/updates/", f"{ORIGIN}/lounges/", f"{ORIGIN}/restricted-cards/", f"{ORIGIN}/guides/", f"{ORIGIN}/guides/news/"]
+wallet_picker_body = f'''<h1>My Wallet: Best Card for This Spend</h1>
+<p>Choose cards you already hold, enter a purchase amount and category, and compare illustrative rewards alongside annual fees, reward caps and issuer watchouts. No login or account is needed.</p>
+<p class="card"><strong>Private by design:</strong> Your selected cards and spend inputs stay in this browser’s localStorage. Nothing from your wallet is sent to a server. Only the public card catalogue is loaded for card names and terms.</p>
+<section class="card" aria-label="My Wallet card picker"><script>function resizeWalletPicker(frame){{const doc=frame.contentDocument;if(!doc)return;const root=doc.getElementById('root');if(!root)return;const resize=()=>{{const content=root.firstElementChild;if(!content)return;const height=Math.ceil(content.getBoundingClientRect().height);if(height>0)frame.style.height=height+'px'}};resize();new ResizeObserver(resize).observe(root);setTimeout(resize,500)}}</script>
+<iframe title="My Wallet best card for this spend picker" src="{ORIGIN}/#/wallet-picker?embedded=1" loading="eager" scrolling="no" onload="resizeWalletPicker(this)" style="display:block;width:100%;height:1700px;overflow:hidden;border:1px solid #e4e2f1;border-radius:16px;background:white"></iframe></section>
+<h2>Example: compare a single eligible purchase</h2><p>These sample values are illustrative arithmetic, not offers for a named card. The live picker uses a card’s structured catalogue rate only where one is explicitly recorded.</p>
+<table><thead><tr><th>Example reward rate</th><th>Purchase</th><th>Estimated gross reward</th><th>What to check</th></tr></thead><tbody><tr><td>5% cashback</td><td>₹5,000 eligible online spend</td><td>₹250</td><td>Issuer MCC exclusions and monthly cap</td></tr><tr><td>2% cashback</td><td>₹5,000 eligible UPI spend</td><td>₹100</td><td>QR merchant type, card eligibility and routing</td></tr><tr><td>10 points per ₹100*</td><td>₹5,000 eligible dining spend</td><td>₹125 at ₹0.25/point</td><td>Redemption value, cap and excluded MCCs</td></tr></tbody></table>
+<p class="muted">*Point value is an illustrative input, not guaranteed cash value. Net value subtracts the full annual fee plus 18% GST unless catalogue data lists a fee-waiver threshold that the entered annual spend reaches. Surcharge and cliff-fee amounts are shown as watchouts only when issuer terms specify them.</p>
+<p><a href="{ORIGIN}/calculator/">Estimate annual card value</a> · <a href="{ORIGIN}/reward-calculator/">Compare reward points</a> · <a href="{ORIGIN}/mcc-checker/">Check an MCC or QR payload</a> · <a href="{ORIGIN}/methodology/">Read how card values are researched</a></p>'''
+wallet_schema = {"@context": "https://schema.org", "@type": "WebApplication", "name": "FindMyBest.cards My Wallet Card Picker", "url": f"{ORIGIN}/wallet-picker/", "description": "Compare illustrative credit card rewards for a purchase using cards already in your wallet. Wallet selections are stored locally in the browser.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript and local browser storage for wallet persistence.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "FindMyBest.cards", "url": f"{ORIGIN}/", "email": "hi@findmybest.cards"}}
+write(Path("wallet-picker"), page("Best Card for This Spend: My Wallet Picker | FindMyBest.cards", "Choose cards you hold and compare estimated rewards, annual fees, caps and issuer watchouts for a purchase. Your wallet stays in your browser.", f"{ORIGIN}/wallet-picker/", f"{ORIGIN}/wallet-picker/", wallet_picker_body, structured_data=wallet_schema, include_affiliate=False))
+
+sitemap_core_urls = [f"{ORIGIN}/", f"{ORIGIN}/catalog/", f"{ORIGIN}/methodology/", f"{ORIGIN}/calculator/", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/mcc-checker/", f"{ORIGIN}/wallet-picker/", f"{ORIGIN}/compare/", f"{ORIGIN}/updates/", f"{ORIGIN}/lounges/", f"{ORIGIN}/restricted-cards/", f"{ORIGIN}/guides/", f"{ORIGIN}/guides/news/"]
 sitemap_guide_urls = [f"{ORIGIN}/guides/{guide_slug}/" for guide_slug, *_ in guides]
 sitemap_guide_urls += [f"{ORIGIN}/guides/{guide_slug}/" for guide_slug in editorial_guide_slugs + closure_guide_slugs]
 sitemap_news_urls = [post["url"] for post in news_posts]
@@ -767,7 +780,7 @@ priority_comparison_urls = [f'{ORIGIN}/compare/{row["slug"]}/' for row in TOP_CO
 
 # FindMyBest.cards currently has 322 active catalog records. Keeping every card detail
 # page plus the required hubs, guides, advisories and flagship comparisons in
-# one 130-URL sitemap is mathematically impossible. Preserve every detail page
+# one compact sitemap is mathematically impossible. Preserve every detail page
 # and its crawlable catalog link, while listing the best sourced, currently
 # applicable card pages first within the sitemap cap.
 priority_card_ids = {card_id for row in TOP_COMPARISONS for card_id in (row['cardA'], row['cardB'])}
@@ -783,7 +796,7 @@ def sitemap_card_score(card):
     )
 
 sitemap_urls = list(dict.fromkeys(sitemap_core_urls + sitemap_guide_urls + sitemap_news_urls + priority_comparison_urls))
-card_slots = max(0, 130 - len(sitemap_urls))
+card_slots = max(0, 131 - len(sitemap_urls))
 selected_sitemap_cards = sorted(
     (card for card in CARDS if card.get('active', True)),
     key=lambda card: sitemap_card_score(card), reverse=True,

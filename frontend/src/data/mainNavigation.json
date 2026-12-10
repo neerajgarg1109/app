@@ -24,6 +24,10 @@
     "href": "/mcc-checker/"
   },
   {
+    "label": "My Wallet Picker",
+    "href": "/wallet-picker/"
+  },
+  {
     "label": "Lounges & Forex",
     "href": "/lounges/"
   },

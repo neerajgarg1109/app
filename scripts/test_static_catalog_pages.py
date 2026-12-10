@@ -99,7 +99,7 @@ class Document(HTMLParser):
 
 
 def generated_pages():
-    roots = [BUILD / "cards", BUILD / "issuers", BUILD / "categories", BUILD / "catalog", BUILD / "methodology", BUILD / "calculator", BUILD / "reward-calculator", BUILD / "mcc-checker", BUILD / "compare", BUILD / "updates", BUILD / "lounges", BUILD / "restricted-cards", BUILD / "guides"]
+    roots = [BUILD / "cards", BUILD / "issuers", BUILD / "categories", BUILD / "catalog", BUILD / "methodology", BUILD / "calculator", BUILD / "reward-calculator", BUILD / "mcc-checker", BUILD / "wallet-picker", BUILD / "compare", BUILD / "updates", BUILD / "lounges", BUILD / "restricted-cards", BUILD / "guides"]
     return [path for root in roots for path in root.rglob("index.html")] + [root / "index.html" for root in roots if (root / "index.html").exists()]
 
 
@@ -190,9 +190,11 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn(f'href="{ORIGIN}/calculator/"', source, route)
             self.assertIn(f'href="{ORIGIN}/reward-calculator/"', source, route)
             self.assertIn(f'href="{ORIGIN}/mcc-checker/"', source, route)
+            self.assertIn(f'href="{ORIGIN}/wallet-picker/"', source, route)
             self.assertIn(f'href="{ORIGIN}/methodology/"', source, route)
-        self.assertEqual(len(re.findall(r"<loc>", sitemap)), 130)
+        self.assertEqual(len(re.findall(r"<loc>", sitemap)), 131)
         self.assertIn(f"<loc>{ORIGIN}/mcc-checker/</loc>", sitemap)
+        self.assertIn(f"<loc>{ORIGIN}/wallet-picker/</loc>", sitemap)
         mcc_source = (BUILD / "mcc-checker" / "index.html").read_text()
         self.assertIn(f'<link rel="canonical" href="{ORIGIN}/mcc-checker/">', mcc_source)
         self.assertIn('allow="camera"', mcc_source)
@@ -200,9 +202,32 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertNotIn("cdn0.cuelinks.com", mcc_source)
         spa_shell = (ROOT / "frontend" / "public" / "index.html").read_text()
         self.assertIn("!window.location.hash.toLowerCase().startsWith('#/mcc-checker')", spa_shell)
+        self.assertIn("!window.location.hash.toLowerCase().startsWith('#/wallet-picker')", spa_shell)
         self.assertIn("Scan a static UPI or BharatQR code", mcc_source)
         for tool in ("calculator", "reward-calculator", "compare", "methodology"):
             self.assertIn(f'href="{ORIGIN}/{tool}/"', mcc_source)
+
+    def test_wallet_picker_static_page_privacy_schema_and_linking(self):
+        source = (BUILD / "wallet-picker" / "index.html").read_text()
+        document = Document(source)
+        self.assertEqual(document.title, "Best Card for This Spend: My Wallet Picker | FindMyBest.cards")
+        self.assertLess(len(document.title), 65)
+        self.assertTrue(document.meta.get("description"))
+        self.assertEqual(document.meta.get("canonical"), f"{ORIGIN}/wallet-picker/")
+        self.assertIn("index, follow, max-image-preview:large", document.robots)
+        self.assertIn("WebApplication", "".join(document.jsonld_text))
+        self.assertTrue(document.h1)
+        self.assertIn("localStorage", source)
+        self.assertIn("Nothing from your wallet is sent to a server", source)
+        self.assertIn("Example reward rate", source)
+        self.assertIn("5% cashback", source)
+        self.assertIn(f'src="{ORIGIN}/#/wallet-picker?embedded=1"', source)
+        for tool in ("calculator", "reward-calculator", "mcc-checker", "methodology"):
+            self.assertIn(f'href="{ORIGIN}/{tool}/"', source)
+        for route in ("index.html", "calculator/index.html", "reward-calculator/index.html", "mcc-checker/index.html", "guides/news/index.html"):
+            linked_source = (BUILD / route).read_text()
+            self.assertIn(f'href="{ORIGIN}/wallet-picker/"', linked_source, route)
+        self.assertNotIn("cdn0.cuelinks.com", source)
 
     def test_flagship_card_pages_link_to_relevant_peers_comparisons_and_tools(self):
         urls = [node.text or "" for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")]
@@ -231,7 +256,7 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn(f'href="{ORIGIN}/methodology/"', source, row["slug"])
 
     def test_generated_internal_route_links_use_canonical_trailing_slashes(self):
-        route_prefixes = ("/cards/", "/compare/", "/guides/", "/catalog", "/calculator", "/reward-calculator", "/mcc-checker", "/categories/", "/lounges/", "/methodology/")
+        route_prefixes = ("/cards/", "/compare/", "/guides/", "/catalog", "/calculator", "/reward-calculator", "/mcc-checker", "/wallet-picker", "/categories/", "/lounges/", "/methodology/")
         for path, document in self.documents.items():
             for link in document.links:
                 parsed = urlparse(link)
@@ -243,11 +268,12 @@ class StaticCatalogTests(unittest.TestCase):
         from comparison_engine import TOP_COMPARISONS
         sitemap_path = BUILD / "sitemap.xml"
         urls = [node.text or "" for node in ET.parse(sitemap_path).getroot().findall("{*}url/{*}loc")]
-        self.assertLessEqual(len(urls), 130)
+        self.assertLessEqual(len(urls), 131)
         required = {
             f"{ORIGIN}/", f"{ORIGIN}/catalog/", f"{ORIGIN}/compare/",
             f"{ORIGIN}/calculator/", f"{ORIGIN}/lounges/",
             f"{ORIGIN}/mcc-checker/",
+            f"{ORIGIN}/wallet-picker/",
             f"{ORIGIN}/guides/", f"{ORIGIN}/guides/news/",
         }
         self.assertTrue(required.issubset(set(urls)))
@@ -533,7 +559,7 @@ class StaticCatalogTests(unittest.TestCase):
         for path in self.pages + [BUILD / 'index.html']:
             text = path.read_text()
             self.assertIn('<meta name="cuelinks-verification" content="VERIFY-CL-XDN19F2J"', text, path)
-            if path != BUILD / "mcc-checker" / "index.html":
+            if path not in (BUILD / "mcc-checker" / "index.html", BUILD / "wallet-picker" / "index.html"):
                 self.assertIn("334577", text, path)
                 self.assertIn("cdn0.cuelinks.com/js/", text, path)
                 self.assertIn("cuelinksv2.js", text, path)
@@ -738,7 +764,7 @@ class StaticCatalogTests(unittest.TestCase):
         robots_text = (BUILD / "robots.txt").read_text()
         sitemap_urls = [node.text or "" for node in ET.parse(sitemap_path).getroot().findall("{*}url/{*}loc")]
         sitemap_set = set(sitemap_urls)
-        self.assertLessEqual(len(sitemap_urls), 130)
+        self.assertLessEqual(len(sitemap_urls), 131)
         self.assertIn(f"Sitemap: {ORIGIN}/sitemap.xml", robots_text)
         self.assertIn("Allow: /", robots_text)
         self.assertFalse(re.search(r"^\s*Disallow:\s*\S", robots_text, re.I | re.M), robots_text)
@@ -807,7 +833,7 @@ class StaticCatalogTests(unittest.TestCase):
                 path_part = parsed.path
                 if not path_part or path_part == "/":
                     continue
-                if not path_part.startswith(("/cards/", "/compare/", "/guides/", "/catalog", "/calculator", "/reward-calculator")):
+                if not path_part.startswith(("/cards/", "/compare/", "/guides/", "/catalog", "/calculator", "/reward-calculator", "/mcc-checker", "/wallet-picker")):
                     continue
                 if Path(path_part).suffix:
                     continue

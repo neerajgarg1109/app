@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ArrowRight, ShieldCheck, Timer, BellOff, PhoneCall, Sparkles, Search, GitCompare, Newspaper, Building2, Calculator, LockKeyhole, BookOpen, ArrowLeftRight } from "lucide-react";
+import { ArrowRight, ShieldCheck, Timer, BellOff, PhoneCall, Sparkles, Search, GitCompare, Newspaper, Building2, Calculator, LockKeyhole, BookOpen, ArrowLeftRight, Wallet } from "lucide-react";
 import Logo from "./Logo";
 import { TRUST_POINTS } from "../mock/mock";
 import { getCards, getCardUpdates, getResult, getSiteContent } from "../api";
@@ -24,6 +24,7 @@ const MORE_INTENTS = [
   { title: HOME_COPY.tools[2].title, text: HOME_COPY.tools[2].text, icon: Calculator, to: "/calculator" },
   { title: HOME_COPY.tools[3].title, text: HOME_COPY.tools[3].text, icon: Calculator, to: "/wallet-optimizer" },
   { title: "Reward & transfer partner calculator", text: "Estimate points and compare illustrative redemption values for cards you hold.", icon: ArrowLeftRight, to: "/reward-calculator" },
+  { title: "My Wallet: best card for this spend", text: "Compare cards you hold for a purchase, with local wallet storage and issuer watchouts.", icon: Wallet, to: "/wallet-picker" },
   { title: "Explore restricted-access cards", text: "Understand invite-only, relationship and special-channel cards.", icon: LockKeyhole, to: "/restricted-cards" },
   { title: "Browse by issuer", text: "See every catalogued card from each issuer.", icon: Building2, to: "/cards?browse=issuers" },
   { title: "Issuer help & card closure", text: "Use verified official support and closure channels.", icon: PhoneCall, to: "/help/issuers" },
@@ -144,8 +145,10 @@ export default function Landing({ onStart, onResume, resumeStep, savedResult }) 
       <section className="ciq-container ciq-container--wide mt-12" aria-labelledby="homepage-discovery-title">
         <h2 id="homepage-discovery-title" className="font-display text-2xl font-extrabold" style={{ color: "var(--ciq-ink)" }}>Explore popular cards and comparisons</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {TOP_COMPARISON_LINKS.map((item) => <a key={item.slug} href={`${process.env.PUBLIC_URL}/compare/${item.slug}/`} className="rounded-xl border bg-white p-4 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>{item.label}</a>)}
-          {catalogCards.slice(0, 4).map((card) => <a key={card.id} href={`${process.env.PUBLIC_URL}/cards/${card.id}/`} className="rounded-xl border bg-white p-4 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>{card.name} card details</a>)}
+          {[
+            ...TOP_COMPARISON_LINKS.map((item) => <a key={`comparison-${item.slug}`} href={`${process.env.PUBLIC_URL}/compare/${item.slug}/`} className="rounded-xl border bg-white p-4 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>{item.label}</a>),
+            ...catalogCards.filter((card) => card.id).slice(0, 4).map((card) => <a key={`card-${card.id}`} href={`${process.env.PUBLIC_URL}/cards/${card.id}/`} className="rounded-xl border bg-white p-4 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>{card.name} card details</a>),
+          ]}
         </div>
       </section>
 

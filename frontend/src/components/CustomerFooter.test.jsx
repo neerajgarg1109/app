@@ -4,9 +4,10 @@ import CustomerFooter from "./CustomerFooter";
 import { getSiteContent } from "../api";
 
 let mockPathname = "/";
+let mockSearch = "";
 jest.mock("react-router-dom", () => ({
   Link: ({ to, children, ...props }) => <a href={to} {...props}>{children}</a>,
-  useLocation: () => ({ pathname: mockPathname, search: "" }),
+  useLocation: () => ({ pathname: mockPathname, search: mockSearch }),
 }));
 jest.mock("./Logo", () => () => <div>FindMyBest.cards</div>);
 jest.mock("../api", () => ({ getSiteContent: jest.fn() }));
@@ -33,6 +34,19 @@ test("does not show the customer footer inside admin", async () => {
   await act(async () => root.render(<CustomerFooter />));
   expect(container.querySelector("footer")).toBeNull();
   await act(async () => root.unmount());
+});
+
+test("embedded wallet picker does not request personalized footer content", async () => {
+  mockPathname = "/wallet-picker";
+  mockSearch = "?embedded=1";
+  getSiteContent.mockClear();
+  const container = document.createElement("div");
+  const root = createRoot(container);
+  await act(async () => root.render(<CustomerFooter />));
+  expect(getSiteContent).not.toHaveBeenCalled();
+  expect(container.querySelector("footer")).toBeNull();
+  await act(async () => root.unmount());
+  mockSearch = "";
 });
 
 test("does not prefix the public path twice for stored static links", async () => {
