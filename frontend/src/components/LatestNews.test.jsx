@@ -10,8 +10,8 @@ test("shows only the newest sourced update with an archive link", async () => {
   const root = createRoot(container);
   await act(async () => root.render(<LatestNews items={CARD_NEWS} />));
   expect(container.textContent).toContain("News & rule updates");
-  expect(container.textContent).toContain("Axis announces 2027 ATLAS and MAGNUS changes");
-  expect(container.textContent).toContain("Phased changes from 1 Jan 2027");
+  expect(container.textContent).toContain("HDFC launches PIXEL Times entertainment card");
+  expect(container.textContent).toContain("New card · applications open");
   expect(container.textContent).not.toContain("Axis Vistara card spending ends after 15 Dec");
   expect(container.textContent).not.toContain("SBI Card’s new transport and fuel fees take effect");
   expect(container.textContent).not.toContain("RBL restores rewards on eligible utility and rent spends");
