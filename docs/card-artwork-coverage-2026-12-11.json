@@ -1,0 +1,362 @@
+{
+  "date": "2026-12-11",
+  "active_cards": 322,
+  "cards_with_verified_artwork": 253,
+  "cards_missing_artwork": 69,
+  "artwork_added_this_update": [
+    "idbi-bank-idbi-bank-aspire-platinum",
+    "idbi-bank-idbi-bank-euphoria-world",
+    "idbi-bank-idbi-bank-imperium-platinum",
+    "kotak-private-credit-card",
+    "standard-chartered-bank-standard-chartered-easemytrip-credit-card",
+    "standard-chartered-bank-standard-chartered-platinum-rewards-credit-card"
+  ],
+  "remaining_cards": [
+    {
+      "id": "bobcard-bobcard-cashback",
+      "name": "BOBCARD Cashback",
+      "official_page": "https://www.bobcard.co.in/credit-card-types/bobcard-cashback"
+    },
+    {
+      "id": "bobcard-hpcl-energie-bobcard",
+      "name": "HPCL ENERGIE BOBCARD",
+      "official_page": "https://www.bobcard.co.in/credit-card-types/hpcl-energie"
+    },
+    {
+      "id": "bobcard-irctc-bobcard",
+      "name": "IRCTC BOBCARD",
+      "official_page": "https://www.bobcard.co.in/credit-card-types/irctc"
+    },
+    {
+      "id": "idbi-bank-idbi-bank-royale-signature",
+      "name": "IDBI Bank Royale Signature",
+      "official_page": "https://www.idbibank.in/royale-signature-credit-card.aspx"
+    },
+    {
+      "id": "yes-bank-yes-bank-marquee",
+      "name": "YES BANK MARQUEE",
+      "official_page": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card"
+    },
+    {
+      "id": "yes-bank-yes-bank-reserv",
+      "name": "YES BANK RESERV",
+      "official_page": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/reserv-credit-card"
+    },
+    {
+      "id": "yes-bank-yes-bank-elite",
+      "name": "YES BANK ELITE+",
+      "official_page": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/elite-plus-credit-card"
+    },
+    {
+      "id": "yes-bank-yes-bank-select",
+      "name": "YES BANK SELECT",
+      "official_page": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/select-credit-card"
+    },
+    {
+      "id": "yes-bank-yes-bank-ace",
+      "name": "YES BANK ACE",
+      "official_page": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/ace-credit-card"
+    },
+    {
+      "id": "yes-bank-yes-bank-wellness",
+      "name": "YES BANK Wellness",
+      "official_page": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/wellness-credit-card"
+    },
+    {
+      "id": "yes-bank-yes-bank-wellness-plus",
+      "name": "YES BANK Wellness Plus",
+      "official_page": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/wellness-plus-credit-card"
+    },
+    {
+      "id": "yes-bank-yes-bank-rupay-credit-card",
+      "name": "YES BANK RuPay Credit Card",
+      "official_page": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/rupay-credit-card"
+    },
+    {
+      "id": "sbm-kredit-pe",
+      "name": "SBM Kredit.Pe Credit Card",
+      "official_page": "https://www.sbm.bank.in/smart_banking/pdf/Kredit-PE-MITC.pdf"
+    },
+    {
+      "id": "federal-one",
+      "name": "Federal Bank One Credit Card",
+      "official_page": "https://www.federal.bank.in/onecard"
+    },
+    {
+      "id": "federal-scapia",
+      "name": "Federal Bank Scapia Credit Card",
+      "official_page": "https://www.federal.bank.in/scapia"
+    },
+    {
+      "id": "federal-paisabazaar-paisaback",
+      "name": "Federal Paisabazaar Paisaback Credit Card",
+      "official_page": "https://www.federal.bank.in/paisabazaar-federal-cobranded-credit-card"
+    },
+    {
+      "id": "indian-bank-one",
+      "name": "Indian Bank One Credit Card",
+      "official_page": "https://www.indianbank.in/wp-content/uploads/2019/03/Indian-Bank-launches-the-Indian-Bank-One-Co-Branded-Credit-Card-a-tech-enabled-credit-card-powered-by-Visa-and-RuPay.pdf"
+    },
+    {
+      "id": "utkarsh-supermoney-supercard",
+      "name": "Utkarsh super.money superCard",
+      "official_page": "https://www.utkarsh.bank.in/personal/cards/credit-card/supercard"
+    },
+    {
+      "id": "kotak-upi-rupay-credit-card",
+      "name": "Kotak UPI RuPay Credit Card",
+      "official_page": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-upi-rupay-credit-card.html"
+    },
+    {
+      "id": "yes-bank-novio-dual-credit-card",
+      "name": "YES BANK novio Credit Card",
+      "official_page": "https://yescreditcard.novio.in/"
+    },
+    {
+      "id": "axis-lic-axis-bank-rupay-credit-card",
+      "name": "LIC Axis Bank RuPay Credit Card",
+      "official_page": "https://cug.axisbank.com/cards/credit-card/lic-axis-bank-rupay-credit-card"
+    },
+    {
+      "id": "bandhan-sparks-credit-card",
+      "name": "Bandhan Bank Sparks Credit Card",
+      "official_page": "https://creditcards.bandhan.bank.in/"
+    },
+    {
+      "id": "bandhan-ignite-credit-card",
+      "name": "Bandhan Bank Ignite Credit Card",
+      "official_page": "https://creditcards.bandhan.bank.in/"
+    },
+    {
+      "id": "bandhan-flare-credit-card",
+      "name": "Bandhan Bank Flare Credit Card",
+      "official_page": "https://creditcards.bandhan.bank.in/"
+    },
+    {
+      "id": "bandhan-lumina-credit-card",
+      "name": "Bandhan Bank Lumina Credit Card",
+      "official_page": "https://creditcards.bandhan.bank.in/"
+    },
+    {
+      "id": "standard-chartered-bank-standard-chartered-smart-credit-card",
+      "name": "Standard Chartered Smart Credit Card",
+      "official_page": "https://www.sc.bank.in/credit-cards/"
+    },
+    {
+      "id": "standard-chartered-bank-standard-chartered-digismart-credit-card",
+      "name": "Standard Chartered DigiSmart Credit Card",
+      "official_page": "https://www.sc.bank.in/credit-cards/"
+    },
+    {
+      "id": "standard-chartered-bank-standard-chartered-manhattan-platinum-credit-card",
+      "name": "Standard Chartered Manhattan Platinum Credit Card",
+      "official_page": "https://www.sc.bank.in/credit-cards/"
+    },
+    {
+      "id": "standard-chartered-bank-standard-chartered-supervalue-titanium-credit-card",
+      "name": "Standard Chartered SuperValue Titanium Credit Card",
+      "official_page": "https://www.sc.bank.in/credit-cards/"
+    },
+    {
+      "id": "standard-chartered-bank-standard-chartered-ultimate-credit-card",
+      "name": "Standard Chartered Ultimate Credit Card",
+      "official_page": "https://www.sc.bank.in/credit-cards/"
+    },
+    {
+      "id": "standard-chartered-bank-standard-chartered-rewards-credit-card",
+      "name": "Standard Chartered Rewards Credit Card",
+      "official_page": "https://www.sc.bank.in/credit-cards/"
+    },
+    {
+      "id": "standard-chartered-bank-standard-chartered-beyond-credit-card",
+      "name": "Standard Chartered Beyond Credit Card",
+      "official_page": "https://www.sc.bank.in/credit-cards/"
+    },
+    {
+      "id": "union-bank-of-india-union-bank-visa-gold-credit-card",
+      "name": "Union Bank Visa Gold Credit Card",
+      "official_page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    },
+    {
+      "id": "union-bank-of-india-union-bank-visa-platinum-credit-card",
+      "name": "Union Bank Visa Platinum Credit Card",
+      "official_page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    },
+    {
+      "id": "union-bank-of-india-union-bank-visa-signature-credit-card",
+      "name": "Union Bank Visa Signature Credit Card",
+      "official_page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    },
+    {
+      "id": "union-bank-of-india-union-bank-rupay-platinum-credit-card",
+      "name": "Union Bank RuPay Platinum Credit Card",
+      "official_page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    },
+    {
+      "id": "union-bank-of-india-union-bank-rupay-select-credit-card",
+      "name": "Union Bank RuPay Select Credit Card",
+      "official_page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    },
+    {
+      "id": "union-bank-of-india-union-bank-unicorn-rupay-credit-card",
+      "name": "Union Bank UNICORN RuPay Credit Card",
+      "official_page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    },
+    {
+      "id": "union-bank-of-india-union-bank-nexteria-rupay-credit-card",
+      "name": "Union Bank NEXTERIA RuPay Credit Card",
+      "official_page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    },
+    {
+      "id": "union-bank-of-india-union-bank-uni-carbon-rupay-credit-card",
+      "name": "Union Bank UNI-CARBON RuPay Credit Card",
+      "official_page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    },
+    {
+      "id": "union-bank-of-india-union-bank-jcb-wellness-credit-card",
+      "name": "Union Bank JCB Wellness Credit Card",
+      "official_page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    },
+    {
+      "id": "union-bank-of-india-union-bank-jcb-health-credit-card",
+      "name": "Union Bank JCB Health Credit Card",
+      "official_page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards"
+    },
+    {
+      "id": "union-bank-of-india-union-bank-divaa-icon-rupay-credit-card",
+      "name": "Union Bank Divaa Icon RuPay Credit Card",
+      "official_page": "https://www.unionbankofindia.bank.in/en/details/divaa-credit-card"
+    },
+    {
+      "id": "canara-bank-canara-bank-rupay-classic-credit-card",
+      "name": "Canara Bank RuPay Classic Credit Card",
+      "official_page": "https://www.canarabank.bank.in/credit-cards"
+    },
+    {
+      "id": "canara-bank-canara-bank-gold-credit-card",
+      "name": "Canara Bank Gold Credit Card",
+      "official_page": "https://www.canarabank.bank.in/credit-cards"
+    },
+    {
+      "id": "canara-bank-canara-bank-platinum-credit-card",
+      "name": "Canara Bank Platinum Credit Card",
+      "official_page": "https://www.canarabank.bank.in/credit-cards"
+    },
+    {
+      "id": "canara-bank-canara-bank-rupay-select-credit-card",
+      "name": "Canara Bank RuPay Select Credit Card",
+      "official_page": "https://www.canarabank.bank.in/pages/Rupay-Select-Credit-Card"
+    },
+    {
+      "id": "canara-bank-canara-bank-mastercard-world-credit-card",
+      "name": "Canara Bank Mastercard World Credit Card",
+      "official_page": "https://www.canarabank.bank.in/credit-cards"
+    },
+    {
+      "id": "equitas-small-finance-bank-equitas-tiga-credit-card",
+      "name": "Equitas Tiga Credit Card",
+      "official_page": "https://www.equitasbank.com/"
+    },
+    {
+      "id": "equitas-small-finance-bank-equitas-selfe-credit-card",
+      "name": "Equitas Selfe Credit Card",
+      "official_page": "https://www.equitasbank.com/"
+    },
+    {
+      "id": "equitas-small-finance-bank-equitas-powermiles-credit-card",
+      "name": "Equitas PowerMiles Credit Card",
+      "official_page": "https://www.equitasbank.com/"
+    },
+    {
+      "id": "equitas-small-finance-bank-equitas-command-credit-card",
+      "name": "Equitas Command Credit Card",
+      "official_page": "https://www.equitasbank.com/"
+    },
+    {
+      "id": "karur-vysya-bank-kvb-visa-platinum-credit-card",
+      "name": "KVB Visa Platinum Credit Card",
+      "official_page": "https://www.kvb.co.in/"
+    },
+    {
+      "id": "karur-vysya-bank-kvb-visa-signature-credit-card",
+      "name": "KVB Visa Signature Credit Card",
+      "official_page": "https://www.kvb.co.in/"
+    },
+    {
+      "id": "dbs-bank-india-dbs-spark5-credit-card",
+      "name": "DBS Spark5 Credit Card",
+      "official_page": "https://www.dbs.bank.in/in/credit-cards/spark.html"
+    },
+    {
+      "id": "dbs-bank-india-dbs-spark10-credit-card",
+      "name": "DBS Spark10 Credit Card",
+      "official_page": "https://www.dbs.bank.in/in/credit-cards/spark.html"
+    },
+    {
+      "id": "dbs-bank-india-dbs-spark20-credit-card",
+      "name": "DBS Spark20 Credit Card",
+      "official_page": "https://www.dbs.bank.in/in/credit-cards/spark.html"
+    },
+    {
+      "id": "dbs-bank-india-dbs-superx-credit-card",
+      "name": "DBS SuperX Credit Card",
+      "official_page": "https://www.dbs.bank.in/in/credit-cards/"
+    },
+    {
+      "id": "dbs-bank-india-dbs-superx-plus-credit-card",
+      "name": "DBS SuperX Plus Credit Card",
+      "official_page": "https://www.dbs.bank.in/in/credit-cards/"
+    },
+    {
+      "id": "dbs-bank-india-dbs-vantage-credit-card",
+      "name": "DBS Vantage Credit Card",
+      "official_page": "https://www.dbs.bank.in/in/credit-cards/"
+    },
+    {
+      "id": "bank-of-india-boi-rupay-platinum-credit-card",
+      "name": "BOI RuPay Platinum Credit Card",
+      "official_page": "https://bankofindia.bank.in/credit-card/"
+    },
+    {
+      "id": "bank-of-india-boi-rupay-bharat-credit-card",
+      "name": "BOI RuPay Bharat Credit Card",
+      "official_page": "https://bankofindia.bank.in/credit-card/rupay-bharat"
+    },
+    {
+      "id": "bank-of-india-boi-rupay-select-credit-card",
+      "name": "BOI RuPay Select Credit Card",
+      "official_page": "https://bankofindia.bank.in/credit-card/"
+    },
+    {
+      "id": "bank-of-india-boi-swadhan-rupay-platinum-credit-card",
+      "name": "BOI SwaDhan RuPay Platinum Credit Card",
+      "official_page": "https://bankofindia.bank.in/credit-card/"
+    },
+    {
+      "id": "bank-of-india-boi-visa-gold-credit-card",
+      "name": "BOI Visa Gold Credit Card",
+      "official_page": "https://bankofindia.bank.in/credit-card/"
+    },
+    {
+      "id": "bank-of-india-boi-visa-platinum-credit-card",
+      "name": "BOI Visa Platinum Credit Card",
+      "official_page": "https://bankofindia.bank.in/credit-card/"
+    },
+    {
+      "id": "idbi-bank-lic-idbi-bank-lumine-rupay-platinum-credit-card",
+      "name": "LIC IDBI Bank Lumine RuPay Platinum Credit Card",
+      "official_page": "https://www.liccards.in/"
+    },
+    {
+      "id": "idbi-bank-lic-idbi-bank-eclat-rupay-select-credit-card",
+      "name": "LIC IDBI Bank Eclat RuPay Select Credit Card",
+      "official_page": "https://www.liccards.in/"
+    },
+    {
+      "id": "idfc-first-bank-lic-idfc-first-classic-credit-card",
+      "name": "LIC IDFC FIRST Classic Credit Card",
+      "official_page": "https://www.idfcfirst.bank.in/credit-card/lic-classic-credit-card"
+    }
+  ],
+  "note": "Only issuer-hosted images matched to the exact card were added; ambiguous image matches were discarded."
+}

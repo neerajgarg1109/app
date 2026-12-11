@@ -1,5 +1,25 @@
 [
   {
+    "id": "hdfc-pixel-times-launch-dec-2026",
+    "cardName": "HDFC Bank PIXEL Times Credit Card",
+    "issuer": "HDFC Bank",
+    "headline": "HDFC launches PIXEL Times entertainment card",
+    "summary": "HDFC Bank, Times Internet and Mastercard launched PIXEL Times on 9 Dec 2026. The card has Move and Rush variants, with selectable brand-reward packs and entertainment benefits; the official site currently advertises a limited-period lifetime-free offer.",
+    "status": "announcement",
+    "statusLabel": "New card · applications open",
+    "availabilityNote": "The official offer is time-limited and eligibility/benefits vary by variant. Check the current issuer terms before applying.",
+    "sourceUrl": "https://hdfcbank.timespixel.in/",
+    "sourceLabel": "Official HDFC Bank PIXEL Times site",
+    "officialSources": [
+      {
+        "label": "HDFC Bank PIXEL Times official site",
+        "url": "https://hdfcbank.timespixel.in/"
+      }
+    ],
+    "verifiedOn": "2026-12-11",
+    "active": true
+  },
+  {
     "id": "axis-atlas-magnus-terms-revised-2027",
     "cardName": "Axis Bank ATLAS, MAGNUS and MAGNUS for BURGUNDY",
     "issuer": "Axis Bank",

@@ -17935,7 +17935,9 @@
           "reason": "A similarly priced alternative for comparing reward points and shopping rewards."
         }
       ]
-    }
+    },
+    "imageUrl": "/cards/idbi-bank-idbi-bank-aspire-platinum-2fb4591fae.jpg",
+    "imageSourceUrl": "https://www.idbibank.in/assets/images/Aspire-Platinum-Card.jpg"
   },
   {
     "id": "idbi-bank-idbi-bank-royale-signature",
@@ -18081,7 +18083,9 @@
           "reason": "A similarly priced alternative for comparing reward points and airport lounge access."
         }
       ]
-    }
+    },
+    "imageUrl": "/cards/idbi-bank-idbi-bank-euphoria-world-579fc51d93.jpg",
+    "imageSourceUrl": "https://www.idbibank.in/Banner/Euphoria-World-Credit-Card-Responsive.jpg"
   },
   {
     "id": "idbi-bank-idbi-bank-imperium-platinum",
@@ -18153,7 +18157,9 @@
           "reason": "A similarly priced alternative for comparing reward points."
         }
       ]
-    }
+    },
+    "imageUrl": "/cards/idbi-bank-idbi-bank-imperium-platinum-61374d71be.jpg",
+    "imageSourceUrl": "https://www.idbibank.in/Banner/Imperium-Platinum-Credit-Card-Desktop.jpg"
   },
   {
     "id": "yes-bank-yes-bank-marquee",
@@ -20708,7 +20714,9 @@
       ],
       "verdict": "Consider only if Kotak confirms your Private banking eligibility and fee treatment. Compare the travel benefits with your actual usage before accepting an invitation.",
       "alternatives": []
-    }
+    },
+    "imageUrl": "/cards/kotak-private-credit-card-c02bdc079a.jpg",
+    "imageSourceUrl": "https://www.kotak.bank.in/content/dam/Kotak/herosliderbanner/kotak-private-credit-card-mobile-640x430.jpg"
   },
   {
     "id": "bandhan-sparks-credit-card",
@@ -20999,7 +21007,9 @@
       ],
       "verdict": "Consider Standard Chartered EaseMyTrip Credit Card if travel, rewards, lounge match your regular spending and the issuer confirms your eligibility. The annual fee is worthwhile only when eligible benefits exceed ₹350 plus applicable taxes for you.",
       "alternatives": []
-    }
+    },
+    "imageUrl": "/cards/standard-chartered-bank-standard-chartered-easemytrip-credit-card-9af8cacb82.jpg",
+    "imageSourceUrl": "https://www.sc.bank.in/content/dam/sc/in/credit-cards/in-emt-card-banner.jpg"
   },
   {
     "id": "standard-chartered-bank-standard-chartered-smart-credit-card",
@@ -21179,7 +21189,9 @@
       ],
       "verdict": "Consider Standard Chartered Platinum Rewards Credit Card if rewards, dining match your regular spending and the issuer confirms your eligibility. The annual fee is worthwhile only when eligible benefits exceed ₹250 plus applicable taxes for you.",
       "alternatives": []
-    }
+    },
+    "imageUrl": "/cards/standard-chartered-bank-standard-chartered-platinum-rewards-credit-card-afbb50bc2f.jpg",
+    "imageSourceUrl": "https://www.sc.bank.in/content/dam/sc/in/credit-cards/in-ltf-card-banner.jpg"
   },
   {
     "id": "standard-chartered-bank-standard-chartered-manhattan-platinum-credit-card",

@@ -228,6 +228,9 @@
   "bobcard-bobcard-uni-goldx": "/cards/bobcard-bobcard-uni-goldx-c361f9fdc0.webp",
   "bobcard-bobcard-one": "/cards/bobcard-bobcard-one-d33a1f609b.webp",
   "bobcard-bobcard-prime": "/cards/bobcard-bobcard-prime-aac80d982a.webp",
+  "idbi-bank-idbi-bank-aspire-platinum": "/cards/idbi-bank-idbi-bank-aspire-platinum-2fb4591fae.jpg",
+  "idbi-bank-idbi-bank-euphoria-world": "/cards/idbi-bank-idbi-bank-euphoria-world-579fc51d93.jpg",
+  "idbi-bank-idbi-bank-imperium-platinum": "/cards/idbi-bank-idbi-bank-imperium-platinum-61374d71be.jpg",
   "rbl-salaryse-up": "/cards/rbl-salaryse-up-7fa0df26b4.png",
   "cub-salaryse-level-up": "/cards/cub-salaryse-level-up-3c1e766b9c.webp",
   "cub-salaryse-level-up-virtual": "/cards/cub-salaryse-level-up-virtual-3c1e766b9c.webp",
@@ -245,5 +248,8 @@
   "sbm-niyo-global-credit-card": "/cards/sbm-niyo-global-credit-card-20483b7c0a.webp",
   "sbm-magnet-credit-card": "/cards/sbm-magnet-credit-card-d1b2760eb2.webp",
   "csb-jupiter-edge-rupay": "/cards/csb-jupiter-edge-rupay-extracted.png",
-  "csb-jupiter-edge-plus-mastercard": "/cards/csb-jupiter-edge-plus-mastercard-ef8c9b8a02.webp"
+  "csb-jupiter-edge-plus-mastercard": "/cards/csb-jupiter-edge-plus-mastercard-ef8c9b8a02.webp",
+  "kotak-private-credit-card": "/cards/kotak-private-credit-card-c02bdc079a.jpg",
+  "standard-chartered-bank-standard-chartered-easemytrip-credit-card": "/cards/standard-chartered-bank-standard-chartered-easemytrip-credit-card-9af8cacb82.jpg",
+  "standard-chartered-bank-standard-chartered-platinum-rewards-credit-card": "/cards/standard-chartered-bank-standard-chartered-platinum-rewards-credit-card-afbb50bc2f.jpg"
 }

@@ -26,6 +26,7 @@ CATALOG = ROOT / "backend" / "cards_catalog.json"
 OUTPUT = ROOT / "frontend" / "public" / "cards"
 STOP = {"bank", "credit", "card", "cards", "the", "and", "plus", "india", "limited"}
 CURATED_IMAGES = {
+    "standard-chartered-bank-standard-chartered-easemytrip-credit-card": "https://www.sc.bank.in/content/dam/sc/in/credit-cards/in-emt-card-banner.jpg",
     "kotak-indigo-credit-card": "https://www.kotak.bank.in/content/dam/Kotak/product_card_images/indigo-credit-card-base-t.jpg",
     "kotak-indigo-premium-credit-card": "https://www.kotak.bank.in/content/dam/Kotak/product_card_images/indigo-xl-t.jpg",
     "kotak-white-reserve-credit-card": "https://www.kotak.bank.in/content/dam/Kotak/herosliderbanner/White-Reserve-Card_360x216.jpg",
@@ -94,6 +95,7 @@ def image_info(data, content_type=""):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--timeout", type=int, default=20, help="Per-request timeout in seconds")
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument("--ids", nargs="*", help="Only process these catalogue card IDs")
     parser.add_argument("--debug", action="store_true", help="Print candidate image diagnostics")
@@ -122,7 +124,7 @@ def main():
         attempted += 1
         page = card["applyUrl"]
         try:
-            response = session.get(page, timeout=20)
+            response = session.get(page, timeout=args.timeout)
             response.raise_for_status()
             parser_ = Images(); parser_.feed(response.text)
             # Product pages choose their Open Graph image specifically for sharing.
@@ -135,7 +137,7 @@ def main():
             for source in card.get("sourceUrls", []):
                 if source.endswith(".json"):
                     try:
-                        product = session.get(source, timeout=20).json()
+                        product = session.get(source, timeout=args.timeout).json()
                         if product.get("cardImage"):
                             official_asset = urljoin(source, product["cardImage"])
                             trusted_urls.add(official_asset)
@@ -143,12 +145,17 @@ def main():
                     except Exception:
                         pass
             candidates = []
+            issuer_words = words(card.get("issuer", ""))
+            generic_words = {"credit", "visa", "rupay", "mastercard", "classic", "platinum", "signature", "select", "world", "infinite"}
+            product_words = words(card["name"]) - issuer_words - generic_words
             for raw, alt in parser_.items:
                 url = urljoin(page, raw)
                 rank, overlap = score(card, url, alt)
+                product_overlap = len(product_words & words(url + " " + alt))
                 basename = Path(urlparse(url).path).name.lower()
                 generic = any(term in basename for term in ("feecharges", "rightline", "category-bg", "mega-menu", "logo", "icon"))
-                if official_image_host(page, url, curated) and not generic and (url in trusted_urls or overlap >= 2):
+                is_curated = url == curated or url == CURATED_IMAGES.get(card["id"])
+                if official_image_host(page, url, curated) and not generic and (is_curated or (overlap >= 2 and product_overlap > 0)):
                     candidates.append((rank + (100 if url == curated else 0), url, alt))
             candidates.sort(reverse=True)
             if args.debug:
@@ -156,7 +163,7 @@ def main():
             accepted = None
             for rank, url, alt in candidates[:12]:
                 try:
-                    asset = session.get(url, timeout=20)
+                    asset = session.get(url, timeout=args.timeout)
                     asset.raise_for_status()
                     info = image_info(asset.content, asset.headers.get("content-type", ""))
                     if not info:
@@ -182,7 +189,7 @@ def main():
             report.append(accepted or {"id": card["id"], "status": "unresolved", "page": page, "candidates": len(candidates)})
         except Exception as exc:
             report.append({"id": card["id"], "status": "error", "page": page, "error": str(exc)})
-        print(report[-1])
+        print(report[-1], flush=True)
     CATALOG.write_text(json.dumps(cards, ensure_ascii=False, indent=2) + "\n")
     if args.ids:
         updated = {item["id"]: item for item in report}
