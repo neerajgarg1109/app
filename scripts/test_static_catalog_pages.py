@@ -1101,13 +1101,13 @@ class StaticCatalogTests(unittest.TestCase):
             for official_source in item.get("officialSources", []):
                 self.assertIn(official_source["url"], source)
 
-    def test_newest_axis_notice_covers_all_three_official_terms(self):
+    def test_newest_launch_notice_is_hdfc_pixel_times(self):
         items = json.loads((ROOT / "frontend/src/data/cardNews.json").read_text())
         newest = max((item for item in items if item.get("active")), key=lambda item: item["verifiedOn"])
-        self.assertEqual(newest["id"], "axis-atlas-magnus-terms-revised-2027")
-        self.assertEqual(len(newest["officialSources"]), 3)
-        for phrase in ("1 Jan", "1 Apr", "1 Jul", "ATLAS", "MAGNUS for BURGUNDY"):
-            self.assertIn(phrase, newest["summary"])
+        self.assertEqual(newest["id"], "hdfc-pixel-times-launch-dec-2026")
+        self.assertEqual(newest["sourceUrl"], "https://hdfcbank.timespixel.in/")
+        self.assertIn("launched PIXEL Times on 9 Dec 2026", newest["summary"])
+        self.assertIn("limited-period lifetime-free offer", newest["summary"])
 
     def test_article_library_is_visible_before_news(self):
         source = (BUILD / "guides" / "index.html").read_text()
