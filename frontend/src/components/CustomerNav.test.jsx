@@ -8,7 +8,7 @@ test("shows distinct value and reward calculators in navigation", async () => {
  const container = document.createElement("div"); const root = createRoot(container);
  await act(async () => root.render(<CustomerNav />));
  const links = Array.from(container.querySelectorAll("a"));
- expect(links.map(a => a.getAttribute("href"))).toEqual(["/", "/compare/", "/catalog/", "/calculator/", "/reward-calculator/", "/mcc-checker/", "/wallet-picker/", "/lounges/", "/guides/"]);
+ expect(links.map(a => a.getAttribute("href"))).toEqual(["/", "/compare/", "/catalog/", "/calculator/", "/reward-calculator/", "/mcc-checker/", "/wallet-picker/", "/lounge-checker/", "/lounges/", "/guides/"]);
  expect(links[3].textContent).toContain("Value Calculator");
  expect(links[4].textContent).toBe("Reward & Transfer Calculator");
  expect(links[0].getAttribute("aria-current")).toBe("page");
@@ -30,5 +30,13 @@ test("marks the wallet picker navigation item active on its route", async () => 
  const container = document.createElement("div"); const root = createRoot(container);
  await act(async () => root.render(<CustomerNav />));
  expect(container.querySelector('a[href="/wallet-picker/"]').getAttribute("aria-current")).toBe("page");
+ await act(async () => root.unmount());
+});
+
+test("marks the lounge checker navigation item active on its route", async () => {
+ window.location.hash = "#/lounge-checker";
+ const container = document.createElement("div"); const root = createRoot(container);
+ await act(async () => root.render(<CustomerNav />));
+ expect(container.querySelector('a[href="/lounge-checker/"]').getAttribute("aria-current")).toBe("page");
  await act(async () => root.unmount());
 });

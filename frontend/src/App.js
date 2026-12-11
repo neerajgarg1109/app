@@ -16,6 +16,7 @@ import PurchaseOptimizer from "./components/PurchaseOptimizer";
 import RewardCalculator from "./components/RewardCalculator";
 import MccChecker from "./components/MccChecker";
 import WalletPicker from "./components/WalletPicker";
+import LoungeChecker from "./components/LoungeChecker";
 import CardUpdates from "./components/CardUpdates";
 import RestrictedCards from "./components/RestrictedCards";
 import CustomerFooter from "./components/CustomerFooter";
@@ -205,6 +206,7 @@ function App() {
           <Route path="/reward-calculator" element={<RewardCalculator />} />
           <Route path="/mcc-checker" element={<MccChecker />} />
           <Route path="/wallet-picker" element={<WalletPicker />} />
+          <Route path="/lounge-checker" element={<LoungeChecker />} />
           <Route path="/updates" element={<CardUpdates />} />
           <Route path="/restricted-cards" element={<RestrictedCards />} />
         </Routes>

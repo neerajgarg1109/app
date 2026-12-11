@@ -73,6 +73,7 @@ export default function RewardCalculator() {
         </article>)}</div>
         <p className="mt-3 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>*Illustrative values use ₹0.80, ₹0.25 and ₹0.40 per point respectively. Cashback is shown directly. Estimates are unavailable when catalog terms are unclear.</p>
       </section>}
+      <p className="mb-8 mt-5 text-sm"><a href={`${process.env.PUBLIC_URL}/lounge-checker/`}>Check lounge access and spend criteria</a></p>
     </main>
   </div>;
 }

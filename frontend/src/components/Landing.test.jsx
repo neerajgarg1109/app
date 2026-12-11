@@ -44,6 +44,7 @@ test("presents the commercial proposition with transparent trust links", async (
   expect(topicLinks).toContain("/compare/");
   expect(topicLinks).toContain("/calculator/");
   expect(topicLinks).toContain("/reward-calculator/");
+  expect(topicLinks).toContain("/lounge-checker/");
   expect(topicLinks).toContain("/methodology/");
   expect(container.textContent.match(/Find my best card/g)).toHaveLength(1);
   expect(container.textContent).not.toContain("Search and explore all cards");

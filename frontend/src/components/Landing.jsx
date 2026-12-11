@@ -25,6 +25,7 @@ const MORE_INTENTS = [
   { title: HOME_COPY.tools[3].title, text: HOME_COPY.tools[3].text, icon: Calculator, to: "/wallet-optimizer" },
   { title: "Reward & transfer partner calculator", text: "Estimate points and compare illustrative redemption values for cards you hold.", icon: ArrowLeftRight, to: "/reward-calculator" },
   { title: "My Wallet: best card for this spend", text: "Compare cards you hold for a purchase, with local wallet storage and issuer watchouts.", icon: Wallet, to: "/wallet-picker" },
+  { title: "Lounge access & spend checker", text: "Check published lounge quotas, spend windows and eligibility from your saved wallet.", icon: Timer, to: "/lounge-checker" },
   { title: "Explore restricted-access cards", text: "Understand invite-only, relationship and special-channel cards.", icon: LockKeyhole, to: "/restricted-cards" },
   { title: "Browse by issuer", text: "See every catalogued card from each issuer.", icon: Building2, to: "/cards?browse=issuers" },
   { title: "Issuer help & card closure", text: "Use verified official support and closure channels.", icon: PhoneCall, to: "/help/issuers" },
@@ -161,6 +162,7 @@ export default function Landing({ onStart, onResume, resumeStep, savedResult }) 
           <a href={`${process.env.PUBLIC_URL}/compare/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Card-vs-card comparisons</strong><span>See side-by-side fees, rewards and issuer conditions.</span></a>
           <a href={`${process.env.PUBLIC_URL}/calculator/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Annual fee and reward calculator</strong><span>Estimate net card value after eligible fees and GST.</span></a>
           <a href={`${process.env.PUBLIC_URL}/reward-calculator/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Points and transfer calculator</strong><span>Compare illustrative reward and travel-transfer values.</span></a>
+          <a href={`${process.env.PUBLIC_URL}/lounge-checker/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Lounge access checker</strong><span>Check spend thresholds, visit caps and issuer-defined windows.</span></a>
         </div>
         <p className="mt-3 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Our card facts come from dated issuer sources. <a href={`${process.env.PUBLIC_URL}/methodology/`} className="font-semibold underline">Read the research and value methodology</a>.</p>
       </section>

@@ -16,6 +16,8 @@ export default function CustomerNav({ onHome } = {}) {
               ? current === "/mcc-checker"
             : item.href === "/wallet-picker/"
               ? current === "/wallet-picker"
+            : item.href === "/lounge-checker/"
+              ? current === "/lounge-checker"
             : item.href === "/" ? current === "/" : item.href === "/catalog/" ? current.startsWith("/cards") : item.href === "/calculator/" ? current.startsWith("/calculator") : false;
           const localRoute = process.env.NODE_ENV === "development" ? localRouteFor(item.href) : null;
           const className = "ciq-press rounded-xl border bg-white px-3 py-2 text-center text-xs font-semibold sm:rounded-full sm:text-sm";
@@ -42,6 +44,7 @@ function localRouteFor(destination) {
     "/reward-calculator/": "/reward-calculator",
     "/mcc-checker/": "/mcc-checker",
     "/wallet-picker/": "/wallet-picker",
+    "/lounge-checker/": "/lounge-checker",
     "/lounges/": "/cards?category=travel",
     "/guides/": "/updates",
   })[destination] || null;

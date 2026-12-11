@@ -39,6 +39,10 @@
           "url": "/reward-calculator/"
         },
         {
+          "label": "Lounge access checker",
+          "url": "/lounge-checker/"
+        },
+        {
           "label": "Which card should I use?",
           "url": "/wallet-optimizer"
         },

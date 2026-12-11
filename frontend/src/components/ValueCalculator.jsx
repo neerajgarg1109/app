@@ -104,6 +104,7 @@ export default function ValueCalculator() {
           <div className="mt-3 grid grid-cols-2 gap-2"><Link to={`/cards/${encodeURIComponent(item.card.id)}/`} className="rounded-xl border py-2.5 text-center text-xs font-semibold" style={{ borderColor: "var(--ciq-line)" }}>See full details</Link><a href={`/go/${encodeURIComponent(item.card.id)}/?subid=calculator_result_row&source=calculator`} rel="sponsored nofollow noopener" target="_blank" className="inline-flex items-center justify-center rounded-xl py-2.5 text-xs font-semibold text-white" style={{ background: "var(--ciq-teal-600)" }}>Apply Now →</a></div>
         </article>)}</div>
       </section>}
+      <p className="mb-8 mt-5 text-sm"><a href={`${process.env.PUBLIC_URL}/lounge-checker/`}>Check lounge access and spend criteria</a></p>
     </main>
   </div>;
 }

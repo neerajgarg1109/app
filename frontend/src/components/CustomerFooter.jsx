@@ -9,14 +9,14 @@ export default function CustomerFooter() {
   const { pathname, search } = useLocation();
   const [groups, setGroups] = useState(CONTENT.groups);
   useEffect(() => {
-    if (new URLSearchParams(search).get("embedded") === "1" && pathname === "/wallet-picker") return undefined;
+    if (new URLSearchParams(search).get("embedded") === "1" && ["/wallet-picker", "/lounge-checker"].includes(pathname)) return undefined;
     let active = true;
     getSiteContent().then((data) => {
       if (!active || !Array.isArray(data?.footer_groups)) return;
       setGroups(data.footer_groups);
     }).catch(() => {});
     return () => { active = false; };
-  }, []);
+  }, [pathname, search]);
   if (pathname.startsWith("/admin") || new URLSearchParams(search).get("embedded") === "1") return null;
 
   return (
@@ -47,7 +47,7 @@ export default function CustomerFooter() {
 }
 
 function isSpaDestination(url) {
-  return url === "/reward-calculator" || url === "/mcc-checker" || url === "/mcc-checker/" || url === "/wallet-picker" || url === "/wallet-picker/" || [ "/wallet-optimizer", "/alerts", "/help/issuers", "/cards", "/calculator", "/updates", "/restricted-cards"].some((path) => url.startsWith(path));
+  return url === "/reward-calculator" || url === "/mcc-checker" || url === "/mcc-checker/" || url === "/wallet-picker" || url === "/wallet-picker/" || url === "/lounge-checker" || url === "/lounge-checker/" || [ "/wallet-optimizer", "/alerts", "/help/issuers", "/cards", "/calculator", "/updates", "/restricted-cards"].some((path) => url.startsWith(path));
 }
 
 function localSpaRoute(url) {
@@ -58,6 +58,7 @@ function localSpaRoute(url) {
   if (url === "/reward-calculator/") return "/reward-calculator";
   if (url === "/mcc-checker/") return "/mcc-checker";
   if (url === "/wallet-picker/") return "/wallet-picker";
+  if (url === "/lounge-checker/") return "/lounge-checker";
   if (url === "/lounges/") return "/cards?category=travel";
   if (url === "/guides/" || url.startsWith("/guides/new-credit-cards/")) return "/updates";
   if (url.startsWith("/guides/invite-only-credit-cards/")) return "/restricted-cards";
@@ -73,5 +74,5 @@ function publicDestination(url) {
 }
 
 function footerRoute(url) {
-  return ({"/": "/", "/cards": "/catalog/", "/cards?mode=compare": "/compare/", "/calculator": "/calculator/", "/reward-calculator": "/reward-calculator/", "/mcc-checker": "/mcc-checker/", "/wallet-picker": "/wallet-picker/", "/updates": "/guides/new-credit-cards/", "/restricted-cards": "/guides/invite-only-credit-cards/"})[url] || url;
+  return ({"/": "/", "/cards": "/catalog/", "/cards?mode=compare": "/compare/", "/calculator": "/calculator/", "/reward-calculator": "/reward-calculator/", "/mcc-checker": "/mcc-checker/", "/wallet-picker": "/wallet-picker/", "/lounge-checker": "/lounge-checker/", "/updates": "/guides/new-credit-cards/", "/restricted-cards": "/guides/invite-only-credit-cards/"})[url] || url;
 }
