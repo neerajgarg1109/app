@@ -21,6 +21,15 @@
     ]
   },
   {
+    "slug": "hdfc-infinia-vs-axis-magnus",
+    "aliases": ["axis-magnus-vs-hdfc-infinia"],
+    "cardA": "hdfc-infinia-credit-card",
+    "cardB": "axis-axis-bank-magnus-credit-card",
+    "title": "HDFC Infinia vs Axis Magnus: Fees & Travel Rewards",
+    "h1": "HDFC Infinia vs Axis Magnus: Fees, Rewards and Travel Conditions",
+    "note": "Compare annual fees, renewal-waiver thresholds, eligible rewards and current travel conditions. Benefits and fee-waiver spend depend on the issuer's current terms and your card variant."
+  },
+  {
     "slug": "hdfc-swiggy-vs-airtel-axis",
     "aliases": ["airtel-axis-vs-swiggy-hdfc"],
     "cardA": "hdfc-swiggy-hdfc-bank-credit-card",

@@ -378,30 +378,39 @@ class StaticCatalogTests(unittest.TestCase):
                 self.assertNotIn("/compare/sbi-cashback-sbi-vs-hdfc-millennia", path.read_text(), path)
 
     def test_six_gsc_comparison_urls_have_safe_trailing_slash_targets(self):
-        slugs = (
-            "hdfc-infinia-vs-axis-magnus",
-            "hdfc-regalia-gold-vs-axis-atlas",
-            "tata-neu-infinity-vs-sbi-cashback",
-            "axis-atlas-vs-amex-platinum-travel",
-            "airtel-axis-vs-swiggy-hdfc",
-            "sbi-cashback-sbi-vs-hdfc-millennia",
-        )
-        for slug in slugs:
+        canonicals = {
+            "hdfc-infinia-vs-axis-magnus": "hdfc-infinia-vs-axis-magnus",
+            "hdfc-regalia-gold-vs-axis-atlas": "axis-atlas-vs-hdfc-regalia-gold",
+            "tata-neu-infinity-vs-sbi-cashback": "tata-neu-infinity-vs-sbi-cashback",
+            "axis-atlas-vs-amex-platinum-travel": "axis-atlas-vs-amex-platinum-travel",
+            "airtel-axis-vs-swiggy-hdfc": "hdfc-swiggy-vs-airtel-axis",
+            "sbi-cashback-sbi-vs-hdfc-millennia": "sbi-cashback-vs-hdfc-millennia",
+        }
+        sitemap = (BUILD / "sitemap.xml").read_text()
+        for slug, canonical_slug in canonicals.items():
             with self.subTest(slug=slug):
                 path = BUILD / "compare" / slug / "index.html"
                 self.assertTrue(path.is_file(), f"Missing static slash-route target: {path}")
                 doc = Document(path.read_text())
-                expected = ("sbi-cashback-vs-hdfc-millennia"
-                            if slug == "sbi-cashback-sbi-vs-hdfc-millennia" else slug)
-                self.assertEqual(doc.meta.get("canonical"), f"{ORIGIN}/compare/{expected}/")
+                canonical_url = f"{ORIGIN}/compare/{canonical_slug}/"
+                self.assertEqual(doc.meta.get("canonical"), canonical_url)
                 if slug != "sbi-cashback-sbi-vs-hdfc-millennia":
                     self.assertFalse(doc.refresh_targets, f"Unexpected redirect loop/fallback on {slug}")
+                if canonical_slug == slug:
+                    self.assertEqual(doc.robots, ["index, follow, max-image-preview:large"])
+                    self.assertIn(f"<loc>{canonical_url}</loc>", sitemap)
+                else:
+                    self.assertEqual(doc.robots, ["noindex, follow"])
+                    target = BUILD / "compare" / canonical_slug / "index.html"
+                    self.assertTrue(target.is_file(), f"Canonical target missing for {slug}: {canonical_url}")
+                    self.assertEqual(Document(target.read_text()).meta.get("canonical"), canonical_url)
 
     def test_airtel_swiggy_alias_uses_exact_catalog_cards_and_preferred_canonical(self):
         alias = BUILD / "compare" / "airtel-axis-vs-swiggy-hdfc" / "index.html"
         self.assertTrue(alias.is_file())
         document = Document(alias.read_text())
-        self.assertEqual(document.meta["canonical"], f"{ORIGIN}/compare/airtel-axis-vs-swiggy-hdfc/")
+        self.assertEqual(document.meta["canonical"], f"{ORIGIN}/compare/hdfc-swiggy-vs-airtel-axis/")
+        self.assertEqual(document.robots, ["noindex, follow"])
         self.assertNotIn(f"<loc>{ORIGIN}/compare/airtel-axis-vs-swiggy-hdfc/</loc>", (BUILD / "sitemap.xml").read_text())
 
     def test_reverse_comparison_slugs_resolve_to_the_maintained_canonical(self):
@@ -409,6 +418,9 @@ class StaticCatalogTests(unittest.TestCase):
             "hdfc-millennia-vs-sbi-cashback": "sbi-cashback-vs-hdfc-millennia",
             "airtel-axis-vs-hdfc-swiggy": "hdfc-swiggy-vs-airtel-axis",
             "axis-airtel-axis-bank-credit-card-vs-hdfc-swiggy-hdfc-bank-credit-card": "hdfc-swiggy-vs-airtel-axis",
+            "axis-magnus-vs-hdfc-infinia": "hdfc-infinia-vs-axis-magnus",
+            "hdfc-regalia-gold-vs-axis-atlas": "axis-atlas-vs-hdfc-regalia-gold",
+            "airtel-axis-vs-swiggy-hdfc": "hdfc-swiggy-vs-airtel-axis",
         }
         sitemap = (BUILD / "sitemap.xml").read_text()
         for alias_slug, canonical_slug in aliases.items():

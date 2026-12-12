@@ -529,14 +529,6 @@ for row in comparison_pairs:
         comparison_routes.append((reverse_slug, row['cardA'], row['cardB'], preferred or fallback))
 comparison_routes += [(row['slug'], row['cardA'], row['cardB'], row) for row in TOP_COMPARISONS]
 comparison_routes += [(alias, row['cardA'], row['cardB'], row) for row in TOP_COMPARISONS for alias in row.get('aliases', [])]
-# Preserve the exact GSC-reported Infinia/Magnus comparison path as a public
-# static page, using maintained card records and the standard comparison renderer.
-comparison_routes.append((
-    'hdfc-infinia-vs-axis-magnus',
-    'hdfc-infinia-credit-card',
-    'axis-axis-bank-magnus-credit-card',
-    {'slug': 'hdfc-infinia-vs-axis-magnus', 'cardA': 'hdfc-infinia-credit-card', 'cardB': 'axis-axis-bank-magnus-credit-card'},
-))
 for row in TOP_COMPARISONS:
     aliases = [
         f"{row['cardA']}-vs-{row['cardB']}",
@@ -560,17 +552,6 @@ for route_slug, left_id, right_id, custom in comparison_routes:
     primary = custom or priority_by_pair.get(frozenset((left_id, right_id)))
     left, right = (cards_by_id[primary['cardA']], cards_by_id[primary['cardB']]) if primary else (cards_by_id[left_id], cards_by_id[right_id])
     meta = generateComparisonSeoMeta(left, right, primary or {'slug': route_slug}, ORIGIN)
-    # Retain the exact canonical paths reported by GSC as their own stable
-    # static URLs, even where an older pair alias currently points elsewhere.
-    if route_slug in {
-        'hdfc-infinia-vs-axis-magnus',
-        'hdfc-regalia-gold-vs-axis-atlas',
-        'tata-neu-infinity-vs-sbi-cashback',
-        'axis-atlas-vs-amex-platinum-travel',
-        'airtel-axis-vs-swiggy-hdfc',
-    }:
-        meta['slug'] = route_slug
-        meta['canonicalUrl'] = f'{ORIGIN}/compare/{route_slug}/'
     if route_slug == 'hdfc-regalia-gold-vs-axis-atlas':
         meta['title'] = 'HDFC Regalia Gold vs Axis Atlas: Fees & Travel Rewards | FindMyBest.cards'
         meta['h1'] = 'HDFC Regalia Gold vs Axis Atlas: Compare Fees and Travel Rewards'
