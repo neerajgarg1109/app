@@ -435,14 +435,6 @@ for comparison_slug, left_id, right_id in (
     for card_id in (left_id, right_id):
         card_comparisons[card_id].append((comparison_slug, left_id, right_id))
 
-for route_slug, left_id, right_id in (
-    ('hdfc-regalia-gold-vs-axis-atlas', 'hdfc-regalia-gold-credit-card', 'axis-axis-bank-atlas-credit-card'),
-    ('airtel-axis-vs-swiggy-hdfc', 'axis-airtel-axis-bank-credit-card', 'hdfc-swiggy-hdfc-bank-credit-card'),
-    ('hdfc-infinia-vs-axis-magnus', 'hdfc-infinia-credit-card', 'axis-axis-bank-magnus-credit-card'),
-):
-    for card_id in (left_id, right_id):
-        card_comparisons[card_id].append((route_slug, left_id, right_id))
-
 for card in CARDS:
     name, issuer = card["name"], card["issuer"]
     editorial = card.get("editorial") or {}
