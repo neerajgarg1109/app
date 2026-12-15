@@ -5,7 +5,20 @@ import re
 def explicit_fee_tax(text):
     text = str(text)
     text = re.sub(r'(₹[\d,]+(?:\.\d+)?)\s*(?:before GST|pre-GST|\+\s*GST)', r'\1 + 18% GST', text, flags=re.I)
-    text = re.sub(r'(₹[\d,]+(?:\.\d+)?)(?![\d,.])(?=\s+(?:annually|annual fee|joining fee|renewal fee|fee\b))', r'\1 + 18% GST', text, flags=re.I)
+
+    def add_gst_when_fee_is_exclusive(match):
+        suffix = text[match.end():]
+        sentence = re.split(r'[.;]', suffix, maxsplit=1)[0]
+        if re.search(r'\b(?:including|inclusive of|incl\.?)\s+(?:18%\s*)?GST\b|\bGST[- ]?(?:inclusive|included)\b', sentence, re.I):
+            return match.group(1)
+        return f'{match.group(1)} + 18% GST'
+
+    text = re.sub(
+        r'(₹[\d,]+(?:\.\d+)?)(?![\d,.])(?=\s+(?:annually|annual fee|joining fee|renewal fee|fee\b))',
+        add_gst_when_fee_is_exclusive,
+        text,
+        flags=re.I,
+    )
     text = re.sub(r'(\+ 18% GST(?:\s+(?:annually|annual fee|joining fee|renewal fee))?)\s+(?:before GST|plus GST)', r'\1', text, flags=re.I)
     return text
 

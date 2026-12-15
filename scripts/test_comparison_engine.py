@@ -109,6 +109,9 @@ class ComparisonEngineTests(unittest.TestCase):
         self.assertEqual(explicit_fee_tax('₹999 annual fee plus GST'), '₹999 + 18% GST annual fee')
         self.assertEqual(explicit_fee_tax('₹999 annually'), '₹999 + 18% GST annually')
         self.assertEqual(explicit_fee_tax('charging ₹999 annually before GST'), 'charging ₹999 + 18% GST annually')
+        self.assertEqual(explicit_fee_tax('₹5,898.82 annual fee including GST'), '₹5,898.82 annual fee including GST')
+        self.assertEqual(explicit_fee_tax('₹5,898.82 annual fee inclusive of GST'), '₹5,898.82 annual fee inclusive of GST')
+        self.assertEqual(explicit_fee_tax('₹999 annual fee'), '₹999 + 18% GST annual fee')
 
     def test_legacy_annual_fee_wording_is_normalized_and_idempotent(self):
         from financial_copy import explicit_fee_tax
