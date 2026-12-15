@@ -104,6 +104,47 @@ def generated_pages():
 
 
 class StaticCatalogTests(unittest.TestCase):
+    def test_route_only_react_components_are_split_out_of_initial_bundle(self):
+        asset_manifest_path = BUILD / "asset-manifest.json"
+        self.assertTrue(asset_manifest_path.is_file(), "Production frontend build manifest is missing")
+        asset_manifest = json.loads(asset_manifest_path.read_text())
+        entrypoint = next(
+            (asset for asset in asset_manifest.get("entrypoints", []) if asset.endswith(".js")),
+            None,
+        )
+        self.assertIsNotNone(entrypoint, "Production frontend JS entrypoint is missing")
+
+        entrypoint_path = BUILD / entrypoint
+        entrypoint_map = Path(f"{entrypoint_path}.map")
+        self.assertTrue(entrypoint_map.is_file(), "Production entrypoint source map is missing")
+        initial_sources = json.loads(entrypoint_map.read_text()).get("sources", [])
+        chunk_maps = list((BUILD / "static" / "js").glob("*.chunk.js.map"))
+        self.assertTrue(chunk_maps, "Expected route-level JavaScript chunks in the production build")
+        chunk_sources = [
+            source
+            for chunk_map in chunk_maps
+            for source in json.loads(chunk_map.read_text()).get("sources", [])
+        ]
+
+        for component in (
+            "Admin.jsx",
+            "Result.jsx",
+            "SharedResult.jsx",
+            "CardExplorer.jsx",
+            "WalletPicker.jsx",
+            "MccChecker.jsx",
+            "LoungeChecker.jsx",
+        ):
+            with self.subTest(component=component):
+                self.assertFalse(
+                    any(component in source for source in initial_sources),
+                    f"Route-only component is still in the initial JS entrypoint: {component}",
+                )
+                self.assertTrue(
+                    any(component in source for source in chunk_sources),
+                    f"Route-only component was not emitted into a deferred chunk: {component}",
+                )
+
     def test_static_page_headers_use_shared_findmybest_brand_mark(self):
         for path in generated_pages():
             source = path.read_text()
@@ -285,6 +326,45 @@ class StaticCatalogTests(unittest.TestCase):
                     continue
                 self.assertTrue(parsed.path.endswith("/"), f"Non-canonical internal route link in {path}: {link}")
 
+    def test_every_sitemap_url_is_reachable_from_homepage_within_two_clicks(self):
+        sitemap_urls = [
+            node.text or ""
+            for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")
+        ]
+        sitemap_set = set(sitemap_urls)
+        host = urlparse(ORIGIN).netloc
+        links_by_url = {}
+
+        for url in sitemap_urls:
+            parsed_url = urlparse(url)
+            relative = unquote(parsed_url.path).strip("/")
+            source_path = BUILD / relative / "index.html" if relative else BUILD / "index.html"
+            document = Document(source_path.read_text())
+            destinations = set()
+            for href in document.links:
+                parsed_link = urlparse(href)
+                if parsed_link.scheme not in ("", "https") or parsed_link.netloc not in ("", host):
+                    continue
+                destination = f"{ORIGIN}{parsed_link.path}"
+                if destination in sitemap_set:
+                    destinations.add(destination)
+            links_by_url[url] = destinations
+
+        homepage = f"{ORIGIN}/"
+        distances = {homepage: 0}
+        queue = [homepage]
+        while queue:
+            current = queue.pop(0)
+            for destination in links_by_url.get(current, set()):
+                if destination not in distances:
+                    distances[destination] = distances[current] + 1
+                    queue.append(destination)
+
+        unreachable = sorted(sitemap_set - set(distances))
+        self.assertFalse(unreachable, f"Sitemap pages unreachable from homepage: {unreachable}")
+        too_deep = sorted(url for url, depth in distances.items() if depth > 2)
+        self.assertFalse(too_deep, f"Sitemap pages more than two internal clicks from homepage: {too_deep}")
+
     def test_sitemap_is_capped_and_contains_only_flagship_comparisons(self):
         from comparison_engine import TOP_COMPARISONS
         sitemap_path = BUILD / "sitemap.xml"
@@ -306,6 +386,15 @@ class StaticCatalogTests(unittest.TestCase):
         card_urls = [url for url in urls if url.startswith(f"{ORIGIN}/cards/")]
         priority_card_ids = {card_id for row in TOP_COMPARISONS for card_id in (row["cardA"], row["cardB"])}
         self.assertTrue(priority_card_ids.issubset({url.rstrip("/").split("/")[-1] for url in card_urls}))
+        search_performance_card_ids = {
+            "hdfc-infinia-credit-card",
+            "hdfc-diners-club-black-metal-edition-credit-card",
+            "sbi-elite",
+            "sbi-bpcl",
+            "sbi-bpcl-octane",
+        }
+        included_card_ids = {url.rstrip("/").split("/")[-1] for url in card_urls}
+        self.assertTrue(search_performance_card_ids.issubset(included_card_ids))
         for url in urls:
             self.assertTrue(url.endswith("/"), url)
             self.assertNotIn("#", url)
@@ -485,6 +574,30 @@ class StaticCatalogTests(unittest.TestCase):
         cashback = (BUILD / 'guides/best-cashback-credit-cards-india/index.html').read_text()
         self.assertIn('Hypothetical example', cashback)
         self.assertIn('not an offer from a listed card', cashback)
+        self.assertIn('SBI Cashback vs HDFC Millennia', cashback)
+        self.assertIn('₹50,000 in eligible online or partner purchases', cashback)
+        self.assertIn('₹2,000 after the ₹2,000 online statement-cycle cap', cashback)
+        self.assertIn('₹1,000 after the ₹1,000 partner-merchant cap per cycle', cashback)
+        self.assertIn('Eligible spend in the applicable cycle', cashback)
+        self.assertIn('https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf', cashback)
+        self.assertIn('https://www.hdfc.bank.in/malayalam/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf', cashback)
+        free_html = (BUILD / 'guides/best-lifetime-free-credit-cards-india/index.html').read_text()
+        self.assertIn('Lifetime-free fees do not make every benefit unconditional', free_html)
+        self.assertIn('Optional benefit features cost extra', free_html)
+        self.assertIn('₹20,000 monthly spend', free_html)
+        self.assertIn('AU Bank’s November 2026 LIT product guide', free_html)
+        self.assertIn('https://www.axis.bank.in/cards/credit-card/lic-axis-bank-rupay-credit-card', free_html)
+        self.assertIn('Compare zero-fee cards with paid add-ons and spend-gated perks.', free_html)
+        fuel = (BUILD / 'guides/best-fuel-credit-cards-india/index.html').read_text()
+        self.assertIn('BPCL SBI Card vs Octane', fuel)
+        self.assertIn('₹325, before any eligible surcharge waiver', fuel)
+        self.assertIn('₹625, before any eligible surcharge waiver', fuel)
+        self.assertIn('₹1,200 incremental point value', fuel)
+        self.assertIn('From 1 December 2026', fuel)
+        self.assertIn('MCCs 5172, 5541, 5542 and 5983', fuel)
+        self.assertIn('https://www.sbicard.com/en/most-important-terms-and-conditions.page', fuel)
+        self.assertIn(f'{ORIGIN}/cards/sbi-bpcl/', fuel)
+        self.assertIn(f'{ORIGIN}/cards/sbi-bpcl-octane/', fuel)
 
     def test_shortlists_require_positive_benefits_and_unconditional_free_fees(self):
         cashback = Document((BUILD / 'guides/best-cashback-credit-cards-india/index.html').read_text())
@@ -715,6 +828,70 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn("Estimate this card's annual value using your spending", source, card_id)
             self.assertIn("last checked", source.lower(), card_id)
 
+    def test_infinia_page_uses_issuer_reward_values_instead_of_generic_yield_examples(self):
+        source = (BUILD / "cards/hdfc-infinia-credit-card/index.html").read_text()
+        self.assertEqual(Document(source).title, "HDFC Infinia Credit Card: Fees & Benefits | FindMyBest.cards")
+        self.assertIn("about 4,000 base points", source)
+        self.assertIn("₹1 per point", source)
+        self.assertIn("−₹10,750", source)
+        self.assertIn("−₹13,550", source)
+        self.assertIn("capped at 2,000 points per calendar month", source)
+        self.assertIn("10,000 points per month", source)
+        self.assertIn("Rent, government transactions, wallet loads and EMI transactions do not earn points", source)
+        self.assertIn("70% booking-value limit", source)
+        self.assertIn("https://www.hdfc.bank.in/telugu/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/combined-mitc-02-sept-2026-swiggy.pdf", source)
+        self.assertNotIn("1% illustrative effective value", source)
+
+    def test_diners_black_metal_page_explains_quarterly_milestones_vs_annual_waiver(self):
+        source = (BUILD / "cards/hdfc-diners-club-black-metal-edition-credit-card/index.html").read_text()
+        self.assertEqual(Document(source).title, "HDFC Diners Club Black Metal Credit Card | FindMyBest.cards")
+        self.assertIn("10,000 bonus Reward Points for each calendar quarter", source)
+        self.assertIn("₹8 lakh renewal-fee waiver is measured over 12 months", source)
+        self.assertIn("₹2 lakh in each of four calendar quarters", source)
+        self.assertIn("₹4 lakh in two calendar quarters", source)
+        self.assertIn("20,000 quarterly bonus points", source)
+        self.assertIn("Up to ₹20,000 at ₹1 per point", source)
+        self.assertIn("75,000 points per calendar month", source)
+        self.assertIn("https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card", source)
+        self.assertIn("₹4 lakh quarterly milestone", source)
+
+    def test_bpcl_card_pages_use_fuel_caps_and_current_sbi_fee_rules(self):
+        regular = (BUILD / "cards/sbi-bpcl/index.html").read_text()
+        octane = (BUILD / "cards/sbi-bpcl-octane/index.html").read_text()
+        for source, points, cap_value, annual_value in ((regular, "1,300 points", "₹325", "₹5,100"), (octane, "2,500 points", "₹625", "₹8,700")):
+            self.assertIn("At 4 Reward Points = ₹1", source)
+            self.assertIn(points, source)
+            self.assertIn(cap_value, source)
+            self.assertIn(annual_value, source)
+            self.assertIn("From 1 December 2026", source)
+            self.assertIn("MCCs 5172, 5541, 5542 and 5983", source)
+            self.assertIn("https://www.sbicard.com/en/most-important-terms-and-conditions.page", source)
+            self.assertIn("Checked 2026-12-16", source)
+            self.assertIn("Do not count travel spend at the BPCL fuel rate", source)
+
+    def test_sbi_elite_page_uses_current_milestones_caps_and_lounge_limits(self):
+        source = (BUILD / "cards/sbi-elite/index.html").read_text()
+        elite_document = Document(source)
+        self.assertEqual(elite_document.title, "SBI Card ELITE Benefits, Fee & Lounge Access | FindMyBest.cards")
+        self.assertLessEqual(len(elite_document.title), 67)
+        self.assertIn("5X dining, grocery and department-store points", elite_document.meta["description"])
+        self.assertIn("lounge-access terms", elite_document.meta["description"])
+        self.assertIn("10,000 points monthly", source)
+        self.assertIn("₹3 lakh eligible annual spend", source)
+        self.assertIn("35,000 cumulative milestone points", source)
+        self.assertIn("50,000 cumulative milestone points", source)
+        self.assertIn("₹12,500 gross", source)
+        self.assertIn("₹5,898.82 annual fee with GST", source)
+        self.assertIn("one ₹99 + GST statement-redemption fee", source)
+        self.assertIn("2 visits per quarter", source)
+        self.assertIn("6 complimentary Priority Pass visits", source)
+        self.assertIn("only for the member at lounges outside India", source)
+        self.assertIn("https://www.sbicard.com/en/cardholder-agreement.page", source)
+        self.assertIn("https://www.sbicard.com/en/most-important-terms-and-conditions.page", source)
+        self.assertIn("https://www.sbicard.com/en/faq/complimentary-priority-pass-membership.page", source)
+        self.assertIn("Checked 2026-12-16", source)
+        self.assertNotIn("1% illustrative effective value", source)
+
     def test_every_card_has_financial_product_and_written_review_schema(self):
         pages = list((BUILD / "cards").glob("*/index.html"))
         self.assertEqual(len(pages), len(CARD_IDS))
@@ -754,6 +931,20 @@ class StaticCatalogTests(unittest.TestCase):
         for path in (BUILD / "categories").glob("*/index.html"):
             card_links = {link for link in self.documents[path].links if f"{ORIGIN}/cards/" in link}
             self.assertGreaterEqual(len(card_links), 3, path)
+
+    def test_premium_category_explains_fee_and_reward_tradeoffs_with_issuer_sources(self):
+        premium_path = BUILD / "categories/premium/index.html"
+        premium = Document(premium_path.read_text())
+        content = premium_path.read_text()
+        self.assertIn("Compare premium fees with the spending needed to use the benefits", content)
+        self.assertIn("₹10 lakh eligible annual spend", content)
+        self.assertIn("₹4 lakh spend in a calendar quarter", content)
+        self.assertIn("₹7.5 lakh and ₹15 lakh", content)
+        self.assertIn("https://www.hdfc.bank.in/credit-cards/infinia-credit-card", premium.links)
+        self.assertIn("https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card", premium.links)
+        self.assertIn("https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card", premium.links)
+        self.assertIn(f"{ORIGIN}/cards/hdfc-infinia-credit-card/", premium.links)
+        self.assertIn(f"{ORIGIN}/cards/hdfc-diners-club-black-metal-edition-credit-card/", premium.links)
 
     def test_sitemap_and_robots_cover_generated_pages(self):
         sitemap = (BUILD / "sitemap.xml").read_text()

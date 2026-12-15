@@ -1,30 +1,31 @@
-import { useState, useEffect, useRef } from "react";
+import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import "./App.css";
 import { HashRouter, Routes, Route } from "react-router-dom";
 import Landing from "./components/Landing";
 import Quiz from "./components/Quiz";
-import Result from "./components/Result";
-import SharedResult from "./components/SharedResult";
-import Admin from "./components/Admin";
-import CardReview from "./components/CardReview";
-import CardExplorer from "./components/CardExplorer";
-import ValueCalculator from "./components/ValueCalculator";
-import IssuerHelp from "./components/IssuerHelp";
-import CardAlerts from "./components/CardAlerts";
-import CardAlertUnsubscribe from "./components/CardAlertUnsubscribe";
-import PurchaseOptimizer from "./components/PurchaseOptimizer";
-import RewardCalculator from "./components/RewardCalculator";
-import MccChecker from "./components/MccChecker";
-import WalletPicker from "./components/WalletPicker";
-import LoungeChecker from "./components/LoungeChecker";
-import CardUpdates from "./components/CardUpdates";
-import RestrictedCards from "./components/RestrictedCards";
 import CustomerFooter from "./components/CustomerFooter";
 import CustomerNav from "./components/CustomerNav";
 import Logo from "./components/Logo";
 import { submitQuiz } from "./api";
 import { Loader2 } from "lucide-react";
 import { recordProductEvent } from "./productAnalytics";
+
+const Result = lazy(() => import("./components/Result"));
+const SharedResult = lazy(() => import("./components/SharedResult"));
+const Admin = lazy(() => import("./components/Admin"));
+const CardReview = lazy(() => import("./components/CardReview"));
+const CardExplorer = lazy(() => import("./components/CardExplorer"));
+const ValueCalculator = lazy(() => import("./components/ValueCalculator"));
+const IssuerHelp = lazy(() => import("./components/IssuerHelp"));
+const CardAlerts = lazy(() => import("./components/CardAlerts"));
+const CardAlertUnsubscribe = lazy(() => import("./components/CardAlertUnsubscribe"));
+const PurchaseOptimizer = lazy(() => import("./components/PurchaseOptimizer"));
+const RewardCalculator = lazy(() => import("./components/RewardCalculator"));
+const MccChecker = lazy(() => import("./components/MccChecker"));
+const WalletPicker = lazy(() => import("./components/WalletPicker"));
+const LoungeChecker = lazy(() => import("./components/LoungeChecker"));
+const CardUpdates = lazy(() => import("./components/CardUpdates"));
+const RestrictedCards = lazy(() => import("./components/RestrictedCards"));
 
 const ANALYZE_STEPS = [
   "Understanding your priorities and spending",
@@ -65,6 +66,16 @@ function Analyzing({ onHome }) {
       </div>
       </div>
     </div>
+  );
+}
+
+function RouteLoading() {
+  return (
+    <main className="grid min-h-[60vh] place-items-center px-5">
+      <p role="status" className="text-sm font-medium" style={{ color: "var(--ciq-ink-soft)" }}>
+        Loading this FindMyBest.cards page…
+      </p>
+    </main>
   );
 }
 
@@ -180,7 +191,9 @@ function QuizApp() {
       {screen === "result" && scored && (
         <>
           {error && <p role="alert" className="ciq-container px-5 py-4 text-sm">{error}</p>}
-          <Result scored={scored} resultId={resultId} answers={answers} refining={refining} onRefine={refineResult} onSaveResult={saveResult} onRestart={restart} />
+          <Suspense fallback={<RouteLoading />}>
+            <Result scored={scored} resultId={resultId} answers={answers} refining={refining} onRefine={refineResult} onSaveResult={saveResult} onRestart={restart} />
+          </Suspense>
         </>
       )}
     </>
@@ -191,25 +204,27 @@ function App() {
   return (
     <div className="App">
       <HashRouter>
-        <Routes>
-          <Route path="/" element={<QuizApp />} />
-          <Route path="/r/:resultId" element={<SharedResult />} />
-          <Route path="/admin" element={<Admin />} />
-          <Route path="/review/:token" element={<CardReview />} />
-          <Route path="/cards" element={<CardExplorer />} />
-          <Route path="/cards/:cardId" element={<CardExplorer />} />
-          <Route path="/calculator" element={<ValueCalculator />} />
-          <Route path="/help/issuers" element={<IssuerHelp />} />
-          <Route path="/alerts" element={<CardAlerts />} />
-          <Route path="/alerts/unsubscribe" element={<CardAlertUnsubscribe />} />
-          <Route path="/wallet-optimizer" element={<PurchaseOptimizer />} />
-          <Route path="/reward-calculator" element={<RewardCalculator />} />
-          <Route path="/mcc-checker" element={<MccChecker />} />
-          <Route path="/wallet-picker" element={<WalletPicker />} />
-          <Route path="/lounge-checker" element={<LoungeChecker />} />
-          <Route path="/updates" element={<CardUpdates />} />
-          <Route path="/restricted-cards" element={<RestrictedCards />} />
-        </Routes>
+        <Suspense fallback={<RouteLoading />}>
+          <Routes>
+            <Route path="/" element={<QuizApp />} />
+            <Route path="/r/:resultId" element={<SharedResult />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/review/:token" element={<CardReview />} />
+            <Route path="/cards" element={<CardExplorer />} />
+            <Route path="/cards/:cardId" element={<CardExplorer />} />
+            <Route path="/calculator" element={<ValueCalculator />} />
+            <Route path="/help/issuers" element={<IssuerHelp />} />
+            <Route path="/alerts" element={<CardAlerts />} />
+            <Route path="/alerts/unsubscribe" element={<CardAlertUnsubscribe />} />
+            <Route path="/wallet-optimizer" element={<PurchaseOptimizer />} />
+            <Route path="/reward-calculator" element={<RewardCalculator />} />
+            <Route path="/mcc-checker" element={<MccChecker />} />
+            <Route path="/wallet-picker" element={<WalletPicker />} />
+            <Route path="/lounge-checker" element={<LoungeChecker />} />
+            <Route path="/updates" element={<CardUpdates />} />
+            <Route path="/restricted-cards" element={<RestrictedCards />} />
+          </Routes>
+        </Suspense>
         <CustomerFooter />
       </HashRouter>
     </div>

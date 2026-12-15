@@ -19,7 +19,7 @@ from comparison_editorial import render_comparison
 from guide_blog import render_index as render_blog_index, render_article as render_blog_article, render_news_archive
 from public_navigation import CSS as MAIN_NAV_CSS, render_navigation
 from public_footer import CSS as FOOTER_CSS, render_footer
-from seo_content import CSS as SEO_CSS, product_facts, product_research, category_research, choosing_section, shortlist_matches
+from seo_content import CSS as SEO_CSS, product_facts, product_research, category_research, choosing_section, cashback_card_comparison, lifetime_free_examples, premium_fee_examples, fuel_card_comparison, shortlist_matches
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
@@ -295,6 +295,13 @@ def editorial_analysis(card):
 def indian_spend_analysis(card):
     """Render fee-aware, source-bounded spend scenarios without assigning cash value to points."""
     economics = card_economics_profile(card)
+    is_infinia = card.get("id") == "hdfc-infinia-credit-card"
+    is_diners_black_metal = card.get("id") == "hdfc-diners-club-black-metal-edition-credit-card"
+    is_sbi_elite = card.get("id") == "sbi-elite"
+    bpcl_profile = {
+        "sbi-bpcl": {"points_per_100": 13, "cap": 1300, "other_category_rate": 5, "other_category_cap": 5000},
+        "sbi-bpcl-octane": {"points_per_100": 25, "cap": 2500, "other_category_rate": 10, "other_category_cap": 7500},
+    }.get(card.get("id"))
     fee = card.get("annualFeeAmount")
     fee_with_tax = round(fee * 1.18) if fee is not None else None
     waiver = economics.get("feeWaiverThreshold")
@@ -328,12 +335,68 @@ def indian_spend_analysis(card):
     monthly_spend = 10000
     annual_spend = monthly_spend * 12
     fee_number = fee_with_tax or 0
-    scenarios = []
-    for rate in (1, 2, 5):
-        gross = round(annual_spend * rate / 100)
-        net = gross - fee_number if fee is not None else None
-        net_copy = f"₹{net:,}" if net is not None else "not calculated (fee unknown)"
-        scenarios.append(f"<tr><th scope=\"row\">{rate}% illustrative effective value</th><td>₹{gross:,} gross value</td><td>{net_copy} after listed annual fee and GST</td></tr>")
+    if bpcl_profile:
+        points_per_cycle = min((monthly_spend // 100) * bpcl_profile["points_per_100"], bpcl_profile["cap"])
+        point_value_per_cycle = points_per_cycle // 4
+        annual_point_value = point_value_per_cycle * 12
+        annual_surcharge_relief = 100 * 12
+        scenarios = [
+            f'<tr><th scope="row">One billing cycle at ₹10,000 eligible BPCL fuel spend</th><td>{points_per_cycle:,} points = ₹{point_value_per_cycle} point value; surcharge relief up to ₹100</td><td>Up to ₹{point_value_per_cycle + 100} total value before membership fee</td></tr>',
+            f'<tr><th scope="row">Twelve billing cycles at the same cap</th><td>₹{annual_point_value:,} point value; surcharge relief up to ₹{annual_surcharge_relief:,}</td><td>Up to ₹{annual_point_value + annual_surcharge_relief:,} gross value before membership fee and any separate fee</td></tr>',
+        ]
+        scenario_intro = (f'At 4 Reward Points = ₹1, ₹10,000 in eligible BPCL fuel spend reaches this card’s {bpcl_profile["cap"]:,}-point cycle cap. The annual row assumes the cap is reached in all 12 billing cycles and the full surcharge waiver is usable each cycle; actual value depends on eligible BPCL merchant coding, transaction size and redemption.')
+        scenario_caption = "BPCL fuel reward cap and possible surcharge relief"
+        scenario_headers = "<th scope=\"col\">Spend example</th><th scope=\"col\">Rewards and surcharge relief</th><th scope=\"col\">Illustrative gross value</th>"
+    elif is_infinia:
+        points = (annual_spend // 150) * 5
+        def rupee_delta(amount):
+            amount = round(amount)
+            return ("−₹" if amount < 0 else "₹") + f"{abs(amount):,}"
+        scenarios = [
+            f'<tr><th scope="row">Flights and hotels at ₹1 per point</th><td>About {points:,} points · ₹{points:,} gross</td><td>{rupee_delta(points - fee_number)} after annual fee and GST</td></tr>',
+            f'<tr><th scope="row">Products and vouchers at up to ₹0.50 per point</th><td>About {points:,} points · up to ₹{points * 0.5:,.0f} gross</td><td>At most {rupee_delta(points * 0.5 - fee_number)} after annual fee and GST</td></tr>',
+            f'<tr><th scope="row">Statement cashback at ₹0.30 per point</th><td>About {points:,} points · ₹{points * 0.3:,.0f} gross</td><td>{rupee_delta(points * 0.3 - fee_number)} after annual fee and GST</td></tr>',
+        ]
+        scenario_intro = ("Worked example: ₹10,000 monthly (₹1,20,000 yearly) in eligible retail spending. At 5 Reward Points per ₹150, that is about 4,000 base points before transaction-level rounding, exclusions and caps. This table values only those base points and excludes SmartBuy accelerators, welcome benefits and lounge value.")
+        scenario_caption = "Illustrative Infinia base-point value on ₹1,20,000 eligible annual spend"
+        scenario_headers = "<th scope=\"col\">Redemption route</th><th scope=\"col\">Gross annual value</th><th scope=\"col\">Net after ₹14,750 annual fee + GST</th>"
+    elif is_diners_black_metal:
+        scenarios = [
+            '<tr><th scope="row">₹2 lakh in each of four calendar quarters</th><td>₹8 lakh annual spend may waive the renewal fee; no quarter reaches the ₹4 lakh milestone</td><td>0 quarterly milestone points; base earn is not included</td></tr>',
+            '<tr><th scope="row">₹4 lakh in two calendar quarters</th><td>₹8 lakh annual spend may waive the renewal fee; 20,000 quarterly bonus points</td><td>Up to ₹20,000 at ₹1 per point on eligible travel bookings; base earn excluded</td></tr>',
+            '<tr><th scope="row">₹4 lakh in each of four calendar quarters</th><td>₹16 lakh annual spend; 40,000 quarterly bonus points</td><td>Up to ₹40,000 at ₹1 per point on eligible travel bookings; base earn excluded</td></tr>',
+        ]
+        scenario_intro = ("The card awards 10,000 bonus Reward Points for each calendar quarter in which qualifying spend reaches ₹4 lakh. The ₹8 lakh renewal-fee waiver is measured over 12 months, so annual spend distribution matters. These rows count milestone points only, assume the full 1:1 travel redemption value, and exclude base rewards and non-cash benefits.")
+        scenario_caption = "Diners Black Metal quarterly milestones versus annual fee waiver"
+        scenario_headers = "<th scope=\"col\">Spend timing</th><th scope=\"col\">Milestone and fee effect</th><th scope=\"col\">Illustrative travel value</th>"
+    elif is_sbi_elite:
+        monthly_points = (monthly_spend // 100) * 10
+        annual_points = monthly_points * 12
+        annual_points_value = annual_points // 4
+        fee_exact = fee * 1.18
+        one_redemption_fee = 99 * 1.18
+        net_after_fee = annual_points_value - fee_exact - one_redemption_fee
+        net_label = ("−₹" if net_after_fee < 0 else "₹") + f"{abs(net_after_fee):,.2f}"
+        scenarios = [
+            f'<tr><th scope="row">₹10,000 monthly on eligible dining, grocery and departmental-store spend</th><td>{monthly_points:,} points monthly · {annual_points:,} annual points · ₹{annual_points_value:,} gross statement value</td><td>{net_label} after ₹{fee_exact:,.2f} annual fee with GST and one ₹99 + GST statement-redemption fee; excludes milestones and other benefits</td></tr>',
+            '<tr><th scope="row">₹3 lakh eligible annual spend</th><td>10,000 milestone points · ₹2,500 gross at 4 points = ₹1</td><td>First published spend milestone; base rewards are excluded</td></tr>',
+            '<tr><th scope="row">₹5 lakh eligible annual spend</th><td>35,000 cumulative milestone points · ₹8,750 gross</td><td>Milestones at ₹3 lakh, ₹4 lakh and ₹5 lakh; base rewards are excluded</td></tr>',
+            '<tr><th scope="row">₹8 lakh eligible annual spend</th><td>50,000 cumulative milestone points · ₹12,500 gross</td><td>All four published milestones reached; base rewards are excluded</td></tr>',
+            '<tr><th scope="row">₹10 lakh eligible annual spend</th><td>50,000 milestone points · ₹12,500 gross, plus renewal-fee reversal eligibility</td><td>Issuer lists ₹4,999 renewal-fee reversal at this threshold; base rewards and the value of other benefits are excluded</td></tr>',
+        ]
+        scenario_intro = (f"For the ₹10,000 monthly category example, SBI's 5X rate works out to 10 points per ₹100, or {monthly_points:,} points a month. The 10,000-point monthly cap does not bind in this example. Points are valued at ₹0.25 only through SBI's 4-points-per-₹1 statement-credit route. One statement-credit redemption also carries ₹99 plus tax. Milestones below are issuer-published and require qualifying annual spend.")
+        scenario_caption = "SBI Card ELITE category rewards, milestones and fee reversal"
+        scenario_headers = "<th scope=\"col\">Eligible spend example</th><th scope=\"col\">Published points and illustrative value</th><th scope=\"col\">Fee-aware interpretation</th>"
+    else:
+        scenarios = []
+        for rate in (1, 2, 5):
+            gross = round(annual_spend * rate / 100)
+            net = gross - fee_number if fee is not None else None
+            net_copy = f"₹{net:,}" if net is not None else "not calculated (fee unknown)"
+            scenarios.append(f"<tr><th scope=\"row\">{rate}% illustrative effective value</th><td>₹{gross:,} gross value</td><td>{net_copy} after listed annual fee and GST</td></tr>")
+        scenario_intro = "Example basket: ₹10,000 a month in one eligible Indian spend bucket (₹1,20,000 a year). The table below applies illustrative effective reward values; these percentages are arithmetic scenarios, not this card's promised earn rates. Points and miles are not converted to cash unless the linked issuer redemption terms support that value."
+        scenario_caption = "Fee break-even illustration for ₹10,000 monthly eligible spend"
+        scenario_headers = "<th scope=\"col\">Illustrative yield</th><th scope=\"col\">Gross annual value</th><th scope=\"col\">Net after listed annual fee + GST</th>"
 
     # Build a compact, card-specific reading of the five requested spend buckets.
     bucket_specs = [
@@ -345,17 +408,79 @@ def indian_spend_analysis(card):
     reward_line = card.get("rewardLine") or ""
     bucket_rows = []
     for label, matching_tags in bucket_specs:
-        if tags.intersection(matching_tags):
+        if bpcl_profile:
+            if label == "UPI / groceries":
+                treatment = f'Eligible grocery, dining, movie and department-store transactions earn {bpcl_profile["other_category_rate"]} points per ₹100, capped at {bpcl_profile["other_category_cap"]:,} points monthly; check MCC and channel.'
+            elif label == "Dining / food delivery":
+                treatment = f'Eligible dining earns {bpcl_profile["other_category_rate"]} points per ₹100, shared with grocery, movies and department stores under a {bpcl_profile["other_category_cap"]:,}-point monthly cap.'
+            elif label == "Flights / hotels":
+                treatment = "Flights and hotels are not the accelerated fuel category; eligible other retail earns 1 point per ₹100. Do not count travel spend at the BPCL fuel rate."
+            else:
+                treatment = "Eligible other retail earns 1 point per ₹100; no accelerated online-shopping rate is stated."
+        elif is_sbi_elite:
+            if label == "UPI / groceries":
+                treatment = "Eligible grocery spend earns 5X Reward Points (10 points per ₹100 before the monthly cap); UPI itself is not a blanket bonus category. Verify merchant category and transaction eligibility."
+            elif label == "Dining / food delivery":
+                treatment = "Eligible dining earns 5X Reward Points (10 points per ₹100) up to the issuer's 10,000-point monthly cap; food delivery is eligible only when the transaction qualifies under SBI Card terms."
+            elif label == "Flights / hotels":
+                treatment = "SBI lists 2 Reward Points per ₹100 on other eligible purchases, except fuel. Points are not cash at face value and this is not the 5X dining/grocery rate."
+            else:
+                treatment = "No separate online-shopping accelerator is listed here; SBI lists 2 Reward Points per ₹100 on other eligible purchases, except fuel. Check transaction exclusions."
+        elif is_infinia:
+            if label == "Flights / hotels":
+                treatment = "Base earn is 5 Reward Points per ₹150; eligible SmartBuy travel may earn accelerated points. Points redeem at ₹1 each on flights/hotels, subject to a 70% booking-value limit and other terms."
+            elif label == "UPI / groceries":
+                treatment = "Eligible retail purchases earn base points; grocery rewards are capped at 2,000 points per calendar month. Do not assume this card is eligible for every RuPay UPI route."
+            elif label == "Dining / food delivery":
+                treatment = "Eligible retail purchases earn 5 Reward Points per ₹150; accelerated SmartBuy rewards apply only to eligible bookings and merchants."
+            else:
+                treatment = "Eligible retail purchases earn 5 Reward Points per ₹150; SmartBuy accelerators and merchant exclusions apply."
+        elif is_diners_black_metal:
+            if label == "Flights / hotels":
+                treatment = "Up to 10X Reward Points via eligible SmartBuy bookings; points redeem at ₹1 each on flights/hotels, up to 70% of booking value."
+            elif label == "Dining / food delivery":
+                treatment = "2X Reward Points apply to eligible weekend dining at participating restaurants; ordinary dining is not automatically accelerated."
+            else:
+                treatment = "Base and accelerated points depend on eligible transaction channel, merchant and current issuer terms; quarterly milestone spend is tracked separately."
+        elif tags.intersection(matching_tags):
             treatment = f"Relevant to the recorded priorities. Reward wording: {reward_line or 'not supplied'}; apply merchant eligibility, caps and redemption rules."
         else:
             treatment = "Not listed as a primary use in the maintained card record; do not assume an accelerated rate."
         bucket_rows.append(f"<tr><th scope=\"row\">{label}</th><td>₹10,000 monthly (₹1,20,000 annually)</td><td>{html.escape(treatment)}</td></tr>")
     exclusion_lines = [line for line in exclusions if re.search(r"utility|utilities|rent|MCC 4900|MCC 6513", line, re.I)]
-    utility_text = " ".join(exclusion_lines) or "Utility and rent treatment is not confirmed in the structured record. Check the issuer's MITC and merchant MCC before counting this spend."
+    utility_text = ("No 5X utility or rent category is listed for this card. Confirm base reward eligibility, transaction exclusions and any applicable fee in SBI Card's current terms."
+                    if is_sbi_elite else
+                    "Eligible utility rewards are capped at 2,000 points per calendar month; rent earns no points. Check the transaction MCC and current HDFC MITC."
+                    if is_infinia or is_diners_black_metal else
+                    " ".join(exclusion_lines) or "Utility and rent treatment is not confirmed in the structured record. Check the issuer's MITC and merchant MCC before counting this spend.")
     bucket_rows.append(f"<tr><th scope=\"row\">Utilities / rent</th><td>₹10,000 monthly (₹1,20,000 annually)</td><td>{html.escape(utility_text)}</td></tr>")
 
-    watchouts = [line for line in exclusions if re.search(r"cap|limit|lounge|MCC|exclude|minimum|waiv|threshold|not earn", line, re.I)]
-    watchouts.extend(card.get("loungeBenefits") or [])
+    watchouts = ([
+        "5X dining, grocery and departmental-store points are capped at 10,000 points per month; after reaching the cap, the cardholder agreement says 2 points per ₹100 continue to accrue.",
+        "Milestone bonuses are 10,000 points at ₹3 lakh and ₹4 lakh, then 15,000 points at ₹5 lakh and ₹8 lakh eligible annual spend. The ₹10 lakh threshold is separate and reverses the renewal fee.",
+        "SBI values 4 Reward Points at ₹1 for statement credit, but statement-credit redemption carries a ₹99 fee plus tax. Do not value points at face value.",
+        "Domestic lounge access is listed as 2 visits per quarter. The 6 complimentary Priority Pass visits are only for the member at lounges outside India, capped at 2 per quarter. Domestic Priority Pass visits and guests are chargeable.",
+        "SBI's current MITC lists a 1% fee on transportation transactions above ₹30,000 and on total fuel spend above ₹50,000 in a billing cycle, effective 1 December 2026.",
+    ] if is_sbi_elite else [
+        "BPCL fuel points are capped at 1,300 per billing cycle; 4 points equal ₹1. The separate 1% surcharge waiver applies only to eligible BPCL POS transactions up to ₹4,000 and is capped at ₹100 per cycle.",
+        "From 1 December 2026, SBI Card states a separate 1% fee applies to total fuel transactions when aggregate fuel spends under MCCs 5172, 5541, 5542 and 5983 exceed ₹50,000 in a billing cycle.",
+        "Renewal fee is ₹499 + GST and the fee-reversal threshold is ₹1 lakh annual spend; check the issuer's definition of qualifying spend.",
+    ] if card.get("id") == "sbi-bpcl" else [
+        "BPCL fuel points are capped at 2,500 per billing cycle; 4 points equal ₹1. The separate 1% surcharge waiver applies only to eligible BPCL POS transactions up to ₹4,000 and is capped at ₹100 per cycle.",
+        "From 1 December 2026, SBI Card states a separate 1% fee applies to total fuel transactions when aggregate fuel spends under MCCs 5172, 5541, 5542 and 5983 exceed ₹50,000 in a billing cycle.",
+        "Renewal fee is ₹1,499 + GST and the fee-reversal threshold is ₹2 lakh annual spend; Octane also advertises a ₹2,000 voucher at ₹3 lakh annual spend.",
+    ] if bpcl_profile else [
+        "Grocery rewards are capped at 2,000 points per month; utility and telecom rewards are each capped at 2,000 points per calendar month.",
+        "Insurance rewards are capped at 10,000 points per month. Rent, government transactions, wallet loads and EMI transactions do not earn points under the linked MITC.",
+        "Flights and hotels can use points for up to 70% of booking value; travel and hotel point redemption is capped at 1,50,000 points per calendar month.",
+        "Renewal fee waiver requires ₹10 lakh eligible spend in the year before renewal; the card is offered by invitation only.",
+    ] if is_infinia else [
+        "10,000 bonus Reward Points require ₹4 lakh qualifying spend within a calendar quarter; ₹8 lakh for the annual waiver does not mean a quarter milestone was met.",
+        "Grocery rewards are capped at 2,000 points per month and insurance rewards at 5,000 per month under the linked HDFC MITC.",
+        "Rent and government transactions, wallet loads, EMI conversions and skill-based gaming do not earn points under applicable HDFC terms.",
+        "Flights and hotels can use points for up to 70% of booking value; redemption is capped at 75,000 points per calendar month.",
+    ] if is_diners_black_metal else [line for line in exclusions if re.search(r"cap|limit|lounge|MCC|exclude|minimum|waiv|threshold|not earn", line, re.I)])
+    watchouts.extend([] if is_infinia or is_diners_black_metal or bpcl_profile or is_sbi_elite else card.get("loungeBenefits") or [])
     watchouts = list(dict.fromkeys(watchouts))[:5]
     if not watchouts:
         watchouts = ["No structured cap, lounge threshold or MCC exclusion was found in this record. Treat missing details as unverified and check the linked issuer terms."]
@@ -364,13 +489,17 @@ def indian_spend_analysis(card):
     calculator = f'{ORIGIN}/calculator/?card={quote(card["id"])}'
     if any(tag in tags for tag in ("rewards", "travel", "forex")) and not any(tag in tags for tag in ("cashback", "online")):
         calculator = f'{ORIGIN}/reward-calculator/?card={quote(card["id"])}'
+    official_sources = (f'<ul class="research-links"><li><a href="https://www.sbicard.com/en/personal/credit-cards/sbi-card-elite.html">SBI Card ELITE official rewards, fee and milestone terms</a></li><li><a href="https://www.sbicard.com/en/cardholder-agreement.page">SBI Cardholder Agreement: 5X monthly cap and redemption fee</a></li><li><a href="https://www.sbicard.com/en/most-important-terms-and-conditions.page">SBI Card current MITC and fees</a></li><li><a href="https://www.sbicard.com/en/faq/complimentary-priority-pass-membership.page">SBI Card Priority Pass visit rules</a></li></ul>' if is_sbi_elite else
+                       f'<ul class="research-links"><li><a href="https://www.sbicard.com/en/personal/credit-cards/{"bpcl-sbi-card-octane" if card.get("id") == "sbi-bpcl-octane" else "bpcl-sbi-card"}.html">SBI Card official BPCL rewards and fee terms</a></li><li><a href="https://www.sbicard.com/en/most-important-terms-and-conditions.page">SBI Card current MITC, including the December 2026 fuel-spend fee</a></li></ul>' if bpcl_profile else
+                       f'<ul class="research-links"><li><a href="https://www.hdfc.bank.in/credit-cards/infinia-credit-card">HDFC Bank INFINIA reward, fee and redemption details</a></li><li><a href="https://www.hdfc.bank.in/telugu/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/combined-mitc-02-sept-2026-swiggy.pdf">HDFC Bank MITC updated September 2026</a></li></ul>' if is_infinia else
+                       f'<ul class="research-links"><li><a href="https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card">HDFC Bank Diners Black Metal fees and milestone terms</a></li><li><a href="https://www.hdfc.bank.in/telugu/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/combined-mitc-02-sept-2026-swiggy.pdf">HDFC Bank MITC updated September 2026</a></li></ul>' if is_diners_black_metal else "")
     return f'''<section class="card-decision" aria-labelledby="card-decision-title"><h2 id="card-decision-title">Who should get it—and who should skip it?</h2>
 <div class="grid"><article class="card"><h3>Consider it if</h3><p>{html.escape(get_it)}</p></article><article class="card"><h3>Skip or compare if</h3><p>{html.escape(skip_it)}</p></article></div>
-<h3>Indian spend math: annual value after fees</h3><p>Example basket: ₹10,000 a month in one eligible Indian spend bucket (₹1,20,000 a year). The table below applies illustrative effective reward values; these percentages are arithmetic scenarios, not this card's promised earn rates. Points and miles are not converted to cash unless the linked issuer redemption terms support that value.</p>
-<div class="table-scroll" role="region" aria-label="Illustrative annual spend and net value" tabindex="0"><table><caption>Fee break-even illustration for ₹10,000 monthly eligible spend</caption><thead><tr><th scope="col">Illustrative yield</th><th scope="col">Gross annual value</th><th scope="col">Net after listed annual fee + GST</th></tr></thead><tbody>{''.join(scenarios)}</tbody></table></div>
+<h3>Indian spend math: annual value after fees</h3><p>{scenario_intro}</p>
+<div class="table-scroll" role="region" aria-label="Illustrative annual spend and net value" tabindex="0"><table><caption>{scenario_caption}</caption><thead><tr>{scenario_headers}</tr></thead><tbody>{''.join(scenarios)}</tbody></table></div>
 <h4>Spend buckets to check against the actual terms</h4><div class="table-scroll" role="region" aria-label="Spend bucket examples" tabindex="0"><table><thead><tr><th scope="col">Indian spend bucket</th><th scope="col">Example spend</th><th scope="col">What the record supports</th></tr></thead><tbody>{''.join(bucket_rows)}</tbody></table></div>
 <p>{html.escape(annual_cost)} Break-even is the rupee value you need to redeem, not a claim that the card earns that value.</p>
-<h3>Key MITC watchouts, caps and access conditions</h3><ul>{watchout_html}</ul>
+<h3>Key MITC watchouts, caps and access conditions</h3><ul>{watchout_html}</ul>{official_sources}
 <p class="muted">Card record last checked {updated}. A checked date does not mean every issuer clause was re-audited on that date.</p>
 <p><a href="{calculator}">Estimate this card's annual value using your spending</a> · <a href="{ORIGIN}/reward-calculator/">Compare reward and transfer values</a></p></section>'''
 
@@ -438,7 +567,13 @@ for comparison_slug, left_id, right_id in (
 for card in CARDS:
     name, issuer = card["name"], card["issuer"]
     editorial = card.get("editorial") or {}
-    description = editorial.get("summary") or f'{name}: {card.get("rewardLine", "")}. Annual fee: {card.get("annualFee", "Not specified")}. Sourced card details from FindMyBest.cards.'
+    description = ("Review HDFC Infinia’s ₹12,500 + GST fee, ₹10 lakh waiver, 5 points per ₹150, redemption values, caps and invitation-only access."
+                   if card.get("id") == "hdfc-infinia-credit-card" else
+                   "Compare HDFC Diners Black Metal’s ₹10,000 + GST fee, ₹8 lakh waiver, ₹4 lakh quarterly milestone, travel redemption cap and lounge terms."
+                   if card.get("id") == "hdfc-diners-club-black-metal-edition-credit-card" else
+                   "SBI Card ELITE review: 5X dining, grocery and department-store points (10,000/month cap), ₹4,999 + 18% GST, spend milestones and lounge-access terms."
+                   if card.get("id") == "sbi-elite" else
+                   editorial.get("summary") or f'{name}: {card.get("rewardLine", "")}. Annual fee: {card.get("annualFee", "Not specified")}. Sourced card details from FindMyBest.cards.')
     description = explicit_fee_tax(description)
     route = f'{ORIGIN}/#/cards/{quote(card["id"])}'
     facts = "".join(f"<li>{html.escape(item)}</li>" for item in card.get("highlights", []))
@@ -485,7 +620,15 @@ for card in CARDS:
         ]},
     ]}
     concise_name = re.sub(r"\s+Credit Card$", "", name, flags=re.I).strip()
-    card_title = f"{concise_name} | FindMyBest.cards"
+    card_title = (
+        "HDFC Infinia Credit Card: Fees & Benefits | FindMyBest.cards"
+        if card.get("id") == "hdfc-infinia-credit-card" else
+        "HDFC Diners Club Black Metal Credit Card | FindMyBest.cards"
+        if card.get("id") == "hdfc-diners-club-black-metal-edition-credit-card" else
+        "SBI Card ELITE Benefits, Fee & Lounge Access | FindMyBest.cards"
+        if card.get("id") == "sbi-elite" else
+        f"{concise_name} | FindMyBest.cards"
+    )
     write(Path("cards") / card["id"], page(card_title, description, canonical, route, body, image_url=image_url, structured_data=schema, head_extra='<style>.card-page-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:18px}.card-page-sticky{display:none}@media(max-width:640px){body{padding-bottom:110px}.card-page-sticky{display:block;position:fixed;bottom:0;left:0;right:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -3px 15px #0002}.card-page-sticky a{display:block;text-align:center}}</style>'))
 
 issuers = sorted({card["issuer"] for card in CARDS})
@@ -503,9 +646,11 @@ for category in CATEGORIES:
     if len(matches) < 3:
         continue
     published_categories.append(category)
-    description = category["description"]
+    description = ("Compare Indian premium credit cards by annual fee, waiver spend, travel rewards and lounge benefits, including HDFC Infinia, Diners Black Metal and Axis Atlas."
+                   if category["id"] == "premium" else category["description"])
     destination = f'{ORIGIN}/#/cards?category={category["id"]}'
-    body = f'<h1>{html.escape(category_title(category))} in India</h1><p>{html.escape(description)}</p>{category_research(category["id"], ORIGIN)}<p class="muted">{len(matches)} matching cards · Details checked against issuer or official partner sources.</p>{card_links(matches, "categories-" + category["id"])}'
+    examples = premium_fee_examples(ORIGIN) if category["id"] == "premium" else ""
+    body = f'<h1>{html.escape(category_title(category))} in India</h1><p>{html.escape(description)}</p>{category_research(category["id"], ORIGIN)}{examples}<p class="muted">{len(matches)} matching cards · Details checked against issuer or official partner sources.</p>{card_links(matches, "categories-" + category["id"])}'
     write(Path("categories") / category["id"], page(f'{category_title(category)} in India | FindMyBest.cards', description, f'{ORIGIN}/categories/{category["id"]}/', destination, body))
 
 comparison_links = []
@@ -641,12 +786,21 @@ for guide_slug, guide_title, category_id, guidance in editorial_guides:
     matches = [card for card in CARDS if card.get("active", True) and card.get("applicationsOpen", True) and not restricted_access(card) and category_match(card, definition) and shortlist_matches(card, category_id)]
     matches.sort(key=lambda card: (-len(card.get("sourceUrls") or []), -len(card.get("highlights") or []), -float(card.get("rating") or 0), card["name"]))
     shortlist = matches[:12]
-    description = f"FindMyBest.cards’s sourced shortlist of {len(shortlist)} {category_title(definition).lower()} in India, with fees, benefits and important trade-offs to verify."
+    description = ("Compare SBI Cashback and HDFC Millennia by eligible spend, monthly caps, exclusions, redemption and renewal fees. Includes worked rupee examples."
+                   if category_id == "cashback" else
+                   "Compare zero-fee cards with paid add-ons and spend-gated perks. Check AU LIT, Scapia Axis and LIC Axis fees and conditions."
+                   if category_id == "lifetime-free" else
+                   "Compare BPCL SBI Card and Octane fuel caps, surcharge relief and renewal fees, with a worked rupee break-even example."
+                   if category_id == "fuel" else
+                   f"FindMyBest.cards’s sourced shortlist of {len(shortlist)} {category_title(definition).lower()} in India, with fees, benefits and important trade-offs to verify.")
     canonical = f"{ORIGIN}/guides/{guide_slug}/"
     destination = f"{ORIGIN}/#/cards?category={category_id}"
     body = f'''<h1>{html.escape(guide_title)}</h1><p>{html.escape(description)}</p>
 <h2>How to choose</h2><p>{html.escape(guidance)}</p>
 {choosing_section(category_id)}
+{cashback_card_comparison(ORIGIN) if category_id == "cashback" else ""}
+{lifetime_free_examples(ORIGIN) if category_id == "lifetime-free" else ""}
+{fuel_card_comparison(ORIGIN) if category_id == "fuel" else ""}
 <p class="muted">This is an editorial shortlist, not a personalised recommendation or approval ranking. Eligible cards are ordered by the completeness of their maintained sources and decision-critical details—not from best to worst. No issuer can pay to improve its position.</p>
 {card_links(shortlist, guide_slug)}<h2>Check before applying</h2><ul><li>Confirm the current fee, waiver threshold and applicable GST.</li><li>Check reward caps, excluded transactions and redemption value.</li><li>Open the card page to review dated issuer sources and FindMyBest.cards’s trade-offs.</li></ul>'''
     schema = {"@context": "https://schema.org", "@graph": [
@@ -776,7 +930,20 @@ priority_comparison_urls = [f'{ORIGIN}/compare/{row["slug"]}/' for row in TOP_CO
 # one compact sitemap is mathematically impossible. Preserve every detail page
 # and its crawlable catalog link, while listing the best sourced, currently
 # applicable card pages first within the sitemap cap.
-priority_card_ids = {card_id for row in TOP_COMPARISONS for card_id in (row['cardA'], row['cardB'])}
+# Keep the card pages with verified recent Search Console impressions inside
+# the capped sitemap while retaining every card used by a flagship comparison.
+# Refresh this small set during each Search Console review.
+search_performance_priority_card_ids = {
+    "hdfc-infinia-credit-card",
+    "hdfc-diners-club-black-metal-edition-credit-card",
+    "sbi-elite",
+    "sbi-bpcl",
+    "sbi-bpcl-octane",
+}
+priority_card_ids = (
+    {card_id for row in TOP_COMPARISONS for card_id in (row['cardA'], row['cardB'])}
+    | search_performance_priority_card_ids
+)
 def sitemap_card_score(card):
     editorial = card.get('editorial') or {}
     return (

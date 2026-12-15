@@ -741,14 +741,15 @@ def test_restricted_cards_do_not_enter_general_quiz_but_history_is_resolvable():
 
 
 def test_expansion_preserves_existing_92_and_adds_distinct_products():
-    # Preserve the original products; baseline includes the targeted issuer-source
-    # corrections and explicit 18% GST fee wording.
+    # Preserve the original products; baseline includes targeted issuer-source
+    # checks and the December 16, 2026 verified-term refreshes for Infinia,
+    # Diners Club Black Metal, SBI Card ELITE and SBI BPCL variants.
     frozen = [
         {key: value for key, value in card.items() if key not in {"imageUrl", "imageSourceUrl", "editorial", "homepagePlacement", "applyUrlOverride", "applyLinkStatus", "applyPartner", "applyCampaignId"}}
         for card in CARDS[:92]
     ]
     encoded = json.dumps(frozen, sort_keys=True, ensure_ascii=False).encode()
-    assert hashlib.sha256(encoded).hexdigest() == "d6d8cdf3b007bbc253326cc3b7caf3c37985f9364771573620eb9e05c70d82f7"
+    assert hashlib.sha256(encoded).hexdigest() == "a8f684814308feaa2417fbcaa5c8901f7e2272f7214e792244be68ad320c0d5e"
     batch = [c for c in CARDS if c.get("catalogBatch") == "expansion-100-2026-10-09"]
     assert len(batch) == 100
     # A '+' distinguishes actual Plus tiers and must survive name normalization.

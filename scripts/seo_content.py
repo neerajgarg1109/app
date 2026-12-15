@@ -69,6 +69,70 @@ def choosing_section(category_id):
     return f'<section aria-label="Choosing criteria"><h2>{escape(title)}</h2>{items}<h3>A practical comparison</h3><p>{escape(example)}</p></section>'
 
 
+def cashback_card_comparison(origin):
+    """Show a sourced, reproducible example for two different cashback designs."""
+    return f'''<section aria-labelledby="cashback-card-example">
+<h2 id="cashback-card-example">SBI Cashback vs HDFC Millennia: what the caps do</h2>
+<p>These cards both advertise a 5% rate, but the eligible purchases differ. SBI applies 5% to eligible online purchases. Millennia applies 5% to non-EMI purchases at its named partner merchants. The same shopping basket can therefore earn different amounts.</p>
+<div class="table-scroll"><table><caption>Illustrative cashback before annual fees and redemption charges</caption><thead><tr><th scope="col">Eligible spend in the applicable cycle</th><th scope="col">CASHBACK SBI Card</th><th scope="col">HDFC Millennia</th></tr></thead><tbody>
+<tr><th scope="row">₹20,000 in eligible online or partner purchases</th><td>₹1,000 at 5%, below the ₹2,000 online statement-cycle cap</td><td>₹1,000 at 5%, reaching the ₹1,000 partner-merchant cap per cycle</td></tr>
+<tr><th scope="row">₹50,000 in eligible online or partner purchases</th><td>₹2,000 after the ₹2,000 online statement-cycle cap</td><td>₹1,000 after the ₹1,000 partner-merchant cap per cycle</td></tr>
+<tr><th scope="row">₹20,000 in eligible everyday purchases outside the accelerated category</th><td>₹200 on offline point-of-sale spend at 1%; online eligibility is assessed under SBI’s online rules</td><td>₹200 at 1% on other eligible spend, subject to its separate ₹1,000 cycle cap</td></tr>
+</tbody></table></div>
+<p><strong>Annual fee context:</strong> SBI lists a ₹999 annual fee and a ₹2 lakh eligible-spend renewal waiver. HDFC lists a ₹1,000 annual fee and a ₹1 lakh renewal waiver. GST applies to fees. Waiver-eligible spending and reward-eligible spending follow issuer terms.</p>
+<p><strong>Important differences:</strong> SBI excludes categories including utilities, insurance, fuel, rent, wallets, education, jewellery and railways. Millennia’s 5% rate is limited to ten named online merchants, and its other-spend rate excludes fuel, EMI, wallet, rent and government transactions. HDFC awards CashPoints. Statement cashback redemption has a minimum balance and a fee, so the table shows gross earned value before redemption charges. The examples assume every purchase is eligible, settles in the relevant cycle and is within its category cap.</p>
+<p>Review the <a href="{origin}/cards/sbi-cashback-sbi/">CASHBACK SBI Card fee and exclusions</a> and the <a href="{origin}/cards/hdfc-millennia-credit-card/">HDFC Millennia reward and redemption rules</a> before applying. The issuer documents control if a public offer or card variant differs.</p>
+<ul class="research-links"><li><a href="https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf">SBI Card’s revised cashback terms</a></li><li><a href="https://www.sbicard.com/sbi-card-en/assets/docs/pdf/kfs/key-fact-statement.pdf">SBI Card’s October 2026 Key Fact Statement for fees</a></li><li><a href="https://www.hdfc.bank.in/malayalam/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf">HDFC Bank Millennia’s July 2026 reward terms</a></li><li><a href="https://www.hdfc.bank.in/credit-cards/millennia-credit-card">HDFC Bank’s current Millennia fee and redemption details</a></li></ul>
+</section>'''
+
+
+def lifetime_free_examples(origin):
+    """Contrast free membership fees with optional or spend-gated benefits."""
+    return f'''<section aria-labelledby="lifetime-free-examples">
+<h2 id="lifetime-free-examples">Lifetime-free fees do not make every benefit unconditional</h2>
+<p>These examples illustrate three different fee structures. They are not a ranking, and issuer approval, card variant and current terms still matter.</p>
+<div class="table-scroll"><table><caption>Examples of what “lifetime free” covers—and what to check</caption><thead><tr><th scope="col">Card</th><th scope="col">Joining and annual fee</th><th scope="col">Condition to check</th></tr></thead><tbody>
+<tr><th scope="row"><a href="{origin}/cards/au-lit-credit-card/">AU LIT</a></th><td>Nil for the base card</td><td>Optional benefit features cost extra, generally run for 90 days and may auto-renew until disabled.</td></tr>
+<tr><th scope="row"><a href="{origin}/cards/axis-scapia-axis-bank-credit-card/">Scapia Axis Bank</a></th><td>Zero joining and annual fee</td><td>Domestic lounge access unlocks only after ₹20,000 monthly spend; check the current qualifying-spend terms.</td></tr>
+<tr><th scope="row"><a href="{origin}/cards/axis-lic-axis-bank-rupay-credit-card/">LIC Axis Bank RuPay</a></th><td>Nil joining and annual fee</td><td>Rewards differ by transaction type, and UPI, fuel and other eligibility rules remain relevant.</td></tr>
+</tbody></table></div>
+<p>Compare the base fee separately from optional subscriptions, reward redemption charges and spend gates. For each application, confirm the exact variant and fee schedule shown by the issuer.</p>
+<ul class="research-links"><li><a href="https://www.au.bank.in/te/campaign/lit-product-guide.pdf">AU Bank’s November 2026 LIT product guide</a></li><li><a href="https://www.au.bank.in/pdf/credit-card/Schedule-of-Charges-CC.pdf">AU Bank’s December 2026 fee schedule</a></li><li><a href="https://www.axis.bank.in/cards/credit-card/scapia-axis-bank-credit-card">Axis Bank’s Scapia fees and lounge criteria</a></li><li><a href="https://www.axis.bank.in/cards/credit-card/lic-axis-bank-rupay-credit-card">Axis Bank’s LIC RuPay fees and rewards</a></li></ul>
+</section>'''
+
+
+def premium_fee_examples(origin):
+    """Surface the different fee and reward mechanics behind premium-card labels."""
+    return f'''<section aria-labelledby="premium-fee-examples">
+<h2 id="premium-fee-examples">Compare premium fees with the spending needed to use the benefits</h2>
+<p>These three cards use different fee and reward structures. Compare them against spending you already expect, and value only the benefits you will actually use.</p>
+<div class="table-scroll"><table><caption>Selected premium-card fee and reward mechanics</caption><thead><tr><th scope="col">Card</th><th scope="col">Annual fee and fee-waiver rule</th><th scope="col">Decision point</th></tr></thead><tbody>
+<tr><th scope="row"><a href="{origin}/cards/hdfc-infinia-credit-card/">HDFC Bank INFINIA Metal Edition</a></th><td>₹12,500 plus GST; renewal fee waiver at ₹10 lakh eligible annual spend</td><td>Invitation-only. Base earn is 5 Reward Points per ₹150; redemption value varies by channel, including ₹1 per point on flights and hotels and up to ₹0.30 for statement cashback.</td></tr>
+<tr><th scope="row"><a href="{origin}/cards/hdfc-diners-club-black-metal-edition-credit-card/">HDFC Bank Diners Club Black Metal Edition</a></th><td>₹10,000 plus GST; renewal fee waiver at ₹8 lakh spend in 12 months</td><td>10,000 bonus Reward Points require ₹4 lakh spend in a calendar quarter; flight and hotel reward redemption is limited to 70% of booking value.</td></tr>
+<tr><th scope="row"><a href="{origin}/cards/axis-axis-bank-atlas-credit-card/">Axis Bank ATLAS</a></th><td>₹5,000 plus GST; tier progression depends on annual spend</td><td>Silver, Gold and Platinum tiers use ₹3 lakh, ₹7.5 lakh and ₹15 lakh anniversary-year spend milestones; 1 EDGE Mile is stated as ₹1 by Axis.</td></tr>
+</tbody></table></div>
+<p>Fees shown exclude GST. Lounge access, accelerated rewards, milestone points and redemption restrictions have separate terms. The linked card pages collect the current issuer sources and explain the trade-offs.</p>
+<ul class="research-links"><li><a href="https://www.hdfc.bank.in/credit-cards/infinia-credit-card">HDFC Bank INFINIA fees and redemption values</a></li><li><a href="https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card">HDFC Bank Diners Black Metal fees and milestone rules</a></li><li><a href="https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card">Axis Bank ATLAS fees and tier benefits</a></li></ul>
+</section>'''
+
+
+def fuel_card_comparison(origin):
+    """Quantify fuel-point caps and the Octane fee premium using SBI Card terms."""
+    return f'''<section aria-labelledby="bpcl-card-example">
+<h2 id="bpcl-card-example">BPCL SBI Card vs Octane: compare the cap, not only the headline rate</h2>
+<p>Both cards reward BPCL fuel purchases, but the higher Octane rate is capped. SBI Card states that 4 Reward Points equal ₹1 and publishes these billing-cycle limits:</p>
+<div class="table-scroll"><table><caption>BPCL fuel rewards and annual fees from SBI Card</caption><thead><tr><th scope="col">Card</th><th scope="col">Fuel reward rate and cycle cap</th><th scope="col">Maximum fuel-point value per billing cycle</th><th scope="col">Annual fee and renewal waiver</th></tr></thead><tbody>
+<tr><th scope="row"><a href="{origin}/cards/sbi-bpcl/">BPCL SBI Card</a></th><td>13 points per ₹100 at BPCL; 1,300-point cap</td><td>₹325, before any eligible surcharge waiver</td><td>₹499 + GST; renewal fee reversed at ₹1 lakh annual spend</td></tr>
+<tr><th scope="row"><a href="{origin}/cards/sbi-bpcl-octane/">BPCL SBI Card OCTANE</a></th><td>25 points per ₹100 at BPCL; 2,500-point cap</td><td>₹625, before any eligible surcharge waiver</td><td>₹1,499 + GST; renewal fee reversed at ₹2 lakh annual spend</td></tr>
+</tbody></table></div>
+<p><strong>Illustrative fee check:</strong> If total annual qualifying spend stays below ₹1 lakh so neither renewal waiver applies, Octane’s listed fee is ₹1,180 higher after 18% GST. When both cards reach their fuel-point cap in the same billing cycle, Octane earns ₹300 more point value. Four such cycles—about ₹10,000 in eligible BPCL fuel each cycle—produce ₹1,200 incremental point value, roughly equal to that unwaived fee difference. This excludes other-card rewards, surcharge relief, joining offers and Octane’s ₹2,000 voucher at ₹3 lakh annual spend. If either fee waiver applies, recalculate using your actual annual spend.
+</p>
+<p>Both cards separately advertise a 1% BPCL fuel-surcharge waiver on POS transactions up to ₹4,000, capped at ₹100 per billing cycle. It is not part of the ₹325/₹625 point values above. The Octane rate is useful only for BPCL purchases identified as eligible by SBI Card; non-BPCL fuel does not receive the same accelerated points.</p>
+<p><strong>Separate SBI-wide fee:</strong> From 1 December 2026, SBI Card states that a 1% fee applies to total fuel transactions when aggregate fuel spending identified under MCCs 5172, 5541, 5542 and 5983 exceeds ₹50,000 in a billing cycle. This is separate from the BPCL surcharge-waiver terms above.</p>
+<ul class="research-links"><li><a href="https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card.html">SBI Card BPCL rewards, cap and fees</a></li><li><a href="https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card-octane.html">SBI Card OCTANE rewards, cap and fees</a></li><li><a href="https://www.sbicard.com/sbi-card-en/assets/docs/pdf/kfs/key-fact-statement.pdf">SBI Card October 2026 Key Fact Statement</a></li><li><a href="https://www.sbicard.com/en/most-important-terms-and-conditions.page">SBI Card current MITC and fuel transaction fee</a></li></ul>
+</section>'''
+
+
 def category_research(category_id, origin):
     topic = TOPICS.get(category_id)
     if not topic:

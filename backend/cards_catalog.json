@@ -99,7 +99,7 @@
     "annualFeeAmount": 4999,
     "joiningFee": "₹4,999 + 18% GST",
     "joiningFeeAmount": 4999,
-    "rewardLine": "5X points on eligible dining, groceries and departmental-store purchases",
+    "rewardLine": "5X points on eligible dining, groceries and departmental-store purchases, capped at 10,000 points per month",
     "highlights": [
       "2 points per ₹100 on other eligible purchases; points are not cash at face value.",
       "Up to 8 domestic and 6 overseas lounge visits per year, with quarterly limits and issuer conditions.",
@@ -120,9 +120,12 @@
     "applyUrl": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-elite.html",
     "sourceUrls": [
       "https://www.sbicard.com/en/personal/credit-cards/sbi-card-elite.html",
-      "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/sbi-card-elite.json"
+      "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/sbi-card-elite.json",
+      "https://www.sbicard.com/en/cardholder-agreement.page",
+      "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+      "https://www.sbicard.com/en/faq/complimentary-priority-pass-membership.page"
     ],
-    "verifiedOn": "2026-12-12",
+    "verifiedOn": "2026-12-16",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -132,22 +135,24 @@
     "imageUrl": "/cards/sbi-elite-cbb212885f.png",
     "imageSourceUrl": "https://www.sbicard.com/static-resources/img/card/card-face-assets/for-website/front/vertical/horizontal-converted-to-vertical/elite-sbi-card-vertical.png",
     "editorial": {
-      "summary": "SBI Card ELITE is a paid card focused on travel benefits, dining rewards and airport lounge access, charging ₹4,999 + 18% GST annually.",
+      "summary": "SBI Card ELITE charges ₹4,999 + GST, with 5X points on eligible dining, groceries and departmental-store purchases capped at 10,000 points per month. SBI also lists milestone bonuses through ₹8 lakh eligible annual spend and renewal-fee reversal at ₹10 lakh.",
       "idealFor": [
-        "People who prioritise travel benefits.",
-        "People who prioritise dining rewards.",
-        "People whose normal usage can recover the annual fee through relevant benefits."
+        "People with eligible dining, grocery and departmental-store spend who can use SBI Reward Points.",
+        "People who will use the domestic lounge visits or overseas Priority Pass visits within their quarterly limits.",
+        "People whose eligible annual spend can reach the published milestone or renewal-fee reversal thresholds."
       ],
       "strengths": [
-        "5X points on eligible dining, groceries and departmental-store purchases.",
-        "Up to 8 domestic and 6 overseas lounge visits per year, with quarterly limits and issuer conditions."
+        "5X points on eligible dining, groceries and departmental-store purchases, capped at 10,000 points monthly.",
+        "Milestone bonuses total up to 50,000 points at ₹3 lakh, ₹4 lakh, ₹5 lakh and ₹8 lakh annual spend.",
+        "Two domestic lounge visits per quarter and six overseas Priority Pass visits per year, capped at two per quarter."
       ],
       "tradeoffs": [
-        "2 points per ₹100 on other eligible purchases; points are not cash at face value.",
-        "Up to 8 domestic and 6 overseas lounge visits per year, with quarterly limits and issuer conditions.",
+        "4 Reward Points = ₹1 through statement credit, with a ₹99 + tax redemption fee; this is not face-value cash.",
+        "The renewal fee is ₹4,999 + GST and is reversed only after ₹10 lakh eligible annual spend.",
+        "The overseas Priority Pass allowance is member-only and applies outside India; domestic Priority Pass visits and guests are chargeable.",
         "1.99% foreign-currency markup, plus applicable taxes."
       ],
-      "verdict": "It deserves a place on the shortlist when your normal spending makes 5X points on eligible dining, groceries and departmental-store purchases valuable enough to clear the fee. Factor in this condition: 2 points per ₹100 on other eligible purchases; points are not cash at face value.",
+      "verdict": "Compare it when eligible dining, grocery and departmental-store spend, milestone bonuses and lounge visits match your routine. At ₹10,000 monthly eligible 5X-category spend, the points are worth about ₹3,000 a year through statement credit before redemption fees, which does not by itself cover the ₹5,898.82 annual fee including GST. Milestones and separately valued benefits can change the result.",
       "alternatives": [
         {
           "id": "au-zenith-plus-credit-card",
@@ -424,7 +429,7 @@
       "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card.html",
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/bpcl-sbi-card.json"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-16",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -501,7 +506,7 @@
       "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card-octane.html",
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/bpcl-sbi-card-octane.json"
     ],
-    "verifiedOn": "2026-12-12",
+    "verifiedOn": "2026-12-16",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -15321,7 +15326,7 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/infinia-credit-card"
     ],
-    "verifiedOn": "2026-12-12",
+    "verifiedOn": "2026-12-16",
     "forexMarkup": "2% foreign-currency transaction fee per the HDFC MITC.",
     "loungeBenefits": [
       "Domestic: access by swiping the credit card at participating lounge terminals.",
@@ -15402,7 +15407,7 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card"
     ],
-    "verifiedOn": "2026-12-12",
+    "verifiedOn": "2026-12-16",
     "applicationsOpen": true,
     "availabilityNote": "Subject to HDFC Bank availability and approval.",
     "secured": false,
