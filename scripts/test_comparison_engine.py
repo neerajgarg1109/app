@@ -1,17 +1,83 @@
 import json
+import html
 from pathlib import Path
 import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'backend'))
-from comparison_engine import TOP_COMPARISONS, generateComparisonSeoMeta, estimate, render_comparison_page, known_text, money
+from comparison_engine import TOP_COMPARISONS, MODEL_SOURCES, ISSUER_RULE_UPDATES, MITC, generateComparisonSeoMeta, estimate, render_comparison_page, known_text, money
 
 CARDS = json.loads((ROOT / 'backend/cards_catalog.json').read_text())
 BY_ID = {c['id']:c for c in CARDS}
 
 
 class ComparisonEngineTests(unittest.TestCase):
+    def test_every_approved_comparison_links_each_cards_official_sources(self):
+        priority = {frozenset((row['cardA'], row['cardB'])): row for row in TOP_COMPARISONS}
+        directed = {
+            (card['id'], alternative['id'])
+            for card in CARDS
+            for alternative in (card.get('editorial') or {}).get('alternatives', [])
+            if alternative.get('id') in BY_ID
+        }
+        pairs = {
+            tuple(sorted((left, right)))
+            for left, right in directed
+            if left != right and (right, left) in directed
+        }
+        pairs.update(tuple(sorted((row['cardA'], row['cardB']))) for row in TOP_COMPARISONS)
+        self.assertGreaterEqual(len(pairs), 100)
+        for card_a, card_b in sorted(pairs):
+            pair = (card_a, card_b)
+            row = priority.get(frozenset(pair)) or {'slug': f'{card_a}-vs-{card_b}'}
+            left = BY_ID[row.get('cardA', card_a)]
+            right = BY_ID[row.get('cardB', card_b)]
+            meta = generateComparisonSeoMeta(left, right, row)
+            body, _ = render_comparison_page(left, right, meta, CARDS, row if frozenset(pair) in priority else None)
+            for card in (left, right):
+                expected = list(card.get('sourceUrls', []))
+                issuer_source = MITC.get(card['issuer'], {}).get('url')
+                if issuer_source:
+                    expected.append(issuer_source)
+                expected.extend(url for _, url in MODEL_SOURCES.get(card['id'], []))
+                issuer_update = ISSUER_RULE_UPDATES.get(card['issuer'])
+                if issuer_update:
+                    expected.append(issuer_update['source'][1])
+                for url in expected:
+                    self.assertIn(html.escape(url, quote=True), body, f'{meta["slug"]} omits {url}')
+
+    def test_sbi_comparisons_disclose_december_fuel_and_transport_fee(self):
+        sbi = next(card for card in CARDS if card['issuer'] == 'SBI Card')
+        other = next(card for card in CARDS if card['issuer'] != 'SBI Card')
+        row = {'slug': f'{sbi["id"]}-vs-{other["id"]}'}
+        body, _ = render_comparison_page(sbi, other, generateComparisonSeoMeta(sbi, other, row), CARDS)
+        self.assertIn('Effective 1 December 2026', body)
+        self.assertIn('₹30,000', body)
+        self.assertIn('₹50,000', body)
+        self.assertIn('https://www.sbicard.com/en/customer-notices.page.page', body)
+
+    def test_au_zenith_plus_comparisons_do_not_repeat_obsolete_forex_markup(self):
+        au = BY_ID['au-zenith-plus-credit-card']
+        other = BY_ID['sbi-elite']
+        row = {'slug': f'{au["id"]}-vs-{other["id"]}'}
+        body, _ = render_comparison_page(au, other, generateComparisonSeoMeta(au, other, row), CARDS)
+        self.assertIn('zero forex markup on Zenith+ Metal on 10 December 2026', body)
+        self.assertIn('effective date in the linked notice', body)
+        self.assertNotIn('0.99% foreign-currency markup', body)
+        self.assertIn('https://www.au.bank.in/about-us/media-centre', body)
+
+    def test_magnus_comparison_qualifies_upcoming_reward_and_fee_changes(self):
+        row = next(row for row in TOP_COMPARISONS if row['slug'] == 'hdfc-infinia-vs-axis-magnus')
+        left, right = BY_ID[row['cardA']], BY_ID[row['cardB']]
+        meta = generateComparisonSeoMeta(left, right, row)
+        body, _ = render_comparison_page(left, right, meta, CARDS, row)
+        self.assertIn('24 EDGE points per ₹200', body)
+        self.assertIn('1 January 2027', body)
+        self.assertIn('1 July 2027', body)
+        self.assertIn('2% foreign-currency transaction fee', body)
+        self.assertIn('₹50,000 eligible spend in the previous 3 calendar months', body)
+
     def test_priority_routes_reference_real_products(self):
         self.assertGreaterEqual(len(TOP_COMPARISONS),20)
         self.assertEqual(len({row['slug'] for row in TOP_COMPARISONS}),len(TOP_COMPARISONS))

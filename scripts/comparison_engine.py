@@ -38,10 +38,27 @@ ASSUMPTIONS = {
     'sbi-cashback-sbi': 'Eligible online purchases only; ₹2,000 per statement online cap. UPI network and excluded utility categories do not earn cashback in this model.',
 }
 MODEL_SOURCES = {
-    'hdfc-tata-neu-infinity': ['https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-infinity-credit-card/pdf/tata_neu_infinity_card_tnc.pdf'],
-    'sbi-cashback-sbi': ['https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf'],
-    'hdfc-millennia-credit-card': ['https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/terms-and-conditions.pdf'],
-    'axis-airtel-axis-bank-credit-card': ['https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-airtel-cbcc-cvp.pdf'],
+    'hdfc-tata-neu-infinity': [('Tata Neu Infinity reward terms', 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-infinity-credit-card/pdf/tata_neu_infinity_card_tnc.pdf')],
+    'sbi-cashback-sbi': [('SBI Cashback reward terms', 'https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf')],
+    'hdfc-millennia-credit-card': [('Millennia reward terms', 'https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/terms-and-conditions.pdf')],
+    'axis-airtel-axis-bank-credit-card': [('Airtel Axis Bank benefit terms', 'https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-airtel-cbcc-cvp.pdf')],
+    'axis-axis-bank-magnus-credit-card': [
+        ('MAGNUS accelerated rewards terms (current)', 'https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-accelerated-35-edge-reward-points.pdf'),
+        ('MAGNUS changes effective 1 January 2027', 'https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-magnus-credit-card.pdf'),
+        ('MAGNUS domestic lounge access terms', 'https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf'),
+    ],
+    'au-zenith-plus-credit-card': [
+        ('AU announcement: Zenith+ zero forex markup (10 Dec 2026)', 'https://www.au.bank.in/about-us/media-centre'),
+    ],
+}
+ISSUER_RULE_UPDATES = {
+    'SBI Card': {
+        'text': ('Effective 1 December 2026, SBI Card applies a 1% fee to each transportation transaction above ₹30,000 (MCC 4111, 4784, 4131). '
+                 'If total fuel transactions in a billing cycle exceed ₹50,000 (MCC 5172, 5541, 5542, 5983), a 1% fee applies to total fuel spend. '
+                 'See SBI Card’s notice and MITC for the exact calculation and applicability.'),
+        'source': ('SBI Card notice and MITC for transportation and fuel fees effective 1 Dec 2026',
+                   'https://www.sbicard.com/en/customer-notices.page.page'),
+    },
 }
 
 
@@ -183,12 +200,25 @@ def known_text(card, terms, fallback='Not verified in the maintained record. Che
 
 
 def pdf_links(card):
-    urls = list(dict.fromkeys([*(card.get('sourceUrls') or []), *MODEL_SOURCES.get(card['id'], [])]))
+    links = [("Issuer card terms document" if '.pdf' in url.lower() else "Official card page", url)
+             for url in card.get('sourceUrls', [])]
     issuer_mitc = MITC.get(card['issuer'], {})
-    if issuer_mitc.get('url'): urls.insert(0, issuer_mitc['url'])
-    pdfs = list(dict.fromkeys(u for u in urls if '.pdf' in u.lower()))
-    if not pdfs: return 'Direct MITC PDF not verified. ' + f'<a href="{escape(card["applyUrl"],quote=True)}" rel="noopener" target="_blank">Official product page and terms</a>'
-    return ' '.join(f'<a href="{escape(u,quote=True)}" rel="noopener" target="_blank">{"Issuer MITC PDF" if "mitc" in u.lower() else "Issuer benefit / terms PDF"}</a>' for u in pdfs)
+    if issuer_mitc.get('url'):
+        source_label = "Issuer MITC (fees and general conditions)" if '.pdf' in issuer_mitc['url'].lower() else "Issuer MITC and terms index"
+        links.append((source_label, issuer_mitc['url']))
+    links.extend(MODEL_SOURCES.get(card['id'], []))
+    issuer_update = ISSUER_RULE_UPDATES.get(card['issuer'])
+    if issuer_update:
+        links.append(issuer_update['source'])
+    deduplicated = []
+    seen = set()
+    for label, url in links:
+        if url not in seen:
+            deduplicated.append((label, url))
+            seen.add(url)
+    if not deduplicated:
+        return 'Direct issuer source not verified.'
+    return ' '.join(f'<a href="{escape(url, quote=True)}" rel="noopener" target="_blank">{escape(label)}</a>' for label, url in deduplicated)
 
 
 def render_comparison_page(left, right, meta, cards, custom=None, extra=''):
@@ -289,11 +319,11 @@ def render_comparison_page(left, right, meta, cards, custom=None, extra=''):
 <label for="fee-year">Membership year</label><select id="fee-year"><option value="renewal">Renewal year (eligible spend may waive fee)</option><option value="first">First year (joining fee; renewal waiver not applied)</option></select>
 <div class="grid">{outputs}</div><div id="calculator-winner" aria-live="polite">Compare the assumptions before choosing; unknown economics are not ranked.</div>
 <p>Excludes borrowing interest, redemption charges, extra transaction fees, vouchers, welcome gifts, lounge valuations, FX conversion and paid plans. Selecting Travel / Forex does not assume every travel booking is an overseas transaction. Waiver-eligible spend can differ from reward-eligible spend: this simplified scenario assumes all entered spend counts toward the displayed renewal threshold. Confirm the issuer's exact threshold boundary.</p><noscript><p>The ₹20,000/month online scenario above is available without JavaScript. Enable JavaScript only to change the scenario.</p></noscript><script type="application/json" id="comparison-models">{payload}</script></section>'''
-    rows=[('Joining fee + GST',lambda c:f'{fee_copy(c, "joiningFee")} · {money(c["joiningFeeAmount"]*1.18) + " including 18% GST" if c.get("joiningFeeAmount") is not None else "amount not verified"}'),('Renewal fee + GST',lambda c:f'{fee_copy(c)} · {money(c["annualFeeAmount"]*1.18) + " including 18% GST before waiver" if c.get("annualFeeAmount") is not None else "amount not verified"}'),('Annual spend for renewal waiver',lambda c:money(waiver(c)) if waiver(c) is not None else 'Not verified / not applicable; see fee wording.'),('Base and accelerated rewards; caps',lambda c:known_text(c,['cashback','reward','point','cap'])),('Domestic/international lounges and spend conditions',lambda c:known_text(c,['lounge'])),('Forex markup (+ applicable GST)',lambda c:known_text(c,['forex','foreign-currency'])),('Annual interest rate',lambda c:'45% on overdue revolving credit under the linked ICICI MITC; confirm personal terms.' if c['id']=='icici-amazon-pay-credit-card' else 'Not verified; consult the linked issuer MITC and your personal offer.')]
+    rows=[('Joining fee + GST',lambda c:f'{fee_copy(c, "joiningFee")} · {money(c["joiningFeeAmount"]*1.18) + " including 18% GST" if c.get("joiningFeeAmount") is not None else "amount not verified"}'),('Renewal fee + GST',lambda c:f'{fee_copy(c)} · {money(c["annualFeeAmount"]*1.18) + " including 18% GST before waiver" if c.get("annualFeeAmount") is not None else "amount not verified"}'),('Annual spend for renewal waiver',lambda c:money(waiver(c)) if waiver(c) is not None else 'Not verified / not applicable; see fee wording.'),('Base and accelerated rewards; caps',lambda c:known_text(c,['cashback','reward','point','cap'])),('Domestic/international lounges and spend conditions',lambda c:known_text(c,['lounge'])),('Forex markup (+ applicable GST)',lambda c:known_text(c,['forex','foreign-currency'])),('Issuer-wide fee notices',lambda c:ISSUER_RULE_UPDATES.get(c['issuer'], {}).get('text', 'No issuer-wide update recorded in this comparison.')),('Annual interest rate',lambda c:c.get('interestDisplay') or ('45% on overdue revolving credit under the linked ICICI MITC; confirm personal terms.' if c['id']=='icici-amazon-pay-credit-card' else 'Not verified; consult the linked issuer MITC and your personal offer.'))]
     for label,terms in [('UPI Scan & Pay',['upi','rupay']),('Utility bills & telecom',['utilit','telecom']),('Insurance premiums',['insurance']),('Government / NPS / tax payments',['government','nps','tax payments']),('Fuel & rent',['fuel','rent']),('Gold / jewellery',['gold purchases','jewellery','jewelry']),('School / education',['education','school'])]:
         rows.append((label,lambda c,terms=terms:known_text(c,terms)))
     table=''.join('<tr><th scope="row">'+escape(label)+'</th>'+''.join('<td>'+escape(str(getter(c)))+'</td>' for c in (left,right))+'</tr>' for label,getter in rows)
-    table+='<tr><th scope="row">Official issuer MITC / reward documents</th>'+''.join('<td>'+pdf_links(c)+'</td>' for c in (left,right))+'</tr>'
+    table+='<tr><th scope="row">Official issuer sources and benefit terms</th>'+''.join('<td>'+pdf_links(c)+'</td>' for c in (left,right))+'</tr>'
     faq=[(f'Which is better in 2026: {short_name(left)} or {short_name(right)}?',note),(f'What is the annual fee and waiver spend for {short_name(left)} vs {short_name(right)}?',' '.join(f'{short_name(c)}: {fee_copy(c)}; renewal threshold {money(waiver(c)) if waiver(c) is not None else "not verified / not applicable"}.' for c in (left,right))),(f'Does {short_name(left)} or {short_name(right)} require minimum spend for airport lounge access?',' '.join(f'{short_name(c)}: {known_text(c,["lounge"])}' for c in (left,right))),(f'Which card gives higher cashback on UPI, utilities, and online shopping?','The answer depends on eligible merchants, payment app, caps and reward redemption. Use a modelled scenario only where both cards have verified inputs. Unknown categories are not treated as zero rewards.')]
     faqs=''.join(f'<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q,a in faq)
     exclusions=f'<section id="terms" class="comparison-block"><h2>Hidden exclusions, MITC and devaluation</h2><p>Not verified means unknown, not eligible or excluded. The sourced wording below distinguishes reward exclusions from waiver and lounge rules.</p><div class="table-scroll" role="region" aria-label="Card fees and exclusions" tabindex="0"><table><caption>Fees, reward restrictions and access rules</caption><thead><tr><th scope="col">Condition</th><th scope="col">{escape(left["name"])}</th><th scope="col">{escape(right["name"])}</th></tr></thead><tbody>{table}</tbody></table></div>{extra}<h2>Frequently asked questions</h2>{faqs}<aside class="card"><h2>Editorial review</h2><p>Prepared by the FindMyBest.cards editorial team using the dated catalogue records and linked issuer documents. Last issuer-record verification: {escape(dates)}. A catalogue date is not a fresh MITC review date.</p><a href="{origin}/methodology/">Research and comparison methodology</a><p>APR is not verified for every product. Your personal annual interest rate can differ from a general schedule. Pay the full statement balance to avoid interest; this calculator does not model borrowing costs.</p></aside></section>'

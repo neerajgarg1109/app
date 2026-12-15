@@ -36,7 +36,7 @@
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/cashback-sbi-card.json",
       "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/cashback-tnc-ekit.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -122,7 +122,7 @@
       "https://www.sbicard.com/en/personal/credit-cards/sbi-card-elite.html",
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/sbi-card-elite.json"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -276,7 +276,7 @@
       "https://www.sbicard.com/en/personal/credit-cards/simplyclick-sbi-card.html",
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/simplyclick-sbi-card.json"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -350,7 +350,7 @@
       "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html",
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/simply-save-sbi-card.json"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -501,7 +501,7 @@
       "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card-octane.html",
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/bpcl-sbi-card-octane.json"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -1432,11 +1432,11 @@
     "annualFeeAmount": 12500,
     "joiningFee": "₹12,500 + 18% GST",
     "joiningFeeAmount": 12500,
-    "rewardLine": "12 EDGE points per ₹200 up to ₹1.5 lakh monthly eligible spend",
+    "rewardLine": "Through 31 Dec 2026: 12 EDGE points per ₹200 up to ₹1.5 lakh eligible monthly spend, then 35 on incremental eligible spend up to assigned credit limit + ₹1.5 lakh. From 1 Jan 2027: 24 on incremental spend, capped at 20,000 accelerated points/month or eligible spend up to credit limit + ₹1.5 lakh, whichever is lower; then 12 points per ₹200.",
     "highlights": [
-      "35 points per ₹200 on incremental eligible spend above ₹1.5 lakh monthly; issuer limits apply.",
-      "Lounge and guest access are subject to current spend-based conditions.",
-      "Standard annual fee waived at ₹25 lakh eligible annual spend; Burgundy variant differs."
+      "MAGNUS reward update: from 1 Jan 2027, the accelerated rate becomes 24 EDGE points per ₹200, capped at 20,000 accelerated points/month or eligible spend up to credit limit + ₹1.5 lakh, whichever is lower.",
+      "Unlimited domestic lounge visits require ₹50,000 eligible spend in the previous 3 calendar months; international Priority Pass includes 4 guest visits per card anniversary year.",
+      "Current standard renewal fee is waived at ₹25 lakh eligible anniversary-year spend; qualifying Burgundy Salary customers may have zero joining and annual fees. From 1 Jul 2027, Axis announces a ₹15,000 + tax fee and a ₹30 lakh relationship-value waiver test for 9 of the preceding 12 months."
     ],
     "bestFor": [
       "travel",
@@ -1453,7 +1453,13 @@
     "sourceUrls": [
       "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-12",
+    "forexMarkup": "2% foreign-currency transaction fee; 2% DCC markup plus taxes.",
+    "loungeBenefits": [
+      "Domestic: unlimited visits at participating lounges after ₹50,000 eligible spend in the previous 3 calendar months; newly issued cards receive an initial waiver.",
+      "International: unlimited Priority Pass visits; 4 guest visits per card anniversary year."
+    ],
+    "interestDisplay": "42.58% p.a. (3% monthly) on extended credit and cash advances per MITC; your account terms apply.",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -1462,23 +1468,23 @@
     "imageUrl": "/cards/axis-axis-bank-magnus-credit-card-72d8242607.jpg",
     "imageSourceUrl": "https://www.axis.bank.in/images/default-source/magnus/jpg/card-front-lg.jpg?sfvrsn=520b583d_1",
     "editorial": {
-      "summary": "Axis Bank MAGNUS is a premium card built around travel benefits, flights and airport lounge access, with a ₹12,500 + 18% GST annual fee.",
+      "summary": "Axis Bank MAGNUS combines travel rewards and lounge access with a ₹12,500 + 18% GST standard annual fee. Its accelerated reward rate changes on 1 January 2027, and the fee structure changes on 1 July 2027.",
       "idealFor": [
         "People who prioritise travel benefits.",
         "People who prioritise flights.",
         "People whose normal usage can recover the annual fee through relevant benefits."
       ],
       "strengths": [
-        "12 EDGE points per ₹200 up to ₹1.5 lakh monthly eligible spend.",
-        "Lounge and guest access are subject to current spend-based conditions.",
-        "Standard annual fee waived at ₹25 lakh eligible annual spend; Burgundy variant differs."
+        "Through 31 December 2026, 12 EDGE points per ₹200 up to ₹1.5 lakh eligible monthly spend and 35 points on incremental eligible spend up to assigned credit limit + ₹1.5 lakh; the accelerated rate changes to 24 on 1 January 2027.",
+        "Unlimited domestic lounge visits require ₹50,000 eligible spend in the previous 3 calendar months; international Priority Pass includes 4 guest visits per anniversary year.",
+        "Current ₹25 lakh annual-fee waiver threshold; qualifying Burgundy Salary customers may have a zero-fee arrangement. Fee and waiver basis change on 1 July 2027."
       ],
       "tradeoffs": [
-        "35 points per ₹200 on incremental eligible spend above ₹1.5 lakh monthly; issuer limits apply.",
-        "Lounge and guest access are subject to current spend-based conditions.",
-        "Standard annual fee waived at ₹25 lakh eligible annual spend; Burgundy variant differs."
+        "The 35-point accelerated rate ends on 31 December 2026; the announced 2027 rate is 24 points with a monthly cap.",
+        "A ₹15,000 + tax fee and ₹30 lakh relationship-value waiver test are announced from 1 July 2027.",
+        "Burgundy Salary and MAGNUS for Burgundy variants have separate eligibility and fee terms."
       ],
-      "verdict": "Shortlist it only if you can repeatedly use the premium benefits and comfortably recover the fee. Pay particular attention to this condition: 35 points per ₹200 on incremental eligible spend above ₹1.5 lakh monthly; issuer limits apply.",
+      "verdict": "Shortlist it only if you can repeatedly use the premium benefits and comfortably recover the fee. The accelerated reward rate changes on 1 January 2027, and the standard annual fee structure changes on 1 July 2027.",
       "alternatives": [
         {
           "id": "icici-emirates-emeralde-credit-card",
@@ -3861,7 +3867,7 @@
       "https://www.tataneu.com/creditcard/static/js/530.ebea45bf.chunk.js",
       "https://www.tataneu.com/creditcard/static/js/793.5f20c85b.chunk.js"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-12",
     "verificationSourceType": "official_co_brand_partner",
     "rewardCurrency": "NeuCoins",
     "applicationsOpen": true,
@@ -3952,7 +3958,7 @@
       "https://www.tataneu.com/creditcard/static/js/530.ebea45bf.chunk.js",
       "https://www.tataneu.com/creditcard/static/js/793.5f20c85b.chunk.js"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-12",
     "verificationSourceType": "official_co_brand_partner",
     "rewardCurrency": "NeuCoins",
     "applicationsOpen": true,
@@ -6746,7 +6752,7 @@
     "highlights": [
       "1 point per ₹100 on other eligible spending; 1 point = ₹1 redemption value. Certain special categories have point caps.",
       "Up to 16 domestic and 16 international lounge visits annually, maximum 4 of each per quarter, subject to access conditions.",
-      "0.99% foreign-currency markup; monthly milestone offers require qualifying retail spending."
+      "AU announced zero forex markup on Zenith+ Metal on 10 December 2026. The announcement does not state an effective date in the linked notice; confirm current applicability and exclusions with AU before an overseas transaction. Monthly milestone offers require qualifying retail spending."
     ],
     "bestFor": [
       "travel",
@@ -6774,7 +6780,6 @@
     "rewardCurrency": "AU Reward Points",
     "termsNote": "Eligible transactions only; category exclusions, redemption charges, reward caps and access conditions apply. Confirm current issuer terms before applying.",
     "catalogBatch": "expansion-40-2026-10-09",
-    "forexMarkupPercent": 0.99,
     "editorial": {
       "summary": "AU Zenith+ is a paid card focused on travel benefits, dining rewards and airport lounge access, charging ₹4,999 + 18% GST annually.",
       "idealFor": [
@@ -6789,7 +6794,7 @@
       "tradeoffs": [
         "1 point per ₹100 on other eligible spending; 1 point = ₹1 redemption value. Certain special categories have point caps.",
         "Up to 16 domestic and 16 international lounge visits annually, maximum 4 of each per quarter, subject to access conditions.",
-        "0.99% foreign-currency markup; monthly milestone offers require qualifying retail spending."
+        "AU announced zero forex markup on Zenith+ Metal on 10 December 2026. The announcement does not state an effective date in the linked notice; confirm current applicability and exclusions with AU before an overseas transaction. Monthly milestone offers require qualifying retail spending."
       ],
       "verdict": "It deserves a place on the shortlist when your normal spending makes 2 points per ₹100 on eligible travel, dining and foreign-currency purchases valuable enough to clear the fee. Factor in this condition: 1 point per ₹100 on other eligible spending; 1 point = ₹1 redemption value. Certain special categories have point caps.",
       "alternatives": [
@@ -7330,7 +7335,7 @@
       "https://www.sbicard.com/en/personal/credit-cards/shaurya-select-sbi-card.html",
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/shaurya-select-sbi-card.json"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "For eligible defence personnel and their dependants; confirm the issuer’s service-category requirements. The quiz does not verify this eligibility.",
     "secured": false,
@@ -14948,7 +14953,7 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/millennia-credit-card"
     ],
-    "verifiedOn": "2026-10-11",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to HDFC Bank availability and approval.",
     "secured": false,
@@ -15025,7 +15030,7 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card"
     ],
-    "verifiedOn": "2026-10-11",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to HDFC Bank availability and approval.",
     "secured": false,
@@ -15097,7 +15102,7 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/freedom-credit-card"
     ],
-    "verifiedOn": "2026-10-11",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to HDFC Bank availability and approval.",
     "secured": false,
@@ -15170,7 +15175,7 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-uno-credit-card"
     ],
-    "verifiedOn": "2026-10-11",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to HDFC Bank availability and approval.",
     "secured": false,
@@ -15243,7 +15248,7 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card"
     ],
-    "verifiedOn": "2026-10-11",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to HDFC Bank availability and approval.",
     "secured": false,
@@ -15296,9 +15301,9 @@
     "annualFeeAmount": 12500,
     "joiningFee": "₹12,500 + 18% GST",
     "joiningFeeAmount": 12500,
-    "rewardLine": "Premium Reward Points and SmartBuy benefits on eligible purchases",
+    "rewardLine": "Premium Reward Points on eligible purchases; Infinia points accrue on ₹150 multiples. SmartBuy and redemption conditions apply.",
     "highlights": [
-      "Premium Reward Points and SmartBuy benefits on eligible purchases; issuer caps, exclusions and redemption rules apply.",
+      "Infinia Metal Edition earns Reward Points on ₹150 multiples; grocery rewards have a monthly cap and several transaction exclusions apply.",
       "Renewal fee reversal requires ₹10 lakh of qualifying annual spend.",
       "Benefits and eligibility remain subject to the current HDFC Bank product terms."
     ],
@@ -15316,7 +15321,13 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/infinia-credit-card"
     ],
-    "verifiedOn": "2026-10-11",
+    "verifiedOn": "2026-12-12",
+    "forexMarkup": "2% foreign-currency transaction fee per the HDFC MITC.",
+    "loungeBenefits": [
+      "Domestic: access by swiping the credit card at participating lounge terminals.",
+      "International: complimentary Priority Pass membership for primary and add-on cardholders, with unlimited visits for the cardholder; guest visits may be chargeable."
+    ],
+    "interestDisplay": "23.88% p.a. (1.99% monthly) on revolving credit and cash advances per MITC; your account terms apply.",
     "applicationsOpen": true,
     "availabilityNote": "Invitation-only: HDFC Bank offers INFINIA Metal Edition to select customers by invitation only.",
     "secured": false,
@@ -15328,20 +15339,20 @@
     "imageUrl": "/cards/hdfc-infinia-credit-card-aa4bf30121.webp",
     "imageSourceUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/infinia-credit-card?fmt=webp-alpha",
     "editorial": {
-      "summary": "HDFC Bank INFINIA Metal Edition is a premium card built around travel benefits, airport lounge access and reward points, with a ₹12,500 + 18% GST annual fee.",
+      "summary": "HDFC Bank INFINIA Metal Edition is invitation-only. Its ₹12,500 + 18% GST fee can be reversed at ₹10 lakh qualifying annual spend; lounge and reward terms are subject to HDFC's current MITC.",
       "idealFor": [
         "People who prioritise travel benefits.",
         "People who prioritise airport lounge access.",
         "People whose normal usage can recover the annual fee through relevant benefits."
       ],
       "strengths": [
-        "Premium Reward Points and SmartBuy benefits on eligible purchases."
+        "Reward points accrue on ₹150 transaction multiples; international Priority Pass visits are unlimited for the cardholder under the linked MITC."
       ],
       "tradeoffs": [
-        "Premium Reward Points and SmartBuy benefits on eligible purchases; issuer caps, exclusions and redemption rules apply.",
+        "Grocery reward points are capped monthly, and rent and government transactions do not earn points under the linked MITC.",
         "The ₹12,500 + 18% GST annual fee needs to be justified by benefits you will actually use."
       ],
-      "verdict": "Shortlist it only if you can repeatedly use the premium benefits and comfortably recover the fee. Pay particular attention to this condition: Premium Reward Points and SmartBuy benefits on eligible purchases; issuer caps, exclusions and redemption rules apply.",
+      "verdict": "Shortlist it only if you can repeatedly use the premium benefits and comfortably recover the fee. It is invitation-only, and the HDFC MITC defines transaction, reward and lounge conditions.",
       "alternatives": [
         {
           "id": "axis-axis-bank-magnus-credit-card",
@@ -15391,7 +15402,7 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card"
     ],
-    "verifiedOn": "2026-10-11",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to HDFC Bank availability and approval.",
     "secured": false,
@@ -15464,7 +15475,7 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card"
     ],
-    "verifiedOn": "2026-10-11",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to HDFC Bank availability and approval.",
     "secured": false,
@@ -15519,8 +15530,8 @@
     "joiningFeeAmount": 250,
     "rewardLine": "Cashback on eligible everyday purchases through the PIXEL programme",
     "highlights": [
-      "Cashback on eligible everyday purchases through the PIXEL programme; issuer caps, exclusions and redemption rules apply.",
-      "Renewal fee reversal requires ₹50,000 of qualifying annual spend.",
+      "1% cashback on eligible transactions, 5% on SmartBuy and 1% on eligible RuPay UPI spends; caps and exclusions apply.",
+      "Standard renewal fee is ₹250 + GST, waived at ₹50,000 annual spend; HDFC currently lists a lifetime-free offer through 31 December 2026.",
       "Benefits and eligibility remain subject to the current HDFC Bank product terms."
     ],
     "bestFor": [
@@ -15536,26 +15547,26 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card"
     ],
-    "verifiedOn": "2026-10-11",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
-    "availabilityNote": "Subject to HDFC Bank availability and approval.",
+    "availabilityNote": "HDFC Bank’s current pricing page lists the standard ₹250 + GST fee and a lifetime-free offer through 31 December 2026; eligibility and offer availability may vary by applicant.",
     "secured": false,
     "active": true,
     "termsNote": "Eligible transactions only; HDFC Bank exclusions, caps, redemption values and benefit conditions apply. Confirm current terms before applying.",
     "catalogBatch": "expansion-hdfc-18-2026-10-11",
     "editorial": {
-      "summary": "HDFC Bank PIXEL Go is a paid card focused on straightforward cashback and online spending, charging ₹250 + 18% GST annually.",
+      "summary": "HDFC Bank PIXEL Go earns cashback on eligible everyday, SmartBuy and RuPay UPI purchases. HDFC lists a standard ₹250 + GST fee with a lifetime-free offer through 31 December 2026.",
       "idealFor": [
         "People who prioritise straightforward cashback.",
         "People who prioritise online spending.",
         "People whose normal usage can recover the annual fee through relevant benefits."
       ],
       "strengths": [
-        "Cashback on eligible everyday purchases through the PIXEL programme."
+        "1% cashback on eligible transactions, 5% on SmartBuy and 1% on eligible RuPay UPI spends; caps and exclusions apply."
       ],
       "tradeoffs": [
-        "Cashback on eligible everyday purchases through the PIXEL programme; issuer caps, exclusions and redemption rules apply.",
-        "The ₹250 + 18% GST annual fee needs to be justified by benefits you will actually use."
+        "Standard renewal fee is ₹250 + GST, waived at ₹50,000 annual spend; HDFC currently lists a lifetime-free offer through 31 December 2026.",
+        "The lifetime-free offer is time-limited and subject to HDFC Bank’s current application terms."
       ],
       "verdict": "It deserves a place on the shortlist when your normal spending makes cashback on eligible everyday purchases through the pixel programme valuable enough to clear the fee. Factor in this condition: Cashback on eligible everyday purchases through the PIXEL programme; issuer caps, exclusions and redemption rules apply.",
       "alternatives": [
@@ -15608,7 +15619,7 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-credit-card"
     ],
-    "verifiedOn": "2026-10-11",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to HDFC Bank availability and approval.",
     "secured": false,
@@ -15683,7 +15694,7 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card"
     ],
-    "verifiedOn": "2026-10-11",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to HDFC Bank availability and approval.",
     "secured": false,
@@ -15756,7 +15767,7 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card"
     ],
-    "verifiedOn": "2026-10-11",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to HDFC Bank availability and approval.",
     "secured": false,
@@ -15829,7 +15840,7 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/swiggy-hdfc-bank-credit-card"
     ],
-    "verifiedOn": "2026-10-11",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to HDFC Bank availability and approval.",
     "secured": false,
@@ -15906,7 +15917,7 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/swiggy-ornge-hdfc-bank-credit-card"
     ],
-    "verifiedOn": "2026-10-11",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to HDFC Bank availability and approval.",
     "secured": false,
@@ -15979,7 +15990,7 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/swiggy-blck-hdfc-bank-credit-card"
     ],
-    "verifiedOn": "2026-10-11",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to HDFC Bank availability and approval.",
     "secured": false,
@@ -16198,7 +16209,7 @@
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/irctc-credit-card"
     ],
-    "verifiedOn": "2026-10-11",
+    "verifiedOn": "2026-12-12",
     "applicationsOpen": true,
     "availabilityNote": "Subject to HDFC Bank availability and approval.",
     "secured": false,

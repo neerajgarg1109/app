@@ -1,12 +1,22 @@
 {
   "HDFC Bank": {
     "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/combined-mitc-02-sept-2026-swiggy.pdf",
-    "linkCheckedOn": "2026-10-29",
+    "linkCheckedOn": "2026-12-12",
     "pdfValidated": true
   },
   "ICICI Bank": {
     "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc-cc-gk-t.pdf",
     "linkCheckedOn": "2026-10-29",
+    "pdfValidated": true
+  },
+  "BOBCARD": {
+    "url": "https://www.bobcard.co.in/most-important-terms-and-condition",
+    "linkCheckedOn": "2026-12-12",
+    "pdfValidated": false
+  },
+  "Federal Bank": {
+    "url": "https://www.federalbank.co.in/documents/10180/30081718/Most%2BImportant%2BTerms%2Band%2BConditions%2B-%2BCredit%2BCards.pdf/e2ac0ac6-4170-45d9-1b5a-3b3a44240e9c?t=1608213358260",
+    "linkCheckedOn": "2026-12-12",
     "pdfValidated": true
   },
   "CSB Bank": {
@@ -21,12 +31,12 @@
   },
   "SBI Card": {
     "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/most-important-terms-and-conditions/mitc-english.pdf",
-    "linkCheckedOn": "2026-10-29",
+    "linkCheckedOn": "2026-12-12",
     "pdfValidated": true
   },
   "Axis Bank": {
     "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf?sfvrsn=aba4dce4_35",
-    "linkCheckedOn": "2026-10-29",
+    "linkCheckedOn": "2026-12-12",
     "pdfValidated": true
   },
   "IDFC FIRST Bank": {
@@ -34,7 +44,7 @@
     "linkCheckedOn": "2026-10-29",
     "pdfValidated": true
   },
-  "HSBC": {
+  "HSBC India": {
     "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/credit-cards/visa-cashback/terms-and-condition.pdf",
     "linkCheckedOn": "2026-10-29",
     "pdfValidated": true
@@ -49,9 +59,19 @@
     "linkCheckedOn": "2026-10-29",
     "pdfValidated": true
   },
+  "RBL Bank": {
+    "url": "https://www.rbl.bank.in/terms-and-conditions",
+    "linkCheckedOn": "2026-12-12",
+    "pdfValidated": false
+  },
   "Punjab National Bank": {
     "url": "https://creditcard.pnb.bank.in/PDF/MITC.PDF",
     "linkCheckedOn": "2026-10-29",
+    "pdfValidated": true
+  },
+  "YES BANK": {
+    "url": "https://www.yesbank.in/content/published/api/v1.1/assets/CONTBA2ABB5BCFBB42A1A56C721DF2401B45/native/ybl_most_important_terms_and_conditions.pdf?channelToken=21f7ccfa2fc3401091938f541a6f8f2a&download=false",
+    "linkCheckedOn": "2026-12-12",
     "pdfValidated": true
   }
 }
