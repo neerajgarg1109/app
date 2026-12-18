@@ -602,17 +602,16 @@ for card in CARDS:
     body += discovery_links(popular_in_category, comparisons=[], card_limit=8,
                             card_heading="Popular cards in this category")
     body += card_context_links(card, popular_in_category)
-    # The verdict is shown in the page body; do not expose the catalog's
-    # neutral 4.0 placeholder as a Review rating.
-    review_body = (editorial.get("verdict") or editorial.get("summary")
-                   or f'{name}: {card.get("rewardLine", "")}. {card.get("termsNote", "")}'.strip())
+    # Keep the editorial verdict visible in the page content. The card schema
+    # uses FinancialProduct, which is not an eligible parent for Google's
+    # Review rich result, so do not emit a nested Review node here.
     fee_specification = (
         f'Joining fee: {fee_copy(card, "joiningFee")}; '
         f'Annual fee: {fee_copy(card)}'
     )
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": f"{name} review", "description": description, "url": canonical, "inLanguage": "en-IN", "dateModified": card.get("verifiedOn")},
-        {"@type": ["CreditCard", "FinancialProduct"], "name": name, "brand": {"@type": "BankOrCreditUnion", "name": issuer}, "provider": {"@type": "Organization", "name": issuer}, "areaServed": "IN", "feesAndCommissionsSpecification": fee_specification, "description": description, "url": canonical, "review": {"@type": "Review", "reviewBody": review_body, "author": {"@type": "Organization", "name": "FindMyBest.cards", "url": f"{ORIGIN}/", "email": "hi@findmybest.cards"}, "publisher": {"@type": "Organization", "name": "FindMyBest.cards", "url": f"{ORIGIN}/", "email": "hi@findmybest.cards"}}, **({"image": image_url} if image_url else {})},
+        {"@type": ["CreditCard", "FinancialProduct"], "name": name, "brand": {"@type": "BankOrCreditUnion", "name": issuer}, "provider": {"@type": "Organization", "name": issuer}, "areaServed": "IN", "feesAndCommissionsSpecification": fee_specification, "description": description, "url": canonical, **({"image": image_url} if image_url else {})},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Credit cards", "item": f"{ORIGIN}/catalog/"},
             {"@type": "ListItem", "position": 2, "name": issuer, "item": f"{ORIGIN}/issuers/{slug(issuer)}/"},

@@ -892,7 +892,7 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertIn("Checked 2026-12-16", source)
         self.assertNotIn("1% illustrative effective value", source)
 
-    def test_every_card_has_financial_product_and_written_review_schema(self):
+    def test_every_card_has_financial_product_schema_without_invalid_review_markup(self):
         pages = list((BUILD / "cards").glob("*/index.html"))
         self.assertEqual(len(pages), len(CARD_IDS))
         for path in pages:
@@ -903,13 +903,9 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertEqual(product["brand"]["@type"], "BankOrCreditUnion", path)
             self.assertIn("Joining fee:", product["feesAndCommissionsSpecification"], path)
             self.assertIn("Annual fee:", product["feesAndCommissionsSpecification"], path)
-            review = product["review"]
-            self.assertEqual(review["@type"], "Review", path)
-            self.assertTrue(review["reviewBody"], path)
-            self.assertEqual(review["author"]["name"], "FindMyBest.cards", path)
-            self.assertEqual(review["publisher"]["name"], "FindMyBest.cards", path)
-            self.assertNotIn("reviewRating", review, path)
-            self.assertIn(html.escape(review["reviewBody"]), source, path)
+            self.assertNotIn("review", product, path)
+            self.assertNotIn('"@type": "Review"', json.dumps(schema), path)
+            self.assertIn("FindMyBest.cards verdict", source, path)
 
     def test_titles_descriptions_and_canonicals_are_unique(self):
         canonical_docs = [doc for path, doc in self.documents.items() if doc.meta["canonical"] == f"{ORIGIN}/{path.parent.relative_to(BUILD).as_posix()}/"]
