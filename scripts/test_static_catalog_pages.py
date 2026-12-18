@@ -416,6 +416,8 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertIn(f'src="{ORIGIN}/#/reward-calculator?embedded=1"', source)
         self.assertNotIn(f'href="{ORIGIN}/#/reward-calculator"', source)
         self.assertIn(ORIGIN + "/reward-calculator/", (BUILD / "sitemap.xml").read_text())
+        for phrase in ("How point-redemption estimates work", "Example only", "400 points", "₹320", "₹100", "₹160", "catalogue terms are unclear"):
+            self.assertIn(phrase.lower(), source.lower())
 
     def test_calculator_routes_have_distinct_metadata_and_clean_canonicals(self):
         sitemap = (BUILD / "sitemap.xml").read_text()
@@ -1202,6 +1204,8 @@ class StaticCatalogTests(unittest.TestCase):
         source = (BUILD / "calculator" / "index.html").read_text().lower()
         for phrase in ("credit card value calculator for india", "annual fees", "reward caps", "no login"):
             self.assertIn(phrase, source)
+        for phrase in ("how to estimate annual card value", "illustrative 2% effective reward value", "₹1,220", "₹4,820", "₹1,180", "does not include joining fees, gst on fees or interest"):
+            self.assertIn(phrase.lower(), source)
         self.assertIn('title="findmybest.cards credit card value calculator"', source)
         self.assertIn(f'src="{ORIGIN}/#/calculator?embedded=1"', source)
         self.assertIn('scrolling="no"', source)
@@ -1372,13 +1376,22 @@ class StaticCatalogTests(unittest.TestCase):
 
     def test_verified_issuers_have_specific_credit_card_closure_guides(self):
         support = json.loads((ROOT / "frontend" / "src" / "data" / "issuerSupport.json").read_text())
+        issuer_sections = set()
         for issuer in support:
             slug = "close-" + "-".join(part for part in "".join(char.lower() if char.isalnum() else " " for char in issuer["issuer"]).split()) + "-credit-card"
             source = (BUILD / "guides" / slug / "index.html").read_text().lower()
-            self.assertIn("before requesting closure", source)
+            self.assertIn(f'{issuer["issuer"].lower()} closure route', source)
+            self.assertIn("before and after you submit the request", source)
             self.assertIn("official customer support", source)
             self.assertIn(issuer["supportUrl"].lower(), source)
-            self.assertIn("blocking a card is not the same as closing", source)
+            self.assertIn("blocking a card and closing its credit account are different actions", source)
+            self.assertIn(issuer["checkedOn"].lower(), source)
+            for detail in issuer.get("procedure", []) + issuer.get("watchouts", []):
+                self.assertIn(html.escape(detail).lower(), source)
+            for official_source in issuer.get("additionalSources", []):
+                self.assertIn(html.escape(official_source["url"], quote=True).lower(), source)
+            issuer_sections.add(" ".join(issuer.get("procedure", []) + issuer.get("watchouts", [])))
+        self.assertEqual(len(issuer_sections), len(support), "Issuer closure pages must carry distinct, source-backed details")
 
     def test_every_public_page_has_social_sharing_for_its_canonical_url(self):
         for path, document in self.documents.items():

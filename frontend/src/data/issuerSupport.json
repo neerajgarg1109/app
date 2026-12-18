@@ -1,6 +1,87 @@
 [
-  {"issuer":"SBI Card","phone":"1800 180 1290","email":"customercare@sbicard.com","supportUrl":"https://www.sbicard.com/en/contact-us/personal.page","closureUrl":"https://www.sbicard.com/en/faq/closing-of-credit-card-account.page","checkedOn":"2026-10-17"},
-  {"issuer":"ICICI Bank","phone":"1800 1080","email":"customer.care@icicibank.com","supportUrl":"https://www.icicibank.com/customer-care","closureUrl":"https://www.icicibank.com/personal-banking/faq/card/credit-card-faqs","checkedOn":"2026-10-17"},
-  {"issuer":"Axis Bank","phone":"1860 500 5555","supportUrl":"https://www.axisbank.com/contact-us","closureUrl":"https://www.axisbank.com/docs/default-source/default-document-library/rbi-mandate-card-closure-faq.pdf","checkedOn":"2026-10-17"},
-  {"issuer":"HDFC Bank","supportUrl":"https://www.hdfcbank.com/personal/need-help/contact-us","checkedOn":"2026-10-17"}
+  {
+    "issuer": "SBI Card",
+    "phone": "1800 180 1290",
+    "email": "customercare@sbicard.com",
+    "supportUrl": "https://www.sbicard.com/en/contact-us/personal.page",
+    "closureUrl": "https://www.sbicard.com/en/faq/closing-of-credit-card-account.page",
+    "checkedOn": "2026-12-19",
+    "procedure": [
+      "In the SBI Card app, find Voluntary Card Closure in the Services section. SBI Card also lists a written request or helpline call as closure channels.",
+      "Use the official SBI Card closure FAQ and retain the request acknowledgement for your records."
+    ],
+    "watchouts": [
+      "SBI Card says closing the primary account also terminates its add-on cards.",
+      "The account closure takes effect after all amounts outstanding are paid. The issuer asks customers to cut the card diagonally after placing the request.",
+      "Check the current card terms for fees or rewards that may be affected by closure."
+    ],
+    "additionalSources": [
+      {
+        "label": "SBI Card app updates for voluntary card closure",
+        "url": "https://www.sbicard.com/en/personal/digital-platform-updates.page"
+      }
+    ]
+  },
+  {
+    "issuer": "ICICI Bank",
+    "phone": "1800 1080",
+    "email": "customer.care@icici.bank.in",
+    "supportUrl": "https://www.icici.bank.in/customer-care",
+    "closureUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/faqs",
+    "checkedOn": "2026-12-19",
+    "procedure": [
+      "In Net Banking, open Cards > Credit Cards > Manage your credit cards > Cancel my Credit Card.",
+      "ICICI Bank also lists customer care at 1800 1080 and branch support as closure routes."
+    ],
+    "watchouts": [
+      "ICICI Bank asks customers to clear outstanding dues and redeem accumulated reward points before cancellation.",
+      "The bank says accumulated points lapse after closure. Check the specific card terms and retain the closure acknowledgement."
+    ],
+    "additionalSources": []
+  },
+  {
+    "issuer": "Axis Bank",
+    "phone": "1860 500 5555",
+    "supportUrl": "https://www.axisbank.com/contact-us",
+    "closureUrl": "https://www.axis.bank.in/docs/default-source/default-document-library/rbi-mandate-card-closure-faq.pdf",
+    "checkedOn": "2026-12-19",
+    "procedure": [
+      "Axis Bank's card terms list its customer-service email channel or Customer Care for a voluntary closure request. Use the bank's current authenticated contact guidance for the appropriate channel.",
+      "Keep the request acknowledgement and check the account status again after outstanding amounts are paid."
+    ],
+    "watchouts": [
+      "Axis Bank says termination is effective only after all amounts due are paid. Finance charges can continue while a balance remains outstanding.",
+      "Axis Bank's card terms warn that cancellation can foreclose EMI or instant-loan plans and may incur foreclosure charges plus GST.",
+      "Review the current reward terms for your card before closing because unused rewards or miles can be affected."
+    ],
+    "additionalSources": [
+      {
+        "label": "Axis Bank credit card Most Important Terms and Conditions",
+        "url": "https://cug.axisbank.com/docs/default-source/default-document-library/mitc-credit-cards.pdf#page=44"
+      }
+    ]
+  },
+  {
+    "issuer": "HDFC Bank",
+    "phone": "1800 1600 / 1800 2600",
+    "email": "customerservices.cards@hdfcbank.com",
+    "supportUrl": "https://www.hdfc.bank.in/credit-cards/services/credit-card-customer-care",
+    "closureUrl": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+    "checkedOn": "2026-12-19",
+    "procedure": [
+      "In MyCards, sign in and open Credit Cards > Card Control > Services > Other Action > Card Closure. HDFC Bank also lists branch banking and customer-care channels.",
+      "Keep the request confirmation and check whether the card shows as closed after the issuer completes processing."
+    ],
+    "watchouts": [
+      "HDFC Bank says the card is blocked once a closure request is raised. A transaction made earlier may still be presented later and billed on a newly generated card number.",
+      "The bank's closure form says to redeem reward points through NetBanking before closure, or within 30 days after closure. It lists a ₹99 fee per redemption request.",
+      "If the card is backed by a fixed deposit or has an active loan, check lien-release and loan-preclosure conditions before submitting the request."
+    ],
+    "additionalSources": [
+      {
+        "label": "HDFC Bank credit card closure form",
+        "url": "https://www.hdfcbank.com/content/bbp/repositories/723fb80a-2dde-42a3-9793-7ae1be57c87f/?path=%2FFooter%2FResource%2FForms+Centre%2FContent%2FDetail+Page%2FForms+Center+-personal%2FCredit+Card+links%2FCredit+Card+Closure+Form.pdf"
+      }
+    ]
+  }
 ]

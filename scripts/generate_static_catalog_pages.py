@@ -823,10 +823,20 @@ for support in ISSUER_SUPPORT:
     phone = f'<li><strong>Customer care:</strong> <a href="tel:{html.escape(support["phone"].replace(" ", ""), quote=True)}">{html.escape(support["phone"])}</a></li>' if support.get("phone") else ""
     email = f'<li><strong>Email:</strong> <a href="mailto:{html.escape(support["email"], quote=True)}">{html.escape(support["email"])}</a></li>' if support.get("email") else ""
     closure = f'<li><a href="{html.escape(support["closureUrl"], quote=True)}">Official {html.escape(issuer)} closure guidance</a></li>' if support.get("closureUrl") else ""
+    additional_sources = "".join(
+        f'<li><a href="{html.escape(source["url"], quote=True)}">{html.escape(source["label"])}</a></li>'
+        for source in support.get("additionalSources", [])
+    )
+    closure_steps = "".join(f'<li>{html.escape(step)}</li>' for step in support.get("procedure", []))
+    closure_watchouts = "".join(f'<li>{html.escape(note)}</li>' for note in support.get("watchouts", []))
     body = f'''<h1>How to close {html.escape(product_name)}</h1><p>{html.escape(description)}</p>
-<h2>Before requesting closure</h2><ul><li>Clear outstanding balances, pending EMIs and unbilled transactions.</li><li>Redeem eligible rewards that may expire and move recurring payments.</li><li>Download recent statements and retain the written closure acknowledgement.</li></ul>
-<h2>Official {html.escape(issuer)} channels</h2><ul>{phone}{email}<li><a href="{html.escape(support['supportUrl'], quote=True)}">Official customer support</a></li>{closure}</ul>
-<p class="muted">Blocking a card is not the same as closing the credit account. Never share your PIN, CVV or OTP. Contact details were checked {html.escape(support['checkedOn'])}; verify them on the linked issuer page.</p>'''
+<section aria-labelledby="issuer-closure-route"><h2 id="issuer-closure-route">{html.escape(issuer)} closure route</h2><ol>{closure_steps}</ol>
+<h3>Official contact channels</h3><ul>{phone}{email}<li><a href="{html.escape(support['supportUrl'], quote=True)}">Official customer support from {html.escape(issuer)}</a></li>{closure}</ul></section>
+<section aria-labelledby="issuer-closure-watchouts"><h2 id="issuer-closure-watchouts">Before and after you submit the request</h2><ul>{closure_watchouts}</ul></section>
+<h2>Preparation checklist</h2><ul><li>Check billed and unbilled balances, pending instalments and any linked loan before requesting closure.</li><li>Redeem rewards you intend to use and move recurring payments or auto-debits to another card.</li><li>Save recent statements, the request reference and the issuer’s final closure acknowledgement.</li></ul>
+<h2>Official sources and verification</h2><ul>{closure}{additional_sources}<li><a href="{html.escape(support['supportUrl'], quote=True)}">{html.escape(issuer)} support and current contact details</a></li></ul>
+<p class="muted">Details checked {html.escape(support['checkedOn'])}. Issuer terms control and can change. Confirm the route and any card-specific fees or reward effects with the issuer before relying on this guide.</p>
+<p class="muted">Blocking a card and closing its credit account are different actions. Never share a PIN, CVV or OTP with anyone contacting you.</p>'''
     guide_posts.append({"slug": guide_slug, "title": f"How to close {product_name}", "description": description, "url": canonical, "destination": f"{ORIGIN}/#/help/issuers", "body": body, "category": "Card management"})
     closure_guide_slugs.append(guide_slug)
 
@@ -865,7 +875,17 @@ calculator_body = f'''<h1>Credit card value calculator for India</h1>
 <script>function resizeCardIqCalculator(frame){{const doc=frame.contentDocument;if(!doc)return;const root=doc.getElementById('root');if(!root)return;const resize=()=>{{const content=root.firstElementChild;if(!content)return;const height=Math.ceil(content.getBoundingClientRect().height);if(height>0)frame.style.height=height+'px'}};resize();new ResizeObserver(resize).observe(root);setTimeout(resize,500)}}</script>
 <iframe title="FindMyBest.cards credit card value calculator" src="{ORIGIN}/#/calculator?embedded=1" loading="eager" scrolling="no" onload="resizeCardIqCalculator(this)" style="display:block;width:100%;height:760px;overflow:hidden;border:1px solid #e4e2f1;border-radius:16px;background:white"></iframe>
 </section>
-<p class="muted">Results are estimates. Reward caps, exclusions, redemption choices and issuer terms can change actual value; confirm current terms with the issuer.</p><p><a href="{ORIGIN}/wallet-picker/">Pick the best card in your wallet for a purchase</a> · <a href="{ORIGIN}/lounge-checker/">Check lounge access spend criteria</a></p>'''
+<section aria-labelledby="annual-value-method"><h2 id="annual-value-method">How to estimate annual card value</h2>
+<p>Start with spending you already expect. Group it by category, estimate the eligible reward value for each group, and account for category caps and exclusions. Compare the result with the renewal fee. The live calculator uses broad reward ranges and lists fee-waiver matches, but does not include joining fees, GST on fees or interest in its estimate.</p>
+<p><strong>Illustrative formula:</strong> monthly eligible spend × 12 × effective reward value, minus the annual fee and applicable 18% GST. This example is a separate rupee-value illustration, not an estimate for a named card.</p>
+<div class="table-scroll"><table><caption>Illustrative 2% effective reward value with a ₹1,000 annual fee</caption><thead><tr><th scope="col">Eligible monthly spend</th><th scope="col">Eligible annual spend</th><th scope="col">Gross annual value at 2%</th><th scope="col">Fee plus 18% GST</th><th scope="col">Illustrative net value</th></tr></thead><tbody>
+<tr><th scope="row">₹10,000</th><td>₹1,20,000</td><td>₹2,400</td><td>₹1,180</td><td>₹1,220</td></tr>
+<tr><th scope="row">₹25,000</th><td>₹3,00,000</td><td>₹6,000</td><td>₹1,180</td><td>₹4,820</td></tr>
+</tbody></table></div>
+<p>At an uncapped 2% effective return, ₹1,180 in annual cost breaks even at about ₹4,917 of eligible monthly spend. Real results can be lower when some categories are excluded, rewards are capped, points redeem below their assumed value, or a waiver threshold is not reached. A fee waiver can change the calculation.</p>
+<h3>What to enter</h3><p>Use your approximate monthly online, dining, travel, fuel, utility, international and other spending, plus expected lounge visits and your fee preference. Do not increase spending just to reach a waiver or reward milestone.</p></section>
+<p class="muted">Reward caps, category exclusions and redemption terms are issuer-specific. Confirm them in the current card terms before applying. <a href="{ORIGIN}/methodology/">Read how FindMyBest.cards researches card value</a>.</p>
+<p><a href="{ORIGIN}/wallet-picker/">Pick a card from your wallet for one purchase</a> · <a href="{ORIGIN}/reward-calculator/">Compare points and transfer redemptions</a> · <a href="{ORIGIN}/lounge-checker/">Check lounge access spend criteria</a></p>'''
 write(Path("calculator"), page("Indian credit card value calculator | FindMyBest.cards", "Estimate and compare annual credit card rewards after fees using your monthly spending across common Indian purchase categories.", f"{ORIGIN}/calculator/", f"{ORIGIN}/calculator/", calculator_body))
 
 reward_calculator_body = f'''<h1>Reward &amp; transfer partner calculator</h1>
@@ -874,7 +894,15 @@ reward_calculator_body = f'''<h1>Reward &amp; transfer partner calculator</h1>
 <script>function resizeRewardCalculator(frame){{const doc=frame.contentDocument;if(!doc)return;const root=doc.getElementById('root');if(!root)return;const resize=()=>{{const content=root.firstElementChild;if(!content)return;const height=Math.ceil(content.getBoundingClientRect().height);if(height>0)frame.style.height=height+'px'}};resize();new ResizeObserver(resize).observe(root);setTimeout(resize,500)}}</script>
 <iframe title="Reward and transfer partner calculator" src="{ORIGIN}/#/reward-calculator?embedded=1" loading="eager" scrolling="no" onload="resizeRewardCalculator(this)" style="display:block;width:100%;height:760px;overflow:hidden;border:1px solid #e4e2f1;border-radius:16px;background:white"></iframe>
 </section>
-<p class="muted">Values are estimates based on listed catalogue terms. Actual earning rates, caps, exclusions and transfer availability depend on the card and issuer; confirm current terms before spending.</p><p><a href="{ORIGIN}/wallet-picker/">Compare only the cards in your wallet for a specific purchase</a> · <a href="{ORIGIN}/lounge-checker/">Check lounge access and spend windows</a></p>'''
+<section aria-labelledby="reward-value-method"><h2 id="reward-value-method">How point-redemption estimates work</h2>
+<p>Select up to ten cards, choose a transaction category and amount, then compare available redemption types. The tool uses catalogue earning rules when they are recorded and shows cashback directly. For points, its illustrative values are ₹0.80 per point for an airline or hotel transfer, ₹0.25 for statement credit and ₹0.40 for a voucher. These are comparison assumptions, not guaranteed cash or transfer values.</p>
+<div class="table-scroll"><table><caption>Example only: a hypothetical card earns 4 points per ₹100</caption><thead><tr><th scope="col">Example purchase</th><th scope="col">Illustrative points earned</th><th scope="col">Transfer at ₹0.80/point</th><th scope="col">Statement credit at ₹0.25/point</th><th scope="col">Voucher at ₹0.40/point</th></tr></thead><tbody>
+<tr><th scope="row">₹10,000 eligible purchase</th><td>400 points</td><td>₹320</td><td>₹100</td><td>₹160</td></tr>
+</tbody></table></div>
+<p>Actual value depends on the card’s earning rate, merchant category, caps, exclusions, transfer partner availability, redemption minimums and any fees. If catalogue terms are unclear, the calculator leaves the estimate unavailable rather than assuming a rate. For cashback cards, it displays cashback directly instead of converting it into points.</p>
+<h3>Compare like with like</h3><p>Use the same purchase amount and category for each selected card. Treat airline or hotel transfer values as illustrative until you confirm the partner ratio, award availability and fees for your intended booking.</p></section>
+<p class="muted">No single point value applies to every card or redemption. Check the issuer’s current reward terms before spending. <a href="{ORIGIN}/methodology/">Read how FindMyBest.cards values rewards</a>.</p>
+<p><a href="{ORIGIN}/wallet-picker/">Compare cards saved in your wallet</a> · <a href="{ORIGIN}/calculator/">Estimate annual card value after fees</a> · <a href="{ORIGIN}/mcc-checker/">Check merchant categories and QR payloads</a></p>'''
 write(Path("reward-calculator"), page("Credit card rewards & transfer calculator | FindMyBest.cards", "Compare estimated points, cashback and airline or hotel transfer values for a transaction on cards you already hold.", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/reward-calculator/", reward_calculator_body))
 
 mcc_checker_body = f'''<h1>Indian MCC &amp; QR Code Checker</h1>
