@@ -95,9 +95,9 @@ class ComparisonEngineTests(unittest.TestCase):
             self.assertIn('<table>',body)
             self.assertIn('Insurance premiums',body)
             self.assertEqual(sum(node['@type']=='FinancialProduct' for node in schema['@graph']),2)
-            faq=next(node for node in schema['@graph'] if node['@type']=='FAQPage')
-            self.assertEqual(len(faq['mainEntity']),4)
-            self.assertTrue(all(q['name'] in body for q in faq['mainEntity']))
+            self.assertFalse(any(node['@type']=='FAQPage' for node in schema['@graph']))
+            self.assertEqual(body.count('<details><summary>'),4)
+            self.assertIn('Frequently asked questions', body)
             self.assertEqual(body.count('subid=fallback_footer_ltf'),2)
 
     def test_fee_copy_is_explicit_without_taxing_spend_or_rewards(self):

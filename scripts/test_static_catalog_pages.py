@@ -316,6 +316,13 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn(f'href="{ORIGIN}/calculator/?card={row["cardA"]}"', source, row["slug"])
             self.assertIn(f'href="{ORIGIN}/reward-calculator/"', source, row["slug"])
             self.assertIn(f'href="{ORIGIN}/methodology/"', source, row["slug"])
+            document = Document(source)
+            for schema_text in document.jsonld_text:
+                schema = json.loads(schema_text)
+                graph = schema.get("@graph", []) if isinstance(schema, dict) else []
+                self.assertFalse(any(node.get("@type") == "FAQPage" for node in graph), row["slug"])
+            self.assertIn("Frequently asked questions", source, row["slug"])
+            self.assertEqual(source.count("<details><summary>"), 4, row["slug"])
 
     def test_generated_internal_route_links_use_canonical_trailing_slashes(self):
         route_prefixes = ("/cards/", "/compare/", "/guides/", "/catalog", "/calculator", "/reward-calculator", "/mcc-checker", "/wallet-picker", "/lounge-checker", "/categories/", "/lounges/", "/methodology/")
@@ -581,6 +588,10 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertIn('₹2,000 after the ₹2,000 online statement-cycle cap', cashback)
         self.assertIn('₹1,000 after the ₹1,000 partner-merchant cap per cycle', cashback)
         self.assertIn('Eligible spend in the applicable cycle', cashback)
+        self.assertIn('Worked renewal-year result at two monthly spend levels', cashback)
+        self.assertIn('₹4,821.18', cashback)
+        self.assertIn('₹6,000</strong> before redemption charges', cashback)
+        self.assertIn('₹12,000</strong>', cashback)
         self.assertIn('https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf', cashback)
         self.assertIn('https://www.hdfc.bank.in/malayalam/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf', cashback)
         free_html = (BUILD / 'guides/best-lifetime-free-credit-cards-india/index.html').read_text()
