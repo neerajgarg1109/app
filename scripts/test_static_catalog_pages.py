@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Regression checks for FindMyBest.cards's generated, indexable catalogue pages."""
+import csv
 import json
 import html
 import os
@@ -1203,6 +1204,8 @@ class StaticCatalogTests(unittest.TestCase):
                         target = BUILD / urlparse(link).path.strip('/') / 'index.html'
                         self.assertTrue(target.is_file(), link)
                         self.assertIn('content="noindex, nofollow"', target.read_text())
+                    elif urlparse(link).path == "/card-terms-data.csv":
+                        self.assertTrue((BUILD / "card-terms-data.csv").is_file(), link)
                     else:
                         self.assertIn(link.split("?", 1)[0], generated, f"Broken generated link in {path}: {link}")
 
@@ -1210,6 +1213,25 @@ class StaticCatalogTests(unittest.TestCase):
         source = (BUILD / "methodology" / "index.html").read_text().lower()
         for disclosure in ("sources and updates", "structured editorial assessment", "earn revenue", "cannot pay to increase"):
             self.assertIn(disclosure, source)
+
+    def test_methodology_publishes_source_linked_flagship_card_dataset(self):
+        source = (BUILD / "methodology" / "index.html").read_text()
+        self.assertIn(f'href="{ORIGIN}/card-terms-data.csv"', source)
+        self.assertIn("row-level verification date", source)
+        dataset_path = BUILD / "card-terms-data.csv"
+        self.assertTrue(dataset_path.is_file())
+        with dataset_path.open(encoding="utf-8-sig", newline="") as dataset_file:
+            rows = list(csv.DictReader(dataset_file))
+        sitemap = [node.text or "" for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")]
+        sitemap_cards = {url for url in sitemap if "/cards/" in url}
+        self.assertNotIn(f"{ORIGIN}/card-terms-data.csv", sitemap)
+        self.assertEqual({row["card_page_url"] for row in rows}, sitemap_cards)
+        self.assertEqual(len(rows), len(sitemap_cards))
+        for row in rows:
+            self.assertTrue(row["verified_on"], row["card_id"])
+            self.assertTrue(row["reward_summary"], row["card_id"])
+            self.assertTrue(json.loads(row["official_source_urls"]), row["card_id"])
+            self.assertTrue(row["card_page_url"].endswith("/"), row["card_id"])
 
     def test_calculator_has_indexable_intent_and_honest_limitations(self):
         source = (BUILD / "calculator" / "index.html").read_text().lower()

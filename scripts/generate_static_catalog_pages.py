@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate crawlable GitHub Pages entry documents for public catalog routes."""
 import html
+import csv
 from financial_copy import fee_copy, explicit_fee_tax
 import json
 import os
@@ -989,6 +990,54 @@ selected_sitemap_cards = sorted(
     key=lambda card: sitemap_card_score(card), reverse=True,
 )[:card_slots]
 sitemap_urls += [f'{ORIGIN}/cards/{card["id"]}/' for card in selected_sitemap_cards]
+
+# Publish the same maintained flagship-card slice used by the sitemap as a
+# citable, source-linked CSV. Dates remain row-specific so the export does not
+# imply that every card was re-verified on the build date.
+dataset_fields = [
+    "card_id", "card_name", "issuer", "annual_fee_terms", "annual_fee_amount_inr",
+    "joining_fee_terms", "reward_summary", "reward_redemption_terms",
+    "key_conditions_and_exclusions", "application_status", "availability_note",
+    "verified_on", "card_page_url", "official_source_urls",
+]
+dataset_path = BUILD / "card-terms-data.csv"
+with dataset_path.open("w", encoding="utf-8-sig", newline="") as dataset_file:
+    writer = csv.DictWriter(dataset_file, fieldnames=dataset_fields)
+    writer.writeheader()
+    for card in selected_sitemap_cards:
+        source_urls = [url for url in (card.get("sourceUrls") or []) if str(url).startswith("https://")]
+        conditions = [*(card.get("exclusions") or []), *(card.get("highlights") or [])]
+        writer.writerow({
+            "card_id": card["id"],
+            "card_name": card.get("name", ""),
+            "issuer": card.get("issuer", ""),
+            "annual_fee_terms": card.get("annualFee", ""),
+            "annual_fee_amount_inr": card.get("annualFeeAmount", ""),
+            "joining_fee_terms": card.get("joiningFee", ""),
+            "reward_summary": card.get("rewardLine", ""),
+            "reward_redemption_terms": card.get("rewardRedemption", ""),
+            "key_conditions_and_exclusions": json.dumps(conditions, ensure_ascii=False),
+            "application_status": "open" if card.get("applicationsOpen") is True else "check issuer" if card.get("applicationsOpen") is None else "closed",
+            "availability_note": card.get("availabilityNote", ""),
+            "verified_on": card.get("verifiedOn", ""),
+            "card_page_url": f'{ORIGIN}/cards/{card["id"]}/',
+            "official_source_urls": json.dumps(source_urls, ensure_ascii=False),
+        })
+
+methodology_path = BUILD / "methodology" / "index.html"
+methodology_html = methodology_path.read_text()
+dataset_section = (
+    f'<section class="card"><h2>Download the flagship card terms dataset</h2>'
+    f'<p>This build includes {len(selected_sitemap_cards)} card records currently selected for the public sitemap. '
+    'The CSV provides fee terms, reward summaries, key conditions, a row-level verification date, a card detail URL and official source URLs. '
+    'It is a maintained comparison aid, not a complete cardholder agreement. Issuer terms, caps and eligibility rules control.</p>'
+    f'<p><a href="{ORIGIN}/card-terms-data.csv">Download the source-linked card terms CSV</a>. '
+    'Check each row’s verification date and linked issuer documents before relying on a figure.</p></section>'
+)
+if '<h2>Editorial analysis</h2>' not in methodology_html:
+    raise RuntimeError("Methodology page is missing its editorial analysis insertion point")
+methodology_path.write_text(methodology_html.replace('<h2>Editorial analysis</h2>', dataset_section + '<h2>Editorial analysis</h2>', 1))
+
 (BUILD / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(f"  <url><loc>{html.escape(url)}</loc></url>" for url in sitemap_urls) + "\n</urlset>\n")
 (BUILD / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n")
 homepage = BUILD / "index.html"
