@@ -5,14 +5,14 @@ const API = `${BACKEND_URL}/api`;
 
 const http = axios.create({ baseURL: API, timeout: 30000 });
 
-export async function getCards() {
+export async function getCards({ full = false } = {}) {
   try {
-    const { data } = await http.get("/cards", { params: { view: "summary" }, timeout: 2500 });
+    const { data } = await http.get("/cards", full ? { timeout: 5000 } : { params: { view: "summary" }, timeout: 2500 });
     return data;
   } catch (apiError) {
     // Keep browsing available during a temporary API outage.
     // This file is generated from the same backend catalogue during each build.
-    const fallbackUrl = `${process.env.PUBLIC_URL || ""}/cards-catalog-summary.json`;
+    const fallbackUrl = `${process.env.PUBLIC_URL || ""}/cards-catalog${full ? "" : "-summary"}.json`;
     const { data } = await axios.get(fallbackUrl, { timeout: 10000 });
     return data;
   }

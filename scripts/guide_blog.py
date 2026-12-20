@@ -152,7 +152,7 @@ def render_news_archive(origin, share):
 
 def render_index(posts, origin, share):
     posts = [post for post in posts if post['category'] != 'Card management']
-    ordered = sorted(posts, key=lambda post: (0, post['priorityRank']) if post.get('priorityRank') is not None else (1, post['slug']) if post['category'] == 'Card comparisons' else (2, post['slug']))
+    ordered = sorted(posts, key=lambda post: (0, post['priorityRank']) if post.get('priorityRank') is not None else (2, post['slug']) if post['category'] == 'Card comparisons' else (1, post['slug']))
     categories = list(dict.fromkeys(post['category'] for post in posts))
     filters = '<button type="button" data-filter="all" aria-pressed="true">All articles</button>' + ''.join(f'<button type="button" data-filter="{escape(cat)}" aria-pressed="false">{escape(cat)}</button>' for cat in categories)
     cards = ''.join(article_card(post) for post in ordered)
@@ -208,4 +208,4 @@ def render_article(post, posts, origin, share):
             node.setdefault('mainEntityOfPage', {'@type': 'WebPage', '@id': post['url']})
             node.setdefault('inLanguage', 'en-IN')
     title_suffix = ' | FindMyBest.cards' if post.get('category') == 'Card updates' else ' | FindMyBest.cards Guides'
-    return shell(post['title'] + title_suffix, post['description'], post['url'], content, origin, schema)
+    return shell(post['title'] + title_suffix, post.get('standfirst', post['description']), post['url'], content, origin, schema)

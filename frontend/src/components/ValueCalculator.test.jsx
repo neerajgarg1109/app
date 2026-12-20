@@ -1,9 +1,9 @@
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import ValueCalculator from "./ValueCalculator";
-import { calculateCardValue } from "../api";
+import { calculateCardValue, getCard } from "../api";
 
-jest.mock("../api", () => ({ calculateCardValue: jest.fn(), trackApplyClick: jest.fn() }));
+jest.mock("../api", () => ({ calculateCardValue: jest.fn(), getCard: jest.fn(), trackApplyClick: jest.fn() }));
 jest.mock("../productAnalytics", () => ({ recordProductEvent: jest.fn() }));
 let mockSearch = "";
 jest.mock("react-router-dom", () => ({ Link: ({ to, children, ...props }) => <a href={to} {...props}>{children}</a>, useLocation: () => ({ search: mockSearch }) }));
@@ -84,4 +84,20 @@ test("removes duplicate navigation and page introduction when embedded", async (
   expect(container.firstChild.className).toContain("pb-4");
   expect(container.firstChild.className).not.toContain("min-h-screen");
   await act(async () => root.unmount());
+});
+
+test("shows fee recovery for a linked card outside the API shortlist", async () => {
+  mockSearch = "?embedded=1&card=other-card";
+  getCard.mockResolvedValue({ id: "other-card", name: "Other Bank", annualFeeAmount: 1000 });
+  calculateCardValue.mockResolvedValue({ monthlySpend: 25000, annualSpend: 300000, results: [] });
+  const container = document.createElement("div");
+  const root = createRoot(container);
+  await act(async () => root.render(<ValueCalculator />));
+  await act(async () => container.querySelector('button[aria-pressed="false"]').click());
+  expect(getCard).toHaveBeenCalledWith("other-card");
+  expect(container.textContent).toContain("Other Bank");
+  expect(container.textContent).toContain("0.39%");
+  expect(container.textContent).toContain("annual rewards estimate is unavailable");
+  await act(async () => root.unmount());
+  mockSearch = "";
 });

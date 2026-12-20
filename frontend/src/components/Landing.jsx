@@ -3,8 +3,6 @@ import { ArrowRight, ShieldCheck, Timer, BellOff, PhoneCall, Sparkles, Search, G
 import Logo from "./Logo";
 import { TRUST_POINTS } from "../mock/mock";
 import { getCards, getCardUpdates, getResult, getSiteContent } from "../api";
-import { Link } from "react-router-dom";
-import CARD_CATEGORIES from "../data/cardCategories.json";
 import CustomerNav from "./CustomerNav";
 import FeaturedCards from "./FeaturedCards";
 import HOME_COPY from "../data/homeCopy.json";
@@ -28,8 +26,8 @@ const MORE_INTENTS = [
   { title: "Lounge access & spend checker", text: "Check published lounge quotas, spend windows and eligibility from your saved wallet.", icon: Timer, href: `${process.env.PUBLIC_URL}/lounge-checker/` },
   { title: "Explore restricted-access cards", text: "Understand invite-only, relationship and special-channel cards.", icon: LockKeyhole, href: `${process.env.PUBLIC_URL}/guides/invite-only-credit-cards/` },
   { title: "Browse by issuer", text: "See every catalogued card from each issuer.", icon: Building2, href: `${process.env.PUBLIC_URL}/catalog/` },
-  { title: "Issuer help & card closure", text: "Use verified official support and closure channels.", icon: PhoneCall, to: "/help/issuers" },
-  { title: "Track card changes", text: "Get opt-in alerts for a card, issuer or major update.", icon: Newspaper, to: "/alerts" },
+  { title: "Issuer help & card closure", text: "Use verified official support and closure channels.", icon: PhoneCall, href: `${process.env.PUBLIC_URL}/help/issuers/` },
+  { title: "Track card changes", text: "Get opt-in alerts for a card, issuer or major update.", icon: Newspaper, href: `${process.env.PUBLIC_URL}/alerts/` },
   { title: "Read credit card guides", text: "Explore sourced shortlists, comparisons and practical card guidance.", icon: BookOpen, href: `${process.env.PUBLIC_URL}/guides/` },
 ];
 const ALL_INTENTS = [...PRIMARY_INTENTS, ...MORE_INTENTS];
@@ -102,7 +100,7 @@ export default function Landing({ onStart, onResume, resumeStep, savedResult }) 
           {HOME_COPY.subheadline.replace('{cards}', catalogStats.cards).replace('{issuers}', catalogStats.issuers)}
         </p>
 
-        <div className="mt-6 flex flex-wrap justify-center gap-4"><button type="button" onClick={() => { window.location.href = `${process.env.PUBLIC_URL}/calculator/`; }} className="ciq-primary-gradient rounded-full px-6 py-3 font-semibold text-white">{HOME_COPY.primaryCta}</button><a href={`${process.env.PUBLIC_URL}/compare/`} className="rounded-full border px-6 py-3 font-semibold">{HOME_COPY.secondaryCta}</a></div>
+        <div className="mt-6 flex flex-wrap justify-center gap-4"><a href={`${process.env.PUBLIC_URL}/calculator/`} className="ciq-primary-gradient rounded-full px-6 py-3 font-semibold text-white">{HOME_COPY.primaryCta}</a><a href={`${process.env.PUBLIC_URL}/compare/`} className="rounded-full border px-6 py-3 font-semibold">{HOME_COPY.secondaryCta}</a></div>
         <p className="mt-2 text-xs">About a minute to enter your preferences. Savings and approval depend on your spending and issuer terms.</p>
         <div className="ciq-soft-glow mx-auto mt-6 grid max-w-2xl grid-cols-3 overflow-hidden rounded-2xl border bg-white/90 text-center backdrop-blur" style={{ borderColor: "var(--ciq-line)" }}>
           {HOME_COPY.pillars.map(([value, label]) => [value.replace('{cards}', catalogStats.cards), label]).map(([value, label], index) => (
@@ -141,6 +139,14 @@ export default function Landing({ onStart, onResume, resumeStep, savedResult }) 
         )}
       </section>
 
+      <section className="ciq-container ciq-container--wide mt-10" aria-labelledby="guide-links">
+        <h2 id="guide-links" className="font-display text-2xl font-extrabold">Compare fees and rewards</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {HOME_COPY.research.map(([title, path]) => (
+            <a key={path} href={process.env.PUBLIC_URL + path} className="rounded-xl border bg-white p-4 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-teal)" }}>{title} →</a>
+          ))}
+        </div>
+      </section>
       <FeaturedCards cards={catalogCards} updates={cardUpdates} placements={featuredPlacements} news={CARD_NEWS} />
 
       <section className="ciq-container ciq-container--wide mt-12" aria-labelledby="homepage-discovery-title">
@@ -160,7 +166,7 @@ export default function Landing({ onStart, onResume, resumeStep, savedResult }) 
           <a href={`${process.env.PUBLIC_URL}/lounges/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Travel and lounge cards</strong><span>Check lounge access, spend criteria and travel rewards.</span></a>
           <a href={`${process.env.PUBLIC_URL}/categories/online-shopping/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Shopping and UPI cards</strong><span>Explore co-branded shopping, online and UPI card benefits.</span></a>
           <a href={`${process.env.PUBLIC_URL}/compare/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Card-vs-card comparisons</strong><span>See side-by-side fees, rewards and issuer conditions.</span></a>
-          <a href={`${process.env.PUBLIC_URL}/calculator/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Annual fee and reward calculator</strong><span>Estimate net card value after eligible fees and GST.</span></a>
+          <a href={`${process.env.PUBLIC_URL}/calculator/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Annual fee and reward calculator</strong><span>Estimate rewards after renewal fees, before GST.</span></a>
           <a href={`${process.env.PUBLIC_URL}/reward-calculator/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Points and transfer calculator</strong><span>Compare illustrative reward and travel-transfer values.</span></a>
           <a href={`${process.env.PUBLIC_URL}/lounge-checker/`} className="rounded-xl border bg-white p-4 text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><strong className="block">Lounge access checker</strong><span>Check spend thresholds, visit caps and issuer-defined windows.</span></a>
         </div>
@@ -178,8 +184,7 @@ export default function Landing({ onStart, onResume, resumeStep, savedResult }) 
             const Icon = intent.icon;
             const content = <><span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-xl" style={{ background: "#eeeaff", color: "#5142d8" }}><Icon className="h-5 w-5" /></span><span><span className="block text-sm font-bold" style={{ color: "var(--ciq-ink)" }}>{intent.title}</span><span className="mt-0.5 block text-xs leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}>{intent.text}</span></span><ArrowRight className="ml-auto h-4 w-4 flex-shrink-0" style={{ color: "var(--ciq-teal)" }} /></>;
             if (intent.action === "quiz") return <button key={intent.title} type="button" onClick={onStart} className="ciq-press flex w-full items-center gap-3 rounded-2xl border bg-white p-4 text-left" style={{ borderColor: "var(--ciq-line)" }}>{content}</button>;
-            if (intent.href) return <a key={intent.title} href={intent.href} className="ciq-press flex items-center gap-3 rounded-2xl border bg-white p-4 text-left" style={{ borderColor: "var(--ciq-line)" }}>{content}</a>;
-            return <Link key={intent.title} to={intent.to} className="ciq-press flex items-center gap-3 rounded-2xl border bg-white p-4 text-left" style={{ borderColor: "var(--ciq-line)" }}>{content}</Link>;
+            return <a key={intent.title} href={intent.href} className="ciq-press flex items-center gap-3 rounded-2xl border bg-white p-4 text-left" style={{ borderColor: "var(--ciq-line)" }}>{content}</a>;
           })}
         </div>
       </section>

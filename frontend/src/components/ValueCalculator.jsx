@@ -1,9 +1,10 @@
 import CreditCardVisual from "./CreditCardVisual";
 import CustomerNav from "./CustomerNav";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ArrowLeft, Calculator, Loader2, ShieldCheck } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { calculateCardValue } from "../api";
+import { calculateCardValue, getCard } from "../api";
+import { calculatorContext } from "../utils/calculatorContext";
 import { recordProductEvent } from "../productAnalytics";
 import Logo from "./Logo";
 
@@ -26,7 +27,21 @@ const BUDGET_PRESETS = [
 
 export default function ValueCalculator() {
   const { search } = useLocation();
-  const embedded = new URLSearchParams(search).get("embedded") === "1";
+  const { embedded, cardId } = calculatorContext(search);
+  const [requestedCard, setRequestedCard] = useState(null);
+  const [cardUnavailable, setCardUnavailable] = useState(false);
+  useEffect(() => {
+    setRequestedCard(null);
+    setCardUnavailable(false);
+    if (!cardId) return;
+    let active = true;
+    getCard(cardId).then((card) => {
+      if (active) setRequestedCard(card);
+    }).catch(() => {
+      if (active) setCardUnavailable(true);
+    });
+    return () => { active = false; };
+  }, [cardId]);
   const [form, setForm] = useState({ ...EMPTY, lounge_visits: "0", fee_preference: "worth" });
   const [activePreset, setActivePreset] = useState("");
   const [result, setResult] = useState(null);
@@ -78,6 +93,8 @@ export default function ValueCalculator() {
       </section>}
 
       <form onSubmit={submit} className="mt-7 rounded-3xl border bg-white p-5" style={{ borderColor: "var(--ciq-line)" }}>
+        {requestedCard && <p className="mb-3 text-sm">Check the renewal fee for <strong>{requestedCard.name}</strong> against your spending and compare other cards.</p>}
+        {cardUnavailable && <p role="status" className="mb-3 text-sm">We couldn’t load that card. You can still compare annual value across the catalogue.</p>}
         <h2 className="font-display text-lg font-extrabold">Your monthly spending</h2>
         <p className="mt-1 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Use approximate amounts. Do not enter card numbers, account details or transaction data.</p>
         <div className="mt-4" aria-label="Monthly spend presets">
@@ -95,18 +112,36 @@ export default function ValueCalculator() {
 
       {result && <section id="value-results" className="mt-8">
         <div className="rounded-2xl border p-4" style={{ borderColor: "#b9e4da", background: "#f2faf7" }}><div className="flex items-center gap-2 font-display font-extrabold"><ShieldCheck className="h-5 w-5" style={{ color: "var(--ciq-teal)" }} /> Your scenario</div><p className="mt-1 text-sm">₹{money(result.monthlySpend)} a month · ₹{money(result.annualSpend)} a year</p><p className="mt-2 text-xs leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}>Estimates use a broad FindMyBest.cards reward range, not issuer-specific transaction simulation. Merchant category, reward caps, exclusions and redemption value can change the result. Joining fees, GST on fees and interest are not included in the net range.</p></div>
+        {requestedCard && <RequestedCardValue card={requestedCard} result={result} />}
         <h2 className="mt-6 font-display text-xl font-extrabold">Strongest value matches</h2>
         <div className="mt-3 grid gap-3 lg:grid-cols-2">{result.results.slice(0, 5).map((item, index) => <article key={item.card.id} className="rounded-2xl border bg-white p-4" style={{ borderColor: "var(--ciq-line)" }}>
           <div className="mb-4"><CreditCardVisual card={item.card} size="sm" /></div><div className="flex items-start justify-between gap-3"><div><div className="text-[10px] font-bold uppercase tracking-wide" style={{ color: "var(--ciq-teal)" }}>#{index + 1} value match</div><h3 className="mt-1 font-display text-base font-extrabold">{item.card.name}</h3><p className="text-xs" style={{ color: "var(--ciq-ink-soft)" }}>{item.card.issuer}</p></div><div className="text-right"><div className="font-display text-base font-extrabold" style={{ color: "var(--ciq-teal)" }}>{money(item.valueEstimate.netLow)}–{money(item.valueEstimate.netHigh)}</div><div className="text-[10px]" style={{ color: "var(--ciq-ink-soft)" }}>estimated annual rewards after renewal fee</div></div></div>
           <div className="mt-3 grid grid-cols-2 gap-2 text-xs"><ValueFact label="Estimated annual rewards (₹ equivalent)" value={`${money(item.valueEstimate.grossLow)}–${money(item.valueEstimate.grossHigh)}`} /><ValueFact label="Renewal fee used" value={item.valueEstimate.feeWaived ? "Waived at this spend" : money(item.valueEstimate.effectiveAnnualFee)} /><ValueFact label="First-year joining fee" value={money(item.card.joiningFeeAmount || 0)} /><ValueFact label="Explicit benefits counted" value={money((item.valueEstimate.firstYearBenefitsValue || 0) + (item.valueEstimate.loungeValue || 0))} /></div>
           <p className="mt-3 text-xs leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}>{item.card.rewardLine}</p>
           <div className="mt-2 flex items-center justify-between rounded-xl px-3 py-2 text-[10px]" style={{ background: item.valueEstimate.economicsQuality === "high" ? "#eef9f6" : "#fff8e8", color: "var(--ciq-ink-soft)" }}><span className="font-bold uppercase tracking-wide">Estimate quality: {item.valueEstimate.economicsQuality || "limited"}</span><span>{item.valueEstimate.economicsCoverage ?? 0}% of tracked economics valued</span></div>
-          <div className="mt-3 grid grid-cols-2 gap-2"><Link to={`/cards/${encodeURIComponent(item.card.id)}/`} className="rounded-xl border py-2.5 text-center text-xs font-semibold" style={{ borderColor: "var(--ciq-line)" }}>See full details</Link><a href={`/go/${encodeURIComponent(item.card.id)}/?subid=calculator_result_row&source=calculator`} rel="sponsored nofollow noopener" target="_blank" className="inline-flex items-center justify-center rounded-xl py-2.5 text-xs font-semibold text-white" style={{ background: "var(--ciq-teal-600)" }}>Apply Now →</a></div>
+          <div className="mt-3 grid grid-cols-2 gap-2"><a target="_top" href={`${process.env.PUBLIC_URL}/cards/${encodeURIComponent(item.card.id)}/`} className="rounded-xl border py-2.5 text-center text-xs font-semibold" style={{ borderColor: "var(--ciq-line)" }}>See full details</a><a href={`/go/${encodeURIComponent(item.card.id)}/?subid=calculator_result_row&source=calculator`} rel="sponsored nofollow noopener" target="_blank" className="inline-flex items-center justify-center rounded-xl py-2.5 text-xs font-semibold text-white" style={{ background: "var(--ciq-teal-600)" }}>Apply Now →</a></div>
         </article>)}</div>
       </section>}
       <p className="mb-8 mt-5 text-sm"><a href={`${process.env.PUBLIC_URL}/lounge-checker/`}>Check lounge access and spend criteria</a></p>
     </main>
   </div>;
+}
+
+function RequestedCardValue({ card, result }) {
+  // The API returns a shortlist. Never invent an earn rate for a card outside it.
+  const estimate = result.results.find((item) => item.card.id === card.id)?.valueEstimate;
+  const fee = card.annualFeeAmount;
+  const breakEven = Number.isFinite(fee) && result.annualSpend > 0 ? fee * 1.18 / result.annualSpend : null;
+  return <article className="mt-4 rounded-2xl border bg-white p-4 text-sm">
+    <h2 className="font-display text-lg font-extrabold">{card.name}</h2>
+    {card.annualFee && <p className="mt-2">Renewal fee of {card.annualFee}</p>}
+    {breakEven > 0 && <p className="mt-2">If you pay the full renewal fee, you need about <strong>{(breakEven * 100).toFixed(2)}%</strong> back on your annual spending to cover it, including 18% GST. A fee waiver reduces this cost.</p>}
+    {fee === 0 && <p className="mt-2">There is no listed renewal fee to recover. Check the offer conditions and other charges.</p>}
+    <p className="mt-2">{estimate
+      ? `Estimated annual value after the renewal fee, excluding GST, is ${money(estimate.netLow)}–${money(estimate.netHigh)}.`
+      : "This card was outside the calculator’s shortlist, so an annual rewards estimate is unavailable."}</p>
+    <a className="mt-3 inline-block font-semibold underline" target="_top" href={`${process.env.PUBLIC_URL}/reward-calculator/?card=${encodeURIComponent(card.id)}`}>Check rewards on a purchase</a>
+  </article>;
 }
 
 function money(value) {

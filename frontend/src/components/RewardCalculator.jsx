@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowLeftRight, Search } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { calculatorContext } from "../utils/calculatorContext";
 import { calculateCardRewards, getCards } from "../api";
 import CustomerNav from "./CustomerNav";
 import Logo from "./Logo";
@@ -17,8 +18,7 @@ const REDEMPTIONS = [
 const money = (value) => value == null ? "—" : `₹${Number(value).toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
 
 export default function RewardCalculator() {
-  const hashQuery = typeof window === "undefined" ? "" : window.location.hash.split("?")[1] || "";
-  const embedded = new URLSearchParams(hashQuery).get("embedded") === "1";
+  const { embedded, cardId } = calculatorContext(useLocation().search);
   const [cards, setCards] = useState([]);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState([]);
@@ -30,8 +30,19 @@ export default function RewardCalculator() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    getCards().then(setCards).catch(() => setError("We couldn’t load the card catalogue. Please try again."));
-  }, []);
+    let active = true;
+    getCards().then((catalogue) => {
+      if (!active) return;
+      const requested = catalogue.find((card) => card.id === cardId);
+      // Keep the requested card visible even when outside the first 20 results.
+      setCards(requested ? [requested, ...catalogue.filter((card) => card !== requested)] : catalogue);
+      setSelected(requested ? [cardId] : []);
+      if (cardId && !requested) setError("This card is unavailable. Choose a card below to compare rewards.");
+    }).catch(() => {
+      if (active) setError("We couldn’t load the card catalogue. Please try again.");
+    });
+    return () => { active = false; };
+  }, [cardId]);
   const matches = useMemo(() => cards.filter((card) => `${card.name} ${card.issuer}`.toLowerCase().includes(query.toLowerCase())).slice(0, 20), [cards, query]);
   const toggle = (id) => setSelected((current) => current.includes(id) ? current.filter((item) => item !== id) : current.length < 10 ? [...current, id] : current);
 

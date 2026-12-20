@@ -7,6 +7,7 @@ import { recordProductEvent } from "../productAnalytics";
 import Logo from "./Logo";
 import CardDetails from "./CardDetails";
 import CARD_CATEGORIES from "../data/cardCategories.json";
+import { matchesCategory } from "../utils/categoryMatch";
 import CustomerNav from "./CustomerNav";
 import ComparisonWorkspace from "./ComparisonWorkspace";
 
@@ -41,7 +42,8 @@ export default function CardExplorer() {
 
   useEffect(() => {
     let active = true;
-    getCards().then((data) => { if (active) setCards(Array.isArray(data) ? data : []); }).catch(() => { if (active) setError(true); }).finally(() => { if (active) setLoading(false); });
+    // Category filters need the issuer highlights and exclusions omitted by the summary API.
+    getCards({ full: true }).then((data) => { if (active) setCards(Array.isArray(data) ? data : []); }).catch(() => { if (active) setError(true); }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
 
@@ -201,25 +203,7 @@ export default function CardExplorer() {
   );
 }
 
-export function matchesCategory(card, category) {
-  const definition = CARD_CATEGORIES.find((item) => item.id === category);
-  if (!definition) return true;
-  if (["domestic-lounge", "international-lounge"].includes(category)) {
-    const lounge = [...(card.loungeBenefits || []), ...(card.highlights || []).filter(line => /lounge/i.test(line))].join(" ");
-    if (card.active === false || card.applicationsOpen === false || !/lounge/i.test(lounge) || /discontinued|no lounge|not eligible|none/i.test(lounge)) return false;
-  }
-  if (category === "lifetime-free" && card.lifetimeFree === false) return false;
-  const text = [card.name, card.rewardLine, card.feeType, card.network, ...(card.bestFor || []), ...(card.highlights || [])].join(" ").toLowerCase();
-  const checks = [];
-  if (definition.keywords?.length) checks.push(definition.keywords.some((keyword) => text.includes(keyword)));
-  if (typeof definition.annualFeeMax === "number") checks.push(Number(card.annualFeeAmount) <= definition.annualFeeMax);
-  if (typeof definition.annualFeeMin === "number") checks.push(Number(card.annualFeeAmount) >= definition.annualFeeMin);
-  if (definition.secured) checks.push(card.secured === true);
-  if (definition.creditReq) checks.push(card.creditReq === definition.creditReq);
-  if (definition.coBranded) checks.push(Boolean(card.coBrandPartner) || /co-brand|co brand/.test(text));
-  if (definition.fintech) checks.push(Boolean(card.coBrandPartner) || /fintech|kredit|salaryse|zaggle|onecard|scapia|super\.money/.test(text));
-  return checks.some(Boolean);
-}
+export { matchesCategory };
 
 function hashFilters() {
   try {

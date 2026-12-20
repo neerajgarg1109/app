@@ -51,7 +51,19 @@ def audit(build):
     origin = urlparse(urls[0]).netloc
     errors, warnings, titles, descriptions = [], [], [], []
     linked_urls = set()
-    page_cache = {}
+    # Check the inventory independently. A sitemap can be perfectly valid
+    # even when a selection bug has suppressed most of the catalog.
+    inventory = build / 'catalog-manifest.json'
+    if inventory.is_file():
+        manifest = json.loads(inventory.read_text())
+        root = manifest['origin'].rstrip('/')
+        expected = {f'{root}/cards/{card_id}/' for card_id in manifest['card_ids']}
+        expected.update(manifest['comparison_urls'])
+        for section in ('categories', 'issuers', 'guides'):
+            expected.update(f'{root}/{p.parent.relative_to(build).as_posix()}/'
+                            for p in (build / section).rglob('index.html'))
+        for url in sorted(expected.difference(urls)):
+            errors.append(f'Maintained page missing from sitemap: {url}')
     def local_path(url):
         path = unquote(urlparse(url).path).lstrip('/')
         target = build / path
@@ -66,7 +78,6 @@ def audit(build):
             continue
         try:
             page = Page(target.read_text())
-            page_cache[target.resolve()] = page
         except (ValueError, OSError) as e:
             errors.append(f'Invalid document or JSON-LD: {url}: {e}')
             continue
@@ -84,14 +95,19 @@ def audit(build):
             if resolved != url:
                 linked_urls.add(resolved)
             parsed = urlparse(link)
-            if parsed.scheme in ('mailto', 'tel') or parsed.netloc not in ('', origin) or parsed.fragment: continue
+            if parsed.scheme in ('mailto', 'tel') or parsed.netloc not in ('', origin): continue
             local_url = urljoin(url, link).split('#', 1)[0].split('?', 1)[0]
             local_target = local_path(local_url)
             if not local_target.is_file(): errors.append(f'Broken internal link in {url}: {link}')
-            elif local_target.suffix == '.html':
-                cached_page = page_cache.get(local_target.resolve())
-                if cached_page and any('noindex' in directive.lower() for directive in cached_page.robots):
-                    errors.append(f'Internal link targets noindex page: {url}: {link}')
+    # Check targets outside the sitemap once, independent of traversal order.
+    # Application hand-offs and utility pages can legitimately be noindex.
+    for url in sorted(linked_urls.difference(urls)):
+        parsed = urlparse(url)
+        if parsed.netloc != origin or not parsed.path.startswith(('/cards/', '/categories/', '/issuers/', '/guides/', '/compare/')):
+            continue
+        target = local_path(url)
+        if target.name == 'index.html' and target.is_file():
+            errors.append(f'Internal research link outside canonical sitemap: {url}')
     for label, values in [('title', titles), ('description', descriptions), ('sitemap URL', urls)]:
         for value, count in Counter(values).items():
             if count > 1: errors.append(f'Duplicate {label} ({count}): {value}')

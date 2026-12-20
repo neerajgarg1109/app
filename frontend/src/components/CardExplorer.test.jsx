@@ -19,7 +19,9 @@ test("conditional free offers stay out of lifetime-free but remain in low-fee br
   const conditional = { annualFeeAmount: 0, joiningFeeAmount: 0, lifetimeFree: false };
   expect(matchesCategory(conditional, "lifetime-free")).toBe(false);
   expect(matchesCategory(conditional, "low-fee")).toBe(true);
-  expect(matchesCategory({ annualFeeAmount: 0 }, "lifetime-free")).toBe(true);
+  expect(matchesCategory({ annualFeeAmount: 0 }, "lifetime-free")).toBe(false);
+  expect(matchesCategory({ annualFeeAmount: 0, joiningFeeAmount: 0 }, "lifetime-free")).toBe(true);
+  expect(matchesCategory({ annualFeeAmount: 0, joiningFeeAmount: 15000 }, "lifetime-free")).toBe(false);
 });
 
 const cards = [
@@ -176,4 +178,15 @@ describe("CardExplorer", () => {
     expect(container.textContent).toContain("Browse by category");
   });
 
+});
+
+test("distinguishes benefit categories from exclusions and partial words", () => {
+  const card = { name: "Everyday", rewardLine: "5% cashback on eligible online purchases",
+    highlights: ["No cashback on fuel, railways or utilities. Check current terms."] };
+  for (const category of ["fuel", "utilities", "railway", "rent"]) {
+    expect(matchesCategory(card, category)).toBe(false);
+  }
+  expect(matchesCategory(card, "cashback")).toBe(true);
+  expect(matchesCategory({ highlights: ["Rent is excluded."] }, "rent")).toBe(true);
+  expect(matchesCategory({ highlights: ["Extra points on eligible fuel purchases."] }, "fuel")).toBe(true);
 });

@@ -56,6 +56,8 @@ test("presents the commercial proposition with transparent trust links", async (
     ["Lounge access & spend checker", "/lounge-checker/"],
     ["Explore restricted-access cards", "/guides/invite-only-credit-cards/"],
     ["Browse by issuer", "/catalog/"],
+    ["Issuer help & card closure", "/help/issuers/"],
+    ["Track card changes", "/alerts/"],
   ];
   for (const [label, path] of expectedStaticIntents) {
     const link = Array.from(container.querySelectorAll("a[href]")).find((item) => item.textContent.includes(label));

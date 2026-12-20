@@ -12,6 +12,9 @@ body {
     overflow-x: hidden;
 }
 
+.embedded-tool body { min-width: 0; }
+.embedded-tool .ciq-shell, .embedded-tool .App { min-height: 0; }
+
 img, video, svg { max-width: 100%; }
 
 code {

@@ -120,13 +120,7 @@ def generateComparisonSeoMeta(cardA, cardB, customOverride=None, origin='https:/
     custom = {**priority, **(customOverride or {})}
     a, b = short_name(cardA), short_name(cardB)
     slug = custom.get('slug', f'{cardA["id"]}-vs-{cardB["id"]}')
-    text = ' '.join(str(c.get(k, '')) for c in (cardA, cardB) for k in ('bestFor', 'network', 'rewardLine')).lower()
-    if 'rupay' in text or 'upi' in text: suffix = 'RuPay: Best for UPI Scan & Pay Cashback?'
-    elif cardA['issuer'] == cardB['issuer']: suffix = f'Which {cardA["issuer"]} Card Should You Apply For?'
-    elif any(c.get('annualFeeAmount') == 0 for c in (cardA, cardB)) and any(c.get('annualFeeAmount', 0) > 0 for c in (cardA, cardB)):
-        suffix = f'Is the ₹{max(c.get("annualFeeAmount", 0) for c in (cardA,cardB))} + 18% GST Fee Worth It in {YEAR}?'
-    elif any(t in text for t in ('travel', 'forex', 'miles')): suffix = 'Forex Markup, Lounge Rules & Winner'
-    else: suffix = f'({YEAR}): Real ₹ Cashback & Capping Math'
+    suffix = "Fees, waiver rules and rewards"
     title = custom.get('title') or f'{a} vs {b}: {suffix}'
     if not custom.get('title') and len(title) >= 65:
         # Retain distinguishable product names before dropping the optional formula suffix.
@@ -139,7 +133,7 @@ def generateComparisonSeoMeta(cardA, cardB, customOverride=None, origin='https:/
         title = f'{a} vs {b}: fees & rewards'
         if len(title) > 67:
             title = f'{a} vs {b}'
-    return {'title': title, 'metaDescription': f'Compare {a} and {b}: eligible rewards, fee waivers, exclusions and lounge conditions. See dated issuer sources and a spending scenario.', 'h1': custom.get('h1', f'{a} vs {b}: fees, rewards and conditions'), 'canonicalUrl': f'{origin.rstrip("/")}/compare/{slug}/', 'slug': slug}
+    return {'title': title, 'metaDescription': f'Compare {a} and {b}: joining and renewal costs, reward rules, spending thresholds and exclusions with issuer sources.', 'h1': custom.get('h1', f'{a} vs {b}: fees, rewards and conditions'), 'canonicalUrl': f'{origin.rstrip("/")}/compare/{slug}/', 'slug': slug}
 
 
 def valid_comparison_route(route_slug, card_a_id, card_b_id, cards_by_id):
@@ -175,6 +169,10 @@ def go_link(card, pair, placement, origin):
 
 
 def cta(card, pair, placement, origin, label=None):
+    from restricted_access import restricted_access
+    access = restricted_access(card)
+    if access and access["accessType"] == "invite-only":
+        return f'<a href="{origin}/cards/{quote(card["id"])}/">{escape(short_name(card))} invitation terms</a>'
     if not card.get('active', True) or not card.get('applicationsOpen', True):
         return '<p>Applications are not confirmed open for this card. Check the issuer.</p>'
     return f'<a class="cta" href="{escape(go_link(card,pair,placement,origin), quote=True)}" rel="sponsored nofollow noopener" target="_blank">{escape(label or "Apply for " + short_name(card))} →</a>'
@@ -221,6 +219,107 @@ def pdf_links(card):
     return ' '.join(f'<a href="{escape(url, quote=True)}" rel="noopener" target="_blank">{escape(label)}</a>' for label, url in deduplicated)
 
 
+def fee_comparison(left, right):
+    """Show known membership costs when reward currencies cannot be compared."""
+    rows = []
+    for label, field in (("Joining fee", "joiningFeeAmount"), ("Renewal before waivers", "annualFeeAmount")):
+        amounts = [card.get(field) for card in (left, right)]
+        costs = [money(cost * 1.18) if cost is not None else "Check issuer terms" for cost in amounts]
+        if None in amounts:
+            difference = "Fee unavailable"
+        elif amounts[0] == amounts[1]:
+            difference = "Same listed cost"
+        else:
+            lower = left if amounts[0] < amounts[1] else right
+            difference = f'{short_name(lower)} costs {money(abs(amounts[0] - amounts[1]) * 1.18)} less'
+        rows.append(f'<tr><th scope="row">{label}</th><td>{costs[0]}</td><td>{costs[1]}</td><td>{escape(difference)}</td></tr>')
+    details = []
+    for card in (left, right):
+        threshold = waiver(card)
+        if threshold:
+            terms = f'{money(threshold)} of eligible spending a year averages {money(threshold / 12)} a month. Check the qualifying transactions before counting the waiver.'
+        else:
+            terms = fee_copy(card)
+        details.append(f'<li><strong>{escape(short_name(card))}</strong> · {escape(terms)}<br>{escape(card.get("rewardLine") or "")}</li>')
+    return f'''<section id="spending" class="comparison-block"><h2>How much more would you pay?</h2>
+<div class="table-scroll"><table><caption>Full membership costs including 18% GST when charged</caption>
+<thead><tr><th scope="col">Cost</th><th scope="col">{escape(short_name(left))}</th><th scope="col">{escape(short_name(right))}</th><th scope="col">Difference</th></tr></thead>
+<tbody>{"".join(rows)}</tbody></table></div>
+<h3>Renewal terms and rewards</h3><ul>{"".join(details)}</ul>
+<p>Compare the fee difference with the extra benefits you would use. The two reward programmes lack a verified cash value for the same purchase, so this table compares fees only.</p></section>'''
+
+
+def spending_comparison(left, right, pair, origin):
+    # Static profile verdicts use maintained model inputs only. Unknown categories
+    # remain explicitly unranked; lounge visits are never assigned a cash value.
+    shared_categories = [key for key in CATEGORIES
+                         if rules_for(left).get(key) and rules_for(right).get(key)]
+    if not shared_categories:
+        return fee_comparison(left, right)
+    quick_rows = []
+    for profile, monthly, category in (
+        ('Low spend', 10000, shared_categories[0]),
+        ('Mid spend', 30000, shared_categories[0]),
+        ('High spend', 75000, shared_categories[0]),
+    ):
+        a, b = estimate(left, monthly=monthly, category=category), estimate(right, monthly=monthly, category=category)
+        if a['net'] is not None and b['net'] is not None:
+            if round(a['net'], 2) == round(b['net'], 2):
+                quick = 'Tie in this modelled scenario'
+            else:
+                quick = short_name(left) if a['net'] > b['net'] else short_name(right)
+            detail = (f'At ₹{monthly:,}/month in {CATEGORIES.get(category, category)}, estimated net annual value '
+                      f'is {money(a["net"])} for {short_name(left)} and {money(b["net"])} for {short_name(right)}, '
+                      'after renewal fee and GST, applying only maintained reward rules and caps.')
+        else:
+            quick = 'No verified rupee winner'
+            detail = 'At least one fee or reward input is unknown, so this profile is not ranked.'
+        quick_rows.append(f'<tr><th scope="row">{profile}</th><td>{escape(quick)}</td><td>{escape(detail)}</td></tr>')
+
+    lounge_tags = [bool(set(c.get('bestFor') or []).intersection({'travel', 'lounge', 'forex'})) for c in (left, right)]
+    if lounge_tags[0] != lounge_tags[1]:
+        travel_fit = short_name(left if lounge_tags[0] else right) + ' is more travel-oriented in the recorded card profile; confirm visit caps and any spend threshold.'
+    else:
+        travel_fit = 'No sole lounge/travel winner is established from category tags alone. Compare the sourced lounge visit limits and qualifying-spend rules below; lounge visits are not assigned a rupee value.'
+    quick_rows.append(f'<tr><th scope="row">Lounge / travel</th><td>{escape("Conditional travel fit")}</td><td>{escape(travel_fit)}</td></tr>')
+    quick_table = f'''<section class="comparison-block" aria-labelledby="quick-winner-title"><h2 id="quick-winner-title">Quick winner verdict by spend profile</h2>
+<p>Static results are scenario-specific. A named winner appears only when both cards have maintained, comparable reward inputs; an unranked row means the available record does not support a fair cash comparison.</p>
+<div class="table-scroll" role="region" aria-label="Quick winner verdict by spend profile" tabindex="0"><table><caption>Illustrative renewal-year comparison after annual fee and GST</caption><thead><tr><th scope="col">Spend profile</th><th scope="col">Quick verdict</th><th scope="col">Why / scenario limits</th></tr></thead><tbody>{''.join(quick_rows)}</tbody></table></div></section>'''
+
+    fee_rows = []
+    for card in (left, right):
+        fee_amount = card.get('annualFeeAmount')
+        fee_gst = money(fee_amount * 1.18) if fee_amount is not None else 'not verified'
+        threshold_value = waiver(card)
+        threshold_text = money(threshold_value) + ' eligible annual spend' if threshold_value is not None else 'not verified / not applicable'
+        sample = estimate(card, monthly=20000, category=shared_categories[0])
+        net_value = money(sample['net']) if sample['net'] is not None else 'not estimated from maintained inputs'
+        assumption = ASSUMPTIONS.get(card['id'], 'Reward rate, cap or redemption value needs issuer-specific inputs; no cash estimate is invented.')
+        fee_rows.append(f'<tr><th scope="row">{escape(short_name(card))}</th><td>{escape(fee_gst)}</td><td>{escape(threshold_text)}</td><td>{escape(net_value)}</td><td>{escape(assumption)}</td></tr>')
+    break_even = f'''<section class="comparison-block" aria-labelledby="break-even-title"><h2 id="break-even-title">Break-even and fee-waiver math</h2>
+<p>Annual fee totals include 18% GST. The {escape(CATEGORIES[shared_categories[0]])} illustration uses ₹20,000 monthly spend and renewal-year waiver rules; it is shown only when the record supports a cash-equivalent calculation. Reward-eligible and waiver-eligible transactions may differ.</p>
+<div class="table-scroll" role="region" aria-label="Comparison fee and net value math" tabindex="0"><table><caption>Annual fee hurdle and modelled net value</caption><thead><tr><th scope="col">Card</th><th scope="col">Annual fee + GST</th><th scope="col">Renewal waiver threshold</th><th scope="col">Net at ₹20,000/month</th><th scope="col">Model basis</th></tr></thead><tbody>{''.join(fee_rows)}</tbody></table></div>
+<p>Where a cash value is not modelled, calculate your own redemption value from the issuer programme. Do not treat points or miles as rupees at face value.</p></section>'''
+
+    models=[]; outputs=''
+    for c in (left,right):
+        profile={'id':c['id'],'name':short_name(c),'rules':rules_for(c),'annualFee':c.get('annualFeeAmount'),'joiningFee':c.get('joiningFeeAmount'),'waiver':waiver(c),'apply':go_link(c,pair,'calculator_winner_cta',origin)};models.append(profile)
+        result=estimate(c, category=shared_categories[0])
+        assumption = ASSUMPTIONS.get(c['id'], 'Reward rates, caps or redemption value are not sufficiently structured for an exact rupee estimate. This is not a zero-reward claim.')
+        if c['id'] in RULES and not rules_for(c): assumption = 'This card record changed after the calculator model was reviewed. Rewards are not estimated until its inputs are reviewed again.'
+        values=lambda k: money(result[k]) if result[k] is not None else 'Not estimated'
+        outputs+=f'<article class="card" data-result="{escape(c["id"])}"><h3>{escape(short_name(c))}</h3><dl><dt>Estimated annual rewards (₹ equivalent)</dt><dd data-value="gross">{values("gross")}</dd><dt data-fee-label>Effective cost after spend waiver (including 18% GST)</dt><dd data-value="fee">{values("fee")}</dd><dt>Net annual value</dt><dd data-value="net">{values("net")}</dd></dl><p>{escape(assumption)}</p></article>'
+    payload=json.dumps(models,ensure_ascii=False).replace('<','\\u003c')
+    calculator=f'''<section id="spending" class="comparison-block" data-comparison-calculator><h2>See what you could keep after fees</h2><p><strong>Start with your usual monthly spend.</strong> Compare eligible rewards after fees and 18% GST before you apply.</p>
+<p>Illustration: equal eligible spending in each of 12 months / statement cycles, no refunds and no prior cap usage. Different merchant baskets may apply to each card; read both assumptions. Rewards are cash-equivalent estimates, not profit or guaranteed savings.</p>
+<label for="monthly-spend">Monthly spending: <output id="spend-output">₹20,000</output></label><input id="monthly-spend" type="range" min="10000" max="100000" step="1000" value="20000">
+<label for="spend-category">Eligible purchase scenario</label><select id="spend-category">{''.join(f'<option value="{key}">{label}</option>' for key,label in CATEGORIES.items() if key in shared_categories)}</select>
+<label for="fee-year">Membership year</label><select id="fee-year"><option value="renewal">Renewal year (eligible spend may waive fee)</option><option value="first">First year (joining fee; renewal waiver not applied)</option></select>
+<div class="grid">{outputs}</div><div id="calculator-winner" aria-live="polite">Compare the assumptions before choosing; unknown economics are not ranked.</div>
+<p>Excludes borrowing interest, redemption charges, extra transaction fees, vouchers, welcome gifts, lounge valuations, FX conversion and paid plans. Selecting Travel / Forex does not assume every travel booking is an overseas transaction. Waiver-eligible spend can differ from reward-eligible spend: this simplified scenario assumes all entered spend counts toward the displayed renewal threshold. Confirm the issuer's exact threshold boundary.</p><noscript><p>The ₹20,000/month example above is available without JavaScript. Enable JavaScript only to change the scenario.</p></noscript><script type="application/json" id="comparison-models">{payload}</script></section>'''
+    return quick_table + break_even + calculator
+
+
 def render_comparison_page(left, right, meta, cards, custom=None, extra=''):
     custom = custom or {}; pair = meta['slug']; origin = meta['canonicalUrl'].split('/compare/')[0]
     note = explicit_fee_tax(custom.get('note', 'Compare fees, caps and exclusions against your actual eligible spending. A higher headline rate is not a universal winner.'))
@@ -241,58 +340,7 @@ def render_comparison_page(left, right, meta, cards, custom=None, extra=''):
         lead = f'Can your usual spending reach the {money(threshold).removesuffix(".00")} annual fee-waiver threshold?'
     verdict = f'<section id="verdict" class="comparison-block"><h2>10-second FindMyBest.cards verdict</h2><p class="muted">Key decision</p><h3>{escape(lead)}</h3><p>{escape(note)}</p><div class="grid">{boxes}</div><p class="muted">Issuer MITC link checked: {escape(mitc_dates)} | No Sponsored Ranking. Issuer record checked: {escape(dates)}. Link checks confirm document availability, not a complete re-audit of every product rule.</p><p>FindMyBest.cards may earn a commission from a live partner application link. Compensation does not determine this comparison.</p></section>'
 
-    # Static profile verdicts use maintained model inputs only. Unknown categories
-    # remain explicitly unranked; lounge visits are never assigned a cash value.
-    shared_categories = [key for key in ('online', 'dining', 'groceries', 'travel', 'utilities', 'croma-online')
-                         if rules_for(left).get(key) and rules_for(right).get(key)]
-    quick_rows = []
-    for profile, monthly, category in (
-        ('Low spend', 10000, shared_categories[0] if shared_categories else None),
-        ('Mid spend', 30000, shared_categories[0] if shared_categories else None),
-        ('High spend', 75000, shared_categories[0] if shared_categories else None),
-    ):
-        if category:
-            a, b = estimate(left, monthly=monthly, category=category), estimate(right, monthly=monthly, category=category)
-            if a['net'] is not None and b['net'] is not None:
-                if round(a['net'], 2) == round(b['net'], 2):
-                    quick = 'Tie in this modelled scenario'
-                else:
-                    quick = short_name(left) if a['net'] > b['net'] else short_name(right)
-                detail = (f'At ₹{monthly:,}/month in {CATEGORIES.get(category, category)}, estimated net annual value '
-                          f'is {money(a["net"])} for {short_name(left)} and {money(b["net"])} for {short_name(right)}, '
-                          'after renewal fee and GST, applying only maintained reward rules and caps.')
-            else:
-                quick = 'No verified rupee winner'
-                detail = 'At least one fee or reward input is unknown, so this profile is not ranked.'
-        else:
-            quick = 'No verified rupee winner'
-            detail = 'The two maintained card records do not contain comparable reward rules for the same spending category.'
-        quick_rows.append(f'<tr><th scope="row">{profile}</th><td>{escape(quick)}</td><td>{escape(detail)}</td></tr>')
-
-    lounge_tags = [bool(set(c.get('bestFor') or []).intersection({'travel', 'lounge', 'forex'})) for c in (left, right)]
-    if lounge_tags[0] != lounge_tags[1]:
-        travel_fit = short_name(left if lounge_tags[0] else right) + ' is more travel-oriented in the recorded card profile; confirm visit caps and any spend threshold.'
-    else:
-        travel_fit = 'No sole lounge/travel winner is established from category tags alone. Compare the sourced lounge visit limits and qualifying-spend rules below; lounge visits are not assigned a rupee value.'
-    quick_rows.append(f'<tr><th scope="row">Lounge / travel</th><td>{escape("Conditional travel fit")}</td><td>{escape(travel_fit)}</td></tr>')
-    quick_table = f'''<section class="comparison-block" aria-labelledby="quick-winner-title"><h2 id="quick-winner-title">Quick winner verdict by spend profile</h2>
-<p>Static results are scenario-specific. A named winner appears only when both cards have maintained, comparable reward inputs; an unranked row means the available record does not support a fair cash comparison.</p>
-<div class="table-scroll" role="region" aria-label="Quick winner verdict by spend profile" tabindex="0"><table><caption>Illustrative renewal-year comparison after annual fee and GST</caption><thead><tr><th scope="col">Spend profile</th><th scope="col">Quick verdict</th><th scope="col">Why / scenario limits</th></tr></thead><tbody>{''.join(quick_rows)}</tbody></table></div></section>'''
-
-    fee_rows = []
-    for card in (left, right):
-        fee_amount = card.get('annualFeeAmount')
-        fee_gst = money(fee_amount * 1.18) if fee_amount is not None else 'not verified'
-        threshold_value = waiver(card)
-        threshold_text = money(threshold_value) + ' eligible annual spend' if threshold_value is not None else 'not verified / not applicable'
-        sample = estimate(card, monthly=20000, category='online')
-        net_value = money(sample['net']) if sample['net'] is not None else 'not estimated from maintained inputs'
-        assumption = ASSUMPTIONS.get(card['id'], 'Reward rate, cap or redemption value needs issuer-specific inputs; no cash estimate is invented.')
-        fee_rows.append(f'<tr><th scope="row">{escape(short_name(card))}</th><td>{escape(fee_gst)}</td><td>{escape(threshold_text)}</td><td>{escape(net_value)}</td><td>{escape(assumption)}</td></tr>')
-    break_even = f'''<section class="comparison-block" aria-labelledby="break-even-title"><h2 id="break-even-title">Break-even and fee-waiver math</h2>
-<p>Annual fee totals include 18% GST. The online illustration uses ₹20,000 monthly spend and renewal-year waiver rules; it is shown only when the record supports a cash-equivalent calculation. Reward-eligible and waiver-eligible transactions may differ.</p>
-<div class="table-scroll" role="region" aria-label="Comparison fee and net value math" tabindex="0"><table><caption>Annual fee hurdle and modelled net online value</caption><thead><tr><th scope="col">Card</th><th scope="col">Annual fee + GST</th><th scope="col">Renewal waiver threshold</th><th scope="col">Net at ₹20,000/month</th><th scope="col">Model basis</th></tr></thead><tbody>{''.join(fee_rows)}</tbody></table></div>
-<p>Where a cash value is not modelled, calculate your own redemption value from the issuer programme. Do not treat points or miles as rupees at face value.</p></section>'''
+    spending = spending_comparison(left, right, pair, origin)
 
     related = [row for row in TOP_COMPARISONS
                if row.get('slug') != pair and ({row.get('cardA'), row.get('cardB')} & {left['id'], right['id']})]
@@ -303,22 +351,6 @@ def render_comparison_page(left, right, meta, cards, custom=None, extra=''):
 <ul><li><a href="{origin}/cards/{escape(left['id'])}/">Read the {escape(short_name(left))} card review and issuer conditions</a></li>
 <li><a href="{origin}/cards/{escape(right['id'])}/">Read the {escape(short_name(right))} card review and issuer conditions</a></li>{related_links}</ul>
 <p><a href="{origin}/calculator/?card={quote(left['id'])}">Estimate {escape(short_name(left))} annual value</a> · <a href="{origin}/calculator/?card={quote(right['id'])}">Estimate {escape(short_name(right))} annual value</a> · <a href="{origin}/reward-calculator/">Compare points and transfer values</a></p></section>'''
-    models=[]; outputs=''
-    for c in (left,right):
-        profile={'id':c['id'],'name':short_name(c),'rules':rules_for(c),'annualFee':c.get('annualFeeAmount'),'joiningFee':c.get('joiningFeeAmount'),'waiver':waiver(c),'apply':go_link(c,pair,'calculator_winner_cta',origin)};models.append(profile)
-        result=estimate(c)
-        assumption = ASSUMPTIONS.get(c['id'], 'Reward rates, caps or redemption value are not sufficiently structured for an exact rupee estimate. This is not a zero-reward claim.')
-        if c['id'] in RULES and not rules_for(c): assumption = 'This card record changed after the calculator model was reviewed. Rewards are not estimated until its inputs are reviewed again.'
-        values=lambda k: money(result[k]) if result[k] is not None else 'Not estimated'
-        outputs+=f'<article class="card" data-result="{escape(c["id"])}"><h3>{escape(short_name(c))}</h3><dl><dt>Estimated annual rewards (₹ equivalent)</dt><dd data-value="gross">{values("gross")}</dd><dt data-fee-label>Effective cost after spend waiver (including 18% GST)</dt><dd data-value="fee">{values("fee")}</dd><dt>Net annual value</dt><dd data-value="net">{values("net")}</dd></dl><p>{escape(assumption)}</p></article>'
-    payload=json.dumps(models,ensure_ascii=False).replace('<','\\u003c')
-    calculator=f'''<section id="spending" class="comparison-block" data-comparison-calculator><h2>See what you could keep after fees</h2><p><strong>Start with your usual monthly spend.</strong> Compare eligible rewards after fees and 18% GST before you apply.</p>
-<p>Illustration: equal eligible spending in each of 12 months / statement cycles, no refunds and no prior cap usage. Different merchant baskets may apply to each card; read both assumptions. Rewards are cash-equivalent estimates, not profit or guaranteed savings.</p>
-<label for="monthly-spend">Monthly spending: <output id="spend-output">₹20,000</output></label><input id="monthly-spend" type="range" min="10000" max="100000" step="1000" value="20000">
-<label for="spend-category">Eligible purchase scenario</label><select id="spend-category">{''.join(f'<option value="{key}">{label}</option>' for key,label in CATEGORIES.items())}</select>
-<label for="fee-year">Membership year</label><select id="fee-year"><option value="renewal">Renewal year (eligible spend may waive fee)</option><option value="first">First year (joining fee; renewal waiver not applied)</option></select>
-<div class="grid">{outputs}</div><div id="calculator-winner" aria-live="polite">Compare the assumptions before choosing; unknown economics are not ranked.</div>
-<p>Excludes borrowing interest, redemption charges, extra transaction fees, vouchers, welcome gifts, lounge valuations, FX conversion and paid plans. Selecting Travel / Forex does not assume every travel booking is an overseas transaction. Waiver-eligible spend can differ from reward-eligible spend: this simplified scenario assumes all entered spend counts toward the displayed renewal threshold. Confirm the issuer's exact threshold boundary.</p><noscript><p>The ₹20,000/month online scenario above is available without JavaScript. Enable JavaScript only to change the scenario.</p></noscript><script type="application/json" id="comparison-models">{payload}</script></section>'''
     rows=[('Joining fee + GST',lambda c:f'{fee_copy(c, "joiningFee")} · {money(c["joiningFeeAmount"]*1.18) + " including 18% GST" if c.get("joiningFeeAmount") is not None else "amount not verified"}'),('Renewal fee + GST',lambda c:f'{fee_copy(c)} · {money(c["annualFeeAmount"]*1.18) + " including 18% GST before waiver" if c.get("annualFeeAmount") is not None else "amount not verified"}'),('Annual spend for renewal waiver',lambda c:money(waiver(c)) if waiver(c) is not None else 'Not verified / not applicable; see fee wording.'),('Base and accelerated rewards; caps',lambda c:known_text(c,['cashback','reward','point','cap'])),('Domestic/international lounges and spend conditions',lambda c:known_text(c,['lounge'])),('Forex markup (+ applicable GST)',lambda c:known_text(c,['forex','foreign-currency'])),('Issuer-wide fee notices',lambda c:ISSUER_RULE_UPDATES.get(c['issuer'], {}).get('text', 'No issuer-wide update recorded in this comparison.')),('Annual interest rate',lambda c:c.get('interestDisplay') or ('45% on overdue revolving credit under the linked ICICI MITC; confirm personal terms.' if c['id']=='icici-amazon-pay-credit-card' else 'Not verified; consult the linked issuer MITC and your personal offer.'))]
     for label,terms in [('UPI Scan & Pay',['upi','rupay']),('Utility bills & telecom',['utilit','telecom']),('Insurance premiums',['insurance']),('Government / NPS / tax payments',['government','nps','tax payments']),('Fuel & rent',['fuel','rent']),('Gold / jewellery',['gold purchases','jewellery','jewelry']),('School / education',['education','school'])]:
         rows.append((label,lambda c,terms=terms:known_text(c,terms)))
@@ -332,7 +364,7 @@ def render_comparison_page(left, right, meta, cards, custom=None, extra=''):
         alternatives += [c for c in cards if c['id'] in ['icici-amazon-pay-credit-card', 'csb-jupiter-edge-rupay'] and c['id'] not in {left['id'],right['id']} and c not in alternatives]
     fallback='<section id="alternatives" class="comparison-block"><h2>Application unsuccessful? Explore FD-backed and no-annual-fee alternatives</h2><p><strong>Check the entry requirements before you apply.</strong> Compare the deposit commitment, fees and issuer eligibility.</p><p>A secured or no-annual-fee card may be worth checking. These are not guaranteed or statistically high-approval offers. KYC, deposit, income and issuer conditions still apply.</p><div class="grid">'+''.join(f'<article class="card">{artwork(c)}<h3>{escape(c["name"])}</h3><p>{escape(fee_copy(c))}</p><p>{escape(c.get("eligibilityNote") or c.get("availabilityNote") or "Subject to issuer approval.")}</p><p>{escape(known_text(c, ["fixed deposit", "fd-backed", "secured"], ""))}</p>{cta(c,pair,"fallback_footer_ltf",origin)}</article>' for c in alternatives[:2])+'</div></section>'
     sticky=f'<div class="comparison-sticky">{cta(left,pair,"sticky_mobile_bar",origin,short_name(left))}{cta(right,pair,"sticky_mobile_bar",origin,short_name(right))}</div>'
-    body=f'<nav aria-label="Breadcrumb"><a href="{origin}/">Home</a> / <a href="{origin}/compare/">Compare cards</a></nav><h1>{escape(meta["h1"])}</h1><p>{escape(meta["metaDescription"])}</p>'+verdict+quick_table+break_even+calculator+exclusions+fallback+research_links+sticky
+    body=f'<nav aria-label="Breadcrumb"><a href="{origin}/">Home</a> / <a href="{origin}/compare/">Compare cards</a></nav><h1>{escape(meta["h1"])}</h1><p>{escape(meta["metaDescription"])}</p>'+verdict+spending+exclusions+fallback+research_links+sticky
     graph=[{'@type':'Organization','@id':origin+'/#organization','name':'FindMyBest.cards','url':origin+'/','email':'hi@findmybest.cards','contactPoint':{'@type':'ContactPoint','contactType':'editorial feedback','email':'hi@findmybest.cards'}},{'@type':'WebSite','@id':origin+'/#website','name':'FindMyBest.cards','url':origin+'/'},{'@type':'WebPage','@id':meta['canonicalUrl'],'url':meta['canonicalUrl'],'name':meta['title'],'description':meta['metaDescription'],'isPartOf':{'@id':origin+'/#website'}},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':name,'item':url} for i,(name,url) in enumerate([('Home',origin+'/'),('Compare Cards',origin+'/compare/'),(short_name(left)+' vs '+short_name(right),meta['canonicalUrl'])],1)]},{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i,'name':c['name'],'url':f'{origin}/cards/{c["id"]}/'} for i,c in enumerate((left,right),1)]}]
     for c in (left,right):
         node={'@type':'FinancialProduct','@id':f'{origin}/cards/{c["id"]}/#product','name':c['name'],'brand':{'@type':'Organization','name':c['issuer']},'feesAndCommissionsSpecification':fee_copy(c),'url':f'{origin}/cards/{c["id"]}/'}

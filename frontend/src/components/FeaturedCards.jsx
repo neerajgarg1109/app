@@ -1,6 +1,5 @@
 import React from "react";
 import { ArrowRight, BadgeIndianRupee, ExternalLink, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
 import CreditCardVisual from "./CreditCardVisual";
 import { trackApplyClick } from "../api";
 import { recordProductEvent } from "../productAnalytics";
@@ -69,15 +68,15 @@ function FeatureSection({ id, eyebrow, title, description, features, updatesLink
     <header className="ciq-highlight-header">
       <span className="ciq-highlight-icon"><Sparkles className="h-5 w-5" /></span>
       <div><h2 id={`${id}-title`} className="font-display">{title}</h2><p>{description}</p></div>
-      {updatesLink && <Link to="/updates" aria-label="See all card updates" className="ciq-highlight-updates">All updates →</Link>}
+      {updatesLink && <a href={`${process.env.PUBLIC_URL}/guides/news/`} aria-label="See all card updates" className="ciq-highlight-updates">All updates →</a>}
     </header>
     <div className="ciq-highlight-list">{features.map(({ card, label, summary }) => <article key={card.id} className="ciq-highlight-article">
       <div className="ciq-highlight-meta"><span className="ciq-highlight-badge">{label}</span><span>{card.issuer}</span></div>
       <h3 className="font-display">{card.name}</h3>
       <p className="ciq-highlight-summary">{summary}</p>
       <div className="ciq-highlight-footer">
-        <Link to={`/cards/${encodeURIComponent(card.id)}/`} className="ciq-press ciq-highlight-action">View details <ArrowRight className="h-3.5 w-3.5" /></Link>
-        {card.applyUrl && card.active !== false && card.applicationsOpen !== false && <a href={card.applyUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackApplication(card)} className="ciq-highlight-secondary">Apply now <ExternalLink className="h-3 w-3" /></a>}
+        <a href={`${process.env.PUBLIC_URL}/cards/${encodeURIComponent(card.id)}/`} className="ciq-press ciq-highlight-action">View details <ArrowRight className="h-3.5 w-3.5" /></a>
+        {card.applyUrl && card.active !== false && card.applicationsOpen !== false && <a href={card.applyUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" onClick={() => trackApplication(card)} className="ciq-highlight-secondary">Apply now <ExternalLink className="h-3 w-3" /></a>}
         {card.verifiedOn && <span className="ciq-highlight-date">Checked <time dateTime={card.verifiedOn}>{formatCustomerDate(card.verifiedOn)}</time></span>}
       </div>
     </article>)}</div>
@@ -89,7 +88,7 @@ function FeatureSection({ id, eyebrow, title, description, features, updatesLink
         <h2 id={`${id}-title`} className="mt-1 font-display text-2xl font-extrabold" style={{ color: "var(--ciq-ink)" }}>{title}</h2>
         <p className="mt-1 max-w-2xl text-sm" style={{ color: "var(--ciq-ink-soft)" }}>{description}</p>
       </div>
-      {updatesLink && !embedded && <Link to="/updates" className="text-sm font-semibold underline" style={{ color: "var(--ciq-teal)" }}>See all card updates</Link>}
+      {updatesLink && !embedded && <a href={`${process.env.PUBLIC_URL}/guides/news/`} className="text-sm font-semibold underline" style={{ color: "var(--ciq-teal)" }}>See all card updates</a>}
     </div>
     <div className={`mt-5 grid gap-4 ${embedded ? "" : "lg:grid-cols-2"}`}>
         {features.map(({ card, label, commercial, summary }) => (
@@ -104,8 +103,8 @@ function FeatureSection({ id, eyebrow, title, description, features, updatesLink
                 <p className="mt-0.5 text-xs font-semibold" style={{ color: "var(--ciq-teal)" }}>{card.issuer}</p>
                 <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}>{summary}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {card.applyUrl && card.active !== false && card.applicationsOpen !== false && <a href={card.applyUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackApplication(card)} className="ciq-press inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-white" style={{ background: "var(--ciq-teal-600)" }}>Apply now <ExternalLink className="h-4 w-4" /></a>}
-                  <Link to={`/cards/${encodeURIComponent(card.id)}/`} className="ciq-press inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>View details <ArrowRight className="h-4 w-4" /></Link>
+                  {card.applyUrl && card.active !== false && card.applicationsOpen !== false && <a href={card.applyUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" onClick={() => trackApplication(card)} className="ciq-press inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-white" style={{ background: "var(--ciq-teal-600)" }}>Apply now <ExternalLink className="h-4 w-4" /></a>}
+                  <a href={`${process.env.PUBLIC_URL}/cards/${encodeURIComponent(card.id)}/`} className="ciq-press inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>View details <ArrowRight className="h-4 w-4" /></a>
                 </div>
               </div>
             </div>
@@ -113,6 +112,6 @@ function FeatureSection({ id, eyebrow, title, description, features, updatesLink
           </article>
         ))}
       </div>
-      {updatesLink && embedded && <Link to="/updates" className="mt-4 inline-block text-sm font-semibold underline" style={{ color: "var(--ciq-teal)" }}>See all card updates</Link>}
+      {updatesLink && embedded && <a href={`${process.env.PUBLIC_URL}/guides/news/`} className="mt-4 inline-block text-sm font-semibold underline" style={{ color: "var(--ciq-teal)" }}>See all card updates</a>}
     </section>;
 }

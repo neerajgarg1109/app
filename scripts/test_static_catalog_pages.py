@@ -240,7 +240,6 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn(f'href="{ORIGIN}/wallet-picker/"', source, route)
             self.assertIn(f'href="{ORIGIN}/lounge-checker/"', source, route)
             self.assertIn(f'href="{ORIGIN}/methodology/"', source, route)
-        self.assertEqual(len(re.findall(r"<loc>", sitemap)), 132)
         self.assertIn(f"<loc>{ORIGIN}/mcc-checker/</loc>", sitemap)
         self.assertIn(f"<loc>{ORIGIN}/wallet-picker/</loc>", sitemap)
         self.assertIn(f"<loc>{ORIGIN}/lounge-checker/</loc>", sitemap)
@@ -378,11 +377,13 @@ class StaticCatalogTests(unittest.TestCase):
         too_deep = sorted(url for url, depth in distances.items() if depth > 2)
         self.assertFalse(too_deep, f"Sitemap pages more than two internal clicks from homepage: {too_deep}")
 
-    def test_sitemap_is_capped_and_contains_only_flagship_comparisons(self):
+    def test_sitemap_covers_the_full_catalog_and_only_preferred_comparisons(self):
         from comparison_engine import TOP_COMPARISONS
-        sitemap_path = BUILD / "sitemap.xml"
-        urls = [node.text or "" for node in ET.parse(sitemap_path).getroot().findall("{*}url/{*}loc")]
-        self.assertEqual(len(urls), 132)
+        urls = {node.text for node in ET.parse(BUILD / "sitemap.xml").findall("{*}url/{*}loc")}
+        for section in ("cards", "categories", "issuers", "guides"):
+            expected = {f"{ORIGIN}/{p.parent.relative_to(BUILD).as_posix()}/"
+                        for p in (BUILD / section).rglob("index.html")}
+            self.assertSetEqual(expected, {u for u in urls if u.startswith(f"{ORIGIN}/{section}/")})
         required = {
             f"{ORIGIN}/", f"{ORIGIN}/catalog/", f"{ORIGIN}/compare/",
             f"{ORIGIN}/calculator/", f"{ORIGIN}/lounges/",
@@ -397,10 +398,11 @@ class StaticCatalogTests(unittest.TestCase):
             f"{ORIGIN}/cards/axis-google-pay-flex-axis-bank-credit-card/",
         }
         self.assertTrue(expected_priority_card_routes.issubset(set(urls)))
-        self.assertNotIn(f"{ORIGIN}/cards/axis-axis-bank-freecharge-plus-credit-card/", set(urls))
+        self.assertIn(f"{ORIGIN}/cards/axis-axis-bank-freecharge-plus-credit-card/", urls)
         expected_comparisons = {f"{ORIGIN}/compare/{row['slug']}/" for row in TOP_COMPARISONS}
         actual_comparisons = {url for url in urls if url.startswith(f"{ORIGIN}/compare/") and url != f"{ORIGIN}/compare/"}
-        self.assertEqual(actual_comparisons, expected_comparisons)
+        self.assertTrue(expected_comparisons.issubset(actual_comparisons))
+        self.assertEqual(actual_comparisons, set(MANIFEST["comparison_urls"]))
         self.assertFalse(any(url.endswith("/compare/") and "-vs-" in url for url in urls))
         card_urls = [url for url in urls if url.startswith(f"{ORIGIN}/cards/")]
         priority_card_ids = {card_id for row in TOP_COMPARISONS for card_id in (row["cardA"], row["cardB"])}
@@ -757,7 +759,11 @@ class StaticCatalogTests(unittest.TestCase):
                 self.assertTrue(all(p['source'] == [card_id] for p in placements))
                 self.assertEqual(source.count('rel="sponsored nofollow noopener" target="_blank"'), 3)
             else:
-                self.assertIn('Explore secured and first-card alternatives', source)
+                access = restricted_access(CARDS_BY_ID[card_id])
+                if access and access['accessType'] == 'invite-only':
+                    self.assertIn('How invitations work', source)
+                else:
+                    self.assertIn('See other cards from', source)
             self.assertIn('/calculator/?card=' + card_id, source)
             matching = []
             for url in comparison_urls:
@@ -895,7 +901,11 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertLess(text.index('Our Editorial &amp; Financial Transparency'), text.index('<footer'), path)
         for path in (BUILD / 'compare').glob('*/index.html'):
             text = path.read_text()
-            self.assertIn('Estimated annual rewards (₹ equivalent)', text)
+            if 'data-comparison-calculator' in text:
+                self.assertEqual(text.count('Estimated annual rewards (₹ equivalent)'), 2, path)
+            else:
+                self.assertIn('Renewal terms and rewards', text, path)
+                self.assertNotIn('Estimated annual rewards (₹ equivalent)', text, path)
             self.assertNotIn('100% approval-rate FD cards', text)
             self.assertNotIn('Cash in Pocket', text)
 
@@ -942,7 +952,8 @@ class StaticCatalogTests(unittest.TestCase):
                 if '<strong>Annual fee:</strong>' not in article:
                     continue
                 self.assertIn('View details', article, relative)
-                if 'Applications closed' in article:
+                if 'Applications closed' in article or 'Invitation only' in article:
+                    self.assertNotIn('/go/', article)
                     continue
                 apply = next(link for link in Document(article).links if '/go/' in link)
                 query = parse_qs(urlparse(apply).query)
@@ -1011,7 +1022,7 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertNotIn('\"@type\": \"Product\"', source)
             self.assertNotRegex(source.lower(), r"likely to meet|guaranteed approval|approval odds")
 
-    def test_every_sitemap_card_has_recent_issuer_sources_and_review_date(self):
+    def test_catalog_sources_and_recent_flagship_reviews(self):
         sitemap_path = BUILD / "sitemap.xml"
         sitemap_urls = [
             node.text
@@ -1019,15 +1030,23 @@ class StaticCatalogTests(unittest.TestCase):
             if node.tag.endswith("loc") and node.text
         ]
         card_urls = [url for url in sitemap_urls if urlparse(url).path.startswith("/cards/")]
-        self.assertEqual(len(card_urls), 72, "Expected the maintained flagship-card slice in the sitemap")
+        self.assertEqual(set(card_urls), {f"{ORIGIN}/cards/{card_id}/" for card_id in CARD_IDS})
+        for card_id in CARD_IDS:
+            card = CARDS_BY_ID[card_id]
+            self.assertLessEqual(date.fromisoformat(card["verifiedOn"]), date.today(), card_id)
+            self.assertTrue(card["sourceUrls"], card_id)
+            for source in card["sourceUrls"]:
+                self.assertEqual(urlparse(source).scheme, "https", card_id)
+                self.assertTrue(urlparse(source).netloc, card_id)
 
         with (BUILD / "card-terms-data.csv").open(encoding="utf-8-sig", newline="") as handle:
             rows = list(csv.DictReader(handle))
         rows_by_url = {row["card_page_url"]: row for row in rows}
         today = date.today()
-        for url in card_urls:
+        self.assertEqual(len(rows_by_url), 72)
+        for url in rows_by_url:
             with self.subTest(url=url):
-                self.assertIn(url, rows_by_url, "Sitemap card is missing from the source-linked terms export")
+                self.assertIn(url, card_urls)
                 row = rows_by_url[url]
                 checked = date.fromisoformat(row["verified_on"])
                 age_days = (today - checked).days
@@ -1044,12 +1063,18 @@ class StaticCatalogTests(unittest.TestCase):
     def test_every_card_has_fee_aware_spend_scenarios_and_mitc_watchouts(self):
         for card_id in CARD_IDS:
             source = (BUILD / "cards" / card_id / "index.html").read_text()
-            self.assertIn("Who should get it—and who should skip it?", source, card_id)
-            self.assertIn("Indian spend math: annual value after fees", source, card_id)
-            self.assertIn("Utilities / rent", source, card_id)
-            self.assertIn("Key MITC watchouts, caps and access conditions", source, card_id)
-            self.assertIn("Estimate this card's annual value using your spending", source, card_id)
-            self.assertIn("last checked", source.lower(), card_id)
+            self.assertNotIn("illustrative effective value", source, card_id)
+            if card_id in {"sbi-elite", "sbi-bpcl", "sbi-bpcl-octane", "hdfc-infinia-credit-card", "hdfc-diners-club-black-metal-edition-credit-card"}:
+                self.assertIn("Utilities / rent", source)
+                self.assertIn("Key MITC watchouts, caps and access conditions", source)
+            else:
+                self.assertIn(html.escape(CARDS_BY_ID[card_id]["rewardLine"]), source, card_id)
+                self.assertIn("Full cost including 18% GST", source)
+                self.assertIn("Reward limits and conditions", source)
+                self.assertIn(f"/reward-calculator/?card={card_id}", source)
+        example = (BUILD / "cards/sbi-cashback-sbi/index.html").read_text()
+        self.assertIn("₹1,178.82", example)
+        self.assertIn("₹16,666.67", example)
 
     def test_infinia_page_uses_issuer_reward_values_instead_of_generic_yield_examples(self):
         source = (BUILD / "cards/hdfc-infinia-credit-card/index.html").read_text()
@@ -1209,7 +1234,6 @@ class StaticCatalogTests(unittest.TestCase):
         robots_text = (BUILD / "robots.txt").read_text()
         sitemap_urls = [node.text or "" for node in ET.parse(sitemap_path).getroot().findall("{*}url/{*}loc")]
         sitemap_set = set(sitemap_urls)
-        self.assertEqual(len(sitemap_urls), 132)
         self.assertIn(f"Sitemap: {ORIGIN}/sitemap.xml", robots_text)
         self.assertIn("Allow: /", robots_text)
         self.assertFalse(re.search(r"^\s*Disallow:\s*\S", robots_text, re.I | re.M), robots_text)
@@ -1525,8 +1549,8 @@ class StaticCatalogTests(unittest.TestCase):
         sitemap = [node.text or "" for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")]
         sitemap_cards = {url for url in sitemap if "/cards/" in url}
         self.assertNotIn(f"{ORIGIN}/card-terms-data.csv", sitemap)
-        self.assertEqual({row["card_page_url"] for row in rows}, sitemap_cards)
-        self.assertEqual(len(rows), len(sitemap_cards))
+        self.assertLessEqual({row["card_page_url"] for row in rows}, sitemap_cards)
+        self.assertEqual(len(rows), 72)
         for row in rows:
             self.assertTrue(row["verified_on"], row["card_id"])
             self.assertTrue(row["reward_summary"], row["card_id"])
@@ -1541,9 +1565,9 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn(phrase.lower(), source)
         self.assertIn('title="findmybest.cards credit card value calculator"', source)
         self.assertIn(f'src="{ORIGIN}/#/calculator?embedded=1"', source)
-        self.assertIn('scrolling="no"', source)
+        self.assertNotIn('scrolling="no"', source)
         self.assertIn("resizeobserver", source)
-        self.assertIn("content.getboundingclientrect().height", source)
+        self.assertIn("root.getboundingclientrect().height", source)
         self.assertIn("height:760px", source)
         self.assertNotIn("math.max(760", source)
         self.assertNotIn(f'href="{ORIGIN}/#/calculator"', source)
@@ -1561,11 +1585,14 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn(f'href="{ORIGIN}/compare/"', source)
             self.assertNotIn(f'href="{ORIGIN}/#/cards?compare=', source)
             self.assertIn('"@type": "ItemList"', source)
-            for phrase in (
-                "Quick winner verdict by spend profile", "Low spend", "Mid spend", "High spend",
-                "Lounge / travel", "Break-even and fee-waiver math", "Related comparisons and card research",
-            ):
-                self.assertIn(phrase, source, path)
+            self.assertIn("Related comparisons and card research", source, path)
+            if "data-comparison-calculator" in source:
+                for phrase in ("Quick winner verdict by spend profile", "Low spend", "Mid spend", "High spend", "Break-even and fee-waiver math"):
+                    self.assertIn(phrase, source, path)
+            else:
+                self.assertIn("Full membership costs including 18% GST when charged", source, path)
+                self.assertNotIn('id="monthly-spend"', source, path)
+                self.assertNotIn("No verified rupee winner", source, path)
             self.assertIn("/calculator/?card=", source, path)
             self.assertIn("/reward-calculator/", source, path)
 

@@ -7,7 +7,7 @@ export default function CustomerNav({ onHome } = {}) {
   const location = currentHashLocation();
   return (
     <nav className="ciq-container ciq-container--wide" aria-label="Main navigation">
-      <div className="grid grid-cols-2 gap-2 pb-2 sm:flex sm:flex-wrap">
+      <div className="flex gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible">
         {NAV_ITEMS.map((item) => {
           const current = location.pathname;
           const active = item.href === "/reward-calculator/"
@@ -20,7 +20,7 @@ export default function CustomerNav({ onHome } = {}) {
               ? current === "/lounge-checker"
             : item.href === "/" ? current === "/" : item.href === "/catalog/" ? current.startsWith("/cards") : item.href === "/calculator/" ? current.startsWith("/calculator") : false;
           const localRoute = process.env.NODE_ENV === "development" ? localRouteFor(item.href) : null;
-          const className = "ciq-press rounded-xl border bg-white px-3 py-2 text-center text-xs font-semibold sm:rounded-full sm:text-sm";
+          const className = "ciq-press shrink-0 rounded-full border bg-white px-3 py-2.5 text-center text-xs font-semibold sm:py-2 sm:text-sm";
           const style = {
             borderColor: active ? "var(--ciq-teal-600)" : "var(--ciq-line)",
             background: active ? "#f2faf7" : "#fff",

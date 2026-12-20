@@ -3,7 +3,6 @@ import { createRoot } from "react-dom/client";
 import FeaturedCards from "./FeaturedCards";
 import { trackApplyClick } from "../api";
 
-jest.mock("react-router-dom", () => ({ Link: ({ to, children, ...props }) => <a href={to} {...props}>{children}</a> }));
 jest.mock("./CreditCardVisual", () => ({ card }) => <div>{card.name} image</div>);
 jest.mock("../api", () => ({ trackApplyClick: jest.fn(() => Promise.resolve()) }));
 jest.mock("../productAnalytics", () => ({ recordProductEvent: jest.fn() }));
@@ -37,8 +36,9 @@ test("labels paid placement and new launches without changing rankings", async (
   expect(container.textContent).toContain("Promoted placement");
   expect(container.textContent).toContain("New launch");
   expect(container.textContent).toContain("Promotion never changes match scores");
-  expect(Array.from(container.querySelectorAll("a")).map((link) => link.getAttribute("href"))).toEqual(expect.arrayContaining(["/cards/partner/", "/cards/launch/", "/updates"]));
+  expect(Array.from(container.querySelectorAll("a")).map((link) => link.getAttribute("href"))).toEqual(expect.arrayContaining(["/cards/partner/", "/cards/launch/", "/guides/news/"]));
   const launchApply = Array.from(container.querySelectorAll("a")).find((link) => link.getAttribute("href") === "https://bank.example/launch");
+  expect(launchApply.rel.split(" ")).toContain("sponsored");
   expect(launchApply.textContent).toContain("Apply now");
   await act(async () => launchApply.click());
   expect(trackApplyClick).toHaveBeenCalledWith("launch", null);

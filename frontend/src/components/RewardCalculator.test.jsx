@@ -4,7 +4,8 @@ import RewardCalculator from "./RewardCalculator";
 import { calculateCardRewards, getCards } from "../api";
 
 jest.mock("../api", () => ({ getCards: jest.fn(), calculateCardRewards: jest.fn() }));
-jest.mock("react-router-dom", () => ({ Link: ({ to, children, ...props }) => <a href={to} {...props}>{children}</a> }));
+let mockSearch = "";
+jest.mock("react-router-dom", () => ({ useLocation: () => ({ search: mockSearch }), Link: ({ to, children, ...props }) => <a href={to} {...props}>{children}</a> }));
 global.IS_REACT_ACT_ENVIRONMENT = true;
 
 test("requires a selected card and positive spend", async () => {
@@ -31,4 +32,17 @@ test("submits selected card and shows comparative valuations", async () => {
   expect(container.textContent).toContain("Statement credit*");
   expect(container.textContent).toContain("Card One");
   await act(async () => root.unmount()); container.remove();
+});
+
+test("preselects a deep-linked card outside the default results", async () => {
+  mockSearch = "?embedded=1&card=chosen";
+  const cards = Array.from({ length: 21 }, (_, i) => ({ id: String(i), name: "Other " + i }));
+  getCards.mockResolvedValue([...cards, { id: "chosen", name: "Selected Card" }]);
+  const container = document.createElement("div");
+  const root = createRoot(container);
+  await act(async () => root.render(<RewardCalculator />));
+  expect(container.textContent).toContain("Selected Card");
+  expect(container.querySelector('input[type="checkbox"]').checked).toBe(true);
+  await act(async () => root.unmount());
+  mockSearch = "";
 });

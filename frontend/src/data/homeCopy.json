@@ -17,6 +17,14 @@
       "Check lounge caps, UPI rules and utility fee exclusions"
     ]
   ],
+  "research": [
+    ["Cashback caps and annual fees", "/guides/best-cashback-credit-cards-india/"],
+    ["Lifetime-free cards and optional charges", "/guides/best-lifetime-free-credit-cards-india/"],
+    ["Fuel rewards and surcharge waivers", "/guides/best-fuel-credit-cards-india/"],
+    ["Premium cards and waiver thresholds", "/categories/premium/"],
+    ["HDFC Infinia fees and redemption limits", "/cards/hdfc-infinia-credit-card/"],
+    ["Diners Black Metal quarterly milestones", "/cards/hdfc-diners-club-black-metal-edition-credit-card/"]
+  ],
   "tools": [
     {
       "title": "Find Your Best Card",
@@ -30,7 +38,7 @@
     },
     {
       "title": "The Rupee Calculator",
-      "text": "See your estimated net annual value after fees and 18% GST.",
+      "text": "Compare annual reward estimates after renewal fees, before GST.",
       "url": "/calculator/"
     },
     {
