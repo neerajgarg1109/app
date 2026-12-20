@@ -27,3 +27,19 @@ test("puts decision-critical facts first and collapses deeper detail", async () 
   expect(text).toContain("Checked against issuer information");
   await act(async () => root.unmount());
 });
+
+test("links alternative card pages directly to their canonical static routes", async () => {
+  const cardWithAlternative = {
+    ...card,
+    editorial: {
+      ...card.editorial,
+      alternatives: [{ id: "peer-card", name: "Peer Card", reason: "Compare its fee and rewards." }],
+    },
+  };
+  const container = document.createElement("div");
+  const root = createRoot(container);
+  await act(async () => root.render(<CardDetails card={cardWithAlternative} onApply={jest.fn()} />));
+  expect(container.querySelector('a[href="/cards/peer-card/"]')?.textContent).toContain("Peer Card");
+  expect(container.querySelector('a[href="/#/cards/peer-card/"]')).toBeNull();
+  await act(async () => root.unmount());
+});

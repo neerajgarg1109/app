@@ -26,14 +26,14 @@ export default function CustomerFooter() {
       <div className="customer-footer-inner">
         <div className="customer-footer-grid">
           <div className="customer-footer-about">
-            <Link to="/" className="customer-footer-brand" aria-label="FindMyBest.cards home"><span className="customer-footer-mark" aria-hidden="true"><span /></span><span>FindMyBest<span className="customer-footer-iq">.cards</span></span></Link>
+            <a href={publicDestination("/")} className="customer-footer-brand" aria-label="FindMyBest.cards home"><span className="customer-footer-mark" aria-hidden="true"><span /></span><span>FindMyBest<span className="customer-footer-iq">.cards</span></span></a>
             <p>{CONTENT.description}</p>
           </div>
           {groups.map((group, index) => (
             <section key={group.title} aria-labelledby={`footer-group-${index}`}>
               <h2 id={`footer-group-${index}`}>{group.title}</h2>
               <ul>{group.links.map(({ label, url: storedUrl }) => <li key={`${label}-${storedUrl}`}>
-                {localSpaRoute(footerRoute(storedUrl)) ? <Link to={localSpaRoute(footerRoute(storedUrl))}>{label}</Link> : isSpaDestination(footerRoute(storedUrl)) ? <Link to={footerRoute(storedUrl)}>{label}</Link> : <a href={publicDestination(footerRoute(storedUrl))}>{label}</a>}
+                {localSpaRoute(footerRoute(storedUrl)) ? <Link to={localSpaRoute(footerRoute(storedUrl))}>{label}</Link> : <a href={publicDestination(footerRoute(storedUrl))}>{label}</a>}
               </li>)}</ul>
             </section>
           ))}
@@ -46,10 +46,6 @@ export default function CustomerFooter() {
   );
 }
 
-function isSpaDestination(url) {
-  return url === "/reward-calculator" || url === "/mcc-checker" || url === "/mcc-checker/" || url === "/wallet-picker" || url === "/wallet-picker/" || url === "/lounge-checker" || url === "/lounge-checker/" || [ "/wallet-optimizer", "/alerts", "/help/issuers", "/cards", "/calculator", "/updates", "/restricted-cards"].some((path) => url.startsWith(path));
-}
-
 function localSpaRoute(url) {
   if (process.env.NODE_ENV !== "development") return null;
   if (url === "/compare/") return "/cards?mode=compare";
@@ -59,6 +55,8 @@ function localSpaRoute(url) {
   if (url === "/mcc-checker/") return "/mcc-checker";
   if (url === "/wallet-picker/") return "/wallet-picker";
   if (url === "/lounge-checker/") return "/lounge-checker";
+  if (url === "/alerts/") return "/alerts";
+  if (url === "/help/issuers/") return "/help/issuers";
   if (url === "/lounges/") return "/cards?category=travel";
   if (url === "/guides/" || url.startsWith("/guides/new-credit-cards/")) return "/updates";
   if (url.startsWith("/guides/invite-only-credit-cards/")) return "/restricted-cards";
@@ -74,5 +72,5 @@ function publicDestination(url) {
 }
 
 function footerRoute(url) {
-  return ({"/": "/", "/cards": "/catalog/", "/cards?mode=compare": "/compare/", "/calculator": "/calculator/", "/reward-calculator": "/reward-calculator/", "/mcc-checker": "/mcc-checker/", "/wallet-picker": "/wallet-picker/", "/lounge-checker": "/lounge-checker/", "/updates": "/guides/new-credit-cards/", "/restricted-cards": "/guides/invite-only-credit-cards/"})[url] || url;
+  return ({"/": "/", "/cards": "/catalog/", "/cards?mode=compare": "/compare/", "/calculator": "/calculator/", "/reward-calculator": "/reward-calculator/", "/mcc-checker": "/mcc-checker/", "/wallet-picker": "/wallet-picker/", "/wallet-optimizer": "/wallet-picker/", "/lounge-checker": "/lounge-checker/", "/alerts": "/alerts/", "/help/issuers": "/help/issuers/", "/updates": "/guides/new-credit-cards/", "/restricted-cards": "/guides/invite-only-credit-cards/"})[url] || url;
 }

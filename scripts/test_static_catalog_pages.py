@@ -3,13 +3,18 @@
 import csv
 import json
 import html
+from datetime import date
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
 import re
 import sys
+from threading import Thread
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
+from urllib.request import HTTPRedirectHandler, build_opener
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,7 +105,7 @@ class Document(HTMLParser):
 
 
 def generated_pages():
-    roots = [BUILD / "cards", BUILD / "issuers", BUILD / "categories", BUILD / "catalog", BUILD / "methodology", BUILD / "calculator", BUILD / "reward-calculator", BUILD / "mcc-checker", BUILD / "wallet-picker", BUILD / "lounge-checker", BUILD / "compare", BUILD / "updates", BUILD / "lounges", BUILD / "restricted-cards", BUILD / "guides"]
+    roots = [BUILD / "cards", BUILD / "issuers", BUILD / "categories", BUILD / "catalog", BUILD / "methodology", BUILD / "calculator", BUILD / "reward-calculator", BUILD / "mcc-checker", BUILD / "wallet-picker", BUILD / "lounge-checker", BUILD / "alerts", BUILD / "help", BUILD / "compare", BUILD / "updates", BUILD / "lounges", BUILD / "restricted-cards", BUILD / "guides"]
     return [path for root in roots for path in root.rglob("index.html")] + [root / "index.html" for root in roots if (root / "index.html").exists()]
 
 
@@ -384,11 +389,14 @@ class StaticCatalogTests(unittest.TestCase):
             f"{ORIGIN}/mcc-checker/",
             f"{ORIGIN}/wallet-picker/",
             f"{ORIGIN}/lounge-checker/",
-            f"{ORIGIN}/guides/", f"{ORIGIN}/guides/news/",
             f"{ORIGIN}/categories/premium/",
+            f"{ORIGIN}/guides/", f"{ORIGIN}/guides/news/",
         }
         self.assertTrue(required.issubset(set(urls)))
-        self.assertIn(f"{ORIGIN}/cards/axis-google-pay-flex-axis-bank-credit-card/", set(urls))
+        expected_priority_card_routes = {
+            f"{ORIGIN}/cards/axis-google-pay-flex-axis-bank-credit-card/",
+        }
+        self.assertTrue(expected_priority_card_routes.issubset(set(urls)))
         self.assertNotIn(f"{ORIGIN}/cards/axis-axis-bank-freecharge-plus-credit-card/", set(urls))
         expected_comparisons = {f"{ORIGIN}/compare/{row['slug']}/" for row in TOP_COMPARISONS}
         actual_comparisons = {url for url in urls if url.startswith(f"{ORIGIN}/compare/") and url != f"{ORIGIN}/compare/"}
@@ -470,7 +478,7 @@ class StaticCatalogTests(unittest.TestCase):
         canonical = f"{ORIGIN}/compare/sbi-cashback-vs-hdfc-millennia/"
         self.assertEqual(document.meta["canonical"], canonical)
         self.assertEqual(document.robots, ["noindex, follow"])
-        self.assertEqual(document.refresh_targets, [f"0; url={canonical}"])
+        self.assertFalse(document.refresh_targets, "Legacy alias must not add a second client-side redirect")
         target = BUILD / "compare" / "sbi-cashback-vs-hdfc-millennia" / "index.html"
         self.assertTrue(target.is_file())
         self.assertEqual(Document(target.read_text()).meta["canonical"], canonical)
@@ -496,16 +504,73 @@ class StaticCatalogTests(unittest.TestCase):
                 doc = Document(path.read_text())
                 canonical_url = f"{ORIGIN}/compare/{canonical_slug}/"
                 self.assertEqual(doc.meta.get("canonical"), canonical_url)
-                if slug != "sbi-cashback-sbi-vs-hdfc-millennia":
-                    self.assertFalse(doc.refresh_targets, f"Unexpected redirect loop/fallback on {slug}")
+                self.assertEqual(doc.canonicals, [canonical_url], f"Expected one canonical on {slug}")
+                self.assertFalse(doc.refresh_targets, f"Unexpected client redirect on {slug}")
                 if canonical_slug == slug:
                     self.assertEqual(doc.robots, ["index, follow, max-image-preview:large"])
                     self.assertIn(f"<loc>{canonical_url}</loc>", sitemap)
                 else:
                     self.assertEqual(doc.robots, ["noindex, follow"])
+                    self.assertNotIn(f"<loc>{ORIGIN}/compare/{slug}/</loc>", sitemap)
                     target = BUILD / "compare" / canonical_slug / "index.html"
                     self.assertTrue(target.is_file(), f"Canonical target missing for {slug}: {canonical_url}")
                     self.assertEqual(Document(target.read_text()).meta.get("canonical"), canonical_url)
+
+    def test_six_gsc_comparison_paths_use_one_trailing_slash_redirect_then_return_200(self):
+        canonicals = {
+            "hdfc-infinia-vs-axis-magnus": "hdfc-infinia-vs-axis-magnus",
+            "hdfc-regalia-gold-vs-axis-atlas": "axis-atlas-vs-hdfc-regalia-gold",
+            "tata-neu-infinity-vs-sbi-cashback": "tata-neu-infinity-vs-sbi-cashback",
+            "axis-atlas-vs-amex-platinum-travel": "axis-atlas-vs-amex-platinum-travel",
+            "airtel-axis-vs-swiggy-hdfc": "hdfc-swiggy-vs-airtel-axis",
+            "sbi-cashback-sbi-vs-hdfc-millennia": "sbi-cashback-vs-hdfc-millennia",
+        }
+
+        class QuietStaticHandler(SimpleHTTPRequestHandler):
+            def log_message(self, *_args):
+                pass
+
+        class RedirectTrace(HTTPRedirectHandler):
+            def __init__(self):
+                self.redirects = []
+
+            def redirect_request(self, request, file_pointer, code, message, headers, new_url):
+                self.redirects.append((code, request.full_url, new_url))
+                return super().redirect_request(request, file_pointer, code, message, headers, new_url)
+
+        handler = partial(QuietStaticHandler, directory=str(BUILD))
+        try:
+            server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        except PermissionError as error:
+            self.skipTest(f"Sandbox does not permit a localhost HTTP test server: {error}")
+
+        with server:
+            server_thread = Thread(target=server.serve_forever, daemon=True)
+            server_thread.start()
+            try:
+                local_origin = f"http://127.0.0.1:{server.server_port}"
+                for slug, canonical_slug in canonicals.items():
+                    with self.subTest(slug=slug):
+                        trace = RedirectTrace()
+                        response = build_opener(trace).open(
+                            f"{local_origin}/compare/{slug}", timeout=5
+                        )
+                        body = response.read().decode("utf-8")
+                        expected_path = f"/compare/{slug}/"
+                        self.assertEqual(response.status, 200)
+                        self.assertEqual(response.geturl(), f"{local_origin}{expected_path}")
+                        self.assertEqual(len(trace.redirects), 1, trace.redirects)
+                        self.assertEqual(trace.redirects[0][0], 301)
+                        self.assertEqual(trace.redirects[0][2], f"{local_origin}{expected_path}")
+                        document = Document(body)
+                        self.assertEqual(
+                            document.meta.get("canonical"),
+                            f"{ORIGIN}/compare/{canonical_slug}/",
+                        )
+                        self.assertFalse(document.refresh_targets)
+            finally:
+                server.shutdown()
+                server_thread.join(timeout=5)
 
     def test_airtel_swiggy_alias_uses_exact_catalog_cards_and_preferred_canonical(self):
         alias = BUILD / "compare" / "airtel-axis-vs-swiggy-hdfc" / "index.html"
@@ -672,6 +737,10 @@ class StaticCatalogTests(unittest.TestCase):
         hydration = (BUILD / 'public-footer.js').read_text()
         self.assertIn("'/updates': '/guides/new-credit-cards/'", hydration)
         self.assertIn("'/restricted-cards': '/guides/invite-only-credit-cards/'", hydration)
+        self.assertIn("'/wallet-optimizer': '/wallet-picker/'", hydration)
+        self.assertIn("'/alerts': '/alerts/'", hydration)
+        self.assertIn("'/help/issuers': '/help/issuers/'", hydration)
+        self.assertNotIn("path === '/' ||", hydration)
 
     def test_card_pages_have_tracked_placements_and_complete_matching_comparisons(self):
         from urllib.parse import parse_qs
@@ -703,6 +772,92 @@ class StaticCatalogTests(unittest.TestCase):
         for pair in ('sbi-cashback-vs-hdfc-millennia', 'sbi-cashback-vs-amazon-pay-icici', 'rbl-jalsa-vs-sbi-cashback-sbi'):
             self.assertIn('/compare/' + pair + '/', sbi)
 
+    def test_flagship_card_editorial_verdicts_are_unique_and_rendered_in_static_html(self):
+        sitemap_urls = [
+            node.text or ""
+            for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")
+        ]
+        card_ids = [urlparse(url).path.rstrip("/").split("/")[-1] for url in sitemap_urls if "/cards/" in url]
+        verdicts = []
+        for card_id in card_ids:
+            editorial = CARDS_BY_ID[card_id].get("editorial") or {}
+            verdict = editorial.get("verdict", "").strip()
+            source = (BUILD / "cards" / card_id / "index.html").read_text()
+            rendered = re.search(r'<h3>FindMyBest\.cards verdict</h3><p>(.*?)</p>', source, re.S)
+            with self.subTest(card_id=card_id):
+                self.assertTrue(verdict, f"Missing editorial verdict for {card_id}")
+                self.assertIsNotNone(rendered, f"Verdict not visible in static HTML for {card_id}")
+                self.assertIn(html.escape(CARDS_BY_ID[card_id]["name"]), source, card_id)
+                verdicts.append(html.unescape(rendered.group(1)).strip().casefold())
+        self.assertEqual(len(verdicts), len(set(verdicts)), "Flagship card pages share repeated editorial verdicts")
+
+    def test_generic_flagship_card_summaries_are_replaced_with_structured_details(self):
+        sitemap_urls = [
+            node.text or ""
+            for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")
+        ]
+        targeted_ids = [
+            urlparse(url).path.rstrip("/").split("/")[-1]
+            for url in sitemap_urls
+            if "/cards/" in url
+            and re.search(
+                r"\bis a paid card focused on\b",
+                (CARDS_BY_ID[urlparse(url).path.rstrip("/").split("/")[-1]].get("editorial") or {}).get("summary", ""),
+                re.I,
+            )
+        ]
+        self.assertTrue(targeted_ids, "Expected to exercise legacy generic card summaries")
+        descriptions = []
+        for card_id in targeted_ids:
+            card = CARDS_BY_ID[card_id]
+            document = Document((BUILD / "cards" / card_id / "index.html").read_text())
+            description = document.meta.get("description", "")
+            with self.subTest(card_id=card_id):
+                self.assertNotRegex(description, r"(?i)is a paid card focused on")
+                self.assertLessEqual(len(description), 160)
+                self.assertTrue(description.startswith(card["name"] + ": "), description)
+                self.assertIn("Annual fee", description)
+                self.assertIn(card["rewardLine"], " ".join(document.visible_text))
+                self.assertIn(card["annualFee"], " ".join(document.visible_text))
+                descriptions.append(description.casefold())
+        self.assertEqual(len(descriptions), len(set(descriptions)), "Structured card summaries should remain distinct")
+
+    def test_every_sitemap_description_is_concise_and_distinct(self):
+        sitemap_urls = [
+            node.text or ""
+            for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")
+        ]
+        descriptions = []
+        for url in sitemap_urls:
+            path = BUILD / urlparse(url).path.strip("/") / "index.html"
+            document = Document(path.read_text())
+            description = document.meta.get("description", "")
+            with self.subTest(url=url):
+                self.assertTrue(description)
+                self.assertLessEqual(len(description), 160, f"Long description ({len(description)}): {url}")
+            descriptions.append(description.casefold())
+        self.assertEqual(len(descriptions), len(set(descriptions)), "Sitemap descriptions should be unique")
+
+    def test_bandhan_verdicts_link_to_variant_specific_issuer_evidence(self):
+        expected = {
+            "bandhan-sparks-credit-card": "Sparks",
+            "bandhan-ignite-credit-card": "Ignite",
+            "bandhan-flare-credit-card": "Flare",
+            "bandhan-lumina-credit-card": "Lumina",
+        }
+        for card_id, variant in expected.items():
+            card = CARDS_BY_ID[card_id]
+            detail_url = f"https://creditcards.bandhan.bank.in/card-details/{variant}/"
+            verdict = card["editorial"]["verdict"]
+            source = (BUILD / "cards" / card_id / "index.html").read_text()
+            with self.subTest(card_id=card_id):
+                self.assertIn(detail_url, card["sourceUrls"])
+                self.assertIn(card["rewardLine"], verdict)
+                self.assertIn(f'href="{detail_url}"', source)
+                self.assertNotIn("annual fee", verdict.casefold())
+                self.assertNotIn("joining fee", verdict.casefold())
+                self.assertNotIn("uatnew.bandhanbank.com/sites/default/files/2024-02", source)
+
     def test_homepage_prerenders_shared_copy_and_every_page_discloses_affiliates(self):
         copy = json.loads((ROOT / 'frontend/src/data/homeCopy.json').read_text())
         footer = json.loads((ROOT / 'frontend/src/data/footerContent.json').read_text())
@@ -723,7 +878,13 @@ class StaticCatalogTests(unittest.TestCase):
         for path in self.pages + [BUILD / 'index.html']:
             text = path.read_text()
             self.assertIn('<meta name="cuelinks-verification" content="VERIFY-CL-XDN19F2J"', text, path)
-            if path not in (BUILD / "mcc-checker" / "index.html", BUILD / "wallet-picker" / "index.html", BUILD / "lounge-checker" / "index.html"):
+            if path not in (
+                BUILD / "mcc-checker" / "index.html",
+                BUILD / "wallet-picker" / "index.html",
+                BUILD / "lounge-checker" / "index.html",
+                BUILD / "alerts" / "index.html",
+                BUILD / "help" / "issuers" / "index.html",
+            ):
                 self.assertIn("334577", text, path)
                 self.assertIn("cdn0.cuelinks.com/js/", text, path)
                 self.assertIn("cuelinksv2.js", text, path)
@@ -800,6 +961,21 @@ class StaticCatalogTests(unittest.TestCase):
     def test_every_generated_page_has_the_same_complete_footer(self):
         content = json.loads((ROOT / "frontend/src/data/footerContent.json").read_text())
         from public_footer import destination
+        canonical_footer_routes = {
+            "/": ORIGIN + "/",
+            "/cards": ORIGIN + "/catalog/",
+            "/cards?mode=compare": ORIGIN + "/compare/",
+            "/calculator": ORIGIN + "/calculator/",
+            "/reward-calculator": ORIGIN + "/reward-calculator/",
+            "/mcc-checker": ORIGIN + "/mcc-checker/",
+            "/wallet-picker": ORIGIN + "/wallet-picker/",
+            "/wallet-optimizer": ORIGIN + "/wallet-picker/",
+            "/lounge-checker": ORIGIN + "/lounge-checker/",
+            "/alerts": ORIGIN + "/alerts/",
+            "/help/issuers": ORIGIN + "/help/issuers/",
+        }
+        for source_route, canonical_url in canonical_footer_routes.items():
+            self.assertEqual(destination(ORIGIN, source_route), canonical_url, source_route)
         expected = {ORIGIN + "/", "mailto:hi@findmybest.cards"} | {destination(ORIGIN, link["url"]) for group in content["groups"] for link in group["links"]}
         for path in self.pages:
             source = path.read_text()
@@ -834,6 +1010,36 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn('CreditCard', source)
             self.assertNotIn('\"@type\": \"Product\"', source)
             self.assertNotRegex(source.lower(), r"likely to meet|guaranteed approval|approval odds")
+
+    def test_every_sitemap_card_has_recent_issuer_sources_and_review_date(self):
+        sitemap_path = BUILD / "sitemap.xml"
+        sitemap_urls = [
+            node.text
+            for node in ET.parse(sitemap_path).getroot().iter()
+            if node.tag.endswith("loc") and node.text
+        ]
+        card_urls = [url for url in sitemap_urls if urlparse(url).path.startswith("/cards/")]
+        self.assertEqual(len(card_urls), 72, "Expected the maintained flagship-card slice in the sitemap")
+
+        with (BUILD / "card-terms-data.csv").open(encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        rows_by_url = {row["card_page_url"]: row for row in rows}
+        today = date.today()
+        for url in card_urls:
+            with self.subTest(url=url):
+                self.assertIn(url, rows_by_url, "Sitemap card is missing from the source-linked terms export")
+                row = rows_by_url[url]
+                checked = date.fromisoformat(row["verified_on"])
+                age_days = (today - checked).days
+                self.assertGreaterEqual(age_days, 0, f"Review date is in the future: {row['card_id']}")
+                self.assertLessEqual(age_days, 60, f"Issuer-source review is stale: {row['card_id']}")
+
+                sources = json.loads(row["official_source_urls"])
+                self.assertTrue(sources, f"No issuer source recorded for {row['card_id']}")
+                self.assertTrue(
+                    all(urlparse(source).scheme == "https" and urlparse(source).netloc for source in sources),
+                    f"Every source must be a valid HTTPS URL for {row['card_id']}",
+                )
 
     def test_every_card_has_fee_aware_spend_scenarios_and_mitc_watchouts(self):
         for card_id in CARD_IDS:
@@ -883,7 +1089,7 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn("From 1 December 2026", source)
             self.assertIn("MCCs 5172, 5541, 5542 and 5983", source)
             self.assertIn("https://www.sbicard.com/en/most-important-terms-and-conditions.page", source)
-            self.assertIn("Checked 2026-12-16", source)
+            self.assertIn("Checked 2026-12-16 against linked issuer or partner sources", source)
             self.assertIn("Do not count travel spend at the BPCL fuel rate", source)
 
     def test_sbi_elite_page_uses_current_milestones_caps_and_lounge_limits(self):
@@ -906,7 +1112,7 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertIn("https://www.sbicard.com/en/cardholder-agreement.page", source)
         self.assertIn("https://www.sbicard.com/en/most-important-terms-and-conditions.page", source)
         self.assertIn("https://www.sbicard.com/en/faq/complimentary-priority-pass-membership.page", source)
-        self.assertIn("Checked 2026-12-16", source)
+        self.assertIn("Checked 2026-12-16 against linked issuer or partner sources", source)
         self.assertNotIn("1% illustrative effective value", source)
 
     def test_every_card_has_financial_product_schema_without_invalid_review_markup(self):
@@ -1003,7 +1209,7 @@ class StaticCatalogTests(unittest.TestCase):
         robots_text = (BUILD / "robots.txt").read_text()
         sitemap_urls = [node.text or "" for node in ET.parse(sitemap_path).getroot().findall("{*}url/{*}loc")]
         sitemap_set = set(sitemap_urls)
-        self.assertLessEqual(len(sitemap_urls), 132)
+        self.assertEqual(len(sitemap_urls), 132)
         self.assertIn(f"Sitemap: {ORIGIN}/sitemap.xml", robots_text)
         self.assertIn("Allow: /", robots_text)
         self.assertFalse(re.search(r"^\s*Disallow:\s*\S", robots_text, re.I | re.M), robots_text)
@@ -1084,6 +1290,46 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertEqual(len(sitemap_titles), len(set(sitemap_titles)), "Sitemap has duplicate titles")
         self.assertEqual(len(sitemap_descriptions), len(set(sitemap_descriptions)), "Sitemap has duplicate descriptions")
 
+    def test_sitemap_pages_have_distinct_static_content_instead_of_empty_shells(self):
+        sitemap_urls = [
+            node.text or ""
+            for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")
+        ]
+        normalized_bodies = []
+        for url in sitemap_urls:
+            relative = unquote(urlparse(url).path).strip("/")
+            path = BUILD / relative / "index.html" if relative else BUILD / "index.html"
+            document = Document(path.read_text())
+            words = re.findall(r"[\w₹]+", " ".join(document.visible_text).casefold())
+            with self.subTest(url=url):
+                self.assertGreaterEqual(
+                    len(words),
+                    250,
+                    f"Sitemap page appears to have an empty or very thin static body: {url}",
+                )
+                normalized_bodies.append(" ".join(words))
+        self.assertEqual(
+            len(normalized_bodies),
+            len(set(normalized_bodies)),
+            "Sitemap contains duplicate visible page bodies",
+        )
+
+    def test_indexable_pages_use_static_destinations_for_public_routes(self):
+        sitemap_urls = [node.text or "" for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")]
+        allowed_client_only_routes = set()
+        found_hash_routes = set()
+        for url in sitemap_urls:
+            relative = unquote(urlparse(url).path).strip("/")
+            path = BUILD / relative / "index.html" if relative else BUILD / "index.html"
+            for href in Document(path.read_text()).links:
+                marker = f"{ORIGIN}/#/"
+                if not href.startswith(marker):
+                    continue
+                route = href[len(marker):].split("?", 1)[0].strip("/")
+                found_hash_routes.add(route)
+                self.assertIn(route, allowed_client_only_routes, f"Use a static canonical link for {href} on {url}")
+        self.assertEqual(found_hash_routes, allowed_client_only_routes)
+
         # React Link elements render anchors too; keep their generated card
         # destinations on the same directory URL shape as static canonicals.
         for source_path in (ROOT / "frontend" / "src").rglob("*.jsx"):
@@ -1106,15 +1352,65 @@ class StaticCatalogTests(unittest.TestCase):
                     continue
                 self.assertTrue(route.endswith("/"), f"React internal route lacks trailing slash in {source_path}: {value}")
 
+    def test_alert_and_issuer_tools_have_direct_noindex_static_routes(self):
+        route_checks = {
+            "alerts": (f"{ORIGIN}/alerts/", f"{ORIGIN}/#/alerts?embedded=1", "Card change alerts"),
+            "help/issuers": (f"{ORIGIN}/help/issuers/", f"{ORIGIN}/#/help/issuers?embedded=1", "Indian card issuer contacts and closure help"),
+        }
+        sitemap = (BUILD / "sitemap.xml").read_text()
+        for route, (canonical, iframe, heading) in route_checks.items():
+            path = BUILD / route / "index.html"
+            self.assertTrue(path.is_file(), f"Missing static client-tool wrapper {route}")
+            source = path.read_text()
+            document = Document(source)
+            self.assertEqual(document.meta.get("canonical"), canonical)
+            self.assertEqual(document.robots, ["noindex, follow"])
+            self.assertIn(heading.lower(), " ".join(document.visible_text).lower())
+            self.assertIn(f'src="{iframe}"', source)
+            self.assertNotIn(f"<loc>{canonical}</loc>", sitemap)
+
+    def test_every_sitemap_page_is_reachable_within_two_internal_clicks(self):
+        sitemap_urls = [
+            node.text or ""
+            for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")
+        ]
+        path_to_url = {urlparse(url).path or "/": url for url in sitemap_urls}
+        graph = {path: set() for path in path_to_url}
+
+        for source_path in graph:
+            relative = source_path.strip("/")
+            page_path = BUILD / relative / "index.html" if relative else BUILD / "index.html"
+            self.assertTrue(page_path.is_file(), f"Sitemap page is missing: {path_to_url[source_path]}")
+            document = Document(page_path.read_text())
+            for link in document.links:
+                parsed = urlparse(link)
+                if parsed.scheme not in ("", "https"):
+                    continue
+                if parsed.netloc and parsed.netloc.lower() != urlparse(ORIGIN).netloc.lower():
+                    continue
+                target_path = parsed.path or "/"
+                if target_path in path_to_url and target_path != source_path:
+                    graph[source_path].add(target_path)
+
+        depths = {"/": 0}
+        frontier = ["/"]
+        while frontier:
+            current = frontier.pop(0)
+            for target in graph[current]:
+                if target not in depths:
+                    depths[target] = depths[current] + 1
+                    frontier.append(target)
+
+        unreachable = [path_to_url[path] for path in path_to_url if path not in depths]
+        too_deep = [path_to_url[path] for path, depth in depths.items() if depth > 2]
+        self.assertFalse(unreachable, f"Sitemap pages cannot be reached from the homepage: {unreachable}")
+        self.assertFalse(too_deep, f"Sitemap pages are more than two internal clicks from the homepage: {too_deep}")
+
     def test_generated_public_pages_have_no_meta_refresh_or_redirect_config(self):
         html_files = [path for path in BUILD.rglob("*.html") if "go" not in path.relative_to(BUILD).parts]
-        approved_legacy_refresh = BUILD / "compare" / "sbi-cashback-sbi-vs-hdfc-millennia" / "index.html"
         for path in html_files:
             document = Document(path.read_text())
-            if path == approved_legacy_refresh:
-                self.assertEqual(document.refresh_targets, [f"0; url={ORIGIN}/compare/sbi-cashback-vs-hdfc-millennia/"])
-            else:
-                self.assertFalse(document.refresh_targets, f"Meta refresh redirect in {path}: {document.refresh_targets}")
+            self.assertFalse(document.refresh_targets, f"Meta refresh redirect in {path}: {document.refresh_targets}")
         redirect_names = {"_redirects", "vercel.json", "netlify.toml"}
         redirect_files = [path for root in (ROOT, BUILD) for path in root.rglob("*")
                           if path.is_file() and path.name in redirect_names]
@@ -1220,7 +1516,8 @@ class StaticCatalogTests(unittest.TestCase):
     def test_methodology_publishes_source_linked_flagship_card_dataset(self):
         source = (BUILD / "methodology" / "index.html").read_text()
         self.assertIn(f'href="{ORIGIN}/card-terms-data.csv"', source)
-        self.assertIn("row-level verification date", source)
+        self.assertIn("row-level verification dates", source)
+        self.assertIn("distinct official source URLs", source)
         dataset_path = BUILD / "card-terms-data.csv"
         self.assertTrue(dataset_path.is_file())
         with dataset_path.open(encoding="utf-8-sig", newline="") as dataset_file:
@@ -1261,7 +1558,8 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn("Renewal fee + GST", source)
             self.assertIn("Joining fee + GST", source)
             self.assertIn("FindMyBest.cards view", source)
-            self.assertIn("#/cards?compare=", source)
+            self.assertIn(f'href="{ORIGIN}/compare/"', source)
+            self.assertNotIn(f'href="{ORIGIN}/#/cards?compare=', source)
             self.assertIn('"@type": "ItemList"', source)
             for phrase in (
                 "Quick winner verdict by spend profile", "Low spend", "Mid spend", "High spend",
@@ -1272,12 +1570,31 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn("/reward-calculator/", source, path)
 
     def test_updates_distinguish_verification_from_launch_dates(self):
+        hub = (BUILD / "updates" / "index.html").read_text().lower()
+        for phrase in ("catalogue source-check history", "source-check date", "does not mean a product launched", "sourced credit-card news archive"):
+            self.assertIn(phrase, hub)
+        self.assertIn("<table", hub)
+        self.assertIn(f'href="{ORIGIN}/methodology/"', hub)
         pages = list((BUILD / "updates").glob("*/index.html"))
         self.assertGreaterEqual(len(pages), 1)
         for path in pages:
             source = path.read_text().lower()
             self.assertIn("verification date", source)
             self.assertIn("not necessarily a product launch", source)
+
+    def test_short_guide_pages_now_answer_distinct_reader_questions(self):
+        launch = Document((BUILD / "guides/new-credit-cards/index.html").read_text())
+        for phrase in ("announced cards and access status", "changes to existing cards", "six checks before applying", "limited-time offer"):
+            self.assertIn(phrase, " ".join(launch.visible_text).lower())
+        self.assertTrue(any("/guides/news/" in link for link in launch.links))
+        self.assertTrue(any(link.startswith("https://") and "=" not in link for link in launch.links))
+
+        access = Document((BUILD / "guides/invite-only-credit-cards/index.html").read_text())
+        access_text = " ".join(access.visible_text).lower()
+        for phrase in ("how access routes differ", "invitation-based", "existing relationship", "partner or branch channel", "customer-segment requirement", "questions to ask the issuer"):
+            self.assertIn(phrase, access_text)
+        self.assertIn(f'{ORIGIN}/restricted-cards/', access.links)
+        self.assertGreaterEqual(len(access.links), 8)
 
     def test_lounge_hub_explains_access_limits(self):
         source = (BUILD / "lounges" / "index.html").read_text().lower()
@@ -1288,7 +1605,7 @@ class StaticCatalogTests(unittest.TestCase):
         source = (BUILD / "restricted-cards" / "index.html").read_text().lower()
         for phrase in ("invite-only", "restricted", "excluded from findmybest.cards’s general quiz", "does not guarantee approval", "issuing bank decides"):
             self.assertIn(phrase, source)
-        self.assertIn(f'{ORIGIN}/#/restricted-cards', source)
+        self.assertIn(f'href="{ORIGIN}/guides/invite-only-credit-cards/"', source)
 
     def test_guides_cover_high_intent_discovery_journeys(self):
         pages = list((BUILD / "guides").glob("*/index.html"))
@@ -1388,7 +1705,7 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn('class="reading-wrap"', source)
             self.assertIn('aria-labelledby="related-title"', source)
             self.assertIn("min read", source)
-            self.assertIn("← Close a card" if path.parent.name.startswith("close-") else "← All guides", source)
+            self.assertIn("← Card closure guide" if path.parent.name.startswith("close-") else "← All guides", source)
 
     def test_best_card_guides_are_sourced_substantial_and_not_paid_rankings(self):
         pages = list((BUILD / "guides").glob("best-*/index.html"))

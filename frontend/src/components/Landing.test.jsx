@@ -46,6 +46,21 @@ test("presents the commercial proposition with transparent trust links", async (
   expect(topicLinks).toContain("/reward-calculator/");
   expect(topicLinks).toContain("/lounge-checker/");
   expect(topicLinks).toContain("/methodology/");
+  const expectedStaticIntents = [
+    ["Search cards", "/catalog/"],
+    ["New card launches", "/guides/news/"],
+    ["The Rupee Calculator", "/calculator/"],
+    ["Wallet Optimizer", "/wallet-picker/"],
+    ["Reward & transfer partner calculator", "/reward-calculator/"],
+    ["My Wallet: best card for this spend", "/wallet-picker/"],
+    ["Lounge access & spend checker", "/lounge-checker/"],
+    ["Explore restricted-access cards", "/guides/invite-only-credit-cards/"],
+    ["Browse by issuer", "/catalog/"],
+  ];
+  for (const [label, path] of expectedStaticIntents) {
+    const link = Array.from(container.querySelectorAll("a[href]")).find((item) => item.textContent.includes(label));
+    expect(link?.getAttribute("href")).toBe(`${process.env.PUBLIC_URL || ""}${path}`);
+  }
   expect(container.textContent.match(/Find my best card/g)).toHaveLength(1);
   expect(container.textContent).not.toContain("Search and explore all cards");
   const closureLink = Array.from(container.querySelectorAll("a")).find((link) => link.textContent === "Close a card");

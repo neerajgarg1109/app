@@ -39,6 +39,10 @@
           "url": "/reward-calculator/"
         },
         {
+          "label": "MCC & QR Checker",
+          "url": "/mcc-checker"
+        },
+        {
           "label": "Lounge access checker",
           "url": "/lounge-checker/"
         },

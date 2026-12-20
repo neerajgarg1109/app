@@ -22,6 +22,16 @@ def minutes(body):
     return max(1, math.ceil(len(re.sub('<[^>]+>', ' ', body).split()) / 200))
 
 
+def concise_description(value, limit=160):
+    text = re.sub(r'\s+', ' ', str(value or '')).strip()
+    if len(text) <= limit:
+        return text
+    clipped = text[:limit - 1]
+    if ' ' in clipped:
+        clipped = clipped.rsplit(' ', 1)[0]
+    return clipped.rstrip(' ,;:-') + '…'
+
+
 def theme(post):
     for key in ('cashback', 'travel', 'fuel', 'rupay', 'first', 'lifetime', 'close', 'invite'):
         if key in post['slug']:
@@ -39,6 +49,7 @@ def cover(post):
 
 
 def shell(title, description, canonical, content, origin, schema, script=''):
+    description = concise_description(description)
     styles = (TEMPLATES / 'guide-blog.css').read_text() + BRAND_CSS + MAIN_NAV_CSS + FOOTER_CSS
     publisher = {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'email': 'hi@findmybest.cards', 'contactPoint': {'@type': 'ContactPoint', 'contactType': 'editorial feedback', 'email': 'hi@findmybest.cards'}}
     if '@graph' in schema:
@@ -46,6 +57,13 @@ def shell(title, description, canonical, content, origin, schema, script=''):
             schema['@graph'].append(publisher)
     else:
         schema.setdefault('publisher', publisher)
+    schema_nodes = schema.get('@graph', [schema])
+    for node in schema_nodes:
+        node_types = node.get('@type', [])
+        if isinstance(node_types, str):
+            node_types = [node_types]
+        if set(node_types).intersection({'WebPage', 'CollectionPage', 'Article', 'BlogPosting', 'NewsArticle'}):
+            node['description'] = description
     schema_json = json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c')
     nodes = schema.get('@graph', [schema])
     og_type = 'article' if any(node.get('@type') in ('Article', 'BlogPosting', 'NewsArticle') for node in nodes) else 'website'
@@ -171,8 +189,8 @@ def render_article(post, posts, origin, share):
         body += '<h2>Find your issuer’s closure guide</h2><ul>' + ''.join(
             f'<li><a href="{escape(p["url"])}">{escape(p["title"])}</a></li>' for p in issuer_guides
         ) + '</ul>'
-    back_url = f'{origin}/#/help/issuers' if closing else f'{origin}/guides/'
-    back_label = '← Close a card' if closing else '← All guides'
+    back_url = f'{origin}/guides/close-credit-card-india/' if closing else f'{origin}/guides/'
+    back_label = '← Card closure guide' if closing else '← All guides'
     related = [p for p in posts if p['slug'] != post['slug'] and (p['category'] == 'Card management') == closing]
     related.sort(key=lambda p: p['category'] != post['category'])
     related_cards = ''.join(article_card(p) for p in related[:3])

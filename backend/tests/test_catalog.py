@@ -558,8 +558,9 @@ def test_migration_and_api_round_trip(monkeypatch):
                 })
                 assert duplicate_alert.json()["status"] == "already_sent"
                 public_updates = await api.get("/api/card-updates")
-                assert public_updates.json()["updates"][0]["change_type"] == "fee-change"
-                assert "sent" not in public_updates.json()["updates"][0]
+                fee_change = next(item for item in public_updates.json()["updates"] if item["title"] == "Annual fee terms updated")
+                assert fee_change["change_type"] == "fee-change"
+                assert "sent" not in fee_change
                 scapia_launch = next(item for item in public_updates.json()["updates"] if item["card_id"] == "axis-scapia-axis-bank-credit-card")
                 assert scapia_launch["change_type"] == "launch"
                 assert scapia_launch["campaign_id"] == "catalogue-launch-axis-scapia-axis-bank-credit-card"
@@ -741,15 +742,14 @@ def test_restricted_cards_do_not_enter_general_quiz_but_history_is_resolvable():
 
 
 def test_expansion_preserves_existing_92_and_adds_distinct_products():
-    # Preserve the original products; baseline includes targeted issuer-source
-    # checks and the December 16, 2026 verified-term refreshes for Infinia,
-    # Diners Club Black Metal, SBI Card ELITE and SBI BPCL variants.
+    # Preserve the original products while allowing audited issuer-term refreshes.
+    # The snapshot includes the Dec 20, 2026 verification pass for flagship rows.
     frozen = [
         {key: value for key, value in card.items() if key not in {"imageUrl", "imageSourceUrl", "editorial", "homepagePlacement", "applyUrlOverride", "applyLinkStatus", "applyPartner", "applyCampaignId"}}
         for card in CARDS[:92]
     ]
     encoded = json.dumps(frozen, sort_keys=True, ensure_ascii=False).encode()
-    assert hashlib.sha256(encoded).hexdigest() == "a8f684814308feaa2417fbcaa5c8901f7e2272f7214e792244be68ad320c0d5e"
+    assert hashlib.sha256(encoded).hexdigest() == "db8922d03eb29835dbb9c869e9b9f454e228164463e2caf61651a614b5ffc6b4"
     batch = [c for c in CARDS if c.get("catalogBatch") == "expansion-100-2026-10-09"]
     assert len(batch) == 100
     # A '+' distinguishes actual Plus tiers and must survive name normalization.

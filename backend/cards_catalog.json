@@ -809,7 +809,7 @@
     "sourceUrls": [
       "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -886,7 +886,7 @@
       "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-axis-bank-ace-credit-card.pdf?sfvrsn=1109dfe1_2",
       "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf?sfvrsn=843429b3_11"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -976,7 +976,7 @@
       "https://www.axis.bank.in/docs/default-source/default-document-library/cashback-tncs---final.pdf?sfvrsn=b55a0e1a_5",
       "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf?sfvrsn=843429b3_11"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -1070,7 +1070,7 @@
       "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-cashback-for-airtel-axis-bank-credit-card.pdf",
       "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-airtel-cbcc-cvp.pdf?sfvrsn=9deed8c1_5"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -1311,7 +1311,7 @@
     "sourceUrls": [
       "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -1384,7 +1384,7 @@
     "sourceUrls": [
       "https://www.axis.bank.in/cards/credit-card/axis-bank-neo-credit-card"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -1813,11 +1813,11 @@
     "annualFeeAmount": 0,
     "joiningFee": "No joining fee",
     "joiningFeeAmount": 0,
-    "rewardLine": "5% Amazon rewards for Prime members; 3% for non-Prime members",
+    "rewardLine": "5% on Amazon India for Prime members, 3% for non-Prime; 2% on eligible Amazon Pay partner sites",
     "highlights": [
-      "1% rewards on other eligible purchases; rewards credit to Amazon Pay balance.",
-      "2% at eligible Amazon Pay partner merchants using Login and Pay with Amazon.",
-      "No joining or annual fee; some Amazon categories have reduced or excluded rewards."
+      "Earn 2% on 100+ eligible Amazon Pay merchant websites when paying through Amazon Pay; 1% applies to other eligible payments.",
+      "Amazon Pay balance is the reward destination. Prime status does not increase the stated 2% earn on selected digital, gift-card and Amazon Pay categories.",
+      "No joining or annual fee; gold, rent, fuel, tax-related and specified EMI transactions are excluded."
     ],
     "bestFor": [
       "cashback",
@@ -1831,9 +1831,10 @@
     "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
     "applyUrl": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
     "sourceUrls": [
-      "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card"
+      "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
+      "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card/faqs"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -1843,21 +1844,23 @@
     "imageUrl": "/cards/icici-amazon-pay-credit-card-646c9091eb.webp",
     "imageSourceUrl": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/cards/amazon/amazon-card-banner.webp",
     "editorial": {
-      "summary": "Amazon Pay ICICI Bank Credit Card is a no-annual-fee option centred on straightforward cashback, shopping rewards and online spending.",
+      "summary": "Amazon Pay ICICI is a lifetime-free co-branded card whose strongest return is tied to eligible Amazon purchases and Amazon Pay merchant checkout.",
       "idealFor": [
         "People who prioritise straightforward cashback.",
         "People who prioritise shopping rewards.",
         "People who prefer keeping a card without an annual membership cost."
       ],
       "strengths": [
-        "5% Amazon rewards for Prime members; 3% for non-Prime members."
+        "Prime members earn 5% on eligible Amazon India purchases and non-Prime members earn 3%.",
+        "Eligible Amazon Pay partner-site payments earn 2%, with 1% on other eligible payments.",
+        "No joining or annual membership fee."
       ],
       "tradeoffs": [
-        "1% rewards on other eligible purchases; rewards credit to Amazon Pay balance.",
-        "2% at eligible Amazon Pay partner merchants using Login and Pay with Amazon.",
-        "No joining or annual fee; some Amazon categories have reduced or excluded rewards."
+        "Rewards become Amazon Pay balance rather than unrestricted statement cashback.",
+        "Amazon category, merchant and payment-method exclusions can change the earn rate.",
+        "Fuel, rent, tax-related and specified EMI purchases do not earn rewards."
       ],
-      "verdict": "A sensible long-term choice when you want straightforward cashback, shopping rewards and online spending without a recurring membership charge. Check this condition before applying: 1% rewards on other eligible purchases; rewards credit to Amazon Pay balance.",
+      "verdict": "It suits regular Amazon and Amazon Pay users who are comfortable redeeming rewards in their Amazon account. Check merchant eligibility and the payment route before assuming the 2% partner rate.",
       "alternatives": [
         {
           "id": "axis-google-pay-flex-axis-bank-credit-card",
@@ -1908,7 +1911,7 @@
     "sourceUrls": [
       "https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -2056,7 +2059,7 @@
     "sourceUrls": [
       "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -2857,11 +2860,12 @@
     "annualFeeAmount": 0,
     "joiningFee": "No joining fee",
     "joiningFeeAmount": 0,
-    "rewardLine": "10X points on eligible dining, travel, international and birthday purchases",
+    "rewardLine": "10 points per ₹200 on eligible dining, travel and international spends; 3 per ₹200 on other eligible spends",
     "highlights": [
-      "1 domestic and 1 global lounge visit per quarter, subject to issuer qualifying spend.",
-      "Zero forex markup; primary card has no joining or annual fee.",
-      "Optional UPI companion card has separate fees; reward redemption and exclusion rules apply."
+      "Current issuer terms show 10 points per ₹200 on eligible dining, travel and international spends and 3 per ₹200 on other eligible spend.",
+      "Rent, education, government and wallet load earn 3 per ₹200; insurance, utilities, railway and FASTag earn 1. Fuel, EMI, fees, cash and transactions below ₹200 are excluded.",
+      "The issuer currently lists one domestic and one international airport lounge visit per quarter. Access for the following month requires ₹20,000 spend in the current calendar month.",
+      "The primary card has no joining or annual fee; redemption value and optional UPI companion-card charges depend on the selected route."
     ],
     "bestFor": [
       "travel",
@@ -2877,9 +2881,10 @@
     "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
     "applyUrl": "https://www.idfcfirst.bank.in/credit-card/wealth",
     "sourceUrls": [
-      "https://www.idfcfirst.bank.in/credit-card/wealth"
+      "https://www.idfcfirst.bank.in/credit-card/wealth",
+      "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/Wealth-1-Credit-Card.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -2889,22 +2894,23 @@
     "imageUrl": "/cards/idfc-wealth-519f4ecdbb.png",
     "imageSourceUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/header-revamp/CC/Wealth-rhs.png",
     "editorial": {
-      "summary": "IDFC FIRST Wealth is a no-annual-fee option centred on travel benefits, dining rewards and airport lounge access.",
+      "summary": "IDFC FIRST Wealth is a lifetime-free primary card with category-tiered points, zero forex markup and quarterly domestic and international lounge visits.",
       "idealFor": [
         "People who prioritise travel benefits.",
         "People who prioritise dining rewards.",
         "People who prefer keeping a card without an annual membership cost."
       ],
       "strengths": [
-        "10X points on eligible dining, travel, international and birthday purchases.",
-        "1 domestic and 1 global lounge visit per quarter, subject to issuer qualifying spend."
+        "Ten points per ₹200 apply to eligible dining, travel and international spend.",
+        "One domestic and one international lounge visit per quarter are listed under current issuer terms.",
+        "No joining or annual fee for the primary card."
       ],
       "tradeoffs": [
-        "1 domestic and 1 global lounge visit per quarter, subject to issuer qualifying spend.",
-        "Zero forex markup; primary card has no joining or annual fee.",
-        "Optional UPI companion card has separate fees; reward redemption and exclusion rules apply."
+        "Most other eligible purchases earn 3 points per ₹200, with several categories reduced to 1 point or excluded.",
+        "Airport lounge access for the following month requires ₹20,000 spend in the current calendar month.",
+        "Check optional UPI-card charges and the value of your chosen reward redemption."
       ],
-      "verdict": "A sensible long-term choice when you want travel benefits, dining rewards and airport lounge access without a recurring membership charge. Check this condition before applying: 1 domestic and 1 global lounge visit per quarter, subject to issuer qualifying spend.",
+      "verdict": "It can suit a no-fee cardholder who uses the accelerated categories and can satisfy the monthly lounge gate. Check the current issuer terms for exclusions and redemption value.",
       "alternatives": [
         {
           "id": "idfc-select",
@@ -2955,7 +2961,7 @@
     "sourceUrls": [
       "https://www.idfcfirst.bank.in/credit-card/wow"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": true,
@@ -2980,7 +2986,7 @@
         "Resident applicants require a minimum ₹20,000 eligible fixed deposit.",
         "Zero forex markup and no primary-card joining or annual fee."
       ],
-      "verdict": "Consider it when the fixed-deposit route is useful to you; compare the deposit requirement and exit conditions before applying.",
+      "verdict": "IDFC FIRST WOW! has no primary joining or annual fee, offers zero forex markup and requires a qualifying fixed deposit. It earns up to 4 points per ₹200, while fuel, EMI and cash withdrawals are excluded. Check the deposit minimum, redemption value and 24-month point expiry before applying.",
       "alternatives": [
         {
           "id": "bobcard-bobcard-scapia",
@@ -3236,11 +3242,12 @@
     "annualFeeAmount": 5999,
     "joiningFee": "₹5,999 + 18% GST",
     "joiningFeeAmount": 5999,
-    "rewardLine": "Up to 40X points on eligible travel bookings through the bank app",
+    "rewardLine": "Up to 10 points per ₹150 on eligible incremental spend; up to 40 per ₹150 on app hotel bookings",
     "highlights": [
-      "Reward redemption value is up to ₹0.50 per point and depends on redemption method.",
-      "Zero forex markup; metal card and add-on fees are separate.",
-      "Lounge and milestone privileges have issuer limits and conditions."
+      "Base earn is 1 point per ₹150. Eligible spend earns 5 points per ₹150 up to ₹20,000 per statement cycle and 10 per ₹150 on incremental spend above that threshold; international earn is 5 per ₹150.",
+      "App hotel bookings earn 30 bonus points per ₹150, for 40 total; app flight bookings earn 15 bonus points, for 25 total. A monthly bonus cap applies.",
+      "Rent, education, government and wallet loads earn 3 per ₹150; insurance, utilities, railway and FASTag earn 1. Fuel, EMI, fees, cash withdrawal and several other categories earn none.",
+      "Travel redemption is ₹0.50 per point and other listed redemption options ₹0.25. Four domestic and four international lounge visits per quarter are spend-gated by ₹20,000 in the current calendar month for next-month access."
     ],
     "bestFor": [
       "travel",
@@ -3258,7 +3265,7 @@
     "sourceUrls": [
       "https://www.idfcfirst.bank.in/credit-card/metal-credit-card/mayura"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -3268,23 +3275,23 @@
     "imageUrl": "/cards/idfc-metal-credit-card-mayura-37372625c6.png",
     "imageSourceUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/heritage-cc/mayura-cc/images-new-006.png",
     "editorial": {
-      "summary": "IDFC FIRST Mayura is a premium card built around travel benefits, flights and airport lounge access, with a ₹5,999 + 18% GST annual fee.",
+      "summary": "IDFC FIRST Mayura is a paid metal travel card with milestone-based point earning, app-booking bonuses and spend-gated lounge access.",
       "idealFor": [
         "People who prioritise travel benefits.",
         "People who prioritise flights.",
         "People whose normal usage can recover the annual fee through relevant benefits."
       ],
       "strengths": [
-        "Up to 40X points on eligible travel bookings through the bank app.",
-        "Reward redemption value is up to ₹0.50 per point and depends on redemption method.",
-        "Lounge and milestone privileges have issuer limits and conditions."
+        "Incremental eligible spend above ₹20,000 per statement cycle earns at the higher 10-points-per-₹150 tier.",
+        "IDFC FIRST app hotel and flight bookings add distinct bonus points, with hotel earn reaching 40 points per ₹150.",
+        "Four domestic and four international lounge visits are listed per quarter, with next-month access unlocked by current-month spend."
       ],
       "tradeoffs": [
-        "Zero forex markup; metal card and add-on fees are separate.",
-        "Lounge and milestone privileges have issuer limits and conditions.",
-        "The ₹5,999 + 18% GST annual fee needs to be justified by benefits you will actually use."
+        "Points have different values by redemption route, ₹0.50 for eligible travel and ₹0.25 for other listed options.",
+        "Fuel, EMI, cash, fees and multiple common categories are excluded or earn reduced points.",
+        "The ₹5,999 + GST annual fee and monthly bonus/lounges conditions require regular eligible travel use."
       ],
-      "verdict": "Shortlist it only if you can repeatedly use the premium benefits and comfortably recover the fee. Pay particular attention to this condition: Zero forex markup; metal card and add-on fees are separate.",
+      "verdict": "It is best considered by users able to use the app-booking and travel privileges often enough to justify the annual fee. Model points using the redemption route you will actually use.",
       "alternatives": [
         {
           "id": "rbl-world-safari-plus",
@@ -3615,11 +3622,12 @@
     "annualFeeAmount": 5000,
     "joiningFee": "₹5,000 + 18% GST",
     "joiningFeeAmount": 5000,
-    "rewardLine": "1 Membership Rewards point per ₹50 on eligible purchases",
+    "rewardLine": "1 Membership Rewards point per ₹50 on eligible spend; milestone rewards and lounge access have separate gates",
     "highlights": [
-      "Fuel, insurance, utilities, cash and point-of-sale EMI conversions do not earn standard points.",
-      "From 1 October 2026, domestic lounge visits require qualifying preceding-quarter spend; transitional thresholds apply.",
-      "Milestone benefits depend on eligible spend; Priority Pass membership alone does not include free visits."
+      "Earn 1 Membership Rewards point per ₹50 except fuel, insurance, utilities, cash and point-of-sale EMI conversion.",
+      "From 1 October 2026, two domestic lounge visits per calendar quarter require preceding-quarter eligible spend: ₹70,000 in Q3 2026 for Q4 access, then ₹1 lakh per quarter from Q4 2026 for Q1 2027 access onward.",
+      "Priority Pass membership is included with the annual fee waived, but the membership itself does not grant free overseas lounge visits.",
+      "Milestone points, annual fee and fee waiver depend on card-membership-year conditions."
     ],
     "bestFor": [
       "travel",
@@ -3634,32 +3642,33 @@
     "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
     "applyUrl": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
     "sourceUrls": [
-      "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/"
+      "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+      "https://www.americanexpress.com/in/benefits/platinum-travel-credit-card/index.html"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": false,
     "availabilityNote": "Issuer currently pauses new applications in India.",
     "secured": false,
     "active": true,
     "termsNote": "Eligible transactions only; issuer exclusions, redemption charges and benefit conditions apply. Confirm terms on the issuer page before applying.",
     "editorial": {
-      "summary": "American Express Platinum Travel is a premium card built around travel benefits, flights and airport lounge access, with a ₹5,000 + 18% GST annual fee.",
+      "summary": "American Express Platinum Travel is a fee-based rewards card built around Membership Rewards and spend milestones, with a newly spend-gated domestic lounge benefit.",
       "idealFor": [
         "People who prioritise travel benefits.",
         "People who prioritise flights.",
         "People whose normal usage can recover the annual fee through relevant benefits."
       ],
       "strengths": [
-        "1 Membership Rewards point per ₹50 on eligible purchases.",
-        "Fuel, insurance, utilities, cash and point-of-sale EMI conversions do not earn standard points.",
-        "From 1 October 2026, domestic lounge visits require qualifying preceding-quarter spend; transitional thresholds apply."
+        "Eligible purchases earn 1 Membership Rewards point per ₹50.",
+        "Domestic lounge access offers two visits per calendar quarter after meeting the applicable preceding-quarter threshold.",
+        "Points and milestone benefits can be useful to cardholders who direct enough eligible spend to Amex."
       ],
       "tradeoffs": [
-        "From 1 October 2026, domestic lounge visits require qualifying preceding-quarter spend; transitional thresholds apply.",
-        "Milestone benefits depend on eligible spend; Priority Pass membership alone does not include free visits.",
-        "The ₹5,000 + 18% GST annual fee needs to be justified by benefits you will actually use."
+        "The lounge threshold rises from ₹70,000 for Q4 2026 access to ₹1 lakh per quarter from Q1 2027 access.",
+        "Priority Pass membership is not the same as complimentary overseas visits.",
+        "Fuel, insurance, utilities, cash and POS EMI conversions do not earn standard points."
       ],
-      "verdict": "Shortlist it only if you can repeatedly use the premium benefits and comfortably recover the fee. Pay particular attention to this condition: From 1 October 2026, domestic lounge visits require qualifying preceding-quarter spend; transitional thresholds apply.",
+      "verdict": "It is worth evaluating for users who can meet the spend milestones and redeem Membership Rewards at a value that justifies the fee. Use the applicable quarter’s lounge gate and exclude ineligible spend from the calculation.",
       "alternatives": [
         {
           "id": "axis-axis-bank-atlas-credit-card",
@@ -4275,7 +4284,7 @@
       "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-axis-bank-shoppers-stop-credit-card.pdf?sfvrsn=6573da5e_4",
       "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-shoppers-stop.pdf?sfvrsn=7a045e32_1"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -4410,12 +4419,12 @@
     "annualFeeAmount": 0,
     "joiningFee": "No joining fee; fees currently waived per issuer page",
     "joiningFeeAmount": 0,
-    "rewardLine": "1 Star per cumulative ₹500 of eligible spending",
+    "rewardLine": "Reward-cycle savings vary by Google One status and spend: up to 3.2% for eligible Google One members",
     "highlights": [
-      "1 Star is worth ₹1 when redeemed during card-funded UPI payments on Google Pay.",
-      "Spend at least ₹100 in the previous reward cycle to unlock 2 Stars per ₹500 in the current cycle.",
-      "4X and 8X earn are conditional Google Pay promotions, not the permanent base rate.",
-      "Apply and manage the card through Google Pay; joining and annual fees are currently waived."
+      "From 16 October 2026, Google One members earn 1.6% below ₹15,000 cycle spend and 3.2% at/above it; non-members earn 0.8% and 1.6%. Previous-cycle spend under ₹100 lowers these rates.",
+      "Google One category offers include 15% on qualifying utility/OTT/recharge spend after ₹3,000 (₹450 cap) and 5% on listed food/grocery UPI spend after ₹5,000 (₹250 cap). The current notice runs through 15 October 2027.",
+      "The reward cycle caps total Stars at 1,500, with up to 750 issued by Axis Bank. One Star is worth ₹1 under eligible Google Pay redemption options.",
+      "Joining and annual fees are currently shown as nil. Excluded categories and offer eligibility apply."
     ],
     "bestFor": [
       "shopping",
@@ -4431,9 +4440,10 @@
     "applyUrl": "https://www.axis.bank.in/cards/credit-card/google-pay-flex-axis-bank-credit-card",
     "sourceUrls": [
       "https://www.axis.bank.in/cards/credit-card/google-pay-flex-axis-bank-credit-card",
-      "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/terms-and-conditions-for-google-pay-flex-axis-bank-credit-card.pdf?sfvrsn=66d103c2_5"
+      "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/terms-and-conditions-for-google-pay-flex-axis-bank-credit-card.pdf?sfvrsn=66d103c2_5",
+      "https://www.axis.bank.in/docs/default-source/default-document-library/upgraded-reward-structure-for-google-pay-flex.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -4443,21 +4453,23 @@
     "termsNote": "Eligible transactions only; category exclusions, redemption charges, reward caps and access conditions apply. Confirm current issuer terms before applying.",
     "catalogBatch": "expansion-40-2026-10-09",
     "editorial": {
-      "summary": "Google Pay Flex Axis Bank is a no-annual-fee option centred on shopping rewards, online spending and reward points.",
+      "summary": "Google Pay Flex Axis Bank is a no-fee UPI-linked card whose current savings depend on Google One membership, monthly thresholds and reward-cycle caps.",
       "idealFor": [
         "People who prioritise shopping rewards.",
         "People who prioritise online spending.",
         "People who prefer keeping a card without an annual membership cost."
       ],
       "strengths": [
-        "1 Star per cumulative ₹500 of eligible spending.",
-        "Spend at least ₹100 in the previous reward cycle to unlock 2 Stars per ₹500 in the current cycle.",
-        "Apply and manage the card through Google Pay; joining and annual fees are currently waived."
+        "Eligible Google One members can earn higher cycle savings after reaching the ₹15,000 spend threshold.",
+        "A separate Google One category offer adds capped value on listed bills and food/grocery UPI spends.",
+        "Stars redeem through Google Pay and the issuer currently lists no joining or annual fee."
       ],
       "tradeoffs": [
-        "4X and 8X earn are conditional Google Pay promotions, not the permanent base rate."
+        "The rates and category offers have Google One, prior-cycle and spend-threshold conditions and are time-limited.",
+        "Reward-cycle Stars are capped, including a separate Axis-issued portion.",
+        "Stars are not withdrawable cash and excluded spend categories do not earn."
       ],
-      "verdict": "A sensible long-term choice when you want shopping rewards, online spending and reward points without a recurring membership charge. Check this condition before applying: 4X and 8X earn are conditional Google Pay promotions, not the permanent base rate.",
+      "verdict": "It is most relevant to users who already qualify for Google One benefits and can meet the stated reward-cycle thresholds. Confirm the live offer, reward cap and redemption options in Google Pay before applying.",
       "alternatives": [
         {
           "id": "au-altura-plus-credit-card",
@@ -4513,7 +4525,7 @@
       "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-iocl-premium-final.pdf?sfvrsn=deed1e2c_1",
       "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf?sfvrsn=843429b3_11"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -4675,7 +4687,7 @@
       "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-indigo-axis-bank-premium-credit-card.pdf?sfvrsn=b6639b7d_5",
       "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf?sfvrsn=843429b3_11"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -4830,7 +4842,7 @@
       "https://www.axis.bank.in/docs/default-source/default-document-library/cards/lic-rewards-points-terms-and-conditions.pdf?sfvrsn=4e614ab9_19",
       "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf?sfvrsn=843429b3_11"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -4912,7 +4924,7 @@
       "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-mmi-world-credit-card.pdf?sfvrsn=5637911b_2",
       "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf?sfvrsn=843429b3_11"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -5151,7 +5163,7 @@
       "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/tnc-for-samsung-signature.pdf?sfvrsn=c7d860d1_7",
       "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf?sfvrsn=843429b3_11"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -5217,13 +5229,12 @@
     "annualFeeAmount": 0,
     "joiningFee": "No joining fee",
     "joiningFeeAmount": 0,
-    "rewardLine": "4% travel redemption value on eligible Scapia-app flight, hotel and bus bookings",
+    "rewardLine": "20% Scapia rewards on app travel and shopping; 10% on daily spends; RuPay earns 5% on eligible spends of ₹500+",
     "highlights": [
-      "Mastercard earns 2% redemption value on eligible purchases of ₹20 or more; RuPay earns 1% on eligible purchases of ₹500 or more.",
-      "5 Scapia Coins = ₹1 for eligible Scapia-app redemptions; the advertised 10% or 20% coin earn is not 10% or 20% cashback.",
-      "Zero foreign-currency markup. Fuel, rent, education, government, insurance, utilities and wallet loads are excluded from rewards.",
-      "Unlimited domestic lounge access unlocks on ₹20,000 qualifying monthly spend; access is governed by current Scapia terms.",
-      "Mastercard and RuPay are issued together and counted as one product."
+      "The issuer lists 20% rewards on Scapia-app travel, stays, trains, buses, visas, experiences and shopping, plus 10% on daily spends.",
+      "The RuPay edition earns 5% rewards on eligible UPI, online and offline spends of ₹500 or more. Scapia Coins redeem in the Scapia app and are not bank cash.",
+      "Zero joining/annual fee and zero forex markup. Domestic lounge access and airport dining/shop benefits unlock with ₹20,000 monthly spend.",
+      "Check issuer fees on rent, third-party education, wallet, fuel and utility transactions before paying."
     ],
     "bestFor": [
       "travel",
@@ -5243,7 +5254,7 @@
       "https://www.axis.bank.in/cards/credit-card/scapia-axis-bank-credit-card",
       "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-scapia-credit-card.pdf?sfvrsn=47849d4_3"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -5254,22 +5265,23 @@
     "catalogBatch": "expansion-40-2026-10-09",
     "forexMarkupPercent": 0,
     "editorial": {
-      "summary": "Scapia Axis Bank is a no-annual-fee option centred on travel benefits, flights and online spending.",
+      "summary": "Scapia Axis Bank combines app-based travel rewards with everyday earn and lounge access that is gated by monthly spend.",
       "idealFor": [
         "People who prioritise travel benefits.",
         "People who prioritise flights.",
         "People who prefer keeping a card without an annual membership cost."
       ],
       "strengths": [
-        "4% travel redemption value on eligible Scapia-app flight, hotel and bus bookings.",
-        "Unlimited domestic lounge access unlocks on ₹20,000 qualifying monthly spend; access is governed by current Scapia terms."
+        "High stated reward rates on eligible Scapia-app travel and shopping, daily spends and qualifying RuPay transactions.",
+        "No joining or annual fee and no foreign-currency markup.",
+        "Domestic lounge and airport purchase benefits become available after the stated ₹20,000 monthly spend."
       ],
       "tradeoffs": [
-        "Mastercard earns 2% redemption value on eligible purchases of ₹20 or more; RuPay earns 1% on eligible purchases of ₹500 or more.",
-        "5 Scapia Coins = ₹1 for eligible Scapia-app redemptions; the advertised 10% or 20% coin earn is not 10% or 20% cashback.",
-        "Zero foreign-currency markup. Fuel, rent, education, government, insurance, utilities and wallet loads are excluded from rewards."
+        "Scapia Coins redeem in the Scapia ecosystem, so the headline percentage is not unrestricted cash.",
+        "Lounge benefits are spend-gated and issuer fees may apply to selected transaction categories.",
+        "Check transaction eligibility and redemption terms before valuing a reward as cash."
       ],
-      "verdict": "A sensible long-term choice when you want travel benefits, flights and online spending without a recurring membership charge. Check this condition before applying: Mastercard earns 2% redemption value on eligible purchases of ₹20 or more; RuPay earns 1% on eligible purchases of ₹500 or more.",
+      "verdict": "It can fit frequent Scapia app users who will redeem coins for eligible travel or shopping and meet the lounge spend condition. Compare the redemption destination with a cash-back card before applying.",
       "alternatives": [
         {
           "id": "au-ixigo-au-credit-card",
@@ -5303,12 +5315,12 @@
     "annualFeeAmount": 750,
     "joiningFee": "₹750 + 18% GST",
     "joiningFeeAmount": 750,
-    "rewardLine": "6 SpiceClub points per ₹200 on eligible SpiceJet card purchases",
+    "rewardLine": "Up to 18 SpiceClub points per ₹200 on SpiceJet bookings; 6 on eligible online food, bills and entertainment",
     "highlights": [
-      "6 card points per ₹200 on eligible online food, bill-payment and entertainment spending; 3 on other eligible spending.",
-      "Extra points advertised with SpiceClub membership are separate from the credit-card earn rate.",
-      "4 domestic lounge visits annually (1 per quarter), conditional on ₹50,000 eligible spending in the preceding 3 months.",
-      "Fuel, wallet loads and EMI transactions do not earn points. Points redeem through SpiceClub rather than as unrestricted cash."
+      "On SpiceJet app/site spend, the advertised 18 points per ₹200 include 12 SpiceClub Silver membership points and 6 card points.",
+      "Eligible online food, bill payment and entertainment earn 6 points per ₹200; other eligible spend earns 3. Fuel, wallet and EMI transactions are excluded.",
+      "Four domestic lounge visits yearly, limited to one per quarter, require ₹50,000 eligible spend in the previous quarter.",
+      "Points redeem through SpiceClub for eligible SpiceJet bookings and items; milestone and renewal points have separate conditions."
     ],
     "bestFor": [
       "travel",
@@ -5328,7 +5340,7 @@
       "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-voyage-voyage-black-credit-card-spiceclub-points-earn.pdf?sfvrsn=8d60f6a1_1",
       "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf?sfvrsn=843429b3_11"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -5340,22 +5352,23 @@
     "imageUrl": "/cards/axis-spicejet-axis-bank-voyage-credit-card-ec02068410.webp",
     "imageSourceUrl": "https://www.axis.bank.in/images/default-source/l4-banner/card/phase-2-cards_copy-and-without-copy/spicejet-axis-bank-voyage-credit-card_copy/shopping-spicejet-axis-bank-voyage-black-credit-card-1366-x-400-desktop.webp?sfvrsn=54fb32d0_1",
     "editorial": {
-      "summary": "SpiceJet Axis Bank Voyage is a paid card focused on travel benefits, flights and online spending, charging ₹750 + 18% GST annually.",
+      "summary": "SpiceJet Axis Bank Voyage is a paid airline-linked card where the headline SpiceJet earn combines card rewards with SpiceClub Silver membership points.",
       "idealFor": [
         "People who prioritise travel benefits.",
         "People who prioritise flights.",
         "People whose normal usage can recover the annual fee through relevant benefits."
       ],
       "strengths": [
-        "6 SpiceClub points per ₹200 on eligible SpiceJet card purchases.",
-        "4 domestic lounge visits annually (1 per quarter), conditional on ₹50,000 eligible spending in the preceding 3 months."
+        "Up to 18 combined SpiceClub points per ₹200 on eligible SpiceJet app/site purchases.",
+        "Six points per ₹200 on eligible online food, bill-payment and entertainment categories.",
+        "Four conditional domestic lounge visits each year."
       ],
       "tradeoffs": [
-        "6 card points per ₹200 on eligible online food, bill-payment and entertainment spending; 3 on other eligible spending.",
-        "4 domestic lounge visits annually (1 per quarter), conditional on ₹50,000 eligible spending in the preceding 3 months.",
-        "The ₹750 + 18% GST annual fee needs to be justified by benefits you will actually use."
+        "The top SpiceJet rate includes membership points and should not be read as card-only earn.",
+        "Points redeem through SpiceClub and do not have a fixed cash value.",
+        "The ₹50,000 previous-quarter lounge gate and excluded spend categories affect value."
       ],
-      "verdict": "It deserves a place on the shortlist when your normal spending makes 6 SpiceClub points per ₹200 on eligible SpiceJet card purchases valuable enough to clear the fee. Factor in this condition: 6 card points per ₹200 on eligible online food, bill-payment and entertainment spending; 3 on other eligible spending.",
+      "verdict": "It is worth comparing for regular SpiceJet customers who will use SpiceClub and satisfy the lounge spend condition. Separate card-issued points from membership points when estimating return.",
       "alternatives": [
         {
           "id": "au-ixigo-au-credit-card",
@@ -5385,12 +5398,12 @@
     "annualFeeAmount": 2000,
     "joiningFee": "₹2,000 + 18% GST",
     "joiningFeeAmount": 2000,
-    "rewardLine": "12 SpiceClub points per ₹200 on eligible SpiceJet card purchases",
+    "rewardLine": "Up to 28 SpiceClub points per ₹200 on SpiceJet bookings; 12 on eligible online food, bills and entertainment",
     "highlights": [
-      "12 card points per ₹200 on eligible online food, bill-payment and entertainment spending; 6 on other eligible spending.",
-      "Extra points advertised with SpiceClub membership are separate from the credit-card earn rate.",
-      "8 domestic lounge visits annually (2 per quarter), conditional on ₹50,000 eligible spending in the preceding 3 months.",
-      "Fuel, wallet loads and EMI transactions do not earn points. Points redeem through SpiceClub rather than as unrestricted cash."
+      "On SpiceJet app/site spend, the advertised 28 points per ₹200 include 16 SpiceClub Gold membership points and 12 card points.",
+      "Eligible online food, bill payment and entertainment earn 12 points per ₹200; other eligible spend earns 6. Fuel, wallet and EMI transactions are excluded.",
+      "Eight domestic lounge visits yearly, limited to two per quarter, require ₹50,000 eligible spend in the previous quarter.",
+      "Points redeem through SpiceClub; milestone and renewal points are separate and have their own conditions."
     ],
     "bestFor": [
       "travel",
@@ -5410,7 +5423,7 @@
       "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-voyage-voyage-black-credit-card-spiceclub-points-earn.pdf?sfvrsn=8d60f6a1_1",
       "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf?sfvrsn=843429b3_11"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -5422,22 +5435,23 @@
     "imageUrl": "/cards/axis-spicejet-axis-bank-voyage-black-credit-card-64c93c7a8e.webp",
     "imageSourceUrl": "https://www.axis.bank.in/images/default-source/credit-card/s-2_cuv-tracker_rest-of-the-pages_spicejet-voyage-black-credit-card_desktop_1366x400-px-copy.webp?sfvrsn=8373b140_1",
     "editorial": {
-      "summary": "SpiceJet Axis Bank Voyage Black is a paid card focused on travel benefits, flights and online spending, charging ₹2,000 + 18% GST annually.",
+      "summary": "SpiceJet Axis Bank Voyage Black is a higher-fee airline-linked card whose top SpiceJet rate combines card points with SpiceClub Gold membership points.",
       "idealFor": [
         "People who prioritise travel benefits.",
         "People who prioritise flights.",
         "People whose normal usage can recover the annual fee through relevant benefits."
       ],
       "strengths": [
-        "12 SpiceClub points per ₹200 on eligible SpiceJet card purchases.",
-        "8 domestic lounge visits annually (2 per quarter), conditional on ₹50,000 eligible spending in the preceding 3 months."
+        "Up to 28 combined SpiceClub points per ₹200 on eligible SpiceJet app/site purchases.",
+        "Twelve points per ₹200 on eligible online food, bill-payment and entertainment categories.",
+        "Eight conditional domestic lounge visits each year."
       ],
       "tradeoffs": [
-        "12 card points per ₹200 on eligible online food, bill-payment and entertainment spending; 6 on other eligible spending.",
-        "8 domestic lounge visits annually (2 per quarter), conditional on ₹50,000 eligible spending in the preceding 3 months.",
-        "The ₹2,000 + 18% GST annual fee needs to be justified by benefits you will actually use."
+        "The top SpiceJet rate includes membership points and should not be read as card-only earn.",
+        "Points redeem through SpiceClub rather than unrestricted cash.",
+        "The previous-quarter spend gate and card fee need to be weighed against actual travel use."
       ],
-      "verdict": "It deserves a place on the shortlist when your normal spending makes 12 SpiceClub points per ₹200 on eligible SpiceJet card purchases valuable enough to clear the fee. Factor in this condition: 12 card points per ₹200 on eligible online food, bill-payment and entertainment spending; 6 on other eligible spending.",
+      "verdict": "It suits frequent SpiceJet customers who can use the Gold-linked programme and meet the lounge spend condition. Compare the card-only component and redemption rules before treating 28 points as the return.",
       "alternatives": [
         {
           "id": "au-ixigo-au-credit-card",
@@ -5726,7 +5740,7 @@
       "https://www.au.bank.in/pdf/credit-card/Schedule-of-Charges-CC.pdf",
       "https://www.au.bank.in/pdf/credit-card/CheQ-Rewards-TnC.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -5807,7 +5821,7 @@
       "https://www.au.bank.in/personal-banking/credit-cards/ixigo-au-credit-card",
       "https://www.au.bank.in/pdf/credit-card/Schedule-of-Charges-CC.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -5972,7 +5986,7 @@
       "https://www.au.bank.in/pdf/credit-card/Schedule-of-Charges-CC.pdf",
       "https://www.au.bank.in/campaign/lit-product-guide.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -6078,7 +6092,7 @@
         "1 point per ₹100 on eligible utilities and insurance; reward points capped at 5,000 per statement cycle.",
         "0.99% foreign-currency markup; 2 domestic lounge visits per quarter require ₹50,000 spend in the qualifying quarter under the April 2026 terms."
       ],
-      "verdict": "Consider it when the fixed-deposit route is useful to you; compare the deposit requirement and exit conditions before applying.",
+      "verdict": "AU NOMO is an FD-backed card with no annual fee and a ₹199 + GST joining charge. It earns 2 points per ₹100 on eligible retail purchases, with utilities and insurance at 1 point and a 5,000-point statement cap. Check the redemption value and quarterly lounge spend gate against your usage.",
       "alternatives": [
         {
           "id": "sbi-uco-bank-sbi-card-elite",
@@ -6110,12 +6124,12 @@
     "annualFeeAmount": 0,
     "joiningFee": "No joining fee",
     "joiningFeeAmount": 0,
-    "rewardLine": "2 reward points per ₹100 on eligible Paytm UPI purchases of ₹100–₹2,000",
+    "rewardLine": "Up to 2 Reward Points per ₹100 on Paytm UPI; 5 per ₹100 on Paytm Travel and Paytm Gold",
     "highlights": [
-      "Paytm UPI purchases over ₹2,000 earn 1 point per ₹100; other UPI apps earn 1 point per ₹400 on eligible transactions.",
-      "5 points per ₹100 on eligible Paytm-app online/travel merchant transactions; 1 per ₹100 on other eligible online/offline purchases.",
-      "All eligible earn is capped at 3,000 points per statement cycle. 1 point = ₹1 for Paytm Gold or ₹0.50 in other redemption categories.",
-      "Lounge access requires qualifying round-trip Paytm Travel bookings; it is not unconditional airport access."
+      "Paytm UPI below ₹2,000 earns 2 points per ₹100; Paytm UPI transactions of ₹2,000 or more earn 1 point per ₹100. Other UPI apps earn 1 per ₹400.",
+      "Paytm Travel and Paytm Gold earn 5 points per ₹100; other eligible retail e-commerce/POS earns 1 per ₹100.",
+      "Eligible utility and telecom earn 1 point per ₹100, capped at 100 points per transaction. Total accrual is capped at 3,000 points per statement cycle.",
+      "One point is worth ₹1 for Paytm Gold or ₹0.50 for other redemption categories. Family lounge access is tied to eligible Paytm flight bookings and its terms."
     ],
     "bestFor": [
       "shopping",
@@ -6132,9 +6146,11 @@
     "sourceUrls": [
       "https://www.au.bank.in/personal-banking/credit-cards/paytm-au-credit-card",
       "https://www.au.bank.in/pdf/credit-card/Schedule-of-Charges-CC.pdf",
-      "https://www.au.bank.in/pdf/Paytm-AU-Credit-Card-Rewards-TCs.pdf"
+      "https://www.au.bank.in/pdf/Paytm-AU-Credit-Card-Rewards-TCs.pdf",
+      "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf",
+      "https://www.au.bank.in/as/pdfs/press-release/2026/Press-Release_AU-Small-inance-Bank-and-Paytm-partner-to-launch-Indias-first-Family-Lounge-Access-RuPay-Credit-Card.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -6144,22 +6160,23 @@
     "termsNote": "Eligible transactions only; category exclusions, redemption charges, reward caps and access conditions apply. Confirm current issuer terms before applying.",
     "catalogBatch": "expansion-40-2026-10-09",
     "editorial": {
-      "summary": "Paytm AU is a no-annual-fee option centred on shopping rewards, online spending and travel benefits.",
+      "summary": "Paytm AU is a lifetime-free RuPay card that favours Paytm UPI, Paytm Travel and Paytm Gold, with a separate family lounge benefit.",
       "idealFor": [
         "People who prioritise shopping rewards.",
         "People who prioritise online spending.",
         "People who prefer keeping a card without an annual membership cost."
       ],
       "strengths": [
-        "2 reward points per ₹100 on eligible Paytm UPI purchases of ₹100–₹2,000.",
-        "Lounge access requires qualifying round-trip Paytm Travel bookings; it is not unconditional airport access."
+        "Higher UPI earn applies to qualifying Paytm transactions below ₹2,000.",
+        "Paytm Travel and Paytm Gold earn 5 points per ₹100 under current terms.",
+        "No joining or annual fee; points can be redeemed in the Paytm and AU rewards channels."
       ],
       "tradeoffs": [
-        "Paytm UPI purchases over ₹2,000 earn 1 point per ₹100; other UPI apps earn 1 point per ₹400 on eligible transactions.",
-        "5 points per ₹100 on eligible Paytm-app online/travel merchant transactions; 1 per ₹100 on other eligible online/offline purchases.",
-        "All eligible earn is capped at 3,000 points per statement cycle. 1 point = ₹1 for Paytm Gold or ₹0.50 in other redemption categories."
+        "Other UPI apps, larger Paytm UPI transactions, utility/telecom and general retail have different lower earn rates.",
+        "The 3,000-point statement cap and 100-point utility/telecom transaction cap limit accrual.",
+        "Lounge access is linked to eligible Paytm flight bookings and is not unconditional walk-in access."
       ],
-      "verdict": "A sensible long-term choice when you want shopping rewards, online spending and travel benefits without a recurring membership charge. Check this condition before applying: Paytm UPI purchases over ₹2,000 earn 1 point per ₹100; other UPI apps earn 1 point per ₹400 on eligible transactions.",
+      "verdict": "It suits a user who already pays through Paytm and can use Paytm Gold or travel rewards. Check the exact transaction tier and lounge booking conditions before relying on the headline reward rate.",
       "alternatives": [
         {
           "id": "indusind-pinnacle-world-credit-card",
@@ -6938,7 +6955,7 @@
       "https://www.federal.bank.in/credit-cards-mitc",
       "https://www.federal.bank.in/credit-cards-cvp-terms-and-conditions"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -7022,7 +7039,7 @@
       "https://www.federal.bank.in/credit-cards-mitc",
       "https://www.federal.bank.in/credit-cards-cvp-terms-and-conditions"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -7106,7 +7123,7 @@
       "https://www.federal.bank.in/credit-cards-mitc",
       "https://www.federal.bank.in/credit-cards-cvp-terms-and-conditions"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -8034,7 +8051,7 @@
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/phonepe-sbi-card-purple.json",
       "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/PhonePe-base-ekit-tnc.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -8114,7 +8131,7 @@
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/phonepe-sbi-card-select-black.json",
       "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/PhonePe-select-ekit.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -8194,7 +8211,7 @@
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/reliance-sbi-card.json",
       "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/reliance-sbi-card-tnc-e-kit.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -8275,7 +8292,7 @@
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/reliance-sbi-card-prime.json",
       "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/reliance-prime-tnc.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -8332,10 +8349,11 @@
     "annualFeeAmount": 499,
     "joiningFee": "₹499 + 18% GST",
     "joiningFeeAmount": 499,
-    "rewardLine": "3% value back in points on eligible Paytm travel purchases; 1% on other eligible purchases",
+    "rewardLine": "3% value back in points on eligible Paytm travel, movie and mall spend; 2% on other Paytm app spend; 1% elsewhere",
     "highlights": [
-      "Value back is credited as reward points from 1 July 2024, not automatic cashback.",
-      "1 point = ₹1 for eligible vouchers or cash redemption; issuer caps and excluded transactions apply."
+      "Eligible Paytm travel, movie and mall transactions earn 3% value back; other eligible Paytm app purchases earn 2%, and eligible spends elsewhere earn 1%.",
+      "Value back is credited as reward points, not automatic cashback. The current conversion and redemption terms determine the usable value.",
+      "The card has a ₹499 + GST annual fee. Fuel, rent and other categories may be excluded under issuer terms."
     ],
     "bestFor": [
       "online",
@@ -8354,7 +8372,7 @@
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/paytm-sbi-card.json",
       "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/PaytmBase-TnC.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -8366,21 +8384,23 @@
     "imageUrl": "/cards/sbi-paytm-sbi-card-d5df32f3bb.png",
     "imageSourceUrl": "https://www.sbicard.com/static-resources/img/card/card-face-assets/for-website/front/vertical/horizontal-converted-to-vertical/paytm-sbi-card-vertical.png",
     "editorial": {
-      "summary": "Paytm SBI Card is a paid card focused on online spending, shopping rewards and travel benefits, charging ₹499 + 18% GST annually.",
+      "summary": "Paytm SBI Card is a paid co-branded card with higher value back on eligible Paytm app transactions and a lower rate elsewhere.",
       "idealFor": [
         "People who prioritise online spending.",
         "People who prioritise shopping rewards.",
         "People whose normal usage can recover the annual fee through relevant benefits."
       ],
       "strengths": [
-        "3% value back in points on eligible Paytm travel purchases; 1% on other eligible purchases.",
-        "Value back is credited as reward points from 1 July 2024, not automatic cashback."
+        "Three per cent value back applies to eligible Paytm travel, movie and mall spends.",
+        "Other eligible Paytm app purchases earn 2%, compared with 1% elsewhere.",
+        "The issuer describes value back as reward points rather than direct statement cashback."
       ],
       "tradeoffs": [
-        "1 point = ₹1 for eligible vouchers or cash redemption; issuer caps and excluded transactions apply.",
-        "The ₹499 + 18% GST annual fee needs to be justified by benefits you will actually use."
+        "The card’s reward-point conversion and redemption conditions matter when estimating rupee value.",
+        "A ₹499 + GST annual fee applies and excluded categories do not earn the headline rate.",
+        "Paytm app merchant classification determines which rate applies."
       ],
-      "verdict": "It deserves a place on the shortlist when your normal spending makes 3% value back in points on eligible Paytm travel purchases; 1% on other eligible purchases valuable enough to clear the fee. Factor in this condition: 1 point = ₹1 for eligible vouchers or cash redemption; issuer caps and excluded transactions apply.",
+      "verdict": "It fits cardholders with eligible Paytm app spending who will redeem points through the available channels. Check merchant qualification and the current point redemption terms before estimating net value.",
       "alternatives": [
         {
           "id": "indusind-CRED-IndusInd-Bank-ruPay-credit-card",
@@ -8410,10 +8430,11 @@
     "annualFeeAmount": 1499,
     "joiningFee": "₹1,499 + 18% GST",
     "joiningFeeAmount": 1499,
-    "rewardLine": "5% value back in points on eligible Paytm travel purchases; 1% on other eligible purchases",
+    "rewardLine": "5% value back in points on eligible Paytm travel, movie and mall spend; 2% on other Paytm app spend; 1% elsewhere",
     "highlights": [
-      "Value back is credited as reward points from 1 July 2024, not automatic cashback.",
-      "1 point = ₹1 for eligible vouchers or cash redemption; issuer caps and excluded transactions apply."
+      "Eligible Paytm travel, movie and mall transactions earn 5% value back; other eligible Paytm app purchases earn 2%, and eligible spends elsewhere earn 1%.",
+      "Value back is credited as reward points and automatically converted under issuer redemption terms; it is not cash credited to the bank account.",
+      "The ₹1,499 + GST renewal fee is waived when eligible annual spend reaches ₹2 lakh in the preceding year."
     ],
     "bestFor": [
       "online",
@@ -8430,9 +8451,10 @@
     "sourceUrls": [
       "https://www.sbicard.com/en/personal/credit-cards/paytm-sbi-card-select.html",
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/paytm-sbi-card-select.json",
-      "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/PaytmSelect-TnC.pdf"
+      "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/PaytmSelect-TnC.pdf",
+      "https://www.sbicard.com/en/most-important-terms-and-conditions.page"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -8444,21 +8466,23 @@
     "imageUrl": "/cards/sbi-paytm-sbi-card-select-9d7256d2e0.png",
     "imageSourceUrl": "https://www.sbicard.com/static-resources/img/card/card-face-assets/for-website/front/vertical/horizontal-converted-to-vertical/paytm-sbi-card-select-vertical.png",
     "editorial": {
-      "summary": "Paytm SBI Card SELECT is a paid card focused on online spending, shopping rewards and travel benefits, charging ₹1,499 + 18% GST annually.",
+      "summary": "Paytm SBI Card SELECT is a paid co-branded card with a higher Paytm travel, movie and mall tier plus a spend-based annual-fee waiver.",
       "idealFor": [
         "People who prioritise online spending.",
         "People who prioritise shopping rewards.",
         "People whose normal usage can recover the annual fee through relevant benefits."
       ],
       "strengths": [
-        "5% value back in points on eligible Paytm travel purchases; 1% on other eligible purchases.",
-        "Value back is credited as reward points from 1 July 2024, not automatic cashback."
+        "Five per cent value back applies to eligible Paytm travel, movie and mall purchases.",
+        "Other eligible Paytm app purchases earn 2%, with 1% on eligible spends elsewhere.",
+        "The annual fee can be waived after ₹2 lakh eligible spend in the preceding year."
       ],
       "tradeoffs": [
-        "1 point = ₹1 for eligible vouchers or cash redemption; issuer caps and excluded transactions apply.",
-        "The ₹1,499 + 18% GST annual fee needs to be justified by benefits you will actually use."
+        "Reward points are converted under issuer terms and are not unrestricted cash.",
+        "The ₹1,499 + GST annual fee applies when the waiver threshold is missed.",
+        "Merchant classification and excluded transactions affect the earn tier."
       ],
-      "verdict": "It deserves a place on the shortlist when your normal spending makes 5% value back in points on eligible Paytm travel purchases; 1% on other eligible purchases valuable enough to clear the fee. Factor in this condition: 1 point = ₹1 for eligible vouchers or cash redemption; issuer caps and excluded transactions apply.",
+      "verdict": "It can suit frequent eligible Paytm users who meet the renewal-waiver threshold and can use the point-redemption route. Compare the waived-fee case separately from a year when you miss ₹2 lakh spend.",
       "alternatives": [
         {
           "id": "hdfc-tata-neu-infinity",
@@ -8667,7 +8691,7 @@
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/tata-neu-plus-sbi-card.json",
       "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/Tata-Neu-Plus-Booklet.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -8747,7 +8771,7 @@
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/tata-neu-infinity-sbi-card.json",
       "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/Tata-Neu-Infinity-Booklet.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -8827,7 +8851,7 @@
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/indigo-sbi-card.json",
       "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/IndiGo-Base-E-kit_TnC-Booklet.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -8907,7 +8931,7 @@
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/indigo-sbi-card-elite.json",
       "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/IndiGo-Elite-TnC-Booklet.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -9040,10 +9064,12 @@
     "annualFeeAmount": 500,
     "joiningFee": "₹500 + 18% GST standard fee; currently waived as an acquisition offer",
     "joiningFeeAmount": 500,
-    "rewardLine": "5% cashback on Flipkart/Cleartrip, 7.5% on Myntra, 4% at selected merchants; 1% on other eligible spends",
+    "rewardLine": "5% cashback on Flipkart and Cleartrip, 7.5% on Myntra, 4% at select merchants and 1% on other eligible spend",
     "highlights": [
-      "Each accelerated category has its own ₹4,000 quarterly cashback cap; base cashback is uncapped.",
-      "Fuel, rent, utilities, insurance, jewellery, wallet, government and other excluded categories earn no cashback."
+      "The current issuer product page separately advertises a Cleartrip discount; its campaign offer terms are separate from the card’s 5% Cleartrip cashback.",
+      "Each accelerated cashback category has a quarterly cap; the official card terms list up to ₹4,000 for each eligible category.",
+      "Fuel, wallet loads, rent, government, education, insurance, jewellery and other issuer-excluded spends earn no cashback.",
+      "The ₹500 + GST renewal fee is reversed after ₹3.5 lakh eligible annual spend."
     ],
     "bestFor": [
       "cashback",
@@ -9061,7 +9087,7 @@
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/flipkart-sbi-card.json",
       "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/personal/cards/Flipkart-SBI-CreditCard-TandC-Booklet.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -9073,21 +9099,23 @@
     "imageUrl": "/cards/sbi-flipkart-sbi-card-21446ac56b.png",
     "imageSourceUrl": "https://www.sbicard.com/static-resources/img/card/card-face-assets/for-website/front/vertical/flipkart-card-face-min.png",
     "editorial": {
-      "summary": "Flipkart SBI Card is a paid card focused on straightforward cashback, shopping rewards and online spending, charging ₹500 + 18% GST annually.",
+      "summary": "Flipkart SBI Card is a paid cashback card for Flipkart, Myntra and selected partner spend, with a separate Cleartrip offer and a high renewal-fee waiver threshold.",
       "idealFor": [
         "People who prioritise straightforward cashback.",
         "People who prioritise shopping rewards.",
         "People whose normal usage can recover the annual fee through relevant benefits."
       ],
       "strengths": [
-        "5% cashback on Flipkart/Cleartrip, 7.5% on Myntra, 4% at selected merchants; 1% on other eligible spends."
+        "Eligible Flipkart and Cleartrip spends earn 5% cashback, Myntra 7.5%, select merchants 4%, and other eligible spend 1%.",
+        "The issuer advertises an additional Cleartrip discount under separate campaign terms.",
+        "The ₹500 + GST renewal fee can be reversed after ₹3.5 lakh eligible annual spend."
       ],
       "tradeoffs": [
-        "Each accelerated category has its own ₹4,000 quarterly cashback cap; base cashback is uncapped.",
-        "Fuel, rent, utilities, insurance, jewellery, wallet, government and other excluded categories earn no cashback.",
-        "The ₹500 + 18% GST annual fee needs to be justified by benefits you will actually use."
+        "Accelerated categories have separate quarterly cashback caps.",
+        "The Cleartrip discount is not the same benefit as the 5% cashback and may have offer-specific terms.",
+        "Many essential and quasi-cash categories are excluded."
       ],
-      "verdict": "It deserves a place on the shortlist when your normal spending makes 5% cashback on Flipkart/Cleartrip, 7.5% on Myntra, 4% at selected merchants; 1% on other eligible spends valuable enough to clear the fee. Factor in this condition: Each accelerated category has its own ₹4,000 quarterly cashback cap; base cashback is uncapped.",
+      "verdict": "It is useful for eligible Flipkart and Myntra spend when the quarterly caps are not exhausted. Treat Cleartrip campaign discounts separately from ongoing cashback and compare the renewal fee against likely spend.",
       "alternatives": [
         {
           "id": "axis-airtel-axis-bank-credit-card",
@@ -13665,7 +13693,7 @@
       "https://www.indusind.bank.in/in/en/personal/cards/credit-card/tiger-credit-card.html",
       "https://www.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -13964,7 +13992,7 @@
       "https://www.indusind.bank.in/in/en/personal/cards/credit-card/platinum-rupay-credit-card.html",
       "https://www.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -14251,11 +14279,12 @@
     "annualFeeAmount": 999,
     "joiningFee": "₹999 + 18% GST",
     "joiningFeeAmount": 999,
-    "rewardLine": "10% cashback on eligible dining, food delivery and grocery purchases; 1.5% on other eligible purchases",
+    "rewardLine": "10% on eligible dining, food delivery, groceries, shopping and utilities, capped at ₹1,200/month; 1.5% on most other eligible spend",
     "highlights": [
-      "Accelerated 10% cashback capped at ₹1,200 per month; exclusions apply to base cashback.",
-      "1.99% foreign-currency markup plus applicable taxes.",
-      "Additional shopping promotions are time-limited and not included in the evergreen reward rate."
+      "The 10% tier covers eligible dining, food delivery, groceries, shopping and utility spends, with a ₹1,200 monthly cashback cap. Amazon, Flipkart and Myntra shopping earns the 1.5% rate instead.",
+      "Most other eligible purchases earn 1.5%; from 26 July 2026, international spends no longer earn this cashback.",
+      "The joining/annual fee is ₹999; renewal is waived above ₹2 lakh annual spend. Foreign-currency markup is 1.99%.",
+      "Issuer terms list two domestic visits per year (one every six months) and one international visit per year; lounge programme conditions apply."
     ],
     "bestFor": [
       "cashback",
@@ -14272,7 +14301,7 @@
     "sourceUrls": [
       "https://www.hsbc.bank.in/credit-cards/products/live-plus/"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-20",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -14284,21 +14313,23 @@
     "imageUrl": "/cards/hsbc-live-plus-baa98b39de.jpg",
     "imageSourceUrl": "https://www.hsbc.bank.in/content/dam/hsbc/in/images/16-9/21398-live-plus-visa-infinite-2000X1125.jpg",
     "editorial": {
-      "summary": "HSBC Live+ is a paid card focused on straightforward cashback, dining rewards and shopping rewards, charging ₹999 + 18% GST annually.",
+      "summary": "HSBC Live+ is a fee-based cashback card whose 10% tier spans dining, food delivery, groceries, selected shopping and utilities.",
       "idealFor": [
         "People who prioritise straightforward cashback.",
         "People who prioritise dining rewards.",
         "People whose normal usage can recover the annual fee through relevant benefits."
       ],
       "strengths": [
-        "10% cashback on eligible dining, food delivery and grocery purchases; 1.5% on other eligible purchases."
+        "Eligible accelerated-category cashback is 10% up to ₹1,200 per month.",
+        "Most other eligible domestic spend earns 1.5%, including Amazon, Flipkart and Myntra shopping under the issuer’s category note.",
+        "The renewal fee is waived above ₹2 lakh annual spend."
       ],
       "tradeoffs": [
-        "Accelerated 10% cashback capped at ₹1,200 per month; exclusions apply to base cashback.",
-        "1.99% foreign-currency markup plus applicable taxes.",
-        "Additional shopping promotions are time-limited and not included in the evergreen reward rate."
+        "International spends stopped earning the 1.5% cashback from 26 July 2026.",
+        "The accelerated categories share a monthly cap and issuer MCC exclusions apply.",
+        "The fee and 1.99% forex markup should be compared with the card’s actual eligible spend."
       ],
-      "verdict": "It deserves a place on the shortlist when your normal spending makes 10% cashback on eligible dining, food delivery and grocery purchases; 1.5% on other eligible purchases valuable enough to clear the fee. Factor in this condition: Accelerated 10% cashback capped at ₹1,200 per month; exclusions apply to base cashback.",
+      "verdict": "It is strongest when eligible dining, food delivery, grocery, selected shopping and utility spend uses the accelerated tier without quickly exhausting the monthly cap. International spend no longer earns the base cashback.",
       "alternatives": [
         {
           "id": "rbl-jalsa",
@@ -20765,8 +20796,8 @@
     "applyUrl": "https://creditcards.bandhan.bank.in/",
     "sourceUrls": [
       "https://creditcards.bandhan.bank.in/",
-      "https://bandhan.bank.in/sites/default/files/2026-11/Transcript-of-the-Earnings-Call-hosted-by-the-Bank-on-October-28-2026.pdf",
-      "https://uatnew.bandhanbank.com/sites/default/files/2024-02/MITC-Credit-Cards-060224.pdf"
+      "https://creditcards.bandhan.bank.in/card-details/Sparks/",
+      "https://creditcards.bandhan.bank.in/api/get-file/?url=/landing/uploads/Credit_Card_MITC_All_Languages_19082026_d31b658587.pdf"
     ],
     "verifiedOn": "2026-11-30",
     "active": true,
@@ -20787,7 +20818,7 @@
         "Confirm current reward exclusions, point value and redemption rules with the issuer.",
         "Fee waiver and benefit conditions can vary by card variant."
       ],
-      "verdict": "Compare the published annual fee and reward schedule with your regular eligible spending. Confirm the latest terms on Bandhan Bank’s portal before applying.",
+      "verdict": "Sparks earns 2 reward points per ₹200 on eligible spends. The issuer lists one domestic airport lounge access per calendar quarter and a monthly BookMyShow discount. Compare the base earn with your everyday spending, and check eligible MCCs and redemption terms before applying.",
       "alternatives": []
     }
   },
@@ -20822,8 +20853,8 @@
     "applyUrl": "https://creditcards.bandhan.bank.in/",
     "sourceUrls": [
       "https://creditcards.bandhan.bank.in/",
-      "https://bandhan.bank.in/sites/default/files/2026-11/Transcript-of-the-Earnings-Call-hosted-by-the-Bank-on-October-28-2026.pdf",
-      "https://uatnew.bandhanbank.com/sites/default/files/2024-02/MITC-Credit-Cards-060224.pdf"
+      "https://creditcards.bandhan.bank.in/card-details/Ignite/",
+      "https://creditcards.bandhan.bank.in/api/get-file/?url=/landing/uploads/Credit_Card_MITC_All_Languages_19082026_d31b658587.pdf"
     ],
     "verifiedOn": "2026-11-30",
     "active": true,
@@ -20844,7 +20875,7 @@
         "Confirm current reward exclusions, point value and redemption rules with the issuer.",
         "Fee waiver and benefit conditions can vary by card variant."
       ],
-      "verdict": "Compare the published annual fee and reward schedule with your regular eligible spending. Confirm the latest terms on Bandhan Bank’s portal before applying.",
+      "verdict": "Ignite earns 4 reward points per ₹200 on eligible spends, with 8 per ₹200 on grocery and travel. The issuer lists one domestic and one international lounge access each in a calendar quarter. It suits applicants who can use those categories and travel benefits; verify caps and redemption terms.",
       "alternatives": []
     }
   },
@@ -20880,8 +20911,8 @@
     "applyUrl": "https://creditcards.bandhan.bank.in/",
     "sourceUrls": [
       "https://creditcards.bandhan.bank.in/",
-      "https://bandhan.bank.in/sites/default/files/2026-11/Transcript-of-the-Earnings-Call-hosted-by-the-Bank-on-October-28-2026.pdf",
-      "https://uatnew.bandhanbank.com/sites/default/files/2024-02/MITC-Credit-Cards-060224.pdf"
+      "https://creditcards.bandhan.bank.in/card-details/Flare/",
+      "https://creditcards.bandhan.bank.in/api/get-file/?url=/landing/uploads/Credit_Card_MITC_All_Languages_19082026_d31b658587.pdf"
     ],
     "verifiedOn": "2026-11-30",
     "active": true,
@@ -20902,7 +20933,7 @@
         "Confirm current reward exclusions, point value and redemption rules with the issuer.",
         "Fee waiver and benefit conditions can vary by card variant."
       ],
-      "verdict": "Compare the published annual fee and reward schedule with your regular eligible spending. Confirm the latest terms on Bandhan Bank’s portal before applying.",
+      "verdict": "Flare earns 10 reward points per ₹200 on eligible spends, with four domestic and one international lounge access in a calendar quarter at select airports. Its issuer-listed dining and movie offers have separate monthly limits, so count only benefits you will use and confirm current redemption terms.",
       "alternatives": []
     }
   },
@@ -20938,8 +20969,8 @@
     "applyUrl": "https://creditcards.bandhan.bank.in/",
     "sourceUrls": [
       "https://creditcards.bandhan.bank.in/",
-      "https://bandhan.bank.in/sites/default/files/2026-11/Transcript-of-the-Earnings-Call-hosted-by-the-Bank-on-October-28-2026.pdf",
-      "https://uatnew.bandhanbank.com/sites/default/files/2024-02/MITC-Credit-Cards-060224.pdf"
+      "https://creditcards.bandhan.bank.in/card-details/Lumina/",
+      "https://creditcards.bandhan.bank.in/api/get-file/?url=/landing/uploads/Credit_Card_MITC_All_Languages_19082026_d31b658587.pdf"
     ],
     "verifiedOn": "2026-11-30",
     "active": true,
@@ -20960,7 +20991,7 @@
         "Confirm current reward exclusions, point value and redemption rules with the issuer.",
         "Fee waiver and benefit conditions can vary by card variant."
       ],
-      "verdict": "Compare the published annual fee and reward schedule with your regular eligible spending. Confirm the latest terms on Bandhan Bank’s portal before applying.",
+      "verdict": "Lumina earns 16 reward points per ₹200 on eligible spends and 24 per ₹200 internationally. The issuer lists unlimited international lounge access and eight domestic lounge accesses per quarter at select airports. Compare those travel benefits with your usage and confirm all current eligibility terms.",
       "alternatives": []
     }
   },

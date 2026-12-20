@@ -15,19 +15,19 @@ const ICONS = { ShieldCheck, Timer, BellOff };
 
 const PRIMARY_INTENTS = [
   { title: HOME_COPY.tools[0].title, text: HOME_COPY.tools[0].text, icon: Sparkles, action: "quiz" },
-  { title: "Search cards", text: "Check fees, rewards, exclusions and our review.", icon: Search, to: "/cards" },
+  { title: "Search cards", text: "Check fees, rewards, exclusions and our review.", icon: Search, href: `${process.env.PUBLIC_URL}/catalog/` },
   { title: HOME_COPY.tools[1].title, text: HOME_COPY.tools[1].text, icon: GitCompare, href: `${process.env.PUBLIC_URL}/compare/` },
-  { title: "New card launches", text: "See new cards and important benefit changes.", icon: Newspaper, to: "/updates" },
+  { title: "New card launches", text: "See new cards and important benefit changes.", icon: Newspaper, href: `${process.env.PUBLIC_URL}/guides/news/` },
 ];
 
 const MORE_INTENTS = [
-  { title: HOME_COPY.tools[2].title, text: HOME_COPY.tools[2].text, icon: Calculator, to: "/calculator" },
-  { title: HOME_COPY.tools[3].title, text: HOME_COPY.tools[3].text, icon: Calculator, to: "/wallet-optimizer" },
-  { title: "Reward & transfer partner calculator", text: "Estimate points and compare illustrative redemption values for cards you hold.", icon: ArrowLeftRight, to: "/reward-calculator" },
-  { title: "My Wallet: best card for this spend", text: "Compare cards you hold for a purchase, with local wallet storage and issuer watchouts.", icon: Wallet, to: "/wallet-picker" },
-  { title: "Lounge access & spend checker", text: "Check published lounge quotas, spend windows and eligibility from your saved wallet.", icon: Timer, to: "/lounge-checker" },
-  { title: "Explore restricted-access cards", text: "Understand invite-only, relationship and special-channel cards.", icon: LockKeyhole, to: "/restricted-cards" },
-  { title: "Browse by issuer", text: "See every catalogued card from each issuer.", icon: Building2, to: "/cards?browse=issuers" },
+  { title: HOME_COPY.tools[2].title, text: HOME_COPY.tools[2].text, icon: Calculator, href: `${process.env.PUBLIC_URL}/calculator/` },
+  { title: HOME_COPY.tools[3].title, text: HOME_COPY.tools[3].text, icon: Calculator, href: `${process.env.PUBLIC_URL}/wallet-picker/` },
+  { title: "Reward & transfer partner calculator", text: "Estimate points and compare illustrative redemption values for cards you hold.", icon: ArrowLeftRight, href: `${process.env.PUBLIC_URL}/reward-calculator/` },
+  { title: "My Wallet: best card for this spend", text: "Compare cards you hold for a purchase, with local wallet storage and issuer watchouts.", icon: Wallet, href: `${process.env.PUBLIC_URL}/wallet-picker/` },
+  { title: "Lounge access & spend checker", text: "Check published lounge quotas, spend windows and eligibility from your saved wallet.", icon: Timer, href: `${process.env.PUBLIC_URL}/lounge-checker/` },
+  { title: "Explore restricted-access cards", text: "Understand invite-only, relationship and special-channel cards.", icon: LockKeyhole, href: `${process.env.PUBLIC_URL}/guides/invite-only-credit-cards/` },
+  { title: "Browse by issuer", text: "See every catalogued card from each issuer.", icon: Building2, href: `${process.env.PUBLIC_URL}/catalog/` },
   { title: "Issuer help & card closure", text: "Use verified official support and closure channels.", icon: PhoneCall, to: "/help/issuers" },
   { title: "Track card changes", text: "Get opt-in alerts for a card, issuer or major update.", icon: Newspaper, to: "/alerts" },
   { title: "Read credit card guides", text: "Explore sourced shortlists, comparisons and practical card guidance.", icon: BookOpen, href: `${process.env.PUBLIC_URL}/guides/` },

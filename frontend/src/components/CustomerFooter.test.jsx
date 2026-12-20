@@ -22,6 +22,14 @@ test("exposes customer discovery, comparison, support and disclosure links", asy
   const links = Array.from(container.querySelectorAll("a")).map((link) => link.textContent);
   expect(links).toEqual(expect.arrayContaining(["Browse all cards", "Card comparisons", "Reviews and editorials", "Close a card", "Invite-only cards", "Annual value calculator", "Reward & Transfer Calculator", "How FindMyBest.cards makes money"]));
   expect(container.querySelector('a[href="/reward-calculator/"]')?.textContent).toBe("Reward & Transfer Calculator");
+  for (const path of ["/", "/catalog/", "/compare/", "/calculator/", "/reward-calculator/", "/mcc-checker/", "/wallet-picker/", "/lounge-checker/", "/alerts/", "/help/issuers/"]) {
+    expect(container.querySelector(`a[href="${path}"]`)).not.toBeNull();
+  }
+  expect(container.querySelector('a[href="/#/"]')).toBeNull();
+  expect(container.querySelector('a[href="/#/calculator/"]')).toBeNull();
+  expect(container.querySelector('a[href="/#/lounge-checker/"]')).toBeNull();
+  expect(container.querySelector('a[href="/#/alerts"]')).toBeNull();
+  expect(container.querySelector('a[href="/#/help/issuers"]')).toBeNull();
   expect(container.textContent).not.toContain("may earn a commission");
   await act(async () => root.unmount());
 });
