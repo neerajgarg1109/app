@@ -947,7 +947,7 @@ lounge_checker_body = f'''<h1>2026 lounge access and spend criteria checker</h1>
 lounge_schema = {"@context": "https://schema.org", "@type": "WebApplication", "name": "FindMyBest.cards Lounge Access Checker 2026", "url": f"{ORIGIN}/lounge-checker/", "description": "Compare Indian credit card lounge access rules, spend thresholds, windows and visit quotas using a client-side checker.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript for personalized spend eligibility estimates.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "FindMyBest.cards", "url": f"{ORIGIN}/", "email": "hi@findmybest.cards"}}
 write(Path("lounge-checker"), page("Lounge Access & Spend Checker 2026 | FindMyBest.cards", "Check Indian credit card lounge access, spend thresholds, visit quotas and eligibility windows. Your wallet and spend stay in your browser.", f"{ORIGIN}/lounge-checker/", f"{ORIGIN}/lounge-checker/", lounge_checker_body, structured_data=lounge_schema, include_affiliate=False))
 
-sitemap_core_urls = [f"{ORIGIN}/", f"{ORIGIN}/catalog/", f"{ORIGIN}/methodology/", f"{ORIGIN}/calculator/", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/mcc-checker/", f"{ORIGIN}/wallet-picker/", f"{ORIGIN}/lounge-checker/", f"{ORIGIN}/compare/", f"{ORIGIN}/updates/", f"{ORIGIN}/lounges/", f"{ORIGIN}/restricted-cards/", f"{ORIGIN}/guides/", f"{ORIGIN}/guides/news/"]
+sitemap_core_urls = [f"{ORIGIN}/", f"{ORIGIN}/catalog/", f"{ORIGIN}/methodology/", f"{ORIGIN}/calculator/", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/mcc-checker/", f"{ORIGIN}/wallet-picker/", f"{ORIGIN}/lounge-checker/", f"{ORIGIN}/compare/", f"{ORIGIN}/updates/", f"{ORIGIN}/lounges/", f"{ORIGIN}/restricted-cards/", f"{ORIGIN}/guides/", f"{ORIGIN}/guides/news/", f"{ORIGIN}/categories/premium/"]
 sitemap_guide_urls = [f"{ORIGIN}/guides/{guide_slug}/" for guide_slug, *_ in guides]
 sitemap_guide_urls += [f"{ORIGIN}/guides/{guide_slug}/" for guide_slug in editorial_guide_slugs + closure_guide_slugs]
 sitemap_news_urls = [post["url"] for post in news_posts]
@@ -971,6 +971,7 @@ search_performance_priority_card_ids = {
 priority_card_ids = (
     {card_id for row in TOP_COMPARISONS for card_id in (row['cardA'], row['cardB'])}
     | search_performance_priority_card_ids
+    | {"axis-google-pay-flex-axis-bank-credit-card"}
 )
 def sitemap_card_score(card):
     editorial = card.get('editorial') or {}

@@ -377,7 +377,7 @@ class StaticCatalogTests(unittest.TestCase):
         from comparison_engine import TOP_COMPARISONS
         sitemap_path = BUILD / "sitemap.xml"
         urls = [node.text or "" for node in ET.parse(sitemap_path).getroot().findall("{*}url/{*}loc")]
-        self.assertLessEqual(len(urls), 132)
+        self.assertEqual(len(urls), 132)
         required = {
             f"{ORIGIN}/", f"{ORIGIN}/catalog/", f"{ORIGIN}/compare/",
             f"{ORIGIN}/calculator/", f"{ORIGIN}/lounges/",
@@ -385,8 +385,11 @@ class StaticCatalogTests(unittest.TestCase):
             f"{ORIGIN}/wallet-picker/",
             f"{ORIGIN}/lounge-checker/",
             f"{ORIGIN}/guides/", f"{ORIGIN}/guides/news/",
+            f"{ORIGIN}/categories/premium/",
         }
         self.assertTrue(required.issubset(set(urls)))
+        self.assertIn(f"{ORIGIN}/cards/axis-google-pay-flex-axis-bank-credit-card/", set(urls))
+        self.assertNotIn(f"{ORIGIN}/cards/axis-axis-bank-freecharge-plus-credit-card/", set(urls))
         expected_comparisons = {f"{ORIGIN}/compare/{row['slug']}/" for row in TOP_COMPARISONS}
         actual_comparisons = {url for url in urls if url.startswith(f"{ORIGIN}/compare/") and url != f"{ORIGIN}/compare/"}
         self.assertEqual(actual_comparisons, expected_comparisons)
