@@ -69,19 +69,61 @@ def choosing_section(category_id):
     return f'<section aria-label="Choosing criteria"><h2>{escape(title)}</h2>{items}<h3>A practical comparison</h3><p>{escape(example)}</p></section>'
 
 
+# Only used in the cashback guide. The full catalogue retains each issuer's rate summary.
+CASHBACK_CHECKS = {
+    'sbi-cashback-sbi': 'Review online purchases outside partner lists first. Remove excluded bills and count the remaining purchases by statement cycle.',
+    'hdfc-millennia-credit-card': 'Group eligible non-EMI orders by settlement month. Allow for the statement redemption fee before counting CashPoints as savings.',
+    'axis-axis-bank-ace-credit-card': 'Check whether you use Google Pay on Android for bills. Deduct the cashback already earned on those bills from the shared limit for food and rides.',
+    'axis-airtel-axis-bank-credit-card': 'Start with the cashback you earn on ordinary purchases. It determines how much you can earn on Airtel and utility bills.',
+    'sbi-flipkart-sbi-card': 'Separate Myntra orders from Flipkart and Cleartrip bookings. Compare the cap on each group with your largest shopping month.',
+    'axis-flipkart-axisbank-credit-card': 'Check which purchases qualify under each merchant limit. Compare the two Flipkart cards using the same order history and return dates.',
+    'axis-google-pay-flex-axis-bank-credit-card': 'Compare the reward for your Google One membership status and normal spending level. Include any subscription cost you would take on just for the benefit.',
+    'sbi-phonepe-sbi-card-purple': 'Separate in-app payments from other online orders. Multiply the points by the value of the redemption you would actually use.',
+    'sbi-phonepe-sbi-card-select-black': 'Compare the extra points over Purple on the same PhonePe transactions. Their usable rupee value needs to cover any additional fee.',
+    'axis-samsung-axis-bank-signature-credit-card': 'Check the exact device, seller and payment plan against the offer. Recalculate next year’s value without the one-off device purchase.',
+    'au-altura-credit-card': 'Check how your usual grocery store is classified. Two shops selling the same products can have different merchant codes.',
+    'au-altura-plus-credit-card': 'Separate in-store card payments from online orders. Apply the offline cashback cap before adding any value for other rewards.',
+}
+
+
+def cashback_spending_examples(origin):
+    """Guide-specific decisions from published issuer terms, independent of the catalogue grid."""
+    return f'''<section aria-labelledby="cashback-spending">
+<p><time datetime="2026-12-22">Updated 22 December 2026</time> · Based on the linked SBI Card, HDFC Bank and Axis Bank terms.</p>
+<nav class="page-jumps" aria-label="Cashback guide sections"><a href="#cashback-spending">Online shopping</a><a href="#bill-payments">Bills and recharges</a><a href="#cashback-card-example">Annual costs</a><a href="#card-list">Shortlist</a></nav>
+<h2 id="cashback-spending">Where does your ₹10,000 go?</h2>
+<p>If all ₹10,000 goes to eligible Millennia partners, both cards earn ₹500 in value before fees. Move half the orders to other eligible online stores and Millennia’s value falls to ₹300. CASHBACK SBI still earns ₹500.</p>
+<div class="table-scroll"><table><caption>Same ₹10,000 budget, different merchants</caption>
+<thead><tr><th scope="col">Orders in one period</th><th scope="col">CASHBACK SBI</th><th scope="col">HDFC Millennia</th></tr></thead><tbody>
+<tr><th scope="row">All at Millennia partners</th><td>₹500</td><td>500 CashPoints</td></tr>
+<tr><th scope="row">₹5,000 at partners and ₹5,000 elsewhere</th><td>₹500</td><td>250 + 50 = 300 CashPoints</td></tr>
+<tr><th scope="row">All at other eligible online stores</th><td>₹500</td><td>100 CashPoints</td></tr>
+</tbody></table></div>
+<p>We applied SBI’s 5% online rate and Millennia’s 5% partner and 1% other-spend rates to eligible non-EMI purchases. The table excludes fees and refunds. They assume all orders settle in a single SBI statement cycle and one HDFC calendar month. A purchase late in the month may settle in the next one.</p>
+<p><strong>What reaches your statement?</strong> HDFC values one CashPoint at ₹1 for statement credit, requires a balance of at least 500 CashPoints and lists a ₹50 redemption fee. Starting from zero, the mixed basket earns 300 points in one month. Two such months give you 600 points, worth ₹550 after one redemption fee, or ₹541 if 18% GST applies to that fee.</p>
+<p>Check the <a href="https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf">SBI online and offline caps</a> and <a href="https://www.hdfc.bank.in/malayalam/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf">HDFC’s merchant list and CashPoints terms (PDF)</a>. Then <a href="{origin}/compare/sbi-cashback-vs-hdfc-millennia/">compare SBI Cashback and Millennia side by side</a>.</p>
+<h2 id="bill-payments">How to choose a card for bills and recharges</h2>
+<h3>Google Pay bills on Android plus food delivery</h3>
+<p>With Axis ACE, ₹8,000 of eligible Google Pay bills earns ₹400 at 5%. Another ₹4,000 on eligible Swiggy orders would earn ₹160 at 4%. The two rewards share a ₹500 statement cap, so only ₹100 of the order reward fits. That leaves <strong>₹500 on ₹12,000</strong> before card fees. The bill rate requires Google Pay on Android. See <a href="https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-ace-credit-card-tncs.pdf">Axis Bank’s ACE terms</a>.</p>
+<h3>Airtel bills paid through the Airtel Thanks app</h3>
+<p>On Airtel Axis, ₹5,000 of eligible everyday spending earns ₹50 in base cashback at 1%. An eligible ₹1,000 Airtel bill would earn ₹250 at 25%, but the bill reward is limited to twice that statement month’s base cashback. You get ₹100 on the bill and ₹50 on everyday spending, or <strong>₹150 in total</strong> before fees. With no base cashback, that same bill earns ₹0. See <a href="https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-cashback-for-airtel-axis-bank-credit-card.pdf">the Airtel Axis cashback rules</a>.</p>
+<p>Use the purchases you already make when you <a href="{origin}/calculator/">estimate annual value after fees</a>. If a payment earns points, <a href="{origin}/reward-calculator/">check its redemption value in rupees</a> before comparing it with cash.</p>
+</section>'''
+
+
 def cashback_card_comparison(origin):
     """Show a sourced, reproducible example for two different cashback designs."""
     return f'''<section aria-labelledby="cashback-card-example">
-<h2 id="cashback-card-example">SBI Cashback vs HDFC Millennia: what the caps do</h2>
+<h2 id="cashback-card-example">SBI Cashback vs HDFC Millennia after caps and fees</h2>
 <p>These cards both advertise a 5% rate, but the eligible purchases differ. SBI applies 5% to eligible online purchases. Millennia applies 5% to non-EMI purchases at its named partner merchants. The same shopping basket can therefore earn different amounts.</p>
 <div class="table-scroll"><table><caption>Illustrative cashback before annual fees and redemption charges</caption><thead><tr><th scope="col">Eligible spend in the applicable cycle</th><th scope="col">CASHBACK SBI Card</th><th scope="col">HDFC Millennia</th></tr></thead><tbody>
-<tr><th scope="row">₹20,000 in eligible online or partner purchases</th><td>₹1,000 at 5%, below the ₹2,000 online statement-cycle cap</td><td>₹1,000 at 5%, reaching the ₹1,000 partner-merchant cap per cycle</td></tr>
-<tr><th scope="row">₹50,000 in eligible online or partner purchases</th><td>₹2,000 after the ₹2,000 online statement-cycle cap</td><td>₹1,000 after the ₹1,000 partner-merchant cap per cycle</td></tr>
+<tr><th scope="row">₹20,000 in eligible online or partner purchases</th><td>₹1,000 at 5%, below the ₹2,000 online statement-cycle cap</td><td>₹1,000 at 5%, reaching the ₹1,000 partner-merchant cap per cycle (calendar month)</td></tr>
+<tr><th scope="row">₹50,000 in eligible online or partner purchases</th><td>₹2,000 after the ₹2,000 online statement-cycle cap</td><td>₹1,000 after the ₹1,000 partner-merchant cap per cycle (calendar month)</td></tr>
 <tr><th scope="row">₹20,000 in eligible everyday purchases outside the accelerated category</th><td>₹200 on offline point-of-sale spend at 1%; online eligibility is assessed under SBI’s online rules</td><td>₹200 at 1% on other eligible spend, subject to its separate ₹1,000 cycle cap</td></tr>
 </tbody></table></div>
 <p><strong>Annual fee context:</strong> SBI lists a ₹999 annual fee and a ₹2 lakh eligible-spend renewal waiver. HDFC lists a ₹1,000 annual fee and a ₹1 lakh renewal waiver. GST applies to fees. Waiver-eligible spending and reward-eligible spending follow issuer terms.</p>
 <h3>Worked renewal-year result at two monthly spend levels</h3>
-<p>Assume the same amount is spent in every month, all purchases qualify for the accelerated rate, each month's transactions settle in one statement cycle, and that spend also counts toward each issuer's waiver threshold. The HDFC column assumes the full basket is at its ten named online merchants. These are gross reward estimates after annual fee and 18% GST, before any HDFC redemption charge; they are not a promise that every transaction qualifies.</p>
+<p>Assume the same amount is spent in every month, all purchases qualify for the accelerated rate, the transactions settle within one SBI statement cycle and one HDFC calendar month, and that spend also counts toward each issuer's waiver threshold. The HDFC column assumes the full basket is at its ten named online merchants. The figures deduct applicable annual fees and 18% GST. HDFC redemption charges are shown separately in the shopping example above.</p>
 <div class="table-scroll"><table><caption>Illustrative annual value after renewal fee and GST</caption><thead><tr><th scope="col">Eligible monthly basket</th><th scope="col">CASHBACK SBI Card</th><th scope="col">HDFC Millennia</th></tr></thead><tbody>
 <tr><th scope="row">₹10,000/month (₹1.2 lakh/year)</th><td>₹6,000 gross cashback − ₹1,178.82 renewal fee with GST = <strong>₹4,821.18</strong>. The ₹2 lakh waiver threshold is not reached.</td><td>₹6,000 gross CashPoints value − ₹0 renewal fee after the ₹1 lakh spend waiver = <strong>₹6,000</strong> before redemption charges.</td></tr>
 <tr><th scope="row">₹20,000/month (₹2.4 lakh/year)</th><td>₹12,000 gross cashback − ₹0 renewal fee after the ₹2 lakh spend waiver = <strong>₹12,000</strong>.</td><td>₹12,000 gross CashPoints value, subject to the ₹1,000 monthly cap, − ₹0 renewal fee after the ₹1 lakh spend waiver = <strong>₹12,000</strong> before redemption charges.</td></tr>

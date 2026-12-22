@@ -22,6 +22,7 @@ from comparison_editorial import render_comparison
 from guide_blog import render_index as render_blog_index, render_article as render_blog_article, render_news_archive, news_items
 from public_navigation import CSS as MAIN_NAV_CSS, directory_controls, render_navigation
 from public_footer import CSS as FOOTER_CSS, render_footer
+from seo_content import CASHBACK_CHECKS, cashback_spending_examples
 from seo_content import CSS as SEO_CSS, product_facts, product_research, category_research, choosing_section, cashback_card_comparison, lifetime_free_examples, premium_fee_examples, fuel_card_comparison, shortlist_matches
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -241,12 +242,13 @@ def listing_action(card, source):
     return f'<span>{html.escape(label)}</span>'
 
 
-def card_links(cards, source):
+def card_links(cards, source, *, notes=None):
+    notes = notes or {}
     controls = directory_controls("Search by card or issuer", "e.g. SBI Cashback", sortable=True) if len(cards) >= 6 else ""
     return f'<section id="card-list" data-directory="cards">{controls}<div class="grid directory-cards">' + "".join(
         f'<article class="card" data-fee="{card["annualFeeAmount"] if card.get("annualFeeAmount") is not None else ""}" '
         f'data-search="{html.escape(card["name"] + " " + card["issuer"], quote=True)}">{card_artwork(card)}<h2><a href="{ORIGIN}/cards/{html.escape(card["id"])}/">{html.escape(card["name"])}</a></h2>'
-        f'<p class="muted">{html.escape(card["issuer"])}</p><p>{html.escape(card.get("rewardLine", ""))}</p>'
+        f'<p class="muted">{html.escape(card["issuer"])}</p><p>{html.escape(notes.get(card["id"], card.get("rewardLine", "")))}</p>'
         f'<p><strong>Annual fee:</strong> {html.escape(fee_copy(card))}</p>'
         f'<p><a href="{ORIGIN}/cards/{html.escape(card["id"])}/">View details</a> '
         + listing_action(card, source) + '</p></article>'
@@ -955,7 +957,7 @@ for guide_slug, guide_title, guide_description, destination, guidance in guides:
 # This keeps fees, card availability and card links synchronized when the catalogue changes.
 category_by_id = {item["id"]: item for item in CATEGORIES}
 editorial_guides = [
-    ("best-cashback-credit-cards-india", "Best cashback credit cards in India", "cashback", "Compare eligible cashback rates, monthly caps, excluded transactions and annual fees—not only the headline percentage."),
+    ("best-cashback-credit-cards-india", "Best cashback credit cards in India", "cashback", "See how the same ₹10,000 shopping budget earns different rewards, and how Axis caps cashback on bills."),
     ("best-lifetime-free-credit-cards-india", "Best lifetime-free credit cards in India", "lifetime-free", "A zero annual fee lowers the cost of keeping a card, but rewards, exclusions and application eligibility still differ."),
     ("best-travel-credit-cards-india", "Best travel credit cards in India", "travel", "Compare airline and hotel rewards, lounge conditions, foreign-currency costs, redemption choices and annual fees."),
     ("best-fuel-credit-cards-india", "Best fuel credit cards in India", "fuel", "Compare eligible fuel outlets, reward caps, surcharge-waiver conditions and the spending needed to recover the annual fee."),
@@ -966,7 +968,7 @@ for guide_slug, guide_title, category_id, guidance in editorial_guides:
     definition = category_by_id[category_id]
     matches = [card for card in CARDS if card.get("active", True) and card.get("applicationsOpen", True) and not restricted_access(card) and category_match(card, definition) and shortlist_matches(card, category_id)]
     examples = {
-        "cashback": ("sbi-cashback-sbi", "hdfc-millennia-credit-card"),
+        "cashback": ("sbi-cashback-sbi", "hdfc-millennia-credit-card", "axis-axis-bank-ace-credit-card", "axis-airtel-axis-bank-credit-card"),
         "lifetime-free": ("au-lit-credit-card", "axis-scapia-axis-bank-credit-card", "axis-lic-axis-bank-rupay-credit-card"),
         "fuel": ("sbi-bpcl", "sbi-bpcl-octane"),
     }.get(category_id, ())
@@ -975,7 +977,7 @@ for guide_slug, guide_title, category_id, guidance in editorial_guides:
         -len(card.get("sourceUrls") or []), -len(card.get("highlights") or []), card["name"],
     ))
     shortlist = matches[:12]
-    description = ("Compare SBI Cashback and HDFC Millennia by eligible spend, monthly caps, exclusions, redemption and renewal fees. Includes worked rupee examples."
+    description = ("Compare cashback credit cards in India for online orders, Google Pay and Airtel bills. See what SBI, HDFC Millennia and Axis pay after caps and fees."
                    if category_id == "cashback" else
                    "Compare zero-fee cards with paid add-ons and spend-gated perks. Check AU LIT, Scapia Axis and LIC Axis fees and conditions."
                    if category_id == "lifetime-free" else
@@ -984,14 +986,18 @@ for guide_slug, guide_title, category_id, guidance in editorial_guides:
                    f"FindMyBest.cards’s sourced shortlist of {len(shortlist)} {category_title(definition).lower()} in India, with fees, benefits and important trade-offs to verify.")
     canonical = f"{ORIGIN}/guides/{guide_slug}/"
     destination = f"{ORIGIN}/categories/{category_id}/"
+    is_cashback = category_id == "cashback"
+    opening = cashback_spending_examples(ORIGIN) if is_cashback else f'<h2>How to choose</h2><p>{html.escape(guidance)}</p>'
+    shortlist_heading = "<h2>What to check for each shortlisted card</h2>" if is_cashback else ""
+    shortlist_cards = card_links(shortlist, guide_slug, notes=CASHBACK_CHECKS if is_cashback else None)
     body = f'''<h1>{html.escape(guide_title)}</h1><p>{html.escape(description)}</p>
-<h2>How to choose</h2><p>{html.escape(guidance)}</p>
+{opening}
 {choosing_section(category_id)}
-{cashback_card_comparison(ORIGIN) if category_id == "cashback" else ""}
+{cashback_card_comparison(ORIGIN) if is_cashback else ""}
 {lifetime_free_examples(ORIGIN) if category_id == "lifetime-free" else ""}
 {fuel_card_comparison(ORIGIN) if category_id == "fuel" else ""}
 <p class="muted">This is an editorial shortlist, not a personalised recommendation or approval ranking. Cards in the worked examples appear first. Other cards are ordered by the number of sources and details available, not from best to worst. No issuer can pay to improve its position.</p>
-{card_links(shortlist, guide_slug)}<h2>Check before applying</h2><ul><li>Confirm the current fee, waiver threshold and applicable GST.</li><li>Check reward caps, excluded transactions and redemption value.</li><li>Open the card page to review dated issuer sources and FindMyBest.cards’s trade-offs.</li></ul>'''
+{shortlist_heading}{shortlist_cards}<h2>Check before applying</h2><ul><li>Confirm the current fee, waiver threshold and applicable GST.</li><li>Check reward caps, excluded transactions and redemption value.</li><li>Open the card page to review dated issuer sources and FindMyBest.cards’s trade-offs.</li></ul>'''
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": guide_title, "description": description, "url": canonical, "inLanguage": "en-IN"},
         {"@type": "ItemList", "name": guide_title, "itemListElement": [
@@ -999,6 +1005,8 @@ for guide_slug, guide_title, category_id, guidance in editorial_guides:
             for index, card in enumerate(shortlist, 1)
         ]},
     ]}
+    if is_cashback:
+        schema["@graph"][0]["dateModified"] = "2026-12-22"
     guide_posts.append({"slug": guide_slug, "title": guide_title, "description": guidance, "standfirst": description, "url": canonical, "destination": destination, "body": body, "category": "Choosing a card", "schema": schema, "artwork": [{"url": card["imageUrl"], "name": card["name"]} for card in shortlist if card.get("imageUrl")][:2]})
 
 # Only publish issuer-specific closure pages where an official channel has been reviewed.

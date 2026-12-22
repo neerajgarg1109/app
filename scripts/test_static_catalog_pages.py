@@ -683,6 +683,31 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertIn(f'{ORIGIN}/cards/sbi-bpcl/', fuel)
         self.assertIn(f'{ORIGIN}/cards/sbi-bpcl-octane/', fuel)
 
+    def test_cashback_guide_distinguishes_baskets_and_redemption_costs(self):
+        source = (BUILD / 'guides/best-cashback-credit-cards-india/index.html').read_text()
+        self.assertIn('₹5,000 at partners and ₹5,000 elsewhere', source)
+        self.assertIn('250 + 50 = 300 CashPoints', source)
+        self.assertIn('₹550 after one redemption fee', source)
+        self.assertIn('₹500 on ₹12,000', source)
+        self.assertIn('₹150 in total', source)
+        self.assertIn('one HDFC calendar month', source)
+        for section in ('cashback-spending', 'bill-payments', 'cashback-card-example', 'card-list'):
+            self.assertIn(f'href="#{section}"', source)
+            self.assertEqual(source.count(f'id="{section}"'), 1)
+        for link in ('compare/sbi-cashback-vs-hdfc-millennia', 'calculator', 'reward-calculator'):
+            self.assertIn(f'href="{ORIGIN}/{link}/"', source.split('id="card-list"')[0])
+        self.assertIn('axis-bank-ace-credit-card-tncs.pdf', source)
+        self.assertIn('terms-and-conditions-for-cashback-for-airtel-axis-bank-credit-card.pdf', source)
+        # The guide adds a purchase-specific check for each reviewed product.
+        from seo_content import CASHBACK_CHECKS
+        listings = re.findall(r'<article class="card"[^>]*>.*?</article>', source, re.S)
+        self.assertEqual(len(listings), 12)
+        for listing in listings:
+            card_id = re.search(r'/cards/([^/]+)/', listing).group(1)
+            if card_id in CASHBACK_CHECKS:
+                self.assertIn(html.escape(CASHBACK_CHECKS[card_id]), listing)
+                self.assertNotIn('<p>' + html.escape(CARDS_BY_ID[card_id]['rewardLine']) + '</p>', listing)
+
     def test_shortlists_require_positive_benefits_and_unconditional_free_fees(self):
         cashback = Document((BUILD / 'guides/best-cashback-credit-cards-india/index.html').read_text())
         for link in cashback.links:
