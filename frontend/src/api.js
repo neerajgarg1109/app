@@ -21,6 +21,8 @@ export async function getCards({ full = false } = {}) {
 export async function getCard(cardId) {
   try {
     const { data } = await http.get(`/cards/${encodeURIComponent(cardId)}`, { timeout: 5000 });
+    // A successful HTTP response can still contain a proxy page or a different card.
+    if (data?.id !== cardId) throw new Error("Unexpected card detail response");
     return data;
   } catch (apiError) {
     const fallbackUrl = `${process.env.PUBLIC_URL || ""}/cards-catalog.json`;

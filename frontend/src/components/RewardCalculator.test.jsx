@@ -31,6 +31,9 @@ test("submits selected card and shows comparative valuations", async () => {
   expect(calculateCardRewards).toHaveBeenCalledWith({ card_ids: ["one"], category: "dining", amount: 1000, redemption_preference: "transfer_partner" });
   expect(container.textContent).toContain("Statement credit*");
   expect(container.textContent).toContain("Card One");
+  expect(document.activeElement).toBe(container.querySelector("#reward-results"));
+  await act(async () => container.querySelector('input[type="checkbox"]').click());
+  expect(container.querySelector("#reward-results")).toBeNull();
   await act(async () => root.unmount()); container.remove();
 });
 
@@ -45,4 +48,40 @@ test("preselects a deep-linked card outside the default results", async () => {
   expect(container.querySelector('input[type="checkbox"]').checked).toBe(true);
   await act(async () => root.unmount());
   mockSearch = "";
+});
+
+test("a filtered-out card stays visible and removable, and the entire catalogue can be browsed", async () => {
+  mockSearch = "?embedded=1";
+  getCards.mockResolvedValue(Array.from({ length: 25 }, (_, i) => ({ id: String(i), name: "Sample " + i, issuer: "Bank" })));
+  const container = document.createElement("div");
+  const root = createRoot(container);
+  await act(async () => root.render(<RewardCalculator />));
+  expect(container.querySelector("header, nav, h1")).toBeNull();
+  expect(container.querySelectorAll('input[type="checkbox"]')).toHaveLength(20);
+  const more = Array.from(container.querySelectorAll("button")).find(el => el.textContent.includes("Show all"));
+  await act(async () => more.click());
+  const rows = container.querySelectorAll('input[type="checkbox"]');
+  expect(rows).toHaveLength(25);
+  await act(async () => rows[24].click());
+  const query = container.querySelector('input[aria-label="Search cards"]');
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(query, "no matches");
+    query.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  expect(container.querySelector('[role="status"]').textContent).toMatch(/No matching cards/);
+  await act(async () => container.querySelector('[aria-label="Remove Sample 24"]').click());
+  expect(container.textContent).not.toContain("Sample 24");
+  await act(async () => root.unmount());
+  mockSearch = "";
+});
+
+test("distinguishes catalogue failure from a search with no results", async () => {
+  getCards.mockRejectedValueOnce(new Error("Offline"));
+  const container = document.createElement("div");
+  const root = createRoot(container);
+  await act(async () => root.render(<RewardCalculator />));
+  expect(container.querySelector('[role="alert"]').textContent).toContain("Refresh the page");
+  expect(container.textContent).not.toContain("No matching cards");
+  expect(container.querySelector("form button").disabled).toBe(true);
+  await act(async () => root.unmount());
 });

@@ -936,6 +936,39 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertIn('/compare/', ace)
         self.assertIn('Our Editorial &amp; Financial Transparency', ace)
 
+    def test_directories_preserve_complete_lists_and_work_without_scripting(self):
+        for asset in ('public-ui.js', 'public-ui.css'):
+            self.assertTrue((BUILD / asset).stat().st_size > 0)
+        for path, directory in (('catalog', 'cards'), ('compare', 'comparisons'), ('guides/news', 'updates')):
+            source = (BUILD / path / 'index.html').read_text()
+            self.assertIn(f'data-directory="{directory}"', source)
+            self.assertIn('<div class="directory-controls" hidden>', source)
+            self.assertIn('type="search"', source)
+            self.assertIn('role="status"', source)
+            self.assertIn('/public-ui.js"', source)
+            self.assertIn('href="#main"', source)
+            self.assertIn('id="main" tabindex="-1"', source)
+        catalogue = (BUILD / 'catalog/index.html').read_text()
+        self.assertEqual(catalogue.count('<article class="card" data-fee='), len(CARD_IDS))
+        self.assertLess(catalogue.index('class="directory-controls"'), catalogue.index('<article class="card"'))
+        self.assertIn('<details id="issuers">', catalogue)
+        self.assertNotIn("getElementById('guide-search')", (BUILD / 'guides/news/index.html').read_text())
+        self.assertIn('data-compare-cards', (BUILD / 'compare/index.html').read_text())
+
+    def test_visible_sections_have_valid_keyboard_jump_destinations(self):
+        for path in ('cards/sbi-cashback-sbi', 'compare/sbi-cashback-vs-hdfc-millennia'):
+            source = (BUILD / path / 'index.html').read_text()
+            jumps = re.search(r'<nav class="page-jumps".*?</nav>', source, re.S)
+            self.assertIsNotNone(jumps)
+            targets = re.findall(r'href="#([^"]+)"', jumps.group())
+            self.assertGreaterEqual(len(targets), 4)
+            for target in targets:
+                self.assertEqual(source.count(f'id="{target}"'), 1, (path, target))
+        for tool in ('wallet-picker', 'lounge-checker'):
+            source = (BUILD / tool / 'index.html').read_text()
+            self.assertGreater(source.count('<table>'), 0)
+            self.assertEqual(source.count('<table>'), source.count('class="table-scroll"'))
+
     def test_comparison_index_priority_order_and_list_application_links(self):
         from comparison_engine import TOP_COMPARISONS
         from urllib.parse import parse_qs
@@ -948,7 +981,7 @@ class StaticCatalogTests(unittest.TestCase):
             relative = path.relative_to(BUILD).as_posix()
             if not relative.startswith(('catalog/', 'categories/', 'issuers/', 'guides/')):
                 continue
-            for article in re.findall(r'<article class="card">.*?</article>', path.read_text(), re.S):
+            for article in re.findall(r'<article class="card"(?: [^>]*)?>.*?</article>', path.read_text(), re.S):
                 if '<strong>Annual fee:</strong>' not in article:
                     continue
                 self.assertIn('View details', article, relative)

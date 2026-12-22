@@ -91,6 +91,95 @@ describe("CardExplorer", () => {
     expect(container.textContent).not.toContain("Everyday Cashback");
   });
 
+  test("handles out-of-order search words and resets a conflicting filter without losing focus", async () => {
+    await act(async () => root.render(<CardExplorer />));
+    const search = container.querySelector('[aria-label="Search cards"]');
+    await act(async () => changeInput(search, "lounge Beta"));
+    expect(container.querySelectorAll("article")).toHaveLength(1);
+    const category = container.querySelector('[aria-label="Filter by category"]');
+    await act(async () => {
+      category.value = "cashback";
+      category.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(container.textContent).toContain("No matching cards");
+    expect(container.querySelector('[role="status"]').textContent).toBe("0 cards found");
+    const reset = Array.from(container.querySelectorAll("button")).find(item => item.textContent === "Reset filters");
+    await act(async () => reset.click());
+    expect(document.activeElement).toBe(search);
+    expect(search.value).toBe("");
+    expect(category.value).toBe("all");
+    expect(container.querySelectorAll("article")).toHaveLength(2);
+  });
+
+  test.each(["#/cards", "#/cards?mode=compare"])("retries a failed catalogue request on %s", async hash => {
+    window.location.hash = hash;
+    getCards.mockRejectedValueOnce(new Error("offline"));
+    await act(async () => root.render(<CardExplorer />));
+    const retry = container.querySelector('[role="alert"] button');
+    expect(retry.textContent).toBe("Try again");
+    await act(async () => retry.click());
+    expect(container.querySelector('[role="alert"]')).toBeNull();
+    expect(getCards).toHaveBeenCalledTimes(2);
+  });
+
+  test("removes stale saved cards and allows removing a current card from the tray", async () => {
+    localStorage.setItem("ciq_compare_cards", JSON.stringify(["missing", "cashback-card", "cashback-card"]));
+    localStorage.setItem("ciq_owned_card", "cashback-card");
+    await act(async () => root.render(<CardExplorer />));
+    expect(JSON.parse(localStorage.getItem("ciq_compare_cards"))).toEqual(["cashback-card"]);
+    const remove = container.querySelector('aside [aria-label="Remove Everyday Cashback from comparison"]');
+    await act(async () => remove.click());
+    expect(container.querySelector('[aria-label="Comparison tray"]')).toBeNull();
+    expect(localStorage.getItem("ciq_owned_card")).toBe("cashback-card");
+    expect(localStorage.getItem("ciq_compare_cards")).toBe("[]");
+  });
+
+  test("a shared comparison takes precedence over a different saved card", async () => {
+    getCards.mockResolvedValueOnce([...cards, { ...cards[0], id: "saved", name: "Saved card" }]);
+    localStorage.setItem("ciq_owned_card", "saved");
+    window.location.hash = "#/cards?compare=cashback-card,travel-card";
+    await act(async () => root.render(<CardExplorer />));
+    expect(container.querySelector('[aria-label="Cards selected for comparison"]').textContent).not.toContain("Saved card");
+    expect(getCard).not.toHaveBeenCalledWith("saved");
+    expect(localStorage.getItem("ciq_owned_card")).toBe("saved");
+  });
+
+  test("offers all matching cards, supports keyboard selection and recovers from blocked clipboard access", async () => {
+    getCards.mockResolvedValueOnce([...cards, ...Array.from({ length: 9 }, (_, n) => ({ ...cards[0], id: `extra-${n}`, name: `Extra ${n}` }))]);
+    window.location.hash = "#/cards?mode=compare";
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: jest.fn().mockRejectedValue(new Error("blocked")) } });
+    await act(async () => root.render(<CardExplorer />));
+    const input = container.querySelector('input[aria-label="Find a card to compare"]');
+    await act(async () => changeInput(input, "Alpha"));
+    expect(container.querySelectorAll('button[aria-label$="to comparison"]')).toHaveLength(8);
+    const more = Array.from(container.querySelectorAll("button")).find(item => item.textContent === "Show more matches");
+    await act(async () => more.click());
+    expect(container.querySelectorAll('button[aria-label$="to comparison"]')).toHaveLength(10);
+    for (const name of ["Alpha Everyday", "Travel Plus"]) {
+      await act(async () => changeInput(input, name));
+      await act(async () => input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })));
+      expect(input.value).toBe("");
+    }
+    const share = container.querySelector('button[aria-label="Share comparison"]');
+    await act(async () => share.click());
+    expect(container.querySelector('input[readonly]').value).toContain("#/cards?compare=cashback-card,travel-card");
+  });
+
+  test("opens the detail view as a modal, handles a failed request and releases scroll on exit", async () => {
+    mockCardId = "cashback-card";
+    getCard.mockRejectedValueOnce(new Error("offline"));
+    await act(async () => root.render(<CardExplorer />));
+    expect(document.body.style.overflow).toBe("hidden");
+    expect(container.querySelector("dialog").textContent).toContain("Card details unavailable");
+    await act(async () => container.querySelector('dialog [role="alert"] button').click());
+    expect(container.querySelector("dialog").textContent).toContain("Everyday Cashback");
+    await act(async () => container.querySelector("dialog").dispatchEvent(new Event("cancel")));
+    expect(mockNavigate).toHaveBeenCalledWith("/cards");
+    mockCardId = undefined;
+    await act(async () => root.render(<CardExplorer />));
+    expect(document.body.style.overflow).toBe("");
+  });
+
   test("supports a direct link to complete card details", async () => {
     mockCardId = "cashback-card";
     await act(async () => root.render(<CardExplorer />));

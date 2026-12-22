@@ -91,7 +91,7 @@ code {
 }
 
 .ciq-primary-gradient {
-  background: linear-gradient(110deg, #5b4ff0 0%, #7357f6 50%, #0fb5a7 125%);
+  background: linear-gradient(110deg, #5144db 0%, #6049dc 50%, #087c75 110%);
 }
 
 .ciq-soft-glow {
@@ -153,9 +153,30 @@ code {
 .ciq-press:active { transform: scale(0.97); }
 .ciq-press svg { transition: transform 0.2s ease; }
 .ciq-press:hover:not(:disabled) svg { transform: translateX(3px); }
-.ciq-press:focus-visible {
-  outline: 3px solid rgba(91, 79, 240, 0.28);
+.App :is(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid #4338ca;
   outline-offset: 3px;
+}
+.ciq-skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  transform: translateY(-160%);
+  z-index: 100;
+  padding: 12px 18px;
+  background: #fff;
+  color: #372f9c;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.ciq-skip:focus { transform: none; }
+.embedded-tool .ciq-skip { display: none; }
+
+@media (max-width: 639px) {
+  .App :is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select) {
+    font-size: 16px;
+  }
+  .embedded-tool .ciq-container { padding-inline: 8px; }
 }
 
 .ciq-card-hover { transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.2s ease; }

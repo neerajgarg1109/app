@@ -17,9 +17,15 @@ test("presents the commercial proposition with transparent trust links", async (
   ]);
   const container = document.createElement("div");
   const root = createRoot(container);
-  await act(async () => root.render(<Landing onStart={jest.fn()} />));
+  const onStart = jest.fn();
+  await act(async () => root.render(<Landing onStart={onStart} />));
   await act(async () => Promise.resolve());
   expect(container.querySelectorAll("main")).toHaveLength(1);
+  const hero = container.querySelector("main section");
+  await act(async () => hero.querySelector("button").click());
+  expect(onStart).toHaveBeenCalledTimes(1);
+  expect(hero.querySelector("a").getAttribute("href")).toBe("/compare/");
+  expect(container.querySelector("header a").getAttribute("href")).toBe("/");
   expect(container.textContent).toContain("Check fees, MITC exclusions");
   expect(container.textContent).toContain("Clear comparisons. Honest trade-offs. Built around you.");
   expect(container.textContent).not.toContain("Independent.");
@@ -52,10 +58,10 @@ test("presents the commercial proposition with transparent trust links", async (
     ["The Rupee Calculator", "/calculator/"],
     ["Wallet Optimizer", "/wallet-picker/"],
     ["Reward & transfer partner calculator", "/reward-calculator/"],
-    ["My Wallet: best card for this spend", "/wallet-picker/"],
+    ["Check a merchant category code", "/mcc-checker/"],
     ["Lounge access & spend checker", "/lounge-checker/"],
     ["Explore restricted-access cards", "/guides/invite-only-credit-cards/"],
-    ["Browse by issuer", "/catalog/"],
+    ["Browse by issuer", "/catalog/#issuers"],
     ["Issuer help & card closure", "/help/issuers/"],
     ["Track card changes", "/alerts/"],
   ];
@@ -72,7 +78,8 @@ test("presents the commercial proposition with transparent trust links", async (
   expect(container.querySelector("header").className).toContain("ciq-container--wide");
   expect(container.querySelector("h1").className).toContain("lg:text-6xl");
   expect(container.querySelector(".lg\\:grid-cols-3")).not.toBeNull();
-  expect(Array.from(container.querySelectorAll("section")).find((section) => section.textContent.includes("Start with what you need"))?.className).toContain("mt-20");
+  const choices = Array.from(container.querySelectorAll("section")).find((section) => section.textContent.includes("Start with what you need"));
+  expect(choices.querySelectorAll('a[href="/wallet-picker/"]')).toHaveLength(1);
   await act(async () => root.unmount());
 });
 

@@ -16,6 +16,7 @@ describe("Quiz journey", () => {
 
   beforeEach(() => {
     jest.useFakeTimers();
+    jest.spyOn(window, "scrollTo").mockImplementation(() => {});
     localStorage.clear();
     container = document.createElement("div");
     document.body.appendChild(container);
@@ -27,6 +28,7 @@ describe("Quiz journey", () => {
     container.remove();
     jest.runOnlyPendingTimers();
     jest.useRealTimers();
+    jest.restoreAllMocks();
   });
 
   async function renderQuiz(props = {}) {
@@ -68,6 +70,39 @@ describe("Quiz journey", () => {
     const back = container.querySelector("header button");
     await act(async () => back.dispatchEvent(new MouseEvent("click", { bubbles: true })));
     expect(onExit).toHaveBeenCalledTimes(1);
+  });
+
+  test("restores focus and the top of the question after automatic and back navigation", async () => {
+    await renderQuiz();
+    expect(document.activeElement).toBe(container.querySelector("h1"));
+    const back = container.querySelector("header button");
+    expect(back.getAttribute("aria-label")).toBe("Back to home");
+    window.scrollTo.mockClear();
+    await choose("Make travel better");
+    expect(document.activeElement.textContent).toContain("Question 2 of 6");
+    expect(container.querySelector('[role="progressbar"]').getAttribute("aria-valuenow")).toBe("1");
+    expect(back.getAttribute("aria-label")).toBe("Previous question");
+    await act(async () => back.click());
+    expect(document.activeElement.textContent).toContain("Question 1 of 6");
+    expect(container.querySelector('button[aria-pressed="true"]').textContent).toContain("Make travel better");
+    expect(window.scrollTo).toHaveBeenCalledTimes(2);
+    expect(window.scrollTo).toHaveBeenLastCalledWith(0, 0);
+  });
+
+  test("a failed final submission can be retried without changing answers", async () => {
+    const answers = { goal: "travel", spend: "mid", fee: "worth", usage: "flights", priority: "lounge", creditRoute: "regular" };
+    localStorage.setItem("ciq_quiz_progress", JSON.stringify({ step: 5, answers }));
+    const { onComplete } = await renderQuiz({ error: "Matching service unavailable" });
+    expect(container.querySelector('[role="alert"]').textContent).toContain("Matching service unavailable");
+    await act(async () => buttonContaining(container, "Retry with these answers").click());
+    expect(onComplete).toHaveBeenCalledWith(answers);
+    expect(onComplete).toHaveBeenCalledTimes(1);
+  });
+
+  test("a stale saved step cannot crash the card finder", async () => {
+    localStorage.setItem("ciq_quiz_progress", JSON.stringify({ step: 99, answers: {} }));
+    await renderQuiz();
+    expect(container.querySelector("h1").textContent).toContain("Question 1 of 6");
   });
 
   test("restores saved progress and can move back", async () => {

@@ -27,3 +27,13 @@ test("hides the previous person's recommendation while another shared result loa
   expect(container.textContent).toContain("Second card");
   await act(async () => root.unmount());
 });
+
+test.each([{}, { scored: [] }, { scored: [{}] }])("offers a way home for an invalid recommendation %p", async (response) => {
+  getResult.mockResolvedValueOnce(response);
+  const container = document.createElement("div");
+  const root = createRoot(container);
+  await act(async () => root.render(<SharedResult />));
+  expect(container.querySelector("main h1").textContent).toBe("Recommendation not found");
+  expect(container.querySelector("main button").textContent).toContain("Return home");
+  await act(async () => root.unmount());
+});

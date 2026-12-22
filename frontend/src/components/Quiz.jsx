@@ -5,12 +5,17 @@ import Logo from "./Logo";
 import { QUIZ_QUESTIONS } from "../mock/mock";
 
 export default function Quiz({ onComplete, onExit, error }) {
-  const saved = (() => {
-    try { return JSON.parse(localStorage.getItem("ciq_quiz_progress") || "null"); } catch (e) { return null; }
-  })();
-  const [step, setStep] = useState(saved?.step || 0);
+  const [saved] = useState(() => {
+    try {
+      const progress = JSON.parse(localStorage.getItem("ciq_quiz_progress") || "null");
+      if (Number.isInteger(progress?.step) && QUIZ_QUESTIONS[progress.step]) return progress;
+    } catch (e) { /* Storage can be unavailable in private browsing. */ }
+    return null;
+  });
+  const [step, setStep] = useState(saved?.step ?? 0);
   const [answers, setAnswers] = useState(saved?.answers || {});
   const advanceTimer = useRef(null);
+  const heading = useRef(null);
   const q = QUIZ_QUESTIONS[step];
   const total = QUIZ_QUESTIONS.length;
   const selected = answers[q.id];
@@ -21,6 +26,12 @@ export default function Quiz({ onComplete, onExit, error }) {
   }, [step, answers]);
 
   useEffect(() => () => clearTimeout(advanceTimer.current), []);
+
+  useEffect(() => {
+    // The previous option is removed on every step, often below the fold.
+    heading.current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [step]);
 
   const select = (value) => {
     const updated = { ...answers, [q.id]: value };
@@ -44,7 +55,7 @@ export default function Quiz({ onComplete, onExit, error }) {
   return (
     <div className="ciq-shell flex min-h-screen flex-col pb-10">
       <header className="ciq-container ciq-container--wide flex items-center justify-between py-5">
-        <button onClick={back} className="ciq-press grid h-9 w-9 place-items-center rounded-full border bg-white" style={{ borderColor: "var(--ciq-line)" }}>
+        <button onClick={back} aria-label={step === 0 ? "Back to home" : "Previous question"} className="ciq-press grid h-11 w-11 place-items-center rounded-full border bg-white" style={{ borderColor: "var(--ciq-line)" }}>
           <ArrowLeft className="h-4 w-4" style={{ color: "var(--ciq-ink)" }} />
         </button>
         <Logo size="md" onClick={onExit} />
@@ -53,20 +64,30 @@ export default function Quiz({ onComplete, onExit, error }) {
       <CustomerNav onHome={onExit} />
 
       <div className="ciq-container">
-        <div className="ciq-track"><div className="ciq-track-fill" style={{ width: `${progress}%` }} /></div>
+        <div className="ciq-track" role="progressbar" aria-label="Card finder progress" aria-valuemax={total} aria-valuenow={step + (selected ? 1 : 0)} aria-valuetext={`Question ${step + 1} of ${total}`}><div className="ciq-track-fill" style={{ width: `${progress}%` }} /></div>
       </div>
 
-      <div key={q.id} className="ciq-container mt-8 flex-1 ciq-fade-up">
-        <h2 className="font-display text-[26px] leading-tight font-extrabold" style={{ color: "var(--ciq-ink)" }}>{q.title}</h2>
+      <main key={q.id} className="ciq-container flex-1 pt-5 ciq-fade-up">
+        <h1 ref={heading} tabIndex={-1} className="font-display text-[26px] leading-tight font-extrabold outline-none" style={{ color: "var(--ciq-ink)" }}>
+          <span className="sr-only">Question {step + 1} of {total}. </span>{q.title}
+        </h1>
         <p className="mt-2 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>{q.subtitle}</p>
-        {error && <p className="mt-3 rounded-xl px-3 py-2 text-sm" style={{ background: "#fdecec", color: "#b4433f" }}>{error}</p>}
+        {error && step === (saved?.step ?? 0) && <div role="alert" className="mt-3 rounded-xl px-3 py-2 text-sm" style={{ background: "#fdecec", color: "#96332f" }}>
+          {error}
+          {step === total - 1 && selected && <button type="button" className="ml-2 min-h-11 font-bold underline" onClick={() => { clearTimeout(advanceTimer.current); onComplete(answers); }}>Retry with these answers</button>}
+        </div>}
+        <p className="mt-3 text-xs font-medium" style={{ color: "var(--ciq-ink-soft)" }}>
+          {step === total - 1 ? "Select an answer to see your matches" : "Select an answer to continue automatically"}
+        </p>
 
-        <div className="mt-6 space-y-3">
+        <div className="mt-4 space-y-3">
           {q.options.map((opt) => {
             const active = selected === opt.value;
             return (
               <button
                 key={opt.value}
+                type="button"
+                aria-pressed={active}
                 onClick={() => select(opt.value)}
                 className="ciq-card-hover ciq-press w-full rounded-2xl border bg-white p-4 text-left"
                 style={{
@@ -99,10 +120,7 @@ export default function Quiz({ onComplete, onExit, error }) {
             );
           })}
         </div>
-        <p className="mt-5 text-center text-xs font-medium" style={{ color: "var(--ciq-ink-soft)" }}>
-          Select an answer to continue automatically
-        </p>
-      </div>
+      </main>
     </div>
   );
 }

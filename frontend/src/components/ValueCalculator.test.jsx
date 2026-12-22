@@ -34,6 +34,8 @@ test("calculates a spend scenario without collecting contact details", async () 
   await act(async () => submit.click());
   expect(calculateCardValue).toHaveBeenCalledWith(expect.objectContaining({ online: 40000, dining: 0 }));
   expect(container.textContent).toContain("Cashback Card");
+  expect(document.activeElement).toBe(container.querySelector("#value-results"));
+  expect(container.textContent).not.toContain("₹₹");
   expect(container.textContent).toContain("₹5,000–₹8,000");
   expect(container.textContent).toContain("First-year joining fee");
   expect(container.textContent).toContain("₹999");
@@ -100,4 +102,31 @@ test("shows fee recovery for a linked card outside the API shortlist", async () 
   expect(container.textContent).toContain("annual rewards estimate is unavailable");
   await act(async () => root.unmount());
   mockSearch = "";
+});
+
+test("does not request a zero-spend estimate and clears inputs without displaying a late response", async () => {
+  mockSearch = "";
+  calculateCardValue.mockClear();
+  let resolve;
+  calculateCardValue.mockImplementationOnce(() => new Promise(done => { resolve = done; }));
+  const container = document.createElement("div");
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  await act(async () => root.render(<ValueCalculator />));
+  const button = name => Array.from(container.querySelectorAll("button")).find(el => el.textContent.trim() === name);
+  await act(async () => button("Compare annual value").click());
+  expect(calculateCardValue).not.toHaveBeenCalled();
+  expect(container.querySelector('[role="alert"]').textContent).toMatch(/at least one category/);
+  await act(async () => input(container, "Fuel", "1500"));
+  expect(container.textContent).toContain("Monthly total ₹1,500");
+  await act(async () => button("Compare annual value").click());
+  expect(calculateCardValue).toHaveBeenCalledTimes(1);
+  await act(async () => button("Reset inputs").click());
+  await act(async () => resolve({ monthlySpend: 1500, annualSpend: 18000, results: [] }));
+  expect(container.querySelector('[aria-label="Fuel"]').value).toBe("");
+  expect(container.querySelector("#value-results")).toBeNull();
+  expect(container.textContent).toContain("Monthly total ₹0");
+  expect(button("Compare annual value").disabled).toBe(false);
+  await act(async () => root.unmount());
+  container.remove();
 });

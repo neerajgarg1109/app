@@ -34,6 +34,12 @@ test("loads one complete card without downloading the full live catalogue", asyn
   expect(mockGet).toHaveBeenCalledWith("/cards/live-card", { timeout: 5000 });
 });
 
+test.each([[[]], [{ id: "other-card" }], [null]])("falls back for an invalid card detail response %#", async data => {
+  mockGet.mockResolvedValueOnce({ data }).mockResolvedValueOnce({ data: [{ id: "requested-card" }] });
+  await expect(getCard("requested-card")).resolves.toEqual({ id: "requested-card" });
+  expect(mockGet).toHaveBeenLastCalledWith("/cards-catalog.json", { timeout: 10000 });
+});
+
 test("allows a sleeping recommendation service to wake without waiting forever", async () => {
   mockPost.mockResolvedValue({ data: { result_id: "result-1", scored: [{ card: { id: "card-1" } }] } });
   const answers = { goal: "cashback" };

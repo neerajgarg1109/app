@@ -27,3 +27,23 @@ test("shows only sourced issuer support and filters it", async () => {
   await act(async () => root.unmount());
   container.remove();
 });
+
+test("embedded issuer search announces empty results and restores the directory", async () => {
+  window.location.hash = "#/help/issuers?embedded=1";
+  const container = document.createElement("div");
+  const root = createRoot(container);
+  await act(async () => root.render(<IssuerHelp />));
+  expect(container.querySelector("header, h1, nav")).toBeNull();
+  const input = container.querySelector('input[aria-label="Search issuers"]');
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, "unknown issuer");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  expect(container.querySelector('[role="status"]').textContent).toContain("No issuers found");
+  const reset = Array.from(container.querySelectorAll("button")).find(el => el.textContent === "Show all issuers");
+  await act(async () => reset.click());
+  expect(input.value).toBe("");
+  expect(container.querySelector('a[href$="/guides/close-sbi-card-credit-card/"]').target).toBe("_top");
+  await act(async () => root.unmount());
+  window.location.hash = "";
+});

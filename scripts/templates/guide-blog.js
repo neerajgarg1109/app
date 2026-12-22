@@ -8,7 +8,7 @@
     const query = search.value.trim().toLocaleLowerCase();
     let count = 0;
     articles.forEach(article => {
-      const visible = (topic === 'all' || article.dataset.topic === topic) && article.dataset.search.toLocaleLowerCase().includes(query);
+      const visible = (topic === 'all' || article.dataset.topic === topic) && query.split(/\s+/).every(token => article.dataset.search.toLocaleLowerCase().includes(token));
       article.hidden = !visible;
       if (visible) count++;
     });

@@ -2,10 +2,11 @@ import React from "react";
 
 export default function Logo({ size = "md", onClick }) {
   const dims = size === "lg" ? { box: 40, text: "text-xl sm:text-2xl" } : { box: 32, text: "text-lg sm:text-xl" };
+  const Element = onClick ? "button" : "a";
   return (
-    <button
-      onClick={onClick}
-      className="flex items-center gap-2 select-none ciq-press"
+    <Element
+      {...(onClick ? { type: "button", onClick } : { href: `${process.env.PUBLIC_URL || ""}/` })}
+      className="inline-flex min-h-11 items-center gap-2 select-none ciq-press"
       aria-label="FindMyBest.cards home"
     >
       <span
@@ -31,6 +32,6 @@ export default function Logo({ size = "md", onClick }) {
       <span className={`font-display font-extrabold tracking-tight ${dims.text}`} style={{ color: "var(--ciq-ink)", whiteSpace: "nowrap" }}>
         <span>FindMyBest</span><span style={{ color: "var(--ciq-teal-600)", fontWeight: 700 }}>.cards</span>
       </span>
-    </button>
+    </Element>
   );
 }

@@ -98,6 +98,7 @@ describe("Result customer flows", () => {
     expect(attachResultLead).not.toHaveBeenCalled();
 
     const inputs = container.querySelectorAll("input");
+    expect(document.activeElement).toBe(inputs[0]);
     await act(async () => {
       setInput(inputs[0], "Neeraj Garg");
       setInput(inputs[1], "9876543210");
@@ -110,6 +111,54 @@ describe("Result customer flows", () => {
     });
     expect(emailResult).toHaveBeenCalledWith("result-1");
     expect(sessionStorage.getItem("ciq_contact_prompt_result-1")).toBe("submitted");
+  });
+
+  test("dialogs support native dismissal, return focus and restore background scrolling", async () => {
+    const opener = button(container, "Email");
+    const previousOverflow = document.body.style.overflow;
+    opener.focus();
+    await act(async () => opener.click());
+    const dialog = container.querySelector('dialog[aria-label="Email my result"]');
+    expect(dialog.open).toBe(true);
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    expect(document.body.style.overflow).toBe("hidden");
+    await act(async () => dialog.dispatchEvent(new Event("cancel", { cancelable: true })));
+    expect(container.querySelector("dialog")).toBeNull();
+    expect(document.activeElement).toBe(opener);
+    expect(document.body.style.overflow).toBe(previousOverflow);
+    await act(async () => button(container, "Compare").click());
+    const compare = container.querySelector('dialog[aria-label="Compare cards"]');
+    expect(compare.querySelector('th[scope="col"]')).not.toBeNull();
+    await act(async () => compare.querySelector('button[aria-label="Close comparison"]').click());
+    expect(container.querySelector("dialog")).toBeNull();
+  });
+
+  test("keeps spending inputs open after a recalculation error and retries the same values", async () => {
+    const onRefine = jest.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+    await act(async () => root.render(<Result scored={scored} resultId="result-1" answers={{}} onRefine={onRefine} onRestart={jest.fn()} />));
+    await act(async () => button(container, "Use my monthly spending").click());
+    const monthly = container.querySelector('dialog input[required]');
+    const submit = button(container, "Show my personalized value");
+    await act(async () => setInput(monthly, "20000"));
+    await act(async () => submit.click());
+    expect(container.querySelector('dialog [role="alert"]').textContent).toContain("couldn’t recalculate");
+    expect(monthly.value).toBe("20000");
+    await act(async () => submit.click());
+    expect(onRefine).toHaveBeenCalledTimes(2);
+    expect(onRefine).toHaveBeenLastCalledWith(expect.objectContaining({ monthlySpend: "20000", spend: "mid" }));
+    expect(container.querySelector("dialog")).toBeNull();
+  });
+
+  test("makes the result URL available when clipboard sharing fails", async () => {
+    const original = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+    try {
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: jest.fn().mockRejectedValue(new Error("blocked")) } });
+      await act(async () => button(container, "Share result").click());
+      expect(container.querySelector("input[readonly]").value).toBe(`${window.location.origin}/#/r/result-1`);
+    } finally {
+      if (original) Object.defineProperty(navigator, "clipboard", original);
+      else delete navigator.clipboard;
+    }
   });
 
   test("submits anonymous FindMyBest.cards experience feedback", async () => {
@@ -136,6 +185,9 @@ describe("Result customer flows", () => {
     expect(trackApplyClick).toHaveBeenCalledWith("test-card", "result-1");
     expect(target.opener).toBeNull();
     expect(target.location).toBe("https://bank.example.com/apply");
+    await act(async () => button(container, "Apply on Test Bank").click());
+    expect(button(container, "Continue without a reminder").disabled).toBe(false);
+    expect(container.querySelector('button[aria-label="Close application options"]').disabled).toBe(false);
     open.mockRestore();
   });
 

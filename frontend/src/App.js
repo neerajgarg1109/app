@@ -47,7 +47,7 @@ function Analyzing({ onHome }) {
     <div className="ciq-shell">
       <header className="ciq-container ciq-container--wide py-5"><Logo size="md" onClick={onHome} /></header>
       <CustomerNav onHome={onHome} />
-      <div className="grid min-h-[65vh] place-items-center">
+      <main className="grid min-h-[65vh] place-items-center">
       <div className="ciq-container text-center">
         <div className="relative mx-auto grid h-24 w-24 place-items-center">
           <span className="absolute h-24 w-24 rounded-full ciq-ring" style={{ background: "rgba(13,148,136,0.25)" }} />
@@ -59,12 +59,12 @@ function Analyzing({ onHome }) {
         <h2 className="mt-8 font-display text-xl font-extrabold" style={{ color: "var(--ciq-ink)" }}>
           Finding the best card for your needs…
         </h2>
-        <p className="mt-2 text-sm font-medium transition-all" style={{ color: "var(--ciq-teal)" }}>
+        <p role="status" className="mt-2 text-sm font-medium transition-all" style={{ color: "var(--ciq-teal)" }}>
           {ANALYZE_STEPS[i]}
         </p>
         {waking && <p className="mx-auto mt-3 max-w-sm text-xs leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}>This is taking a little longer than usual. We’re still comparing your answers.</p>}
       </div>
-      </div>
+      </main>
     </div>
   );
 }
@@ -200,10 +200,38 @@ function QuizApp() {
   );
 }
 
+function PageNotFound() {
+  return (
+    <div className="ciq-shell">
+      <header className="ciq-container ciq-container--wide py-5"><Logo /></header>
+      <CustomerNav />
+      <main className="ciq-container py-16 text-center">
+        <h1 className="font-display text-3xl font-extrabold">Page not found</h1>
+        <p className="mt-3">Check the link or start a new search.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-4 font-semibold">
+          <a className="rounded-full border bg-white px-5 py-3" href={`${process.env.PUBLIC_URL}/`}>Back to home</a>
+          <a className="ciq-primary-gradient rounded-full px-5 py-3 text-white" href={`${process.env.PUBLIC_URL}/catalog/`}>Browse cards</a>
+        </div>
+      </main>
+    </div>
+  );
+}
+
+function skipToContent(event) {
+  // HashRouter owns the fragment. Move focus without navigating to another route.
+  event.preventDefault();
+  const target = document.querySelector(".App main, .App .main-navigation + section, .App h1");
+  if (!target) return;
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: "start" });
+}
+
 function App() {
   return (
     <div className="App">
       <HashRouter>
+        <a className="ciq-skip" href="#main" onClick={skipToContent}>Skip to content</a>
         <Suspense fallback={<RouteLoading />}>
           <Routes>
             <Route path="/" element={<QuizApp />} />
@@ -223,6 +251,7 @@ function App() {
             <Route path="/lounge-checker" element={<LoungeChecker />} />
             <Route path="/updates" element={<CardUpdates />} />
             <Route path="/restricted-cards" element={<RestrictedCards />} />
+            <Route path="*" element={<PageNotFound />} />
           </Routes>
         </Suspense>
         <CustomerFooter />

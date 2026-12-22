@@ -150,7 +150,7 @@ def category_research(category_id, origin):
             f'<a href="{origin}/calculator/">Compare value using your own spending</a></p></section>')
 
 
-def product_facts(card, origin, access):
+def product_facts(card, access, actions):
     fields = [('Joining fee', fee_copy(card, 'joiningFee')),
               ('Annual / renewal fee', fee_copy(card)),
               ('Card network', card.get('network', 'Confirm with issuer')),
@@ -160,7 +160,7 @@ def product_facts(card, origin, access):
     facts = ''.join(f'<div><dt>{escape(k)}</dt><dd>{escape(str(v))}</dd></div>' for k, v in fields)
     image = card.get('imageUrl')
     artwork = f'<img class="product-image" src="{escape(image, quote=True)}" alt="{escape(card["name"], quote=True)} official product artwork" width="240" height="180" decoding="async">' if image else ''
-    return f'{artwork}<section class="card" aria-labelledby="fees-title"><h2 id="fees-title">Fees and application requirements</h2><dl class="card-facts">{facts}</dl><p class="muted">Read the complete fee wording: spend-based waivers and promotional offers have conditions. The issuer’s current application terms take precedence.</p></section>'
+    return artwork, f'<section class="card" aria-labelledby="fees-title"><h2 id="fees-title">Fees and application requirements</h2><dl class="card-facts">{facts}</dl>{actions}<p class="muted">Read the complete fee wording: spend-based waivers and promotional offers have conditions. The issuer’s current application terms take precedence.</p></section>'
 
 
 def product_research(card, categories, origin, issuer_slug):

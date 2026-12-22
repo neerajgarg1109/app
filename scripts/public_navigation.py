@@ -7,7 +7,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 ITEMS = json.loads((ROOT / 'frontend/src/data/mainNavigation.json').read_text())
 STATIC_DESTINATIONS = {'/cards': '/catalog/', '/cards?mode=compare': '/compare/', '/calculator': '/calculator/', '/updates': '/guides/new-credit-cards/', '/restricted-cards': '/guides/invite-only-credit-cards/'}
-CSS = '''.main-navigation{display:block;width:100%;max-width:1280px;margin:14px auto 0;padding:0 32px;box-sizing:border-box}.main-navigation-links{display:flex;flex-wrap:wrap;gap:8px}.main-navigation a{display:inline-block;border:1px solid #e4e2f1;border-radius:999px;background:#fff;color:#202337;padding:8px 12px;font:600 13px/1.5 Inter,Arial,sans-serif;text-decoration:none;box-sizing:border-box}.main-navigation a[aria-current=page]{border-color:#6350d7;background:#f2efff;color:#5142bd}.main-navigation a:hover{border-color:#aaa0df}.main-navigation a:focus-visible{outline:3px solid #a89ae9;outline-offset:3px}.journal-main-navigation{max-width:1180px}@media(max-width:640px){.main-navigation{padding:0 20px}.main-navigation-links{flex-wrap:nowrap;overflow-x:auto;padding:4px 0 8px;scrollbar-width:thin}.main-navigation a{flex:none;font-size:12px;padding:10px 12px}}'''
+CSS = (ROOT / 'frontend/src/components/CustomerNav.css').read_text()
 
 
 def render_navigation(origin, canonical, journal=False):
@@ -32,4 +32,17 @@ def render_navigation(origin, canonical, journal=False):
         current = ' aria-current="page"' if target == active else ''
         links.append(f'<a href="{html.escape(url, quote=True)}"{current}>{html.escape(item["label"])}</a>')
     modifier = ' journal-main-navigation' if journal else ''
-    return f'<nav class="main-navigation{modifier}" aria-label="Main navigation"><div class="main-navigation-links">{"".join(links)}</div></nav>'
+    return f'''<nav class="main-navigation{modifier}" aria-label="Main navigation"><div class="main-navigation-links">
+{"".join(links[:3])}
+<button hidden type="button" class="nav-toggle" aria-label="More tools and guides" aria-expanded="false" aria-controls="nav-tools">More</button>
+<div class="nav-more-links" id="nav-tools">{"".join(links[3:])}</div></div></nav>'''
+
+
+def directory_controls(label, placeholder, sortable=False):
+    sorting = """<label>Sort by<select>
+<option value="">Default order</option><option value="fee">Annual fee, low to high</option>
+<option value="name">Card name, A–Z</option></select></label>""" if sortable else ''
+    return f"""<div class="directory-controls" hidden>
+<div class="directory-fields"><label>{html.escape(label)}<input type="search" placeholder="{html.escape(placeholder, quote=True)}"></label>{sorting}</div>
+<div class="directory-info"><span role="status"></span><button type="button">Reset</button></div>
+<p class="directory-empty" hidden>No matches. Try a shorter name or reset the search.</p></div>"""

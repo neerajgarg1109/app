@@ -7,7 +7,7 @@ import CustomerNav from "./CustomerNav";
 import Logo from "./Logo";
 
 function ResultStatus({ children }) {
-  return <div className="ciq-shell min-h-screen"><header className="ciq-container ciq-container--wide py-5"><Logo size="md" /></header><CustomerNav /><div className="grid min-h-[65vh] place-items-center">{children}</div></div>;
+  return <div className="ciq-shell min-h-screen"><header className="ciq-container ciq-container--wide py-5"><Logo size="md" /></header><CustomerNav /><main className="grid min-h-[65vh] place-items-center">{children}</main></div>;
 }
 
 export default function SharedResult() {
@@ -24,6 +24,10 @@ export default function SharedResult() {
       try {
         const data = await getResult(resultId);
         if (!active) return;
+        if (!Array.isArray(data?.scored) || !data.scored.length || !data.scored.every(item => item?.card?.name)) {
+          setState("error");
+          return;
+        }
         setScored(data.scored);
         setState("ok");
       } catch (e) {
@@ -36,7 +40,7 @@ export default function SharedResult() {
   if (state === "loading") {
     return (
       <ResultStatus>
-        <Loader2 className="h-8 w-8 ciq-spin" style={{ color: "var(--ciq-teal-600)" }} />
+        <Loader2 role="status" aria-label="Loading recommendation" className="h-8 w-8 ciq-spin" style={{ color: "var(--ciq-teal-600)" }} />
       </ResultStatus>
     );
   }
@@ -45,10 +49,10 @@ export default function SharedResult() {
     return (
       <ResultStatus>
         <div className="ciq-container text-center">
-          <h2 className="font-display text-2xl font-extrabold" style={{ color: "var(--ciq-ink)" }}>Recommendation not found</h2>
+          <h1 className="font-display text-2xl font-extrabold" style={{ color: "var(--ciq-ink)" }}>Recommendation not found</h1>
           <p className="mt-2 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>This link may be invalid or expired.</p>
           <button onClick={() => navigate("/")} className="ciq-press mt-6 inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-sm font-semibold text-white" style={{ background: "var(--ciq-teal-600)" }}>
-            Take the quiz <ArrowRight className="h-4 w-4" />
+            Return home <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       </ResultStatus>

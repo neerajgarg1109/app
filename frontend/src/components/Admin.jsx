@@ -304,14 +304,16 @@ export default function Admin() {
   if (!authed) {
     return (
       <div className="ciq-shell grid min-h-screen place-items-center">
-        <div className="ciq-container">
+        <main className="ciq-container">
           <div className="mx-auto max-w-sm rounded-3xl border bg-white p-6" style={{ borderColor: "var(--ciq-line)" }}>
             <div className="flex justify-center"><Logo size="lg" /></div>
-            <div className="mt-5 inline-flex items-center gap-2 text-sm font-semibold" style={{ color: "var(--ciq-ink)" }}>
+            <h1 className="mt-5 inline-flex items-center gap-2 text-sm font-semibold" style={{ color: "var(--ciq-ink)" }}>
               <Lock className="h-4 w-4" style={{ color: "var(--ciq-teal-600)" }} /> FindMyBest.cards Admin
-            </div>
+            </h1>
             <input
               type="password"
+              aria-label="Admin key"
+              autoComplete="current-password"
               value={token}
               onChange={(e) => setToken(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && token && load(token)}
@@ -319,7 +321,7 @@ export default function Admin() {
               className="mt-3 w-full rounded-2xl border bg-white px-3.5 py-3 text-[15px] outline-none"
               style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}
             />
-            {error && <p className="mt-2 text-xs" style={{ color: "#b4433f" }}>{error}</p>}
+            {error && <p role="alert" className="mt-2 text-xs" style={{ color: "#b4433f" }}>{error}</p>}
             <button
               onClick={() => token && load(token)}
               disabled={loading || !token}
@@ -329,7 +331,7 @@ export default function Admin() {
               {loading ? <Loader2 className="h-4 w-4 ciq-spin" /> : "Unlock dashboard"}
             </button>
           </div>
-        </div>
+        </main>
       </div>
     );
   }
