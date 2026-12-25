@@ -55,6 +55,8 @@ jobs:
       - run: python3 ../scripts/test_static_catalog_pages.py
         env:
           CARDIQ_PUBLIC_ORIGIN: https://findmybest.cards
+      - name: Test navigation search on generated pages
+        run: node ../scripts/test_navigation_search.cjs
       - name: Audit sitemap targets, metadata and internal links
         run: python3 ../scripts/audit_seo.py --build build
       - name: Check reviewed comparison examples and discovery audit

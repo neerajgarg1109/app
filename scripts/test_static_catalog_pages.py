@@ -1022,10 +1022,26 @@ class StaticCatalogTests(unittest.TestCase):
     def test_every_generated_page_has_the_complete_shared_main_menu(self):
         items = json.loads((ROOT / "frontend/src/data/mainNavigation.json").read_text())
         expected = {ORIGIN + ("/" if item["to"] == "/" else "/#" + item["to"]) if item.get("to") else ORIGIN + item["href"] for item in items}
+        expected.update((ORIGIN + '/catalog/#card-list', ORIGIN + '/catalog/#issuers'))
         for path in self.pages:
             matches = re.findall(r'<nav[^>]*aria-label="Main navigation"[^>]*>(.*?)</nav>', path.read_text(), re.S)
             self.assertEqual(len(matches), 1, path)
             self.assertEqual(set(Document(matches[0]).links), expected, path)
+
+    def test_navigation_search_index_links_to_existing_canonical_pages(self):
+        index = json.loads((BUILD / 'card-search-index.json').read_text())
+        self.assertEqual({card['id'] for card in index}, set(CARD_IDS))
+        self.assertTrue((BUILD / 'card-navigation-search.js').stat().st_size)
+        for card in index:
+            self.assertEqual(set(card), {'id', 'name', 'issuer'})
+            self.assertTrue((BUILD / 'cards' / card['id'] / 'index.html').exists())
+            issuer_slug = re.sub(r'[^a-z0-9]+', '-', card['issuer'].lower()).strip('-')
+            self.assertTrue((BUILD / 'issuers' / issuer_slug / 'index.html').exists())
+        for path in self.pages:
+            source = path.read_text()
+            self.assertIn('class="nav-search-trigger"', source, path)
+            self.assertIn('data-card-search-index=', source, path)
+            self.assertIn('/card-navigation-search.js"', source, path)
 
     def test_every_generated_page_has_the_same_complete_footer(self):
         content = json.loads((ROOT / "frontend/src/data/footerContent.json").read_text())

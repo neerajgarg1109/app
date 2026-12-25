@@ -7,7 +7,7 @@ test("shows distinct value and reward calculators in navigation", async () => {
  window.location.hash = "#/";
  const container = document.createElement("div"); const root = createRoot(container);
  await act(async () => root.render(<CustomerNav />));
- const links = Array.from(container.querySelectorAll("a"));
+ const links = Array.from(container.querySelectorAll(".main-navigation-links a:not(.nav-search-trigger)"));
  expect(links.map(a => a.getAttribute("href"))).toEqual(["/", "/compare/", "/catalog/", "/calculator/", "/reward-calculator/", "/mcc-checker/", "/wallet-picker/", "/lounge-checker/", "/lounges/", "/guides/"]);
  expect(links[3].textContent).toContain("Value Calculator");
  expect(links[4].textContent).toBe("Reward & Transfer Calculator");
@@ -39,4 +39,55 @@ test("marks the lounge checker navigation item active on its route", async () =>
  await act(async () => root.render(<CustomerNav />));
  expect(container.querySelector('a[href="/lounge-checker/"]').getAttribute("aria-current")).toBe("page");
  await act(async () => root.unmount());
+});
+
+test("searches cards and issuers from the navigation and restores focus on Escape", async () => {
+ const originalFetch = global.fetch;
+ global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => [
+   { id: "sbi-cashback-sbi", name: "CASHBACK SBI Card", issuer: "SBI Card" },
+   { id: "sbi-elite", name: "SBI Card ELITE", issuer: "SBI Card" },
+ ] });
+ const container = document.createElement("div"); document.body.append(container);
+ const root = createRoot(container);
+ await act(async () => root.render(<CustomerNav />));
+ const trigger = container.querySelector(".nav-search-trigger");
+ await act(async () => trigger.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })));
+ const input = container.querySelector("#nav-card-query");
+ expect(document.activeElement).toBe(input);
+ expect(trigger.getAttribute("aria-expanded")).toBe("true");
+ await act(async () => {
+   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, "SBI");
+   input.dispatchEvent(new Event("input", { bubbles: true }));
+ });
+ expect(container.querySelector('.nav-search-results a[href$="/issuers/sbi-card/"]')).toBeTruthy();
+ expect(container.querySelector('.nav-search-results a[href$="/cards/sbi-cashback-sbi/"]')).toBeTruthy();
+ await act(async () => input.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
+ expect(trigger.getAttribute("aria-expanded")).toBe("false");
+ expect(document.activeElement).toBe(trigger);
+ await act(async () => root.unmount());
+ container.remove(); global.fetch = originalFetch;
+});
+
+test("expands issuer and card results without changing the page", async () => {
+ const originalFetch = global.fetch;
+ global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () =>
+   Array.from({ length: 8 }, (_, i) => ({ id: `bank-${i}`, name: `Bank Card ${i}`, issuer: `Bank ${i}` })) });
+ const container = document.createElement("div"); document.body.append(container);
+ const root = createRoot(container);
+ await act(async () => root.render(<CustomerNav />));
+ await act(async () => container.querySelector(".nav-search-trigger").click());
+ const input = container.querySelector("#nav-card-query");
+ await act(async () => {
+   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, "bank");
+   input.dispatchEvent(new Event("input", { bubbles: true }));
+ });
+ expect(container.querySelectorAll('[data-search-group="issuers"] a')).toHaveLength(4);
+ await act(async () => container.querySelector('[data-search-group="issuers"] button').click());
+ expect(container.querySelectorAll('[data-search-group="issuers"] a')).toHaveLength(8);
+ expect(document.activeElement).toBe(container.querySelector('[data-search-group="issuers"] li:nth-child(5) a'));
+ await act(async () => container.querySelector('[data-search-group="cards"] button').click());
+ expect(container.querySelectorAll('[data-search-group="cards"] a')).toHaveLength(8);
+ expect(document.activeElement).toBe(container.querySelector('[data-search-group="cards"] li:nth-child(7) a'));
+ await act(async () => root.unmount());
+ container.remove(); global.fetch = originalFetch;
 });

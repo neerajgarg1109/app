@@ -56,6 +56,10 @@ CARDS, CATALOG_SOURCE = load_cards()
 BUILD.mkdir(parents=True, exist_ok=True)
 for asset in ("public-footer.js", "public-ui.css", "public-ui.js"):
     shutil.copyfile(ROOT / "scripts/templates" / asset, BUILD / asset)
+shutil.copyfile(ROOT / "frontend/src/utils/cardNavigationSearch.js", BUILD / "card-navigation-search.js")
+(BUILD / "card-search-index.json").write_text(json.dumps([
+    {key: card[key] for key in ("id", "name", "issuer")} for card in CARDS
+], ensure_ascii=False, separators=(",", ":")) + "\n")
 INDEXNOW_KEY = (ROOT / "scripts/data/indexnow-key.txt").read_text().strip()
 if not re.fullmatch(r"[A-Fa-f0-9-]{8,128}", INDEXNOW_KEY):
     raise ValueError("IndexNow key must be 8–128 hexadecimal characters or dashes")
@@ -167,7 +171,7 @@ def page(title, description, canonical, destination, body, image_url=None, struc
 <link rel="canonical" href="{html.escape(canonical, quote=True)}">
 <meta property="og:title" content="{html.escape(title, quote=True)}"><meta property="og:description" content="{html.escape(description, quote=True)}"><meta property="og:url" content="{html.escape(canonical, quote=True)}"><meta property="og:type" content="website"><meta property="og:site_name" content="FindMyBest.cards">{image_meta}<script type="application/ld+json">{schema_markup}</script>
 <style>body{{margin:0;background:#f8f7ff;color:#172033;font:16px/1.55 Inter,Arial,sans-serif}}header,main,footer{{max-width:960px;margin:auto;padding:24px}}header{{max-width:1280px;display:flex;justify-content:space-between;align-items:center;gap:16px}}header nav{{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}}a{{color:#4538c8}}.nav-action{{border:1px solid #d8d5e8;border-radius:999px;background:white;color:#4538c8;padding:8px 13px;font:700 14px Inter,Arial,sans-serif;text-decoration:none;cursor:pointer}}h1{{font-size:38px;line-height:1.15}}.cta{{display:inline-block;background:#5b4ff0;color:white;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:700}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}}.card,.share{{background:white;border:1px solid #e4e2f1;border-radius:16px;padding:16px}}.share{{margin-top:24px}}.share-links{{display:flex;flex-wrap:wrap;gap:8px}}.share-links a,.share-links button{{border:1px solid #d8d5e8;border-radius:10px;background:white;color:#4538c8;padding:9px 12px;font:600 14px Inter,Arial,sans-serif;text-decoration:none;cursor:pointer}}.muted{{color:#5d6478}}li{{margin:7px 0}}@media(max-width:600px){{header{{align-items:flex-start}}header nav{{gap:8px}}header nav>a:last-child{{display:none}}h1{{font-size:32px}}}}{BRAND_CSS}{MAIN_NAV_CSS}{SEO_CSS}{FOOTER_CSS}</style>
-<link rel="stylesheet" href="{ORIGIN}/public-ui.css"><script defer src="{ORIGIN}/public-ui.js"></script></head>
+<link rel="stylesheet" href="{ORIGIN}/public-ui.css"><script defer src="{ORIGIN}/card-navigation-search.js"></script><script defer src="{ORIGIN}/public-ui.js"></script></head>
 <body><a class="skip-link" href="#main">Skip to content</a><header>{render_brand(ORIGIN)}<button class="nav-action" type="button" onclick="history.length &gt; 1 ? history.back() : location.href='{ORIGIN}/'">← Back</button></header>{render_navigation(ORIGIN, canonical)}<main id="main" tabindex="-1">{body}{social_links(title, canonical)}<p><a class="cta" href="{html.escape(destination, quote=True)}">{next_label}</a></p><p class="page-jumps"><a href="#main">Back to top ↑</a></p></main>{render_footer(ORIGIN)}{affiliate_script}</body></html>'''
 
 
@@ -1305,6 +1309,7 @@ home_discovery = (discovery_links(CARDS, comparisons=TOP_COMPARISONS[:4], card_l
                   + topic_cluster_links(card_limit=3, comparison_limit=6)
                   + editorial_trust_links())
 home_source = home_source.replace('<div id="root"></div>', '<div id="root">' + render_homepage_copy(CARDS, ORIGIN, home_discovery) + '</div><!--cardiq-prerender-end-->', 1)
+home_source = home_source.replace("</head>", f'<script defer src="{ORIGIN}/card-navigation-search.js"></script><script defer src="{ORIGIN}/public-ui.js"></script></head>', 1)
 homepage.write_text(home_source)
 
 # Only utility screens, dated change logs, inactive products and alternate

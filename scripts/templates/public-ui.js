@@ -1,10 +1,14 @@
 // Enhance the static links in place. The full lists are available without JavaScript.
 (() => {
-  const nav = document.querySelector('.main-navigation');
+  const nav = document.querySelector('.main-navigation[data-public-navigation]');
   const toggle = nav?.querySelector('.nav-toggle');
   if (toggle) {
     toggle.hidden = false;
     toggle.addEventListener('click', () => {
+      const panel = nav.querySelector('.nav-search-panel');
+      const trigger = nav.querySelector('.nav-search-trigger');
+      if (panel) panel.hidden = true;
+      trigger?.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
     });
     nav.addEventListener('keydown', event => {
@@ -13,6 +17,116 @@
         toggle.focus();
       }
     });
+  }
+
+  const searchTrigger = nav?.querySelector('.nav-search-trigger');
+  const searchPanel = nav?.querySelector('.nav-search-panel');
+  const search = window.CardNavigationSearch;
+  if (searchTrigger && searchPanel && search) {
+    const input = searchPanel.querySelector('input');
+    const status = searchPanel.querySelector('[role="status"]');
+    const results = searchPanel.querySelector('.nav-search-results');
+    const retry = searchPanel.querySelector('.nav-search-retry');
+    let cards = null;
+    let pending = null;
+    let cardLimit = 6;
+    let issuerLimit = 4;
+    searchTrigger.setAttribute('aria-expanded', 'false');
+    function closeSearch() {
+      searchPanel.hidden = true;
+      searchTrigger.setAttribute('aria-expanded', 'false');
+    }
+    function addGroup(title, items, total, url, detail, expand) {
+      if (!items.length) return;
+      const section = document.createElement('section');
+      section.dataset.searchGroup = title.toLowerCase();
+      const heading = document.createElement('h2');
+      heading.textContent = title;
+      const list = document.createElement('ul');
+      for (const item of items) {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = url(item);
+        link.textContent = item.name;
+        if (detail) {
+          const small = document.createElement('small');
+          small.textContent = detail(item);
+          link.append(small);
+        }
+        li.append(link);
+        list.append(li);
+      }
+      section.append(heading, list);
+      if (items.length < total) {
+        const more = document.createElement('button');
+        more.type = 'button';
+        more.textContent = 'Show more ' + title.toLowerCase();
+        more.addEventListener('click', () => {
+          expand();
+          updateSearch();
+          const group = [...results.querySelectorAll('section')].find(s => s.querySelector('h2').textContent === title);
+          group?.querySelectorAll('a')[items.length]?.focus();
+        });
+        section.append(more);
+      }
+      results.append(section);
+    }
+    function updateSearch() {
+      results.replaceChildren();
+      if (!cards && !pending && !retry.hidden) {
+        status.textContent = 'Card search is unavailable. Retry or use the browse links below.';
+        return;
+      }
+      if (!input.value.trim()) { status.textContent = 'Enter a card or issuer name.'; return; }
+      if (!cards) { status.textContent = pending ? 'Loading card search…' : 'Card search is unavailable. Use the browse links below.'; return; }
+      const found = search.searchCatalog(cards, input.value, cardLimit, issuerLimit);
+      status.textContent = found.cardCount || found.issuerCount
+        ? 'Showing ' + found.cards.length + ' of ' + found.cardCount + ' cards and ' + found.issuers.length + ' of ' + found.issuerCount + ' issuers.'
+        : 'No matches. Try a shorter card or issuer name.';
+      const base = new URL(searchPanel.dataset.cardSearchIndex).origin;
+      addGroup('Issuers', found.issuers, found.issuerCount, item => base + '/issuers/' + item.slug + '/', null, () => { issuerLimit += 4; });
+      addGroup('Cards', found.cards, found.cardCount, item => base + '/cards/' + encodeURIComponent(item.id) + '/', item => item.issuer, () => { cardLimit += 6; });
+    }
+    function loadSearch() {
+      if (cards || pending) return;
+      retry.hidden = true;
+      pending = fetch(searchPanel.dataset.cardSearchIndex).then(response => {
+        if (!response.ok) throw new Error('Search unavailable');
+        return response.json();
+      }).then(data => {
+        if (!Array.isArray(data)) throw new Error('Invalid search index');
+        cards = data;
+      }).catch(() => { retry.hidden = false; }).finally(() => { pending = null; updateSearch(); });
+    }
+    searchTrigger.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (!searchPanel.hidden) { closeSearch(); return; }
+      searchPanel.hidden = false;
+      toggle?.setAttribute('aria-expanded', 'false');
+      searchTrigger.setAttribute('aria-expanded', 'true');
+      input.focus();
+      loadSearch();
+      updateSearch();
+    });
+    input.addEventListener('input', () => {
+      cardLimit = 6; issuerLimit = 4;
+      if (!cards && !pending) loadSearch();
+      updateSearch();
+    });
+    retry.addEventListener('click', () => { loadSearch(); input.focus(); updateSearch(); });
+    searchPanel.querySelector('form').addEventListener('submit', event => {
+      event.preventDefault();
+      results.querySelector('a')?.focus();
+    });
+    nav.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !searchPanel.hidden) {
+        event.preventDefault();
+        closeSearch();
+        searchTrigger.focus();
+      }
+    });
+    document.addEventListener('click', event => { if (!event.composedPath().includes(nav)) closeSearch(); });
   }
 
   const compare = document.querySelector('[data-compare-cards]');

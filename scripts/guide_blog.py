@@ -73,7 +73,7 @@ def shell(title, description, canonical, content, origin, schema, script=''):
 <link rel="icon" href="{origin}/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="{origin}/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="{origin}/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="{origin}/apple-touch-icon.png">
 {font_links()}<title>{escape(title)}</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{escape(canonical)}">
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{escape(canonical)}"><meta property="og:type" content="{og_type}"><meta property="og:site_name" content="FindMyBest.cards"><meta name="twitter:card" content="summary">
-<script type="application/ld+json">{schema_json}</script><style>{styles}</style><link rel="stylesheet" href="{origin}/public-ui.css"><script defer src="{origin}/public-ui.js"></script></head><body>
+<script type="application/ld+json">{schema_json}</script><style>{styles}</style><link rel="stylesheet" href="{origin}/public-ui.css"><script defer src="{origin}/card-navigation-search.js"></script><script defer src="{origin}/public-ui.js"></script></head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header wrap">{render_brand(origin, 'Journal')}
 <button type="button" class="back-link" onclick="history.length &gt; 1 ? history.back() : location.href='{origin}/'">← Back</button></header>{render_navigation(origin, canonical, journal=True)}

@@ -30,12 +30,23 @@ def render_navigation(origin, canonical, journal=False):
         if target in STATIC_DESTINATIONS:
             url = origin + STATIC_DESTINATIONS[target]
         current = ' aria-current="page"' if target == active else ''
-        links.append(f'<a href="{html.escape(url, quote=True)}"{current}>{html.escape(item["label"])}</a>')
+        home_class = ' class="nav-home-link"' if target == '/' else ''
+        links.append(f'<a href="{html.escape(url, quote=True)}"{home_class}{current}>{html.escape(item["label"])}</a>')
     modifier = ' journal-main-navigation' if journal else ''
-    return f'''<nav class="main-navigation{modifier}" aria-label="Main navigation"><div class="main-navigation-links">
+    return f'''<nav class="main-navigation{modifier}" aria-label="Main navigation" data-public-navigation><div class="main-navigation-links">
+<a class="nav-search-trigger" href="{html.escape(origin, quote=True)}/catalog/" aria-controls="nav-card-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Search cards &amp; issuers</a>
 {"".join(links[:3])}
 <button hidden type="button" class="nav-toggle" aria-label="More tools and guides" aria-expanded="false" aria-controls="nav-tools">More</button>
-<div class="nav-more-links" id="nav-tools">{"".join(links[3:])}</div></div></nav>'''
+<div class="nav-more-links" id="nav-tools">{"".join(links[3:])}</div>
+</div>
+<div class="nav-search-panel" id="nav-card-search" data-card-search-index="{html.escape(origin, quote=True)}/card-search-index.json" hidden>
+<form class="nav-search-form"><label for="nav-card-query">Search cards or issuers</label>
+<input id="nav-card-query" type="search" placeholder="e.g. SBI Cashback or HDFC" autocomplete="off"></form>
+<p class="nav-search-status" role="status">Enter a card or issuer name.</p>
+<div class="nav-search-results"></div>
+<button type="button" class="nav-search-retry" hidden>Retry search</button>
+<p class="nav-search-browse"><a href="{html.escape(origin, quote=True)}/catalog/#card-list">Browse all cards</a> · <a href="{html.escape(origin, quote=True)}/catalog/#issuers">Browse issuers</a></p>
+</div></nav>'''
 
 
 def directory_controls(label, placeholder, sortable=False):
