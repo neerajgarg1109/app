@@ -15,7 +15,7 @@ export default function Result({ scored, resultId, answers, refining = false, on
   const best = scored[0];
   const alternates = scored.slice(1, 3);
   const card = best.card;
-  const applicationsUnavailable = card.active === false || card.applicationsOpen === false || !card.applyUrl;
+  const applicationsUnavailable = card.active === false || card.applicationsOpen === false || card.applicationsOpen === null || !card.applyUrl;
   const annualFee = getAnnualFeeDisplay(card);
   const cautionHighlight = getCautionHighlight(card);
   const tradeOffs = getTradeOffs(card, cautionHighlight);
@@ -451,7 +451,7 @@ export default function Result({ scored, resultId, answers, refining = false, on
       <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-white/90 backdrop-blur" style={{ borderColor: "var(--ciq-line)" }}>
         <div className="ciq-container py-3">
           <button onClick={() => { setHandoffState("idle"); setShowHandoff(true); }} disabled={applicationsUnavailable} className="ciq-press inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)", boxShadow: "0 16px 30px -14px rgba(13,148,136,0.7)" }}>
-            {applicationsUnavailable ? "Applications unavailable" : `Apply on ${card.issuer}`} <ExternalLink className="h-5 w-5" />
+            {card.applicationsOpen === null ? "Check issuer availability" : applicationsUnavailable ? "Applications unavailable" : `Apply on ${card.issuer}`} <ExternalLink className="h-5 w-5" />
           </button>
           {card.affiliateDisclosureRequired && <p className="mt-1.5 text-center text-[9px]" style={{ color: "var(--ciq-ink-soft)" }}>FindMyBest.cards may earn a commission. Rankings are unaffected.</p>}
         </div>

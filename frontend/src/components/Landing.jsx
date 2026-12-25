@@ -6,6 +6,7 @@ import { getCards, getCardUpdates, getResult, getSiteContent } from "../api";
 import CustomerNav from "./CustomerNav";
 import FeaturedCards from "./FeaturedCards";
 import HOME_COPY from "../data/homeCopy.json";
+import CATALOG_STATS from "../data/catalogStats.json";
 import CARD_NEWS from "../data/cardNews.json";
 import TOP_COMPARISON_LINKS from "../data/topComparisonLinks.json";
 
@@ -33,7 +34,7 @@ const MORE_INTENTS = [
 const ALL_INTENTS = [...PRIMARY_INTENTS, ...MORE_INTENTS];
 
 export default function Landing({ onStart, onResume, resumeStep, savedResult }) {
-  const [catalogStats, setCatalogStats] = useState({ cards: 322, issuers: 29 });
+  const [catalogStats, setCatalogStats] = useState(CATALOG_STATS);
   const [catalogCards, setCatalogCards] = useState([]);
   const [cardUpdates, setCardUpdates] = useState([]);
   const [featuredPlacements, setFeaturedPlacements] = useState(null);

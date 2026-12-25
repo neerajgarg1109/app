@@ -59,3 +59,20 @@ test("offers a way back from an empty wallet filter", async () => {
   expect(container.textContent).toContain("Axis ACE");
   expect(container.querySelector('input[type="checkbox"]').checked).toBe(false);
 });
+
+test("uses issuer-sourced catalog rules for a newly verified card", async () => {
+  const verified = {
+    id: "verified", name: "Verified Business", issuer: "Test Bank",
+    verifiedLoungeTerms: {
+      domestic: { eligible: true, visits: "2 visits per quarter", spend: { type: "required", amount: 75000, window: "previous_calendar_quarter" } },
+      international: { eligible: null },
+      settlementNote: "Verify settled eligible spending.",
+      sources: ["https://bank.example/terms"],
+    },
+  };
+  global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => [verified] });
+  await act(async () => root.render(<LoungeChecker />));
+  await act(async () => container.querySelectorAll('input[type="checkbox"]')[1].click());
+  expect(container.querySelector("article").textContent).toMatch(/Locked/);
+  expect(container.querySelector('a[href="https://bank.example/terms"]')).not.toBeNull();
+});

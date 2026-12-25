@@ -149,7 +149,7 @@ export default function CardExplorer() {
   };
 
   const apply = (card) => {
-    if (!card?.applyUrl || card.active === false || card.applicationsOpen === false) return;
+    if (!card?.applyUrl || card.active === false || card.applicationsOpen === false || card.applicationsOpen === null) return;
     trackApplyClick(card.id, null).catch(() => {});
     recordProductEvent("apply_clicked");
     window.open(card.applyUrl, "_blank", "noopener,noreferrer");

@@ -46,9 +46,14 @@ def test_historical_credit_answers_still_affect_legacy_results():
     {"goal": "cashback", "spend": "low", "fee": "free", "usage": "online", "priority": "cashback", "creditRoute": "secured"},
 ])
 def test_value_estimates_are_internally_consistent(profile):
+    checked = 0
     for item in recommend_cards(profile, CARDS)[:25]:
         value = item["valueEstimate"]
         assert 35 <= item["confidence"] <= 99
+        if value is None:
+            assert item["card"].get("catalogBatch") == "issuer-coverage-2026-12-25"
+            continue
+        checked += 1
         assert value["grossLow"] <= value["grossHigh"]
         assert value["netLow"] <= value["netHigh"]
         assert value["annualSpendAssumption"] >= 0
@@ -56,6 +61,7 @@ def test_value_estimates_are_internally_consistent(profile):
         assert value["headlinePotential"] >= value["grossHigh"]
         assert value["economicsQuality"] in {"limited", "medium", "high"}
         assert 0 <= value["economicsCoverage"] <= 100
+    assert checked
 
 
 def test_economics_profile_never_invents_missing_structured_terms():
@@ -68,8 +74,9 @@ def test_economics_profile_never_invents_missing_structured_terms():
 
 
 def test_personalised_spend_inputs_drive_the_value_model():
-    low = recommend_cards({**BASE, "monthlySpend": "20000", "onlineSpend": "10000"}, CARDS)[0]
-    high = recommend_cards({**BASE, "monthlySpend": "100000", "onlineSpend": "70000"}, CARDS)[0]
+    modeled = [card for card in CARDS if card.get("catalogBatch") != "issuer-coverage-2026-12-25"]
+    low = recommend_cards({**BASE, "monthlySpend": "20000", "onlineSpend": "10000"}, modeled)[0]
+    high = recommend_cards({**BASE, "monthlySpend": "100000", "onlineSpend": "70000"}, modeled)[0]
     assert low["valueEstimate"]["isPersonalized"] is True
     assert high["valueEstimate"]["annualSpendAssumption"] == 1_200_000
     assert high["valueEstimate"]["grossHigh"] > low["valueEstimate"]["grossHigh"]

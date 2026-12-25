@@ -40,7 +40,7 @@ function matchesCategory(card, category) {
   const benefits = details.flatMap(line => line.split(/;|[.!?]\s+/)).filter(clause => !negativeClause.test(clause));
   const text = [card.name, card.network, ...(card.bestFor || []), ...benefits].join(" ");
   if (rule.coBranded) return Boolean(card.coBrandPartner) || /\bco[- ]brand/i.test(text);
-  if (rule.fintech) return /fintech|kredit\.?pe|salaryse|zaggle|onecard|scapia|super\.money|paisabazaar|kiwi|niyo|jupiter|novio/i.test([card.coBrandPartner, text].join(" "));
+  if (rule.fintech) return /fintech|kredit\.?pe|salaryse|zaggle|onecard|scapia|super\.money|paisabazaar|kiwi|niyo|jupiter|novio|\bzet\b/i.test([card.coBrandPartner, text].join(" "));
   return rule.pattern.test(text);
 }
 

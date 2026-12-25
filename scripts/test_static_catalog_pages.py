@@ -1010,7 +1010,7 @@ class StaticCatalogTests(unittest.TestCase):
                 if '<strong>Annual fee:</strong>' not in article:
                     continue
                 self.assertIn('View details', article, relative)
-                if 'Applications closed' in article or 'Invitation only' in article:
+                if any(label in article for label in ('Applications closed', 'Invitation only', 'Check issuer availability')):
                     self.assertNotIn('/go/', article)
                     continue
                 apply = next(link for link in Document(article).links if '/go/' in link)
@@ -1145,7 +1145,11 @@ class StaticCatalogTests(unittest.TestCase):
                 self.assertIn(html.escape(CARDS_BY_ID[card_id]["rewardLine"]), source, card_id)
                 self.assertIn("Full cost including 18% GST", source)
                 self.assertIn("Reward limits and conditions", source)
-                self.assertIn(f"/reward-calculator/?card={card_id}", source)
+                if CARDS_BY_ID[card_id].get("catalogBatch") == "issuer-coverage-2026-12-25":
+                    self.assertIn(html.escape(CARDS_BY_ID[card_id]["rewardCalculationNote"]), source)
+                    self.assertNotIn(f"/reward-calculator/?card={card_id}", source)
+                else:
+                    self.assertIn(f"/reward-calculator/?card={card_id}", source)
         example = (BUILD / "cards/sbi-cashback-sbi/index.html").read_text()
         self.assertIn("₹1,178.82", example)
         self.assertIn("₹16,666.67", example)

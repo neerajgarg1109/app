@@ -196,7 +196,11 @@ def test_catalog_has_sourced_unique_real_cards():
         assert card["annualFeeAmount"] >= 0 and card["joiningFeeAmount"] >= 0
         assert card["highlights"] and card["rewardLine"] and card["verifiedOn"]
         if card.get("recommendationEligible") is False:
-            assert card["eligibilityNote"] and card["applicationsOpen"]
+            assert card["eligibilityNote"] and card["applicationsOpen"] in (True, None, False)
+            if card["applicationsOpen"] is False:
+                assert "discontinued" in card["eligibilityNote"].lower()
+            if card["applicationsOpen"] is None:
+                assert "confirm current" in card["eligibilityNote"].lower()
         assert card["ratingBasis"] and 0 <= card["rating"] <= 5
         editorial = card.get("editorial") or {}
         assert editorial.get("summary") and editorial.get("verdict")
@@ -363,6 +367,12 @@ def test_migration_and_api_round_trip(monkeypatch):
                 })
                 assert unavailable.status_code == 200
                 assert unavailable.json()["results"][0]["effective_value_inr"] is None
+                conditional = await api.post("/api/tools/reward-calculator", json={
+                    "card_ids": ["axis-bank-axis-bank-supermoney-rupay-credit-card"], "category": "upi", "amount": 1000,
+                })
+                assert conditional.status_code == 200
+                assert conditional.json()["results"][0]["effective_value_inr"] is None
+                assert "cap" in conditional.json()["results"][0]["rationale"]
                 assert (await api.post("/api/tools/reward-calculator", json={"card_ids": [], "category": "dining", "amount": 100})).status_code == 422
                 assert (await api.post("/api/tools/reward-calculator", json={"card_ids": ["sbi-prime"], "category": "dining", "amount": 0})).status_code == 422
                 assert (await api.post("/api/tools/reward-calculator", json={"card_ids": ["missing-card"], "category": "dining", "amount": 100})).status_code == 404

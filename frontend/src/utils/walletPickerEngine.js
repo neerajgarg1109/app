@@ -53,6 +53,7 @@ function feeWaiverThreshold(card) {
 }
 
 function cashRate(card, scenario) {
+  if (card.rewardCalculationNote) return null;
   const text = String(card.rewardLine || "").toLowerCase();
   const matches = [...text.matchAll(/(\d+(?:\.\d+)?)\s*%\s*([a-z &/-]{0,28})/g)];
   if (!matches.length) return null;
@@ -69,6 +70,7 @@ function cashRate(card, scenario) {
 }
 
 function pointsRate(card, scenario) {
+  if (card.rewardCalculationNote) return null;
   const text = String(card.rewardLine || "").toLowerCase();
   const pattern = /(\d+(?:\.\d+)?)\s*(?:reward\s*)?points?\s*(?:per|\/)\s*₹?\s*100/g;
   const rates = [...text.matchAll(pattern)].map((match) => Number(match[1]));
@@ -167,16 +169,17 @@ export function evaluateCardSpend(card, amount, scenarioValue, used = {}) {
     excluded,
     alerts,
     rate,
-    estimateNote: rate ? (String(card.rewardLine || "").toLowerCase().includes("cashback") ? "Cashback rate parsed from the card catalogue; issuer terms and caps apply." : `Points valued illustratively at ₹${POINT_VALUE_INR.toFixed(2)} each.`) : "No numeric reward rate was available in the catalogue, so gross rewards are shown as ₹0 rather than inferred.",
+    estimateNote: card.rewardCalculationNote || (rate ? (String(card.rewardLine || "").toLowerCase().includes("cashback") ? "Cashback rate parsed from the card catalogue; issuer terms and caps apply." : `Points valued illustratively at ₹${POINT_VALUE_INR.toFixed(2)} each.`) : "No numeric reward rate was available in the catalogue, so gross rewards are shown as ₹0 rather than inferred."),
   };
 }
 
 export function evaluateWallet({ cards = [], selectedIds = [], amount = 0, scenario = "other", usageByCard = {} }) {
   const selected = new Set(selectedIds);
   const walletResults = cards.filter((card) => selected.has(card.id)).map((card) => evaluateCardSpend(card, amount, scenario, usageByCard[card.id] || {}));
-  const ranked = walletResults.sort((a, b) => b.netValue - a.netValue || b.grossRewardValue - a.grossRewardValue);
-  const considerAdding = cards.filter((card) => !selected.has(card.id) && card.active !== false && card.applicationsOpen !== false)
+  const ranked = walletResults.sort((a, b) => Number(b.rate > 0) - Number(a.rate > 0) || b.netValue - a.netValue || b.grossRewardValue - a.grossRewardValue);
+  const considerAdding = cards.filter((card) => !selected.has(card.id) && card.active !== false && card.applicationsOpen !== false && card.applicationsOpen !== null && card.recommendationEligible !== false)
     .map((card) => evaluateCardSpend(card, amount, scenario, {}))
+    .filter((result) => result.rate > 0 && !result.excluded)
     .sort((a, b) => b.netValue - a.netValue || b.grossRewardValue - a.grossRewardValue)[0] || null;
   return { ranked, considerAdding };
 }

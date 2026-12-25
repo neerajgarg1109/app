@@ -5,7 +5,6 @@ import { LOUNGE_RULES_2026, LOUNGE_WINDOW_LABELS, SPEND_WINDOWS } from "../data/
 import { evaluateLoungeRule, LOUNGE_SPEND_STORAGE_KEY, readSavedLoungeSpends, readSavedWalletIds } from "../utils/loungeCheckerEngine";
 
 const BASE = process.env.PUBLIC_URL || "";
-const RULES_BY_ID = new Map(LOUNGE_RULES_2026.map((rule) => [rule.cardId, rule]));
 const money = (value) => `₹${Number(value || 0).toLocaleString("en-IN")}`;
 
 export default function LoungeChecker() {
@@ -51,10 +50,16 @@ export default function LoungeChecker() {
   }, [spends]);
 
   const issuers = useMemo(() => [...new Set(cards.map((card) => card.issuer).filter(Boolean))].sort(), [cards]);
+  const rulesById = useMemo(() => new Map([
+    ...LOUNGE_RULES_2026.map((rule) => [rule.cardId, rule]),
+    ...cards.filter((card) => card.verifiedLoungeTerms).map((card) => [
+      card.id, { cardId: card.id, issuer: card.issuer, ...card.verifiedLoungeTerms },
+    ]),
+  ]), [cards]);
   const matches = useMemo(() => {
     const term = query.trim().toLowerCase();
     return cards.filter((card) => {
-      const rule = RULES_BY_ID.get(card.id);
+      const rule = rulesById.get(card.id);
       const mode = rule?.[accessMode]?.eligible;
       const condition = rule?.[accessMode]?.spend?.type || "verify";
       const matchesWallet = !walletOnly || savedWalletIds.includes(card.id);
@@ -65,7 +70,7 @@ export default function LoungeChecker() {
       const matchesQuery = !term || `${card.name} ${card.issuer}`.toLowerCase().includes(term);
       return matchesWallet && matchesIssuer && matchesMode && matchesSpend && matchesWindow && matchesQuery;
     });
-  }, [cards, query, issuer, accessMode, spendType, spendWindow, walletOnly, savedWalletIds]);
+  }, [cards, query, issuer, accessMode, spendType, spendWindow, walletOnly, savedWalletIds, rulesById]);
 
   const visibleCards = showAll ? matches : matches.slice(0, 30);
   const resetFilters = () => {
@@ -115,12 +120,12 @@ export default function LoungeChecker() {
               : walletOnly && !savedWalletIds.length ? "Your wallet is empty. Turn off My Saved Wallet to browse cards." : "No cards match these filters. Try another card, bank or lounge type.")}</p>
             {(query || walletOnly || issuer !== "all" || spendType !== "all" || spendWindow !== "all") && <button type="button" onClick={resetFilters} className="py-2 font-semibold underline">Clear filters</button>}
           </div>
-          <div className="mt-3 grid max-h-72 gap-2 overflow-y-auto sm:grid-cols-2">{visibleCards.map((card) => <label key={card.id} className="flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm" style={{ borderColor: selectedIds.includes(card.id) ? "var(--ciq-teal)" : "var(--ciq-line)" }}><input type="checkbox" checked={selectedIds.includes(card.id)} onChange={() => toggleCard(card.id)} /><span><strong>{card.name}</strong><span className="block text-xs" style={{ color: "var(--ciq-ink-soft)" }}>{card.issuer} · {RULES_BY_ID.has(card.id) ? (RULES_BY_ID.get(card.id)[accessMode]?.spend?.type || "verify") : "lounge terms not yet verified"}</span></span></label>)}</div>
+          <div className="mt-3 grid max-h-72 gap-2 overflow-y-auto sm:grid-cols-2">{visibleCards.map((card) => <label key={card.id} className="flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm" style={{ borderColor: selectedIds.includes(card.id) ? "var(--ciq-teal)" : "var(--ciq-line)" }}><input type="checkbox" checked={selectedIds.includes(card.id)} onChange={() => toggleCard(card.id)} /><span><strong>{card.name}</strong><span className="block text-xs" style={{ color: "var(--ciq-ink-soft)" }}>{card.issuer} · {rulesById.has(card.id) ? (rulesById.get(card.id)[accessMode]?.spend?.type || "verify") : "lounge terms not yet verified"}</span></span></label>)}</div>
           {matches.length > 30 && <button type="button" className="mt-2 py-2 text-sm font-semibold underline" onClick={() => setShowAll(!showAll)}>{showAll ? "Show fewer cards" : `Show all ${matches.length} matches`}</button>}
         </section>
 
         <section className="mt-7" aria-labelledby="lounge-results-title"><h2 id="lounge-results-title" className="font-display text-xl font-extrabold">Eligibility estimate</h2>{!selectedCards.length ? <p className="mt-3 rounded-xl border p-4 text-sm" style={{ borderColor: "var(--ciq-line)" }}>Choose a card above or sync saved cards from <a className="font-bold underline" target="_top" href={`${BASE}/wallet-picker/`}>My Wallet</a>.</p> : <div className="mt-3 grid gap-3">{selectedCards.map((card) => {
-          const rule = RULES_BY_ID.get(card.id);
+          const rule = rulesById.get(card.id);
           const result = evaluateLoungeRule(rule, spends, accessMode);
           const access = rule?.[accessMode];
           return <article key={card.id} className="rounded-2xl border p-4" style={{ borderColor: "var(--ciq-line)" }}><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-semibold" style={{ color: "var(--ciq-ink-soft)" }}>{card.issuer}</p><h3 className="font-display text-lg font-extrabold">{card.name}</h3></div><span className="rounded-full px-3 py-1 text-xs font-extrabold" style={{ color: result.status === "unlocked" ? "#087e68" : result.status === "locked" ? "#9a4a00" : "#6554ad", background: result.status === "unlocked" ? "#e7f8f2" : result.status === "locked" ? "#fff3df" : "#f1efff" }}>{result.label}</span></div>

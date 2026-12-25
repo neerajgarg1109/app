@@ -138,14 +138,29 @@ def _fee_waiver_threshold(card):
 
 
 def _advertised_lounge_visits(card):
+    if card.get("catalogBatch") == "issuer-coverage-2026-12-25":
+        return 0  # Conditional issuer rules are handled separately from the legacy value model.
     lines = [line for line in card.get("highlights", []) if "lounge" in line.lower()]
     if not lines:
         return 0
-    if any("unlimited" in line.lower() for line in lines):
-        return 8  # transparent illustration; actual usage is personalized later
+    if any(re.search(r"\bunlimited\b[^.;]{0,35}\blounge\b", line, re.I) for line in lines):
+        return 8  # illustrative annual allowance for an unlimited benefit
     counts = []
+    number_words = {word: index for index, word in enumerate(
+        ("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"), 1
+    )}
     for line in lines:
-        counts.extend(int(raw) for raw in re.findall(r"\b(\d{1,2})\b", line) if 0 < int(raw) <= 20)
+        line = re.sub(
+            r"\b(one|two|three|four|five|six|seven|eight|nine|ten)\b(?=\s+(?:domestic|international|overseas|airport|lounge))",
+            lambda match: str(number_words[match.group().lower()]), line, flags=re.I,
+        )
+        for match in re.finditer(
+            r"\b(\d{1,2})\s+(?:(?:complimentary|eligible|domestic|international|overseas|airport|free|guest|lounge)\s+){0,5}(?:and\s+\d{1,2}\s+)?(?:(?:domestic|international|overseas|airport|lounge)\s+){0,3}(?:visits?|entries|access)\b(\s*(?:per (?:calendar )?quarter|each quarter|quarterly)\b)?",
+            line, re.I,
+        ):
+            count = int(match.group(1))
+            if 0 < count <= 20:
+                counts.append(count * 4 if match.group(2) else count)
     return max(counts, default=0)
 
 
@@ -158,7 +173,7 @@ def card_economics_profile(card):
         "annualFee": card.get("annualFeeAmount") is not None,
         "joiningFee": card.get("joiningFeeAmount") is not None,
         "feeWaiver": waiver is not None or (card.get("annualFeeAmount") or 0) == 0,
-        "rewardSummary": bool(card.get("rewardLine")),
+        "rewardSummary": bool(card.get("verifiedRewardTerms")) if card.get("catalogBatch") == "issuer-coverage-2026-12-25" else bool(card.get("rewardLine")),
         "rewardRedemption": bool(card.get("rewardRedemption")),
         "welcomeBenefits": bool(card.get("welcomeBenefits")) or bool(first_year),
         "milestoneBenefits": bool(card.get("milestoneBenefits")),
@@ -196,7 +211,7 @@ def recommend_cards(answers, cards, *, include_unavailable=False):
         # The quiz cannot establish invitation or existing-card eligibility.
         if not include_unavailable and (
             card.get("active") is False
-            or card.get("applicationsOpen") is False
+            or card.get("applicationsOpen", True) is not True
             or card.get("recommendationEligible") is False
         ):
             continue
@@ -272,6 +287,10 @@ def recommend_cards(answers, cards, *, include_unavailable=False):
     for s in scored:
         economics = card_economics_profile(s["card"])
         s["confidence"] = max(35, min(99, round(s["score"] / 130 * 100)))
+        if s["card"].get("catalogBatch") == "issuer-coverage-2026-12-25":
+            # Published earning terms may have caps and gates that this model cannot represent.
+            s["valueEstimate"] = None
+            continue
         monthly_spend = _number(answers.get("monthlySpend"), _MONTHLY_SPEND.get(spend, 35000))
         annual_spend = round(monthly_spend * 12)
         # Conservative editorial range, not a promise: broad spend midpoint × a
@@ -304,7 +323,7 @@ def recommend_cards(answers, cards, *, include_unavailable=False):
         explicit_value = sum(item["value"] for item in explicit)
         advertised_lounge_visits = _advertised_lounge_visits(s["card"])
         lounge_visits = round(_number(answers.get("loungeVisits")))
-        lounge_value = lounge_visits * 700 if "lounge" in s["card"].get("bestFor", []) else 0
+        lounge_value = min(lounge_visits, advertised_lounge_visits) * 700 if "lounge" in s["card"].get("bestFor", []) else 0
         available_lounge_value = advertised_lounge_visits * 700 if "lounge" in s["card"].get("bestFor", []) else 0
         potential = gross_high + explicit_value + available_lounge_value + (fee if fee_waived else 0)
         s["valueEstimate"] = {
@@ -328,6 +347,6 @@ def recommend_cards(answers, cards, *, include_unavailable=False):
             "economicsQuality": economics["quality"],
             "unstructuredEconomicsFields": economics["unstructuredFields"],
             "isPersonalized": bool(answers.get("monthlySpend")),
-            "methodology": f'Editorial scenario using your spending and {economics["coverage"]}% structured economics coverage for this card. Published fees and only explicitly priced gifts or vouchers are counted. Lounge value uses ₹700 per visit. Actual rewards depend on eligible categories, caps, exclusions and redemption choices.',
+            "methodology": f'Editorial scenario using your spending and {economics["coverage"]}% structured economics coverage for this card. Published fees and only explicitly priced gifts or vouchers are counted. Lounge value uses ₹700 per visit, limited to the identified allowance. Unlimited access is illustrated with up to eight visits. Spend conditions and location restrictions apply. Actual rewards depend on eligible categories, caps, exclusions and redemption choices.',
         }
     return scored

@@ -30,6 +30,14 @@ async function checkPage(file) {
   input.value = 'SBI Cashback';
   input.dispatchEvent(new window.Event('input', { bubbles: true }));
   assert.ok(panel.querySelector('a[href$="/cards/sbi-cashback-sbi/"]'));
+  input.value = 'Axis super.money';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  assert.ok([...panel.querySelectorAll('[data-search-group="cards"] a')]
+    .some(link => link.textContent.includes('SUPERMONEY')));
+  input.value = 'CUB Kavach';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  assert.ok([...panel.querySelectorAll('[data-search-group="cards"] a')]
+    .some(link => link.textContent.includes('CUB Kavach')));
   input.value = 'HDFC';
   input.dispatchEvent(new window.Event('input', { bubbles: true }));
   assert.ok(panel.querySelector('a[href$="/issuers/hdfc-bank/"]'));

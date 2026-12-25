@@ -177,7 +177,7 @@ function RequestedCardValue({ card, result }) {
     {fee === 0 && <p className="mt-2">There is no listed renewal fee to recover. Check the offer conditions and other charges.</p>}
     <p className="mt-2">{estimate
       ? `Estimated annual value after the renewal fee, excluding GST, is ${money(estimate.netLow)}–${money(estimate.netHigh)}.`
-      : "This card was outside the calculator’s shortlist, so an annual rewards estimate is unavailable."}</p>
+      : "An annual rewards estimate is unavailable for this card. Check the issuer terms on its card page."}</p>
     <a className="mt-3 inline-block font-semibold underline" target="_top" href={`${process.env.PUBLIC_URL}/reward-calculator/?card=${encodeURIComponent(card.id)}`}>Check rewards on a purchase</a>
   </article>;
 }

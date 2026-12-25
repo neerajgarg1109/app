@@ -7,7 +7,8 @@ import { formatCustomerDate } from "../formatDate";
 
 export default function CardDetails({ card, heading = "Card details", compact = false, onApply }) {
   if (!card) return null;
-  const unavailable = card.active === false || card.applicationsOpen === false;
+  const unconfirmed = card.applicationsOpen === null;
+  const unavailable = card.active === false || card.applicationsOpen === false || unconfirmed;
   const editorial = editorialInsights(card);
   const facts = [
     ["Annual fee", card.annualFee || "Not specified"],
@@ -52,7 +53,8 @@ export default function CardDetails({ card, heading = "Card details", compact = 
         </div>
       </section>
 
-      {onApply && (
+      {unconfirmed && card.applyUrl && <a href={card.officialApplyUrl || card.applyUrl} target="_blank" rel="noopener noreferrer" className="inline-block font-semibold underline">Check availability with {card.issuer}</a>}
+      {onApply && !unconfirmed && (
         <div><button type="button" onClick={onApply} disabled={unavailable || !card.applyUrl} className="ciq-press inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>
           {unavailable ? "Applications unavailable" : `Check eligibility on ${card.issuer}`} <ExternalLink className="h-4 w-4" />
         </button>{card.affiliateDisclosureRequired && <p className="mt-2 text-center text-[10px] leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}>FindMyBest.cards may earn a commission if you apply through this link. This does not affect our match score or editorial view.</p>}</div>

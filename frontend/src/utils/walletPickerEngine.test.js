@@ -57,6 +57,23 @@ describe("wallet picker spend engine", () => {
     expect(evaluateCardSpend(cards[0], 1000, "5541").excluded).toBe(true);
   });
 
+  test("does not suggest restricted cards or estimate conditional rewards", () => {
+    const restricted = { ...cards[1], id: "restricted", recommendationEligible: false };
+    const conditional = { ...cards[1], id: "conditional", rewardLine: "3% cashback on eligible UPI purchases", rewardCalculationNote: "Cycle cap depends on other spending." };
+    const result = evaluateWallet({ cards: [restricted, conditional, cards[0]], selectedIds: [cards[0].id], amount: 5000, scenario: "upi" });
+    expect(result.considerAdding).toBeNull();
+    expect(evaluateWallet({ cards: [restricted], selectedIds: ["restricted"], amount: 5000, scenario: "upi" }).ranked[0].card.id).toBe("restricted");
+    const estimate = evaluateCardSpend(conditional, 5000, "upi");
+    expect(estimate.grossRewardValue).toBe(0);
+    expect(estimate.estimateNote).toMatch(/cycle cap/i);
+  });
+
+  test("recognises Indian-formatted annual waiver amounts", () => {
+    const estimate = evaluateCardSpend({ ...cards[0], annualFee: "₹1,000 + taxes (waived on ₹4,00,000 eligible annual spend)" }, 5000, "online", { annualSpendUsed: 395000 });
+    expect(estimate.annualThreshold).toBe(400000);
+    expect(estimate.feeWaived).toBe(true);
+  });
+
   test("exports and imports wallet JSON and rejects malformed or unknown data", () => {
     const wallet = { cards: [{ cardId: cards[0].id, monthlySpendUsed: 1234, quarterlySpendUsed: 0, annualSpendUsed: 5678 }] };
     const json = exportWalletJson(wallet);

@@ -148,7 +148,7 @@ export default function MccChecker() {
     const record = result?.record;
     if (!record) return [];
     const tags = categoryTags[record.bucket] || [];
-    return cards.filter((card) => card.active !== false && card.applicationsOpen !== false && (card.bestFor || []).some((tag) => tags.includes(tag)))
+    return cards.filter((card) => card.active !== false && card.applicationsOpen === true && card.recommendationEligible !== false && (card.bestFor || []).some((tag) => tags.includes(tag)))
       .slice(0, 3);
   }, [cards, result]);
 

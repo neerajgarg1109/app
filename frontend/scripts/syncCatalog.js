@@ -9,7 +9,8 @@ const summaryFields = new Set([
   "id", "name", "issuer", "tagline", "network", "palette", "accent", "annualFee", "annualFeeAmount",
   "joiningFee", "joiningFeeAmount", "lifetimeFree", "rewardLine", "bestFor", "feeType", "minSpend", "creditReq", "rating",
   "verifiedOn", "applicationsOpen", "secured", "active", "coBrandPartner", "imageUrl", "highlights", "exclusions", "termsNote",
-  "editorial", "recommendationEligible", "applyUrl", "homepagePlacement",
+  "editorial", "recommendationEligible", "applyUrl", "homepagePlacement", "rewardCalculationNote", "availabilityNote",
+  "verifiedRewardTerms", "verifiedLoungeTerms", "loungeBenefits",
 ]);
 
 const cards = JSON.parse(fs.readFileSync(source, "utf8"));
@@ -26,6 +27,10 @@ const summaries = cards.map((card) => {
   return summary;
 });
 fs.writeFileSync(summaryDestination, `${JSON.stringify(summaries)}\n`, "utf8");
+// Keep the initial landing-page counts in sync with the published catalogue.
+const statsDestination = path.resolve(__dirname, "../src/data/catalogStats.json");
+const stats = { cards: cards.length, issuers: new Set(cards.map(card => card.issuer).filter(Boolean)).size };
+fs.writeFileSync(statsDestination, `${JSON.stringify(stats, null, 2)}\n`, "utf8");
 // Keep artwork available for historical result payloads that predate an image import.
 const artworkDestination = path.resolve(__dirname, "../src/data/cardArtwork.json");
 const artwork = Object.fromEntries(cards.filter(card => card.imageUrl).map(card => [card.id, card.imageUrl]));

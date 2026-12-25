@@ -243,7 +243,8 @@ def listing_action(card, source):
         return (f'<a class="cta" href="{ORIGIN}/go/{quote(card["id"])}/?subid=list_card&amp;source={quote(source)}" '
                 'rel="sponsored nofollow noopener" target="_blank">Apply now →</a>')
     access = restricted_access(card)
-    label = access["accessLabel"] if access and card.get("applicationsOpen", True) else "Applications closed"
+    label = ("Check issuer availability" if card.get("applicationsOpen", True) is None else
+             access["accessLabel"] if access and card.get("applicationsOpen", True) else "Applications closed")
     return f'<span>{html.escape(label)}</span>'
 
 
@@ -518,12 +519,17 @@ def indian_spend_analysis(card):
         redemption_html = f"<p>{redemption}</p>" if redemption else ""
         conditions = list(dict.fromkeys(exclusions + (card.get("loungeBenefits") or [])))
         condition_list = "".join(f"<li>{html.escape(line)}</li>" for line in conditions if line != card.get("rewardLine"))
+        calculator_links = (
+            f'<p>{html.escape(card["rewardCalculationNote"])}</p>'
+            if card.get("catalogBatch") == "issuer-coverage-2026-12-25" else
+            f'<p><a href="{ORIGIN}/reward-calculator/?card={quote(card["id"])}">Check rewards for a purchase</a> · <a href="{ORIGIN}/calculator/?card={quote(card["id"])}">Compare annual costs with your spending</a></p>'
+        )
         return f'''<section class="card-decision"><h2>What you earn on {html.escape(card["name"])}</h2>
 <p>{html.escape(card.get("rewardLine") or "Check the issuer’s reward terms.")}</p>{redemption_html}
 <h3>What it costs to keep the card</h3>
 <div class="table-scroll"><table><caption>Membership fees before any waiver</caption><thead><tr><th scope="col">When charged</th><th scope="col">Listed terms</th><th scope="col">Full cost including 18% GST</th></tr></thead><tbody>{"".join(costs)}</tbody></table></div>
 {limit}<h3>Reward limits and conditions</h3><ul>{condition_list}</ul>
-<p><a href="{ORIGIN}/reward-calculator/?card={quote(card['id'])}">Check rewards for a purchase</a> · <a href="{ORIGIN}/calculator/?card={quote(card['id'])}">Compare annual costs with your spending</a></p></section>'''
+{calculator_links}</section>'''
 
     bucket_rows = []
     for label in ("Online shopping", "UPI / groceries", "Dining / food delivery", "Flights / hotels"):
@@ -1234,7 +1240,7 @@ featured_ids = {
 def dataset_priority(card):
     editorial = card.get("editorial") or {}
     return (
-        card["id"] in featured_ids, card.get("applicationsOpen", True),
+        card["id"] in featured_ids, card.get("applicationsOpen", True) is True,
         bool(editorial.get("summary") and editorial.get("verdict")),
         len(card.get("sourceUrls") or []), len(card.get("highlights") or []),
         str(card.get("verifiedOn") or ""),

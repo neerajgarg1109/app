@@ -728,7 +728,7 @@ class AdminCardIn(BaseModel):
     applyUrl: str
     imageUrl: Optional[str] = None
     active: bool = True
-    applicationsOpen: bool = True
+    applicationsOpen: Optional[bool] = True
 
 
 class RecommendationPreviewIn(BaseModel):
@@ -772,7 +772,8 @@ CARD_SUMMARY_FIELDS = {
     "minSpend", "creditReq", "rating", "verifiedOn", "applicationsOpen", "secured", "active",
     "coBrandPartner", "imageUrl", "editorial", "recommendationEligible",
     "applyUrl", "officialApplyUrl", "applicationLinkType", "affiliateDisclosureRequired",
-    "homepagePlacement", "lifetimeFree",
+    "homepagePlacement", "lifetimeFree", "rewardCalculationNote", "verifiedRewardTerms",
+    "verifiedLoungeTerms", "loungeBenefits",
 }
 CARD_SUMMARY_SOURCE_FIELDS = CARD_SUMMARY_FIELDS | {
     "applyUrlOverride", "applyLinkStatus", "applyPartner", "applyCampaignId", "applyTrackingId",
@@ -993,7 +994,7 @@ async def comparison_apply_redirect(card_id: str, subid: str = Query("default_cl
     card = await db.cards.find_one({"id": card_id, **CATALOG_QUERY}, {"_id": 0})
     if not card:
         raise HTTPException(status_code=404, detail="Card not found")
-    if card.get("active") is False or card.get("applicationsOpen") is False:
+    if card.get("active") is False or card.get("applicationsOpen", True) is not True:
         raise HTTPException(status_code=409, detail="Applications are not currently confirmed open. Check the issuer's current availability.")
     partner = bool(card.get("applyUrlOverride") and card.get("applyLinkStatus", "live") == "live")
     destination = _validated_apply_url(card.get("applyUrlOverride") if partner else card.get("applyUrl"))
@@ -1360,7 +1361,10 @@ async def calculate_card_value(payload: ValueCalculatorIn):
     cards = await db.cards.find(RECOMMENDABLE_QUERY, {"_id": 0}).to_list(None)
     if not cards:
         raise HTTPException(status_code=503, detail="Card catalog unavailable")
-    scored = recommend_cards(answers, [_card_for_client(card) for card in cards])[:10]
+    scored = [
+        item for item in recommend_cards(answers, [_card_for_client(card) for card in cards])
+        if item.get("valueEstimate") is not None
+    ][:10]
     return {
         "monthlySpend": monthly_spend,
         "annualSpend": monthly_spend * 12,
@@ -1414,7 +1418,7 @@ async def calculate_reward_returns(payload: RewardCalculatorIn):
     for stored in cards:
         card = _card_for_client(stored)
         reward_line = card.get("rewardLine") or ""
-        rate = _documented_reward_rate(reward_line, payload.category)
+        rate = None if card.get("rewardCalculationNote") else _documented_reward_rate(reward_line, payload.category)
         valuations = {key: None for key in REWARD_VALUE_MULTIPLIERS}
         points_earned = None
         return_percentage = None
@@ -1433,7 +1437,7 @@ async def calculate_reward_returns(payload: RewardCalculatorIn):
             reward_type = "cashback"
             rationale = f"Based on the catalog rate: {rate['clause']}. Actual caps, exclusions and eligibility apply."
         else:
-            rationale = "The catalog does not contain one unambiguous earning rate for this card and category, so no estimate is shown."
+            rationale = card.get("rewardCalculationNote") or "The catalog does not contain one unambiguous earning rate for this card and category, so no estimate is shown."
 
         results.append({
             "card_id": card["id"], "card_name": card["name"], "issuer": card["issuer"],
