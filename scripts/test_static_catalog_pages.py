@@ -900,7 +900,7 @@ class StaticCatalogTests(unittest.TestCase):
         for tool in copy['tools']:
             self.assertIn(html.escape(tool['title']), source)
         news_items = [item for item in json.loads((ROOT / 'frontend/src/data/cardNews.json').read_text()) if item.get('active')]
-        newest = max(news_items, key=lambda item: item['verifiedOn'])
+        newest = max(news_items, key=lambda item: (bool(item.get('featured')), item['verifiedOn']))
         news_section = re.search(r'<section class="top-news".*?</section>', source, re.S)
         self.assertIsNotNone(news_section)
         self.assertEqual(news_section.group(0).count('class="post-card news-card"'), 1)

@@ -172,5 +172,48 @@
     "sourceLabel": "HDFC Bank",
     "verifiedOn": "2026-11-15",
     "active": true
+  },
+  {
+    "id": "hdfc-upi-rupay-cashpoints-jan-2027",
+    "cardName": "HDFC Bank UPI RuPay, UPI RuPay Biz and UPI RuPay Mega Saver",
+    "issuer": "HDFC Bank",
+    "headline": "HDFC shifts UPI RuPay rewards to pharmacy",
+    "summary": "HDFC says that from 1 Jan 2027 the 3% CashPoints rate on PayZapp transactions will be replaced by 3% on pharmacy spending for its UPI RuPay, UPI RuPay Biz and UPI RuPay Mega Saver cards. Groceries, supermarkets and dining remain in the 3% categories.",
+    "status": "upcoming",
+    "statusLabel": "Effective 1 Jan 2027",
+    "availabilityNote": "The change applies to eligible transactions. Check the relevant card terms for minimum transaction amounts, caps, exclusions and merchant classification.",
+    "sourceUrl": "https://www.hdfc.bank.in/important-messages",
+    "sourceLabel": "HDFC Bank important messages",
+    "featured": true,
+    "officialSources": [
+      {
+        "label": "HDFC Bank important messages",
+        "url": "https://www.hdfc.bank.in/important-messages"
+      },
+      {
+        "label": "UPI RuPay Biz card terms",
+        "url": "https://www.hdfc.bank.in/business-credit-cards/hdfc-bank-upi-rupay-biz-credit-card"
+      },
+      {
+        "label": "UPI RuPay Mega Saver card terms",
+        "url": "https://www.hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-mega-saver-credit-card"
+      }
+    ],
+    "verifiedOn": "2026-10-19",
+    "active": true
+  },
+  {
+    "id": "sbi-google-pay-flex-emi-dec-2026",
+    "cardName": "Google Pay Flex SBI Card",
+    "issuer": "SBI Card",
+    "headline": "SBI revises Google Pay Flex EMI terms",
+    "summary": "SBI Card lists a 10.25%–25% annual interest range for eligible Google Pay Flex Pay in EMI customers from 15 Dec 2026. It also lists a promotional processing-fee waiver for 18-, 24- and 36-month bookings.",
+    "status": "upcoming",
+    "statusLabel": "Effective 15 Dec 2026",
+    "availabilityNote": "The facility is limited to eligible primary Google Pay Flex SBI cardholders using Google Pay. SBI says rates and fees can vary. Other tenures carry a processing fee of 1% of the booking amount or ₹2,000, whichever is lower.",
+    "sourceUrl": "https://www.sbicard.com/en/pay-in-emi-tnc.page",
+    "sourceLabel": "SBI Card Pay in EMI terms",
+    "verifiedOn": "2026-10-19",
+    "active": true
   }
 ]

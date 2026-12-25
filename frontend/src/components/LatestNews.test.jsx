@@ -5,13 +5,14 @@ import CARD_NEWS from "../data/cardNews.json";
 
 global.IS_REACT_ACT_ENVIRONMENT = true;
 
-test("shows only the newest sourced update with an archive link", async () => {
+test("shows the featured sourced update with an archive link", async () => {
   const container = document.createElement("div");
   const root = createRoot(container);
   await act(async () => root.render(<LatestNews items={CARD_NEWS} />));
   expect(container.textContent).toContain("News & rule updates");
-  expect(container.textContent).toContain("HDFC launches PIXEL Times entertainment card");
-  expect(container.textContent).toContain("New card · applications open");
+  expect(container.textContent).toContain("HDFC shifts UPI RuPay rewards to pharmacy");
+  expect(container.textContent).toContain("Effective 1 Jan 2027");
+  expect(container.textContent).not.toContain("HDFC launches PIXEL Times entertainment card");
   expect(container.textContent).not.toContain("Axis Vistara card spending ends after 15 Dec");
   expect(container.textContent).not.toContain("SBI Card’s new transport and fuel fees take effect");
   expect(container.textContent).not.toContain("RBL restores rewards on eligible utility and rent spends");
@@ -28,9 +29,10 @@ test("shows only the newest sourced update with an archive link", async () => {
   expect(container.textContent).not.toContain("Coming soon");
   expect(container.textContent).not.toContain("hi@findmybest.cards");
   const source = container.querySelector(".ciq-news-article h3 a");
-  expect(source.getAttribute("href")).toBe(CARD_NEWS[0].sourceUrl);
+  const featured = CARD_NEWS.find((item) => item.featured);
+  expect(source.getAttribute("href")).toBe(featured.sourceUrl);
   expect(source.getAttribute("rel")).toContain("noopener");
-  expect(container.querySelector("time").getAttribute("datetime")).toBe(CARD_NEWS[0].verifiedOn);
+  expect(container.querySelector("time").getAttribute("datetime")).toBe(featured.verifiedOn);
   await act(async () => root.unmount());
 });
 

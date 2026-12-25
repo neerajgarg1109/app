@@ -103,8 +103,9 @@ def news_items():
 def news_section(origin):
     items = news_items()
     cards = []
-    # Keep the static homepage's notice aligned with the React homepage: one newest update.
-    for item in items[:1]:
+    # Match the React homepage's editorial selection, falling back to the newest check.
+    featured = sorted(items, key=lambda item: (bool(item.get('featured')), item['verifiedOn']), reverse=True)
+    for item in featured[:1]:
         checked = date.fromisoformat(item['verifiedOn'])
         label = checked.strftime('%d %B %Y').lstrip('0')
         post = {'slug': item['id']}
