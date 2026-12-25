@@ -19,6 +19,7 @@ from public_brand import CSS as BRAND_CSS, render_brand
 from homepage_copy import render_homepage_copy
 from comparison_engine import money, TOP_COMPARISONS, generateComparisonSeoMeta, render_comparison_page, comparison_excerpt, valid_comparison_route
 from comparison_editorial import render_comparison
+from priority_comparisons import review_for, render_priority_comparison
 from guide_blog import render_index as render_blog_index, render_article as render_blog_article, render_news_archive, news_items
 from public_navigation import CSS as MAIN_NAV_CSS, directory_controls, render_navigation
 from public_footer import CSS as FOOTER_CSS, render_footer
@@ -827,7 +828,10 @@ for route_slug, left_id, right_id, custom in comparison_routes:
     canonical = meta['canonicalUrl']
     destination = f'{ORIGIN}/compare/'
     extra = render_comparison(f'{left_id}-vs-{right_id}', left, right)
-    body, schema = render_comparison_page(left, right, meta, CARDS, primary, extra)
+    review = review_for(left, right)
+    display_custom = {**(primary or {}), 'note': review[1]['summary']} if review else primary
+    body, schema = render_comparison_page(left, right, meta, CARDS, display_custom, extra,
+                                          render_priority_comparison(left, right))
     head = f'<style>{comparison_styles}</style>'
     if 'data-comparison-calculator' in body:
         head += f'<script defer src="{ORIGIN}/comparison-calculator.js"></script>'
