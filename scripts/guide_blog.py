@@ -8,7 +8,7 @@ from datetime import date
 from pathlib import Path
 from public_fonts import font_links
 from public_brand import CSS as BRAND_CSS, render_brand
-from public_navigation import CSS as MAIN_NAV_CSS, directory_controls, render_navigation
+from public_navigation import CSS as MAIN_NAV_CSS, directory_controls, render_navigation, render_search, render_menu_toggle
 from public_footer import CSS as FOOTER_CSS, render_footer
 
 TEMPLATES = Path(__file__).with_name('templates')
@@ -75,7 +75,7 @@ def shell(title, description, canonical, content, origin, schema, script=''):
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{escape(canonical)}"><meta property="og:type" content="{og_type}"><meta property="og:site_name" content="FindMyBest.cards"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">{schema_json}</script><style>{styles}</style><link rel="stylesheet" href="{origin}/public-ui.css"><script defer src="{origin}/card-navigation-search.js"></script><script defer src="{origin}/public-ui.js"></script></head><body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header wrap">{render_brand(origin, 'Journal')}
+<header class="site-header wrap">{render_brand(origin, 'Journal')}{render_search(origin)}{render_menu_toggle()}
 <button type="button" class="back-link" onclick="history.length &gt; 1 ? history.back() : location.href='{origin}/'">← Back</button></header>{render_navigation(origin, canonical, journal=True)}
 <main id="main" tabindex="-1">{content}</main>
 {render_footer(origin)}{script}<script type="text/javascript">var cId = '334577';(function(d, t){{var s = document.createElement('script');s.type = 'text/javascript';s.async = true;s.src = (document.location.protocol == 'https:' ? 'https://cdn0.cuelinks.com/js/' : 'http://cdn0.cuelinks.com/js/') + 'cuelinksv2.js';document.getElementsByTagName('body')[0].appendChild(s);}}());</script></body></html>'''

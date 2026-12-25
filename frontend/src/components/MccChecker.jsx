@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { getMccByCode, searchMccCodes } from "../data/indianMccCodes";
 import { decodeQrImage, getQrDecoder, parseQrMccPayload } from "../utils/qrMccParser";
 import CustomerNav from "./CustomerNav";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 
 const PUBLIC_ORIGIN = "https://findmybest.cards";
 const BASE = process.env.PUBLIC_URL || "";

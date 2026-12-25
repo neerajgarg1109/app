@@ -3,11 +3,38 @@ import html
 import json
 from pathlib import Path
 from urllib.parse import urlparse
+from public_brand import render_brand
 
 ROOT = Path(__file__).resolve().parents[1]
 ITEMS = json.loads((ROOT / 'frontend/src/data/mainNavigation.json').read_text())
 STATIC_DESTINATIONS = {'/cards': '/catalog/', '/cards?mode=compare': '/compare/', '/calculator': '/calculator/', '/updates': '/guides/new-credit-cards/', '/restricted-cards': '/guides/invite-only-credit-cards/'}
 CSS = (ROOT / 'frontend/src/components/CustomerNav.css').read_text()
+
+SEARCH_ICON = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>'
+MENU_ICON = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>'
+
+
+def render_menu_toggle():
+    return f'<button type="button" class="header-menu-toggle" data-public-menu hidden aria-label="Main menu" aria-expanded="false" aria-controls="site-main-navigation">{MENU_ICON}</button>'
+
+
+def render_search(origin):
+    origin = html.escape(origin, quote=True)
+    return f'''<div class="header-search" data-public-search data-card-search-index="{origin}/card-search-index.json">
+<button type="button" class="header-search-toggle" aria-label="Search cards and issuers" aria-expanded="false" aria-controls="header-search-field">{SEARCH_ICON}</button>
+<form id="header-search-field" class="header-search-field" role="search">{SEARCH_ICON}
+<input id="nav-card-query" type="search" aria-label="Search cards or issuers" placeholder="Search cards or issuers" autocomplete="off" aria-controls="nav-card-search" aria-expanded="false"></form>
+<div class="nav-search-panel" id="nav-card-search" hidden>
+<p class="nav-search-status" role="status">Enter a card or issuer name.</p>
+<div class="nav-search-results"></div>
+<button type="button" class="nav-search-retry" hidden>Retry search</button>
+<p class="nav-search-browse"><a href="{origin}/catalog/#card-list">Browse all cards</a> · <a href="{origin}/catalog/#issuers">Browse issuers</a></p>
+</div>
+<a class="header-search-fallback" href="{origin}/catalog/">Browse cards</a></div>'''
+
+
+def render_header(origin, action='', section=None):
+    return f'<header class="public-site-header">{render_brand(origin, section)}{render_search(origin)}{render_menu_toggle()}{action}</header>'
 
 
 def render_navigation(origin, canonical, journal=False):
@@ -33,19 +60,10 @@ def render_navigation(origin, canonical, journal=False):
         home_class = ' class="nav-home-link"' if target == '/' else ''
         links.append(f'<a href="{html.escape(url, quote=True)}"{home_class}{current}>{html.escape(item["label"])}</a>')
     modifier = ' journal-main-navigation' if journal else ''
-    return f'''<nav class="main-navigation{modifier}" aria-label="Main navigation" data-public-navigation><div class="main-navigation-links">
-<a class="nav-search-trigger" href="{html.escape(origin, quote=True)}/catalog/" aria-controls="nav-card-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>Search cards &amp; issuers</a>
+    return f'''<nav id="site-main-navigation" class="main-navigation{modifier}" aria-label="Main navigation" data-public-navigation><div class="main-navigation-links">
 {"".join(links[:3])}
 <button hidden type="button" class="nav-toggle" aria-label="More tools and guides" aria-expanded="false" aria-controls="nav-tools">More</button>
 <div class="nav-more-links" id="nav-tools">{"".join(links[3:])}</div>
-</div>
-<div class="nav-search-panel" id="nav-card-search" data-card-search-index="{html.escape(origin, quote=True)}/card-search-index.json" hidden>
-<form class="nav-search-form"><label for="nav-card-query">Search cards or issuers</label>
-<input id="nav-card-query" type="search" placeholder="e.g. SBI Cashback or HDFC" autocomplete="off"></form>
-<p class="nav-search-status" role="status">Enter a card or issuer name.</p>
-<div class="nav-search-results"></div>
-<button type="button" class="nav-search-retry" hidden>Retry search</button>
-<p class="nav-search-browse"><a href="{html.escape(origin, quote=True)}/catalog/#card-list">Browse all cards</a> · <a href="{html.escape(origin, quote=True)}/catalog/#issuers">Browse issuers</a></p>
 </div></nav>'''
 
 

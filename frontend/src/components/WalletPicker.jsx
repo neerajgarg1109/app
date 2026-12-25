@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Download, Search, ShieldCheck, Wallet, Upload } from "lucide-react";
 import { Link } from "react-router-dom";
 import CustomerNav from "./CustomerNav";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 import {
   evaluateWallet,
   exportWalletJson,

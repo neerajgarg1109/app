@@ -4,7 +4,7 @@ import { ArrowLeft, Check, GitCompare, Loader2, Search, X } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { getCard, getCards, trackApplyClick } from "../api";
 import { recordProductEvent } from "../productAnalytics";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 import CardDetails from "./CardDetails";
 import CARD_CATEGORIES from "../data/cardCategories.json";
 import { matchesCategory } from "../utils/categoryMatch";

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import CustomerNav from "./CustomerNav";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 import { LOUNGE_RULES_2026, LOUNGE_WINDOW_LABELS, SPEND_WINDOWS } from "../data/loungeRules2026";
 import { evaluateLoungeRule, LOUNGE_SPEND_STORAGE_KEY, readSavedLoungeSpends, readSavedWalletIds } from "../utils/loungeCheckerEngine";
 

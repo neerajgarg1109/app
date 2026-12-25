@@ -6,7 +6,7 @@ import { Link, useLocation } from "react-router-dom";
 import { calculateCardValue, getCard } from "../api";
 import { calculatorContext } from "../utils/calculatorContext";
 import { recordProductEvent } from "../productAnalytics";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 
 const SPEND_FIELDS = [
   ["online", "Online shopping"],

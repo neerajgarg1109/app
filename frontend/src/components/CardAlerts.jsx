@@ -4,7 +4,7 @@ import { ArrowLeft, Bell, Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getCards, subscribeCardAlerts } from "../api";
 import { contactEmailError } from "../contactValidation";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 
 export default function CardAlerts() {
   const [cards, setCards] = useState([]);

@@ -4,7 +4,7 @@ import { Loader2, ArrowRight } from "lucide-react";
 import Result from "./Result";
 import { getResult } from "../api";
 import CustomerNav from "./CustomerNav";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 
 function ResultStatus({ children }) {
   return <div className="ciq-shell min-h-screen"><header className="ciq-container ciq-container--wide py-5"><Logo size="md" /></header><CustomerNav /><main className="grid min-h-[65vh] place-items-center">{children}</main></div>;

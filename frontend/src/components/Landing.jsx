@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ArrowRight, ShieldCheck, Timer, BellOff, PhoneCall, Sparkles, Search, GitCompare, Newspaper, Building2, Calculator, LockKeyhole, BookOpen, ArrowLeftRight, Wallet, QrCode } from "lucide-react";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 import { TRUST_POINTS } from "../mock/mock";
 import { getCards, getCardUpdates, getResult, getSiteContent } from "../api";
 import CustomerNav from "./CustomerNav";

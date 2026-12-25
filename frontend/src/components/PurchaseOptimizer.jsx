@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Search, ShoppingBag } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getCards, optimizePurchase } from "../api";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 
 const CATEGORIES = [["online","Online shopping"],["dining","Dining"],["travel","Travel"],["fuel","Fuel"],["grocery","Groceries"],["international","International spend"],["upi","UPI payment"],["other","Everything else"]];
 

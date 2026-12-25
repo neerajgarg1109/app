@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ExternalLink, LockKeyhole, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getRestrictedCards } from "../api";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 
 const FILTERS = [
   ["invite-only", "Invitation only"], ["all", "All restricted access"],

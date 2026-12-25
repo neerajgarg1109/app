@@ -2,13 +2,31 @@
 (() => {
   const nav = document.querySelector('.main-navigation[data-public-navigation]');
   const toggle = nav?.querySelector('.nav-toggle');
+  const mobileMenu = document.querySelector('[data-public-menu]');
+  function closeMenu() {
+    nav?.classList.remove('is-mobile-open');
+    mobileMenu?.setAttribute('aria-expanded', 'false');
+  }
+  if (nav && mobileMenu) {
+    nav.dataset.menuReady = 'true';
+    mobileMenu.hidden = false;
+    mobileMenu.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-mobile-open');
+      mobileMenu.setAttribute('aria-expanded', String(open));
+    });
+    nav.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
+    nav.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && nav.classList.contains('is-mobile-open')) {
+        closeMenu(); mobileMenu.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!event.composedPath().includes(nav) && !event.composedPath().includes(mobileMenu)) closeMenu();
+    });
+  }
   if (toggle) {
     toggle.hidden = false;
     toggle.addEventListener('click', () => {
-      const panel = nav.querySelector('.nav-search-panel');
-      const trigger = nav.querySelector('.nav-search-trigger');
-      if (panel) panel.hidden = true;
-      trigger?.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
     });
     nav.addEventListener('keydown', event => {
@@ -19,11 +37,12 @@
     });
   }
 
-  const searchTrigger = nav?.querySelector('.nav-search-trigger');
-  const searchPanel = nav?.querySelector('.nav-search-panel');
+  const searchRoot = document.querySelector('[data-public-search]');
+  const searchTrigger = searchRoot?.querySelector('.header-search-toggle');
+  const searchPanel = searchRoot?.querySelector('.nav-search-panel');
   const search = window.CardNavigationSearch;
   if (searchTrigger && searchPanel && search) {
-    const input = searchPanel.querySelector('input');
+    const input = searchRoot.querySelector('input');
     const status = searchPanel.querySelector('[role="status"]');
     const results = searchPanel.querySelector('.nav-search-results');
     const retry = searchPanel.querySelector('.nav-search-retry');
@@ -31,10 +50,22 @@
     let pending = null;
     let cardLimit = 6;
     let issuerLimit = 4;
-    searchTrigger.setAttribute('aria-expanded', 'false');
+    searchRoot.dataset.searchReady = 'true';
     function closeSearch() {
       searchPanel.hidden = true;
+      searchRoot.classList.remove('is-open');
       searchTrigger.setAttribute('aria-expanded', 'false');
+      input.setAttribute('aria-expanded', 'false');
+    }
+    function openSearch() {
+      closeMenu();
+      searchPanel.hidden = false;
+      searchRoot.classList.add('is-open');
+      toggle?.setAttribute('aria-expanded', 'false');
+      searchTrigger.setAttribute('aria-expanded', 'true');
+      input.setAttribute('aria-expanded', 'true');
+      loadSearch();
+      updateSearch();
     }
     function addGroup(title, items, total, url, detail, expand) {
       if (!items.length) return;
@@ -83,14 +114,14 @@
       status.textContent = found.cardCount || found.issuerCount
         ? 'Showing ' + found.cards.length + ' of ' + found.cardCount + ' cards and ' + found.issuers.length + ' of ' + found.issuerCount + ' issuers.'
         : 'No matches. Try a shorter card or issuer name.';
-      const base = new URL(searchPanel.dataset.cardSearchIndex).origin;
+      const base = new URL(searchRoot.dataset.cardSearchIndex).origin;
       addGroup('Issuers', found.issuers, found.issuerCount, item => base + '/issuers/' + item.slug + '/', null, () => { issuerLimit += 4; });
       addGroup('Cards', found.cards, found.cardCount, item => base + '/cards/' + encodeURIComponent(item.id) + '/', item => item.issuer, () => { cardLimit += 6; });
     }
     function loadSearch() {
       if (cards || pending) return;
       retry.hidden = true;
-      pending = fetch(searchPanel.dataset.cardSearchIndex).then(response => {
+      pending = fetch(searchRoot.dataset.cardSearchIndex).then(response => {
         if (!response.ok) throw new Error('Search unavailable');
         return response.json();
       }).then(data => {
@@ -98,35 +129,39 @@
         cards = data;
       }).catch(() => { retry.hidden = false; }).finally(() => { pending = null; updateSearch(); });
     }
-    searchTrigger.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
+    searchTrigger.addEventListener('click', () => {
       if (!searchPanel.hidden) { closeSearch(); return; }
-      searchPanel.hidden = false;
-      toggle?.setAttribute('aria-expanded', 'false');
-      searchTrigger.setAttribute('aria-expanded', 'true');
+      openSearch();
       input.focus();
-      loadSearch();
-      updateSearch();
     });
+    input.addEventListener('focus', openSearch);
     input.addEventListener('input', () => {
       cardLimit = 6; issuerLimit = 4;
       if (!cards && !pending) loadSearch();
       updateSearch();
     });
+    input.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        results.querySelector('a')?.focus();
+      }
+    });
     retry.addEventListener('click', () => { loadSearch(); input.focus(); updateSearch(); });
-    searchPanel.querySelector('form').addEventListener('submit', event => {
+    searchRoot.querySelector('form').addEventListener('submit', event => {
       event.preventDefault();
       results.querySelector('a')?.focus();
     });
-    nav.addEventListener('keydown', event => {
+    searchRoot.addEventListener('keydown', event => {
       if (event.key === 'Escape' && !searchPanel.hidden) {
         event.preventDefault();
+        if (window.matchMedia?.('(max-width: 700px)').matches) searchTrigger.focus();
+        else input.focus();
         closeSearch();
-        searchTrigger.focus();
       }
     });
-    document.addEventListener('click', event => { if (!event.composedPath().includes(nav)) closeSearch(); });
+    const outside = event => { if (!event.composedPath().includes(searchRoot)) closeSearch(); };
+    document.addEventListener('click', outside);
+    document.addEventListener('focusin', outside);
   }
 
   const compare = document.querySelector('[data-compare-cards]');

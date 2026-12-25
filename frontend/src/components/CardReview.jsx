@@ -2,7 +2,7 @@ import CustomerNav from "./CustomerNav";
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Check, Loader2, Star } from "lucide-react";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 import { getReviewInvitation, submitCardholderReview } from "../api";
 
 const DIMENSIONS = [

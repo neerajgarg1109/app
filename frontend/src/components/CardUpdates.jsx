@@ -4,7 +4,7 @@ import { ArrowLeft, Bell, ExternalLink, Newspaper } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getCardUpdates } from "../api";
 import { formatCustomerDate } from "../formatDate";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 
 const LABELS = { launch: "New launch", "fee-change": "Fee change", "reward-change": "Reward change", devaluation: "Devaluation", "benefit-change": "Benefit change", discontinued: "Discontinued" };
 

@@ -13,7 +13,7 @@ test("requires explicit alert consent and submits a scoped preference", async ()
   const container = document.createElement("div"); document.body.appendChild(container);
   const root = createRoot(container);
   await act(async () => root.render(<CardAlerts />)); await act(async () => Promise.resolve());
-  const form = container.querySelector("form");
+  const form = container.querySelector("main form");
   await act(async () => form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
   expect(container.textContent).toContain("Enter a valid email address");
   expect(subscribeCardAlerts).not.toHaveBeenCalled();

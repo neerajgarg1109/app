@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { calculatorContext } from "../utils/calculatorContext";
 import { calculateCardRewards, getCards } from "../api";
 import CustomerNav from "./CustomerNav";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 
 const CATEGORIES = [
   ["dining", "Dining"], ["travel", "Travel"], ["shopping", "Shopping"],

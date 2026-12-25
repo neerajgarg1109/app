@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import cardSearch from "../utils/cardNavigationSearch";
+import "./CustomerNav.css";
 
 const base = process.env.PUBLIC_URL || "";
 const development = process.env.NODE_ENV === "development";
 
-export default function useNavigationSearch(onOpen) {
+export default function NavigationSearch() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [cards, setCards] = useState(null);
@@ -12,20 +13,28 @@ export default function useNavigationSearch(onOpen) {
   const [loading, setLoading] = useState(false);
   const [cardLimit, setCardLimit] = useState(6);
   const [issuerLimit, setIssuerLimit] = useState(4);
-  const focusResult = useRef(null);
-  const trigger = useRef(null);
-  const panel = useRef(null);
+  const root = useRef(null);
   const input = useRef(null);
+  const mobileToggle = useRef(null);
+  const panel = useRef(null);
+  const focusResult = useRef(null);
+
+  const showSearch = () => {
+    setOpen(true);
+    document.dispatchEvent(new Event("header-search-open"));
+  };
 
   useEffect(() => {
     if (!open) return undefined;
-    input.current?.focus();
     const outside = event => {
-      const path = event.composedPath();
-      if (!path.includes(panel.current) && !path.includes(trigger.current)) setOpen(false);
+      if (!event.composedPath().includes(root.current)) setOpen(false);
     };
     document.addEventListener("click", outside);
-    return () => document.removeEventListener("click", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("click", outside);
+      document.removeEventListener("focusin", outside);
+    };
   }, [open]);
 
   useEffect(() => {
@@ -66,51 +75,45 @@ export default function useNavigationSearch(onOpen) {
       : found.cardCount || found.issuerCount
         ? `Showing ${found.cards.length} of ${found.cardCount} cards and ${found.issuers.length} of ${found.issuerCount} issuers.`
         : "No matches. Try a shorter card or issuer name.";
+  const close = () => {
+    if (window.matchMedia?.("(max-width: 700px)").matches) mobileToggle.current?.focus();
+    else input.current?.focus();
+    setOpen(false);
+  };
 
-  const triggerElement = (
-    <a ref={trigger} className="nav-search-trigger" href={base + "/catalog/"}
-      aria-controls="nav-card-search" aria-expanded={open} onClick={event => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        if (!open) onOpen?.();
-        setOpen(value => !value);
-        if (failed) setFailed(false);
-      }} onKeyDown={event => {
-        if (event.key === "Escape" && open) { event.preventDefault(); setOpen(false); }
+  return <div className={`header-search${open ? " is-open" : ""}`} ref={root} onKeyDown={event => {
+    if (event.key === "Escape" && open) { event.preventDefault(); event.stopPropagation(); close(); }
+  }}>
+    <button type="button" className="header-search-toggle" ref={mobileToggle} aria-label="Search cards and issuers"
+      aria-expanded={open} aria-controls="header-search-field" onClick={() => {
+        if (open) setOpen(false);
+        else { showSearch(); requestAnimationFrame(() => input.current?.focus()); }
       }}>
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" />
-      </svg>Search cards &amp; issuers
-    </a>
-  );
-  const panelElement = (
-    <div ref={panel} className="nav-search-panel" id="nav-card-search" hidden={!open}
-      onKeyDown={event => {
-        if (event.key === "Escape") {
-          event.preventDefault(); event.stopPropagation(); setOpen(false); trigger.current?.focus();
-        }
-      }}>
-      {open && <><form className="nav-search-form" onSubmit={event => {
-        event.preventDefault(); panel.current?.querySelector(".nav-search-results a")?.focus();
-      }}>
-        <label htmlFor="nav-card-query">Search cards or issuers</label>
-        <input ref={input} id="nav-card-query" type="search" placeholder="e.g. SBI Cashback or HDFC"
-          autoComplete="off" value={query} onChange={event => {
-            setQuery(event.target.value); setCardLimit(6); setIssuerLimit(4);
-          }} />
-      </form>
-      <p className="nav-search-status" role="status">{status}</p>
-      <div className="nav-search-results">
-        {!!found.issuers.length && <section data-search-group="issuers"><h2>Issuers</h2><ul>{found.issuers.map(issuer =>
-          <li key={issuer.slug}><a href={issuerUrl(issuer)}>{issuer.name}</a></li>)}</ul>
-          {found.issuers.length < found.issuerCount && <button type="button" onClick={() => expand("issuers")}>Show more issuers</button>}</section>}
-        {!!found.cards.length && <section data-search-group="cards"><h2>Cards</h2><ul>{found.cards.map(card =>
-          <li key={card.id}><a href={cardUrl(card)}>{card.name}<small>{card.issuer}</small></a></li>)}</ul>
-          {found.cards.length < found.cardCount && <button type="button" onClick={() => expand("cards")}>Show more cards</button>}</section>}
-      </div>
-      {failed && <button type="button" onClick={() => setFailed(false)}>Retry search</button>}
-      <p className="nav-search-browse"><a href={base + "/catalog/#card-list"}>Browse all cards</a> · <a href={base + "/catalog/#issuers"}>Browse issuers</a></p></>}
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
+    </button>
+    <form id="header-search-field" className="header-search-field" role="search" onSubmit={event => {
+      event.preventDefault(); panel.current?.querySelector(".nav-search-results a")?.focus();
+    }}>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
+      <input ref={input} id="nav-card-query" type="search" aria-label="Search cards or issuers" placeholder="Search cards or issuers"
+        autoComplete="off" aria-controls="nav-card-search" aria-expanded={open} onFocus={showSearch} value={query}
+        onKeyDown={event => {
+          if (event.key === "ArrowDown") { event.preventDefault(); panel.current?.querySelector(".nav-search-results a")?.focus(); }
+        }} onChange={event => { setQuery(event.target.value); setCardLimit(6); setIssuerLimit(4); }} />
+    </form>
+    <div ref={panel} className="nav-search-panel" id="nav-card-search" hidden={!open}>
+      {open && <><p className="nav-search-status" role="status">{status}</p>
+        <div className="nav-search-results">
+          {!!found.issuers.length && <section data-search-group="issuers"><h2>Issuers</h2><ul>{found.issuers.map(issuer =>
+            <li key={issuer.slug}><a href={issuerUrl(issuer)}>{issuer.name}</a></li>)}</ul>
+            {found.issuers.length < found.issuerCount && <button type="button" onClick={() => expand("issuers")}>Show more issuers</button>}</section>}
+          {!!found.cards.length && <section data-search-group="cards"><h2>Cards</h2><ul>{found.cards.map(card =>
+            <li key={card.id}><a href={cardUrl(card)}>{card.name}<small>{card.issuer}</small></a></li>)}</ul>
+            {found.cards.length < found.cardCount && <button type="button" onClick={() => expand("cards")}>Show more cards</button>}</section>}
+        </div>
+        {failed && <button type="button" onClick={() => setFailed(false)}>Retry search</button>}
+        <p className="nav-search-browse"><a href={base + "/catalog/#card-list"}>Browse all cards</a> · <a href={base + "/catalog/#issuers"}>Browse issuers</a></p>
+      </>}
     </div>
-  );
-  return { triggerElement, panelElement, closeSearch: () => setOpen(false) };
+  </div>;
 }

@@ -1,6 +1,7 @@
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import CustomerNav from "./CustomerNav";
+import HeaderBrand from "./HeaderBrand";
 jest.mock("react-router-dom", () => ({Link: ({to, children, ...props}) => <a href={to} {...props}>{children}</a>}));
 global.IS_REACT_ACT_ENVIRONMENT = true;
 test("shows distinct value and reward calculators in navigation", async () => {
@@ -49,12 +50,11 @@ test("searches cards and issuers from the navigation and restores focus on Escap
  ] });
  const container = document.createElement("div"); document.body.append(container);
  const root = createRoot(container);
- await act(async () => root.render(<CustomerNav />));
- const trigger = container.querySelector(".nav-search-trigger");
- await act(async () => trigger.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true })));
+ await act(async () => root.render(<><header><HeaderBrand /></header><CustomerNav /></>));
  const input = container.querySelector("#nav-card-query");
+ await act(async () => input.focus());
  expect(document.activeElement).toBe(input);
- expect(trigger.getAttribute("aria-expanded")).toBe("true");
+ expect(input.getAttribute("aria-expanded")).toBe("true");
  await act(async () => {
    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, "SBI");
    input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -62,8 +62,8 @@ test("searches cards and issuers from the navigation and restores focus on Escap
  expect(container.querySelector('.nav-search-results a[href$="/issuers/sbi-card/"]')).toBeTruthy();
  expect(container.querySelector('.nav-search-results a[href$="/cards/sbi-cashback-sbi/"]')).toBeTruthy();
  await act(async () => input.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })));
- expect(trigger.getAttribute("aria-expanded")).toBe("false");
- expect(document.activeElement).toBe(trigger);
+ expect(input.getAttribute("aria-expanded")).toBe("false");
+ expect(document.activeElement).toBe(input);
  await act(async () => root.unmount());
  container.remove(); global.fetch = originalFetch;
 });
@@ -74,9 +74,9 @@ test("expands issuer and card results without changing the page", async () => {
    Array.from({ length: 8 }, (_, i) => ({ id: `bank-${i}`, name: `Bank Card ${i}`, issuer: `Bank ${i}` })) });
  const container = document.createElement("div"); document.body.append(container);
  const root = createRoot(container);
- await act(async () => root.render(<CustomerNav />));
- await act(async () => container.querySelector(".nav-search-trigger").click());
+ await act(async () => root.render(<><header><HeaderBrand /></header><CustomerNav /></>));
  const input = container.querySelector("#nav-card-query");
+ await act(async () => input.focus());
  await act(async () => {
    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, "bank");
    input.dispatchEvent(new Event("input", { bubbles: true }));
@@ -88,6 +88,24 @@ test("expands issuer and card results without changing the page", async () => {
  await act(async () => container.querySelector('[data-search-group="cards"] button').click());
  expect(container.querySelectorAll('[data-search-group="cards"] a')).toHaveLength(8);
  expect(document.activeElement).toBe(container.querySelector('[data-search-group="cards"] li:nth-child(7) a'));
+ await act(async () => root.unmount());
+ container.remove(); global.fetch = originalFetch;
+});
+
+test("opens the mobile menu and closes it when search receives focus", async () => {
+ const originalFetch = global.fetch;
+ global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => [] });
+ const container = document.createElement("div"); document.body.append(container);
+ const root = createRoot(container);
+ await act(async () => root.render(<><header><HeaderBrand /></header><CustomerNav /></>));
+ const menu = container.querySelector(".header-menu-toggle");
+ const nav = container.querySelector("#site-main-navigation");
+ await act(async () => menu.click());
+ expect(menu.getAttribute("aria-expanded")).toBe("true");
+ expect(nav.classList.contains("is-mobile-open")).toBe(true);
+ await act(async () => container.querySelector("#nav-card-query").focus());
+ expect(menu.getAttribute("aria-expanded")).toBe("false");
+ expect(nav.classList.contains("is-mobile-open")).toBe(false);
  await act(async () => root.unmount());
  container.remove(); global.fetch = originalFetch;
 });

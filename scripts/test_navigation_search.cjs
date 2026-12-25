@@ -19,13 +19,21 @@ async function checkPage(file) {
   };
   window.eval(read('card-navigation-search.js'));
   window.eval(read('public-ui.js'));
-  const trigger = window.document.querySelector('.nav-search-trigger');
+  const search = window.document.querySelector('.header-search');
+  const menu = window.document.querySelector('.header-menu-toggle');
+  const nav = window.document.querySelector('.main-navigation');
   const panel = window.document.querySelector('.nav-search-panel');
-  const input = panel.querySelector('input');
+  const input = search.querySelector('input');
+  assert.ok(search.closest('header'));
+  assert.ok(menu);
+  menu.click();
+  assert.equal(menu.getAttribute('aria-expanded'), 'true');
+  assert.ok(nav.classList.contains('is-mobile-open'));
   assert.equal(panel.hidden, true);
-  trigger.dispatchEvent(new window.MouseEvent('click', { bubbles: true, cancelable: true }));
+  input.focus();
   await new Promise(resolve => setTimeout(resolve, 0));
   assert.equal(panel.hidden, false);
+  assert.equal(menu.getAttribute('aria-expanded'), 'false');
   assert.equal(window.document.activeElement, input);
   input.value = 'SBI Cashback';
   input.dispatchEvent(new window.Event('input', { bubbles: true }));
@@ -60,7 +68,7 @@ async function checkPage(file) {
   assert.match(panel.querySelector('[role="status"]').textContent, /No matches/);
   input.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   assert.equal(panel.hidden, true);
-  assert.equal(window.document.activeElement, trigger);
+  assert.equal(window.document.activeElement, input);
   dom.window.close();
 }
 

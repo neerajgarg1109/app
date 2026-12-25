@@ -2,7 +2,7 @@ import CustomerNav from "./CustomerNav";
 import React, { useMemo, useState } from "react";
 import { ArrowLeft, ExternalLink, PhoneCall, Search } from "lucide-react";
 import { Link } from "react-router-dom";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 import SUPPORT from "../data/issuerSupport.json";
 
 export default function IssuerHelp() {

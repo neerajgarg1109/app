@@ -21,7 +21,7 @@ from comparison_engine import money, TOP_COMPARISONS, generateComparisonSeoMeta,
 from comparison_editorial import render_comparison
 from priority_comparisons import review_for, render_priority_comparison
 from guide_blog import render_index as render_blog_index, render_article as render_blog_article, render_news_archive, news_items
-from public_navigation import CSS as MAIN_NAV_CSS, directory_controls, render_navigation
+from public_navigation import CSS as MAIN_NAV_CSS, directory_controls, render_navigation, render_header
 from public_footer import CSS as FOOTER_CSS, render_footer
 from seo_content import CASHBACK_CHECKS, cashback_spending_examples
 from seo_content import CSS as SEO_CSS, product_facts, product_research, category_research, choosing_section, cashback_card_comparison, lifetime_free_examples, premium_fee_examples, fuel_card_comparison, shortlist_matches
@@ -161,6 +161,7 @@ def page(title, description, canonical, destination, body, image_url=None, struc
             node["description"] = description
     schema_markup = json.dumps(schema, ensure_ascii=False).replace("<", "\\u003c")
     affiliate_script = '''<script type="text/javascript">var cId = '334577';(function(d, t){var s = document.createElement('script');s.type = 'text/javascript';s.async = true;s.src = (document.location.protocol == 'https:' ? 'https://cdn0.cuelinks.com/js/' : 'http://cdn0.cuelinks.com/js/') + 'cuelinksv2.js';document.getElementsByTagName('body')[0].appendChild(s);})();</script>''' if include_affiliate else ""
+    back_action = f'<button class="nav-action" type="button" onclick="history.length &gt; 1 ? history.back() : location.href=&quot;{ORIGIN}/&quot;">← Back</button>'
     return f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="mitgo-verification" content="afed6872-2cee-4593-b36a-278c25c18a21" />
@@ -172,7 +173,7 @@ def page(title, description, canonical, destination, body, image_url=None, struc
 <meta property="og:title" content="{html.escape(title, quote=True)}"><meta property="og:description" content="{html.escape(description, quote=True)}"><meta property="og:url" content="{html.escape(canonical, quote=True)}"><meta property="og:type" content="website"><meta property="og:site_name" content="FindMyBest.cards">{image_meta}<script type="application/ld+json">{schema_markup}</script>
 <style>body{{margin:0;background:#f8f7ff;color:#172033;font:16px/1.55 Inter,Arial,sans-serif}}header,main,footer{{max-width:960px;margin:auto;padding:24px}}header{{max-width:1280px;display:flex;justify-content:space-between;align-items:center;gap:16px}}header nav{{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}}a{{color:#4538c8}}.nav-action{{border:1px solid #d8d5e8;border-radius:999px;background:white;color:#4538c8;padding:8px 13px;font:700 14px Inter,Arial,sans-serif;text-decoration:none;cursor:pointer}}h1{{font-size:38px;line-height:1.15}}.cta{{display:inline-block;background:#5b4ff0;color:white;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:700}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}}.card,.share{{background:white;border:1px solid #e4e2f1;border-radius:16px;padding:16px}}.share{{margin-top:24px}}.share-links{{display:flex;flex-wrap:wrap;gap:8px}}.share-links a,.share-links button{{border:1px solid #d8d5e8;border-radius:10px;background:white;color:#4538c8;padding:9px 12px;font:600 14px Inter,Arial,sans-serif;text-decoration:none;cursor:pointer}}.muted{{color:#5d6478}}li{{margin:7px 0}}@media(max-width:600px){{header{{align-items:flex-start}}header nav{{gap:8px}}header nav>a:last-child{{display:none}}h1{{font-size:32px}}}}{BRAND_CSS}{MAIN_NAV_CSS}{SEO_CSS}{FOOTER_CSS}</style>
 <link rel="stylesheet" href="{ORIGIN}/public-ui.css"><script defer src="{ORIGIN}/card-navigation-search.js"></script><script defer src="{ORIGIN}/public-ui.js"></script></head>
-<body><a class="skip-link" href="#main">Skip to content</a><header>{render_brand(ORIGIN)}<button class="nav-action" type="button" onclick="history.length &gt; 1 ? history.back() : location.href='{ORIGIN}/'">← Back</button></header>{render_navigation(ORIGIN, canonical)}<main id="main" tabindex="-1">{body}{social_links(title, canonical)}<p><a class="cta" href="{html.escape(destination, quote=True)}">{next_label}</a></p><p class="page-jumps"><a href="#main">Back to top ↑</a></p></main>{render_footer(ORIGIN)}{affiliate_script}</body></html>'''
+<body><a class="skip-link" href="#main">Skip to content</a>{render_header(ORIGIN, back_action)}{render_navigation(ORIGIN, canonical)}<main id="main" tabindex="-1">{body}{social_links(title, canonical)}<p><a class="cta" href="{html.escape(destination, quote=True)}">{next_label}</a></p><p class="page-jumps"><a href="#main">Back to top ↑</a></p></main>{render_footer(ORIGIN)}{affiliate_script}</body></html>'''
 
 
 def write(relative, contents):

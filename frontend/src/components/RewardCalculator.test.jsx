@@ -12,7 +12,7 @@ test("requires a selected card and positive spend", async () => {
   getCards.mockResolvedValue([{ id: "one", name: "Card One", issuer: "Bank" }]);
   const container = document.createElement("div"); document.body.appendChild(container); const root = createRoot(container);
   await act(async () => root.render(<RewardCalculator />));
-  await act(async () => container.querySelector("form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  await act(async () => container.querySelector("main form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
   expect(container.textContent).toContain("Select at least one card");
   await act(async () => root.unmount()); container.remove();
 });
@@ -27,7 +27,7 @@ test("submits selected card and shows comparative valuations", async () => {
   await act(async () => root.render(<RewardCalculator />));
   await act(async () => { container.querySelector('input[type="checkbox"]').click(); });
   await act(async () => { const input = container.querySelector('input[aria-label="Transaction amount"]'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(input, "1000"); input.dispatchEvent(new Event("input", { bubbles: true })); });
-  await act(async () => container.querySelector("form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  await act(async () => container.querySelector("main form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
   expect(calculateCardRewards).toHaveBeenCalledWith({ card_ids: ["one"], category: "dining", amount: 1000, redemption_preference: "transfer_partner" });
   expect(container.textContent).toContain("Statement credit*");
   expect(container.textContent).toContain("Card One");

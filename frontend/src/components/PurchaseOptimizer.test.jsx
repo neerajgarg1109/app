@@ -11,7 +11,7 @@ test("requires an owned card and amount before optimizing", async () => {
   getCards.mockResolvedValue([{ id: "one", name: "Card One", issuer: "Bank" }]);
   const container = document.createElement("div"); document.body.appendChild(container); const root = createRoot(container);
   await act(async () => root.render(<PurchaseOptimizer />)); await act(async () => Promise.resolve());
-  await act(async () => container.querySelector("form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  await act(async () => container.querySelector("main form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
   expect(container.textContent).toContain("Choose at least one card"); expect(optimizePurchase).not.toHaveBeenCalled();
   await act(async () => root.unmount()); container.remove();
 });

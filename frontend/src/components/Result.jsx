@@ -1,7 +1,7 @@
 import CustomerNav from "./CustomerNav";
 import React, { useEffect, useState } from "react";
 import { Check, RotateCcw, Star, ArrowRight, Sparkles, ChevronRight, Mail, Loader2, GitCompare, Share2, ExternalLink, Image as ImageIcon, User, Phone, X, Bookmark, Flag, SlidersHorizontal } from "lucide-react";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 import CreditCardVisual, { getCardArtwork } from "./CreditCardVisual";
 import Compare, { CardDialog } from "./Compare";
 import CardDetails from "./CardDetails";

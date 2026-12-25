@@ -97,7 +97,7 @@ describe("Result customer flows", () => {
     expect(container.textContent).toContain("Enter a valid email address.");
     expect(attachResultLead).not.toHaveBeenCalled();
 
-    const inputs = container.querySelectorAll("input");
+    const inputs = container.querySelectorAll("input:not(#nav-card-query)");
     expect(document.activeElement).toBe(inputs[0]);
     await act(async () => {
       setInput(inputs[0], "Neeraj Garg");

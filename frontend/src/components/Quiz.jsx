@@ -1,7 +1,7 @@
 import CustomerNav from "./CustomerNav";
 import React, { useState, useEffect, useRef } from "react";
 import { ArrowLeft, Check } from "lucide-react";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 import { QUIZ_QUESTIONS } from "../mock/mock";
 
 export default function Quiz({ onComplete, onExit, error }) {

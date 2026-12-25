@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { BellOff, Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { unsubscribeCardAlerts } from "../api";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 
 export default function CardAlertUnsubscribe() {
   const token = new URLSearchParams((window.location.hash.split("?")[1] || "")).get("token") || "";

@@ -1,7 +1,7 @@
 import CustomerNav from "./CustomerNav";
 import React, { useState } from "react";
 import { ArrowLeft, ArrowRight, Loader2, Lock, Mail, User, Phone } from "lucide-react";
-import Logo from "./Logo";
+import Logo from "./HeaderBrand";
 import { savePartial } from "../api";
 
 export default function LeadForm({ onSubmit, onBack, submitting, error, answers = {} }) {
