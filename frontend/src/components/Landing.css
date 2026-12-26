@@ -1,0 +1,278 @@
+/* Shared verbatim with the prerendered homepage. Scoped to keep the original header, nav, and footer intact. */
+.hm-shell {
+  --hm-bg: #fff;
+  --hm-soft: #f3f5f9;
+  --hm-ink: #111318;
+  --hm-mute: #626873;
+  --hm-blue: #0862d0;
+  --hm-on: #fff;
+  background: var(--hm-bg);
+  color: var(--hm-ink);
+  min-height: 100vh;
+}
+
+.home-minimal {
+  background: var(--hm-bg);
+  color: var(--hm-ink);
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.home-minimal * {
+  box-sizing: border-box;
+}
+
+.home-minimal a {
+  color: var(--hm-blue);
+  text-decoration: none;
+}
+
+.home-minimal a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-minimal h1,
+.home-minimal h2 {
+  margin: 0 auto;
+  color: var(--hm-ink);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.07;
+  text-align: center;
+}
+
+.home-minimal h1 {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  max-width: 15ch;
+}
+
+.home-minimal h2 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  max-width: 18ch;
+}
+
+.home-minimal .hm-sub {
+  margin: 18px auto 0;
+  max-width: 34ch;
+  color: var(--hm-mute);
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  line-height: 1.45;
+  text-align: center;
+}
+
+.home-minimal section {
+  padding: 88px 20px;
+}
+
+.home-minimal .hm-first {
+  padding-top: 56px;
+}
+
+.home-minimal .hm-resume {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  margin-top: 22px;
+}
+
+.home-minimal .hm-resume-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d5dbe6;
+  border-radius: 99px;
+  background: var(--hm-bg);
+  color: var(--hm-ink);
+  padding: 9px 18px;
+  font: 500 0.92rem/1.3 inherit;
+  cursor: pointer;
+}
+
+.home-minimal .hm-resume-link:hover {
+  border-color: var(--hm-blue);
+  color: var(--hm-blue);
+  text-decoration: none;
+}
+
+.home-minimal .hm-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 26px;
+}
+
+.home-minimal .hm-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 99px;
+  background: var(--hm-blue);
+  color: var(--hm-on);
+  padding: 13px 26px;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter 0.16s ease, transform 0.16s ease;
+}
+
+.home-minimal .hm-pill:hover {
+  filter: brightness(0.93);
+  text-decoration: none;
+}
+
+.home-minimal .hm-pill:active {
+  transform: scale(0.98);
+}
+
+.home-minimal .hm-card {
+  position: relative;
+  width: min(440px, 90%);
+  aspect-ratio: 1.586;
+  margin: 64px auto 0;
+  border-radius: 22px;
+  padding: 32px;
+  background: linear-gradient(140deg, #2a8cff, #0a3f91 45%, #04142f);
+  box-shadow: 0 60px 80px -40px #0a3f9199;
+}
+
+.home-minimal .hm-card i {
+  display: block;
+  width: 52px;
+  height: 39px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f6e3ad, #b8944c);
+}
+
+.home-minimal .hm-card span {
+  position: absolute;
+  left: 32px;
+  bottom: 26px;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+
+.home-minimal .hm-soft {
+  background: var(--hm-soft);
+}
+
+.home-minimal .hm-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  max-width: 980px;
+  margin: 48px auto 0;
+}
+
+@media (min-width: 640px) {
+  .home-minimal .hm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.home-minimal .hm-tile {
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  border-radius: 28px;
+  background: var(--hm-bg);
+  color: var(--hm-ink);
+  padding: 40px 32px;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.home-minimal .hm-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -28px rgba(17, 19, 24, 0.35);
+  text-decoration: none;
+}
+
+.home-minimal .hm-tile:hover em {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-minimal .hm-tile b {
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.home-minimal .hm-tile span {
+  margin-top: 8px;
+  color: var(--hm-mute);
+}
+
+.home-minimal .hm-tile em {
+  margin-top: auto;
+  padding-top: 24px;
+  color: var(--hm-blue);
+  font-style: normal;
+}
+
+.home-minimal .hm-list {
+  max-width: 700px;
+  margin: 40px auto 0;
+}
+
+.home-minimal .hm-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid #8884;
+  color: var(--hm-ink);
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.home-minimal .hm-list a:hover {
+  color: var(--hm-blue);
+  text-decoration: none;
+}
+
+.home-minimal .hm-list a::after {
+  content: "›";
+  color: var(--hm-blue);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.home-minimal :is(a, button):focus-visible {
+  outline: 3px solid var(--hm-blue);
+  outline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  .home-minimal section {
+    padding: 60px 20px;
+  }
+
+  .home-minimal .hm-first {
+    padding-top: 40px;
+  }
+
+  .home-minimal .hm-card {
+    margin-top: 44px;
+    padding: 24px;
+  }
+
+  .home-minimal .hm-card span {
+    left: 24px;
+    bottom: 20px;
+  }
+
+  .home-minimal .hm-tile {
+    min-height: 180px;
+    padding: 32px 24px;
+  }
+}

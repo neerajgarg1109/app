@@ -69,7 +69,7 @@ describe("Result customer flows", () => {
     container = document.createElement("div");
     document.body.appendChild(container);
     root = createRoot(container);
-    await act(async () => root.render(<Result scored={scored} resultId="result-1" answers={{}} onRestart={jest.fn()} />));
+    await act(async () => root.render(<Result scored={scored} resultId="result-1" ownerToken="owner-123" answers={{}} onRestart={jest.fn()} />));
   });
 
   afterEach(async () => {
@@ -108,8 +108,8 @@ describe("Result customer flows", () => {
     await act(async () => button(container, "Save and email my result").click());
     expect(attachResultLead).toHaveBeenCalledWith("result-1", {
       name: "Neeraj Garg", email: "person@example.com", phone: "9876543210", contact_consent: true,
-    });
-    expect(emailResult).toHaveBeenCalledWith("result-1");
+    }, "owner-123");
+    expect(emailResult).toHaveBeenCalledWith("result-1", "owner-123");
     expect(sessionStorage.getItem("ciq_contact_prompt_result-1")).toBe("submitted");
   });
 

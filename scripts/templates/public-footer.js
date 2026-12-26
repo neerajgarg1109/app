@@ -1,7 +1,7 @@
 /* Keep Admin-published footer links consistent with the app, with a complete offline fallback. */
 (() => {
   const footer = document.querySelector('.customer-footer');
-  if (!footer) return;
+  if (!footer || !footer.dataset.contentUrl || !footer.dataset.publicOrigin) return;
   const origin = footer.dataset.publicOrigin;
   const destination = value => {
     if (typeof value !== 'string') throw new Error('Invalid footer destination');

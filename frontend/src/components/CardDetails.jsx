@@ -144,7 +144,7 @@ function StructuredBenefits({ card, plain = false }) {
 }
 
 function creditLabel(value) {
-  return ({ good: "Good credit profile", excellent: "Excellent credit profile", fair: "Fair credit profile", starter: "Starter / building credit" })[value] || "Issuer eligibility applies";
+  return ({ good: "Good credit profile", excellent: "Excellent credit profile", fair: "Fair credit profile", new: "New to credit / building credit", starter: "Starter / building credit" })[value] || "Issuer eligibility applies";
 }
 
 function EligibilityChecklist({ card, plain = false }) {

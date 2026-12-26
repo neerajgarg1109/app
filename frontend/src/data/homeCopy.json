@@ -1,50 +1,67 @@
 {
   "headline": "Stop letting the wrong credit card cost you rewards.",
-  "subheadline": "We compare {cards} Indian credit cards across {issuers} banks and issuers. No sponsored rankings. No sugarcoated bank brochures. Check fees, MITC exclusions and estimated annual rupee value for your spending.",
-  "primaryCta": "Find My Best Card in 60 Sec →",
-  "secondaryCta": "Compare Top Cards Side-by-Side",
-  "pillars": [
-    [
-      "{cards} Cards Catalogued",
-      "Issuer-sourced fees, terms and Schedule of Charges"
-    ],
-    [
-      "No Sponsored Rankings",
-      "Compensation never determines our rankings"
-    ],
-    [
-      "Track 2026 Benefit Changes",
-      "Check lounge caps, UPI rules and utility fee exclusions"
-    ]
+  "subheadline": "The right card for how you spend. No sponsored rankings.",
+  "primaryCta": "Find my best card",
+  "primaryCtaHref": "/#/quiz",
+  "secondaryCta": "Browse all cards",
+  "secondaryCtaHref": "/catalog/",
+  "cardLabel": "Yours, not sponsored.",
+  "categoriesHeading": "What matters to you?",
+  "categoriesMoreLabel": "Show more categories",
+  "categoriesMoreHref": "/catalog/#categories",
+  "categories": [
+    {
+      "title": "Cashback.",
+      "text": "Money back on everyday spends.",
+      "cta": "See cards",
+      "href": "/guides/best-cashback-credit-cards-india/"
+    },
+    {
+      "title": "Travel.",
+      "text": "Lounges and travel rewards.",
+      "cta": "See cards",
+      "href": "/categories/travel/"
+    },
+    {
+      "title": "Shopping and UPI.",
+      "text": "Online and QR payments.",
+      "cta": "See cards",
+      "href": "/categories/online-shopping/"
+    },
+    {
+      "title": "No annual fee.",
+      "text": "Lifetime free options.",
+      "cta": "See cards",
+      "href": "/guides/best-lifetime-free-credit-cards-india/"
+    }
   ],
-  "research": [
-    ["Cashback caps and annual fees", "/guides/best-cashback-credit-cards-india/"],
-    ["Lifetime-free cards and optional charges", "/guides/best-lifetime-free-credit-cards-india/"],
-    ["Fuel rewards and surcharge waivers", "/guides/best-fuel-credit-cards-india/"],
-    ["Premium cards and waiver thresholds", "/categories/premium/"],
-    ["HDFC Infinia fees and redemption limits", "/cards/hdfc-infinia-credit-card/"],
-    ["Diners Black Metal quarterly milestones", "/cards/hdfc-diners-club-black-metal-edition-credit-card/"]
+  "comparisonsHeading": "Side by side. No guesswork.",
+  "comparisonsMoreLabel": "Show more comparisons",
+  "comparisonsMoreHref": "/compare/",
+  "comparisons": [
+    {
+      "label": "SBI Cashback vs HDFC Millennia",
+      "href": "/compare/sbi-cashback-vs-hdfc-millennia/"
+    },
+    {
+      "label": "HDFC Infinia vs Axis Magnus",
+      "href": "/compare/hdfc-infinia-vs-axis-magnus/"
+    },
+    {
+      "label": "Amazon Pay ICICI vs Flipkart Axis",
+      "href": "/compare/amazon-pay-icici-vs-flipkart-axis/"
+    }
   ],
-  "tools": [
+  "methodologyHeading": "Numbers you can check.",
+  "methodologyText": "Fees and terms come from dated records linked to the issuer. Commissions don’t affect rankings.",
+  "methodologyLinks": [
     {
-      "title": "Find Your Best Card",
-      "text": "Get a recommendation built around your actual monthly spend.",
-      "url": "/calculator/"
+      "label": "How we compare",
+      "href": "/methodology/"
     },
     {
-      "title": "Head-to-Head Comparisons",
-      "text": "SBI Cashback vs Millennia, Airtel Axis vs Swiggy & more.",
-      "url": "/compare/"
-    },
-    {
-      "title": "The Rupee Calculator",
-      "text": "Compare annual reward estimates after renewal fees, before GST.",
-      "url": "/calculator/"
-    },
-    {
-      "title": "Wallet Optimizer",
-      "text": "Check which card actually gives maximum reward for a planned purchase.",
-      "url": "/wallet-picker/"
+      "label": "What’s changed",
+      "href": "/guides/news/"
     }
   ]
 }

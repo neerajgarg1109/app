@@ -18,7 +18,7 @@ const routes = {
 
 function activeDestination() {
   const raw = typeof window === "undefined" ? "/" : window.location.hash.slice(1);
-  const [pathname, query] = raw.split("?");
+  const [pathname, query = ""] = raw.split("?");
   const params = new URLSearchParams(query);
   if (pathname === "/cards") {
     if (params.get("mode") === "compare" || params.has("compare")) return "/compare/";
@@ -32,18 +32,24 @@ function activeDestination() {
 export default function CustomerNav({ onHome } = {}) {
   const [expanded, setExpanded] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [, setRouteTick] = useState(0);
   const toggle = useRef(null);
   const nav = useRef(null);
   useEffect(() => {
+    const syncRoute = () => setRouteTick((tick) => tick + 1);
+    window.addEventListener("hashchange", syncRoute);
+    window.addEventListener("popstate", syncRoute);
     const closeMenu = () => { setExpanded(false); setMobileOpen(false); };
     const toggleMenu = () => { setExpanded(false); setMobileOpen(value => !value); };
     const outside = event => {
-      if (!event.composedPath().includes(nav.current) && !event.target.closest(".header-menu-toggle")) closeMenu();
+      if (!event.composedPath().includes(nav.current) && !(event.target instanceof Element && event.target.closest(".header-menu-toggle"))) closeMenu();
     };
     document.addEventListener("header-search-open", closeMenu);
     document.addEventListener("header-menu-toggle", toggleMenu);
     document.addEventListener("click", outside);
     return () => {
+      window.removeEventListener("hashchange", syncRoute);
+      window.removeEventListener("popstate", syncRoute);
       document.removeEventListener("header-search-open", closeMenu);
       document.removeEventListener("header-menu-toggle", toggleMenu);
       document.removeEventListener("click", outside);

@@ -102,7 +102,7 @@ export async function decodeQrImage(file) {
     if (!result?.data) throw new Error("No QR code was found. Try a sharper, uncropped image.");
     return result.data;
   } finally {
-    bitmap.close?.();
+    bitmap?.close?.();
     if (objectUrl) URL.revokeObjectURL(objectUrl);
   }
 }

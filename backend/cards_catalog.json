@@ -20744,6 +20744,7 @@
     "applicationsOpen": true,
     "secured": false,
     "availabilityNote": "Invitation-only for select Kotak Private banking clients. Contact your Kotak Relationship Manager; public applications are not available.",
+    "recommendationEligible": false,
     "eligibilityNote": "Kotak Private banking relationship and issuer invitation required. Annual fee may apply if eligibility is not maintained.",
     "termsNote": "Kotak FAQ states a ₹49,000 + tax joining and annual fee, complimentary for eligible Private clients; card terms specify ₹49,000 annual charge if eligibility ceases at renewal. Verify with the Relationship Manager.",
     "editorial": {

@@ -9,7 +9,7 @@ export default function CustomerFooter() {
   const { pathname, search } = useLocation();
   const [groups, setGroups] = useState(CONTENT.groups);
   useEffect(() => {
-    if (new URLSearchParams(search).get("embedded") === "1" && ["/wallet-picker", "/lounge-checker"].includes(pathname)) return undefined;
+    if (pathname.startsWith("/admin") || new URLSearchParams(search).get("embedded") === "1") return undefined;
     let active = true;
     getSiteContent().then((data) => {
       if (!active || !Array.isArray(data?.footer_groups)) return;

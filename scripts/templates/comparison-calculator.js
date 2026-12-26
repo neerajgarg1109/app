@@ -45,9 +45,19 @@
     const text = document.createElement('p');
     text.textContent = '+' + money(delta) + '/yr estimated net-value difference with ' + winner.name + ' under these assumptions.';
     badge.appendChild(text);
-    const link = document.createElement('a');
-    link.href = winner.apply; link.className = 'cta'; link.target = '_blank'; link.rel = 'sponsored nofollow noopener';
-    link.textContent = 'Apply for ' + winner.name + ' →'; badge.appendChild(link);
+    if (winner.apply) {
+      const link = document.createElement('a');
+      link.href = winner.apply; link.className = 'cta'; link.target = '_blank'; link.rel = 'sponsored nofollow noopener';
+      link.textContent = 'Apply for ' + winner.name + ' →'; badge.appendChild(link);
+    } else if (winner.inviteOnly && winner.cardUrl) {
+      const link = document.createElement('a');
+      link.href = winner.cardUrl;
+      link.textContent = winner.name + ' invitation terms'; badge.appendChild(link);
+    } else {
+      const note = document.createElement('p');
+      note.textContent = 'Applications are not confirmed open for this card. Check the issuer.';
+      badge.appendChild(note);
+    }
   }
   [spend, category, year].forEach(input => input.addEventListener('input', update));
   update();

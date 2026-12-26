@@ -500,18 +500,25 @@ def test_migration_and_api_round_trip(monkeypatch):
                 anonymous = await api.post("/api/quiz/submit", json={"answers": profile()})
                 assert anonymous.status_code == 200
                 anonymous_id = anonymous.json()["result_id"]
+                owner_headers = {"X-Result-Owner-Token": anonymous.json()["owner_token"]}
                 anonymous_doc = await database.quiz_results.find_one({"result_id": anonymous_id})
                 assert anonymous_doc["lead_id"] is None
                 assert (await api.post(f"/api/results/{anonymous_id}/lead", json={
+                    "name": "Valid Name", "email": "valid@example.com", "phone": "9876543210", "contact_consent": True
+                })).status_code == 403
+                assert (await api.post(f"/api/results/{anonymous_id}/lead", headers={"X-Result-Owner-Token": "wrong"}, json={
+                    "name": "Valid Name", "email": "valid@example.com", "phone": "9876543210", "contact_consent": True
+                })).status_code == 403
+                assert (await api.post(f"/api/results/{anonymous_id}/lead", headers=owner_headers, json={
                     "name": "asdf", "email": "valid@example.com", "phone": "9876543210"
                 })).status_code == 422
-                assert (await api.post(f"/api/results/{anonymous_id}/lead", json={
+                assert (await api.post(f"/api/results/{anonymous_id}/lead", headers=owner_headers, json={
                     "name": "Valid Name", "email": "not-an-email", "phone": "9876543210"
                 })).status_code == 422
-                assert (await api.post(f"/api/results/{anonymous_id}/lead", json={
+                assert (await api.post(f"/api/results/{anonymous_id}/lead", headers=owner_headers, json={
                     "name": "Valid Name", "email": "valid@example.com", "phone": "12345"
                 })).status_code == 422
-                attached = await api.post(f"/api/results/{anonymous_id}/lead", json={
+                attached = await api.post(f"/api/results/{anonymous_id}/lead", headers=owner_headers, json={
                     "name": "Optional contact", "email": "optional@example.com",
                     "phone": "+91 98765 43210", "contact_consent": True,
                 })
@@ -521,12 +528,14 @@ def test_migration_and_api_round_trip(monkeypatch):
                 attached_lead = await database.leads.find_one({"lead_id": anonymous_doc["lead_id"]})
                 assert attached_lead["contact_consent"] is True and attached_lead["consent_recorded_at"]
                 assert attached_lead["phone"] == "+919876543210"
-                emailed = await api.post(f"/api/results/{anonymous_id}/email")
+                assert (await api.post(f"/api/results/{anonymous_id}/email")).status_code == 403
+                emailed = await api.post(f"/api/results/{anonymous_id}/email", headers=owner_headers)
                 assert emailed.status_code == 200 and "sent_to" not in emailed.json() and "optional@example.com" not in emailed.text
                 assert (await database.quiz_results.find_one({"result_id": anonymous_id}))["email_sent"] is True
-                assert (await api.post("/api/results/missing/email")).status_code == 404
+                assert (await api.post("/api/results/missing/email", headers=owner_headers)).status_code == 404
                 no_contact = await api.post("/api/quiz/submit", json={"answers": profile()})
-                assert (await api.post(f"/api/results/{no_contact.json()['result_id']}/email")).status_code == 404
+                no_contact_headers = {"X-Result-Owner-Token": no_contact.json()["owner_token"]}
+                assert (await api.post(f"/api/results/{no_contact.json()['result_id']}/email", headers=no_contact_headers)).status_code == 404
                 response = await api.post("/api/quiz/submit", json={"answers": profile(),
                     "lead": {"name": "Catalog test", "email": "local-test@example.com"}})
                 assert response.status_code == 200, response.text

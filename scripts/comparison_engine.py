@@ -58,7 +58,7 @@ ISSUER_RULE_UPDATES = {
                  'If total fuel transactions in a billing cycle exceed ₹50,000 (MCC 5172, 5541, 5542, 5983), a 1% fee applies to total fuel spend. '
                  'See SBI Card’s notice and MITC for the exact calculation and applicability.'),
         'source': ('SBI Card notice and MITC for transportation and fuel fees effective 1 Dec 2026',
-                   'https://www.sbicard.com/en/customer-notices.page.page'),
+                   'https://www.sbicard.com/en/customer-notices.page'),
     },
 }
 
@@ -303,8 +303,12 @@ def spending_comparison(left, right, pair, origin):
 <p>Where a cash value is not modelled, calculate your own redemption value from the issuer programme. Do not treat points or miles as rupees at face value.</p></section>'''
 
     models=[]; outputs=''
+    from restricted_access import restricted_access
     for c in (left,right):
-        profile={'id':c['id'],'name':short_name(c),'rules':rules_for(c),'annualFee':c.get('annualFeeAmount'),'joiningFee':c.get('joiningFeeAmount'),'waiver':waiver(c),'apply':go_link(c,pair,'calculator_winner_cta',origin)};models.append(profile)
+        access = restricted_access(c)
+        invite_only = bool(access and access["accessType"] == "invite-only")
+        apply_open = bool(c.get('active', True) and c.get('applicationsOpen', True)) and not invite_only
+        profile={'id':c['id'],'name':short_name(c),'rules':rules_for(c),'annualFee':c.get('annualFeeAmount'),'joiningFee':c.get('joiningFeeAmount'),'waiver':waiver(c),'apply':go_link(c,pair,'calculator_winner_cta',origin) if apply_open else None,'cardUrl':f'{origin}/cards/{quote(c["id"])}/','inviteOnly':invite_only};models.append(profile)
         result=estimate(c, category=shared_categories[0])
         assumption = ASSUMPTIONS.get(c['id'], 'Reward rates, caps or redemption value are not sufficiently structured for an exact rupee estimate. This is not a zero-reward claim.')
         if c['id'] in RULES and not rules_for(c): assumption = 'This card record changed after the calculator model was reviewed. Rewards are not estimated until its inputs are reviewed again.'

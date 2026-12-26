@@ -21,7 +21,8 @@ def run():
                       MONGODB_RESTORE_URI='mongodb://127.0.0.1:27017',
                       BACKUP_ENCRYPTION_KEY=base64.b64encode(secrets.token_bytes(32)).decode())
     original = client[source]
-    original.cards.insert_many(json.loads(Path('backend/cards_catalog.json').read_text()))
+    cards = json.loads(Path('backend/cards_catalog.json').read_text())
+    original.cards.insert_many(cards)
     original.cards.create_index('id', unique=True)
     original.quiz_results.insert_one({'_id': ObjectId(), 'created_at': datetime.now(timezone.utc),
                                       'answers': {'goal': 'cashback'}, 'result_id': 'synthetic-only'})
@@ -45,7 +46,7 @@ def run():
             raise AssertionError('Overwrite protection failed')
     # No source data deletion is part of this script. Both DBs are synthetic and
     # disappear with the ephemeral CI service/container.
-    print('Real MongoDB drill passed: 261 catalogue cards, BSON/date fields, collection parity, indexes and overwrite protection.')
+    print(f'Real MongoDB drill passed: {len(cards)} catalogue cards, BSON/date fields, collection parity, indexes and overwrite protection.')
     client.close()
 
 

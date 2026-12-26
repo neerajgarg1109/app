@@ -1,9 +1,9 @@
 import React, { useRef, useState } from "react";
-import { Loader2, Lock, RefreshCw, Mail, Phone, CreditCard, Download, BarChart3, Send, Clock, Link2, Search, Save, LayoutDashboard, Users, Building2, Plus, Pencil, X, History, Archive, Upload, Activity, MessageSquare } from "lucide-react";
+import { Loader2, Lock, RefreshCw, Mail, Phone, CreditCard, Download, BarChart3, Send, Clock, Search, Save, LayoutDashboard, Users, Building2, Plus, Pencil, X, History, Archive, Upload, Activity, MessageSquare } from "lucide-react";
 import Logo from "./Logo";
 import CardArtworkEditor from "./CardArtworkEditor";
 import CreditCardVisual from "./CreditCardVisual";
-import { getAdminLeads, getAdminInsights, getAdminCards, createAdminCard, updateAdminCard, publishAdminCard, discardAdminCardDraft, getAdminCardHistory, rollbackAdminCard, archiveAdminCard, previewAdminCardRecommendation, exportAdminCards, importAdminCards, updateAdminCardApplyLink, leadsCsvUrl, sendReminders, getAdminCardReviews, moderateAdminCardReview, sendAdminReviewReminders, sendAdminCardAlert, checkAdminApplyLinks, getAdminApplyLinkHealth, getAdminIssuerSourceChanges, checkAdminIssuerSources, getAdminIssuerSourceScan, reviewAdminIssuerSourceChange, importAdminReconciliation, getAdminSiteContent, updateAdminSiteContent } from "../api";
+import { getAdminLeads, getAdminInsights, getAdminCards, createAdminCard, updateAdminCard, publishAdminCard, discardAdminCardDraft, getAdminCardHistory, rollbackAdminCard, archiveAdminCard, previewAdminCardRecommendation, exportAdminCards, importAdminCards, updateAdminCardApplyLink, downloadAdminLeadsCsv, sendReminders, getAdminCardReviews, moderateAdminCardReview, sendAdminReviewReminders, sendAdminCardAlert, checkAdminApplyLinks, getAdminApplyLinkHealth, getAdminIssuerSourceChanges, checkAdminIssuerSources, getAdminIssuerSourceScan, reviewAdminIssuerSourceChange, importAdminReconciliation, getAdminSiteContent, updateAdminSiteContent } from "../api";
 import { catalogQualityIssues } from "../catalogQuality";
 import SiteContentEditor from "./SiteContentEditor";
 
@@ -58,6 +58,7 @@ export default function Admin() {
   const [sourceWatchMsg, setSourceWatchMsg] = useState(null);
   const [siteContent, setSiteContent] = useState(null);
   const [savingContent, setSavingContent] = useState(false);
+  const [leadsMsg, setLeadsMsg] = useState(null);
   const importInput = useRef(null);
   const reconciliationInput = useRef(null);
 
@@ -107,11 +108,18 @@ export default function Admin() {
     finally { setSavingContent(false); }
   };
 
-  const downloadCsv = () => {
-    const url = leadsCsvUrl(token, rangeFor(preset));
-    const a = document.createElement("a");
-    a.href = url; a.download = "findmybest-leads.csv";
-    document.body.appendChild(a); a.click(); a.remove();
+  const downloadCsv = async () => {
+    setLeadsMsg(null);
+    try {
+      const blob = await downloadAdminLeadsCsv(token, rangeFor(preset));
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "findmybest-leads.csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      setLeadsMsg(e.response?.data?.detail || "Could not export leads CSV.");
+    }
   };
 
   const runReminders = async () => {
@@ -208,22 +216,37 @@ export default function Admin() {
   };
 
   const rollbackVersion = async (card, versionId) => {
-    const updated = await rollbackAdminCard(token, card.id, versionId);
-    setAdminCards((cards) => cards.map((item) => item.id === card.id ? updated : item));
-    setHistoryCard(null); setLinkMsg({ type: "success", text: "Previous version restored as a draft. Preview it before publishing." });
+    setSavingCard(card.id);
+    try {
+      const updated = await rollbackAdminCard(token, card.id, versionId);
+      setAdminCards((cards) => cards.map((item) => item.id === card.id ? updated : item));
+      setHistoryCard(null); setLinkMsg({ type: "success", text: "Previous version restored as a draft. Preview it before publishing." });
+    } catch (e) {
+      setLinkMsg({ type: "error", text: e.response?.data?.detail || "Could not restore previous version." });
+    } finally { setSavingCard(null); }
   };
 
   const toggleArchive = async (card) => {
-    const updated = await archiveAdminCard(token, card.id, card.publication_status === "archived");
-    setAdminCards((cards) => cards.map((item) => item.id === card.id ? updated : item));
-    setLinkMsg({ type: "success", text: updated.publication_status === "archived" ? `${card.name} archived.` : `${card.name} restored.` });
+    setSavingCard(card.id);
+    try {
+      const updated = await archiveAdminCard(token, card.id, card.publication_status === "archived");
+      setAdminCards((cards) => cards.map((item) => item.id === card.id ? updated : item));
+      setLinkMsg({ type: "success", text: updated.publication_status === "archived" ? `${card.name} archived.` : `${card.name} restored.` });
+    } catch (e) {
+      setLinkMsg({ type: "error", text: e.response?.data?.detail || "Could not update card archive status." });
+    } finally { setSavingCard(null); }
   };
 
   const downloadCatalog = async (format) => {
-    const data = await exportAdminCards(token, format);
-    const blob = format === "csv" ? data : new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob); const a = document.createElement("a");
-    a.href = url; a.download = `findmybest-cards.${format}`; a.click(); URL.revokeObjectURL(url);
+    setLinkMsg(null);
+    try {
+      const data = await exportAdminCards(token, format);
+      const blob = format === "csv" ? data : new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob); const a = document.createElement("a");
+      a.href = url; a.download = `findmybest-cards.${format}`; a.click(); URL.revokeObjectURL(url);
+    } catch (e) {
+      setLinkMsg({ type: "error", text: e.response?.data?.detail || "Could not export catalog." });
+    }
   };
 
   const importCatalog = async (file) => {
@@ -237,8 +260,13 @@ export default function Admin() {
   };
 
   const moderateReview = async (review, status) => {
-    await moderateAdminCardReview(token, review.review_id, status);
-    setReviews((items) => items.map((item) => item.review_id === review.review_id ? { ...item, status } : item));
+    setReminderMsg(null);
+    try {
+      await moderateAdminCardReview(token, review.review_id, status);
+      setReviews((items) => items.map((item) => item.review_id === review.review_id ? { ...item, status } : item));
+    } catch (e) {
+      setReminderMsg(e.response?.data?.detail || "Could not update review status.");
+    }
   };
 
   const runReviewReminders = async () => {
@@ -404,8 +432,6 @@ export default function Admin() {
 
         {activeSection === "content" && <SiteContentEditor content={siteContent} cards={adminCards} canEdit={canEdit} saving={savingContent} onSave={saveSiteContent} />}
 
-        {activeSection === "alerts" && <div className="mb-3 grid gap-3 sm:grid-cols-2"><select aria-label="Change type" value={alertDraft.change_type} onChange={(e) => setAlertDraft({ ...alertDraft, change_type: e.target.value })} className="rounded-xl border bg-white px-3 py-2.5"><option value="launch">New launch</option><option value="fee-change">Fee change</option><option value="reward-change">Reward change</option><option value="benefit-change">Benefit change</option><option value="devaluation">Devaluation</option><option value="discontinued">Discontinued</option></select><input aria-label="Effective date" type="date" value={alertDraft.effective_date} onChange={(e) => setAlertDraft({ ...alertDraft, effective_date: e.target.value })} className="rounded-xl border bg-white px-3 py-2.5" /></div>}
-
         {/* date presets */}
         {(activeSection === "overview" || activeSection === "leads") && <div className="flex flex-wrap gap-2">
           {PRESETS.map((p) => (
@@ -449,7 +475,7 @@ export default function Admin() {
             <Stat label="Expected pipeline" value={`₹${Number(applicationPerformance.expected_payout_pipeline || 0).toLocaleString("en-IN")}`} />
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4"><Stat label="Confirmed applications" value={applicationPerformance.confirmed_conversions?.applied || 0} /><Stat label="Approved" value={applicationPerformance.confirmed_conversions?.approved || 0} /><Stat label="Paid revenue" value={`₹${Number(applicationPerformance.confirmed_revenue || 0).toLocaleString("en-IN")}`} /><Stat label="Reconciliation match" value={`${applicationPerformance.reconciliation_match_rate || 0}%`} /></div>
-          {canPublish && <div className="mt-3"><input ref={reconciliationInput} type="file" accept=".json,.csv,application/json,text/csv" className="hidden" onChange={(event) => event.target.files?.[0] && importReconciliation(event.target.files[0])} /><button onClick={() => reconciliationInput.current?.click()} className="inline-flex items-center gap-1 rounded-xl border px-3 py-2 text-xs font-semibold" style={{ borderColor: "var(--ciq-line)" }}><Upload className="h-3.5 w-3.5" /> Import partner reconciliation</button></div>}
+          {canPublish && <div className="mt-3"><input ref={reconciliationInput} type="file" accept=".json,.csv,application/json,text/csv" className="hidden" onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ""; if (file) importReconciliation(file); }} /><button onClick={() => reconciliationInput.current?.click()} className="inline-flex items-center gap-1 rounded-xl border px-3 py-2 text-xs font-semibold" style={{ borderColor: "var(--ciq-line)" }}><Upload className="h-3.5 w-3.5" /> Import partner reconciliation</button></div>}
           {(applicationPerformance.by_partner || []).length > 0 && <div className="mt-4 space-y-2">{applicationPerformance.by_partner.map((partner) => <Bar key={partner.label} label={partner.label} count={partner.count} pct={partner.pct} max={100} usePct />)}</div>}
         </div>
 
@@ -557,7 +583,7 @@ export default function Admin() {
             {change.change_type === "new_card_announcement" ? <div className="mt-3 text-sm font-semibold">{change.announcement_title}</div> : <div className="mt-3 space-y-1 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>{(change.cards || []).map((card) => <div key={card.card_id}><strong>{card.card_name}</strong> — {card.issuer}</div>)}</div>}
             <a className="mt-3 inline-block break-all text-xs underline" href={change.announcement_url || change.final_url || change.source_url} target="_blank" rel="noopener noreferrer">{change.change_type === "new_card_announcement" ? "Read issuer announcement" : "Open issuer source"}</a>
             <div className="mt-3 text-[10px]" style={{ color: "var(--ciq-ink-soft)" }}>{change.diff_note || (change.change_type === "new_card_announcement" ? "Confirm whether this is a newly announced credit card and verify product facts from official sources." : "Content fingerprint changed. Review the issuer document to identify whether card terms changed.")}</div>
-            {change.diff_preview ? <details className="mt-3"><summary className="cursor-pointer text-xs font-semibold">Show text diff preview</summary><pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl p-3 text-[11px]" style={{ background: "#f7f8f6", color: "var(--ciq-ink)" }}>{change.diff_preview}</pre></details> : <p className="mt-2 text-[10px]" style={{ color: "var(--ciq-ink-soft)" }}>{change.diff_note || "No text diff is available for this source."}</p>}
+            {change.diff_preview ? <details className="mt-3"><summary className="cursor-pointer text-xs font-semibold">Show text diff preview</summary><pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap rounded-xl p-3 text-[11px]" style={{ background: "#f7f8f6", color: "var(--ciq-ink)" }}>{change.diff_preview}</pre></details> : !change.diff_note ? <p className="mt-2 text-[10px]" style={{ color: "var(--ciq-ink-soft)" }}>No text diff is available for this source.</p> : null}
             {canEdit && <div className="mt-3 flex flex-wrap gap-2"><button onClick={() => reviewIssuerSource(change, "verified")} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-white" style={{ background: "var(--ciq-teal-600)" }}>{change.change_type === "new_card_announcement" ? "New card confirmed" : "Terms change verified"}</button><button onClick={() => reviewIssuerSource(change, "not_material")} className="rounded-lg border px-3 py-1.5 text-xs font-semibold" style={{ borderColor: "var(--ciq-line)" }}>{change.change_type === "new_card_announcement" ? "Not a new card" : "No term change"}</button></div>}
           </article>)}</div>
         </section>}
@@ -568,7 +594,7 @@ export default function Admin() {
           <div className="mt-5 space-y-3">{reviews.length === 0 && <Empty />}{reviews.map((review) => <div key={review.review_id} className="rounded-2xl border p-4" style={{ borderColor: "var(--ciq-line)" }}><div className="flex flex-wrap items-start justify-between gap-2"><div><div className="font-display text-sm font-bold">{review.card_name}</div><div className="mt-1 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Overall {review.overall}/5 · Rewards {review.rewards}/5 · Service {review.service}/5</div></div><span className="rounded-full px-2 py-1 text-[10px] font-bold uppercase" style={{ background: review.status === "approved" ? "#e6f5f0" : review.status === "rejected" ? "#fdeceb" : "#fff3cd", color: "var(--ciq-ink-soft)" }}>{review.status}</span></div>{review.comments && <p className="mt-3 text-sm" style={{ color: "var(--ciq-ink)" }}>{review.comments}</p>}{review.status === "pending" && canPublish && <div className="mt-3 flex gap-2"><button onClick={() => moderateReview(review, "approved")} className="rounded-lg px-3 py-1.5 text-xs font-semibold text-white" style={{ background: "var(--ciq-teal-600)" }}>Approve</button><button onClick={() => moderateReview(review, "rejected")} className="rounded-lg border px-3 py-1.5 text-xs font-semibold" style={{ borderColor: "#e4b5b1", color: "#a33b35" }}>Reject</button></div>}</div>)}</div>
         </section>}
 
-        {activeSection === "alerts" && <section className="rounded-3xl border bg-white p-4 md:p-5" style={{ borderColor: "var(--ciq-line)" }}><h2 className="font-display text-lg font-extrabold">Publish a card-change alert</h2><p className="mt-1 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Publisher review is required. The source must already be attached to the card; a unique key prevents duplicate sends.</p><form onSubmit={publishAlert} className="mt-4 grid gap-3"><select required value={alertDraft.card_id} onChange={(e) => { const card = adminCards.find((item) => item.id === e.target.value); setAlertDraft({ ...alertDraft, card_id: e.target.value, source_url: card?.sourceUrls?.[0] || "" }); }} className="rounded-xl border px-3 py-2.5"><option value="">Choose card…</option>{adminCards.filter((card) => card.active !== false).map((card) => <option key={card.id} value={card.id}>{card.name} — {card.issuer}</option>)}</select><input required minLength="5" maxLength="120" placeholder="Change title" value={alertDraft.title} onChange={(e) => setAlertDraft({ ...alertDraft, title: e.target.value })} className="rounded-xl border px-3 py-2.5" /><textarea required minLength="20" maxLength="1000" rows="4" placeholder="What changed and why it matters" value={alertDraft.summary} onChange={(e) => setAlertDraft({ ...alertDraft, summary: e.target.value })} className="rounded-xl border px-3 py-2.5" /><input required type="url" placeholder="Verified issuer source" value={alertDraft.source_url} onChange={(e) => setAlertDraft({ ...alertDraft, source_url: e.target.value })} className="rounded-xl border px-3 py-2.5" /><input required minLength="8" pattern="[A-Za-z0-9._-]+" placeholder="Unique key, e.g. card-fee-2026-10" value={alertDraft.idempotency_key} onChange={(e) => setAlertDraft({ ...alertDraft, idempotency_key: e.target.value })} className="rounded-xl border px-3 py-2.5" />{alertMsg && <p className="text-sm">{alertMsg}</p>}<button disabled={!canPublish || sending} className="rounded-xl py-3 font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>{sending ? "Sending…" : "Review complete — send alert"}</button></form></section>}
+        {activeSection === "alerts" && <section className="rounded-3xl border bg-white p-4 md:p-5" style={{ borderColor: "var(--ciq-line)" }}><h2 className="font-display text-lg font-extrabold">Publish a card-change alert</h2><p className="mt-1 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Publisher review is required. The source must already be attached to the card; a unique key prevents duplicate sends.</p><form onSubmit={publishAlert} className="mt-4 grid gap-3"><select required value={alertDraft.card_id} onChange={(e) => { const card = adminCards.find((item) => item.id === e.target.value); setAlertDraft({ ...alertDraft, card_id: e.target.value, source_url: card?.sourceUrls?.[0] || "" }); }} className="rounded-xl border px-3 py-2.5"><option value="">Choose card…</option>{adminCards.filter((card) => card.active !== false).map((card) => <option key={card.id} value={card.id}>{card.name} — {card.issuer}</option>)}</select><div className="grid gap-3 sm:grid-cols-2"><select aria-label="Change type" value={alertDraft.change_type} onChange={(e) => setAlertDraft({ ...alertDraft, change_type: e.target.value })} className="rounded-xl border bg-white px-3 py-2.5"><option value="launch">New launch</option><option value="fee-change">Fee change</option><option value="reward-change">Reward change</option><option value="benefit-change">Benefit change</option><option value="devaluation">Devaluation</option><option value="discontinued">Discontinued</option></select><input aria-label="Effective date" type="date" value={alertDraft.effective_date} onChange={(e) => setAlertDraft({ ...alertDraft, effective_date: e.target.value })} className="rounded-xl border bg-white px-3 py-2.5" /></div><input required minLength="5" maxLength="120" placeholder="Change title" value={alertDraft.title} onChange={(e) => setAlertDraft({ ...alertDraft, title: e.target.value })} className="rounded-xl border px-3 py-2.5" /><textarea required minLength="20" maxLength="1000" rows="4" placeholder="What changed and why it matters" value={alertDraft.summary} onChange={(e) => setAlertDraft({ ...alertDraft, summary: e.target.value })} className="rounded-xl border px-3 py-2.5" /><input required type="url" placeholder="Verified issuer source" value={alertDraft.source_url} onChange={(e) => setAlertDraft({ ...alertDraft, source_url: e.target.value })} className="rounded-xl border px-3 py-2.5" /><input required minLength="8" pattern="[A-Za-z0-9._-]+" placeholder="Unique key, e.g. card-fee-2026-10" value={alertDraft.idempotency_key} onChange={(e) => setAlertDraft({ ...alertDraft, idempotency_key: e.target.value })} className="rounded-xl border px-3 py-2.5" />{alertMsg && <p className="text-sm">{alertMsg}</p>}<button disabled={!canPublish || sending} className="rounded-xl py-3 font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>{sending ? "Sending…" : "Review complete — send alert"}</button></form></section>}
 
         {activeSection === "links" && <section className="rounded-3xl border bg-white p-4 md:p-5" style={{ borderColor: "var(--ciq-line)" }}>
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -586,7 +612,7 @@ export default function Admin() {
               </label>
               <button onClick={() => downloadCatalog("json")} className="ciq-press inline-flex items-center gap-1 rounded-xl border px-2.5 py-2 text-xs font-semibold" style={{ borderColor: "var(--ciq-line)" }}><Download className="h-3.5 w-3.5" /> JSON</button>
               <button onClick={() => downloadCatalog("csv")} className="ciq-press inline-flex items-center gap-1 rounded-xl border px-2.5 py-2 text-xs font-semibold" style={{ borderColor: "var(--ciq-line)" }}><Download className="h-3.5 w-3.5" /> CSV</button>
-              {canEdit && <><input ref={importInput} type="file" accept="application/json,.json" className="hidden" onChange={(e) => e.target.files?.[0] && importCatalog(e.target.files[0])} /><button onClick={() => importInput.current?.click()} className="ciq-press inline-flex items-center gap-1 rounded-xl border px-2.5 py-2 text-xs font-semibold" style={{ borderColor: "var(--ciq-line)" }}><Upload className="h-3.5 w-3.5" /> Import</button></>}
+              {canEdit && <><input ref={importInput} type="file" accept="application/json,.json" className="hidden" onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file) importCatalog(file); }} /><button onClick={() => importInput.current?.click()} className="ciq-press inline-flex items-center gap-1 rounded-xl border px-2.5 py-2 text-xs font-semibold" style={{ borderColor: "var(--ciq-line)" }}><Upload className="h-3.5 w-3.5" /> Import</button></>}
               {canEdit && <button onClick={() => setEditingCard({})} className="ciq-press inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold text-white" style={{ background: "var(--ciq-teal-600)" }}>
                 <Plus className="h-4 w-4" /> Add card
               </button>}
@@ -630,7 +656,7 @@ export default function Admin() {
                     <button onClick={() => saveApplyLink(card)} disabled={!canEdit || !dirty || savingCard === card.id} className="ciq-press inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>
                       {savingCard === card.id ? <Loader2 className="h-4 w-4 ciq-spin" /> : <Save className="h-4 w-4" />} Save
                     </button>
-                    {card.custom_apply_url && <button onClick={() => saveApplyLink(card, null)} disabled={savingCard === card.id} className="ciq-press rounded-xl border px-3 py-2 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>Reset</button>}
+                    {card.custom_apply_url && <button onClick={() => saveApplyLink(card, null)} disabled={!canEdit || savingCard === card.id} className="ciq-press rounded-xl border px-3 py-2 text-sm font-semibold disabled:opacity-50" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>Reset</button>}
                   </div>
                   <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
                     <input value={draft.partner} onChange={(e) => updateDraft("partner", e.target.value)} placeholder="Partner name" className="rounded-xl border px-3 py-2 text-xs" style={{ borderColor: "var(--ciq-line)" }} />
@@ -662,13 +688,14 @@ export default function Admin() {
             <Download className="h-4 w-4" /> Export CSV
           </button>
         </div>
+        {leadsMsg && <p role="alert" className="mt-2 text-sm" style={{ color: "#b4433f" }}>{leadsMsg}</p>}
 
         <div className="mt-4 space-y-3">
           {leads.length === 0 && (
             <div className="rounded-2xl border bg-white p-6 text-center text-sm" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink-soft)" }}>No leads in this period.</div>
           )}
           {leads.map((l, i) => (
-            <div key={i} className="rounded-2xl border bg-white p-4" style={{ borderColor: "var(--ciq-line)" }}>
+            <div key={l.lead_id || l.result_id || i} className="rounded-2xl border bg-white p-4" style={{ borderColor: "var(--ciq-line)" }}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="font-display font-bold" style={{ color: "var(--ciq-ink)" }}>{l.name}</div>
                 <span className="rounded-full px-2.5 py-1 text-xs font-semibold" style={{ background: l.email_sent ? "#e6f5f0" : "#f1f2ef", color: l.email_sent ? "var(--ciq-teal)" : "var(--ciq-ink-soft)" }}>
@@ -717,8 +744,17 @@ const NEW_CARD = {
   creditReq: "good", rating: 4, applyUrl: "", imageUrl: "", active: true, applicationsOpen: true,
 };
 
+function useEscapeClose(onClose) {
+  React.useEffect(() => {
+    const onKeyDown = (event) => { if (event.key === "Escape") onClose(); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+}
+
 function HistoryModal({ card, versions, canRollback, onRollback, onClose }) {
-  return <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4"><div className="w-full max-w-lg rounded-3xl bg-white p-5"><div className="flex items-start justify-between"><div><div className="text-xs font-bold uppercase tracking-wide" style={{ color: "var(--ciq-teal)" }}>Change history</div><h2 className="mt-1 font-display text-xl font-extrabold">{card.name}</h2></div><button onClick={onClose} className="rounded-full border p-2" style={{ borderColor: "var(--ciq-line)" }}><X className="h-4 w-4" /></button></div><div className="mt-4 space-y-2">{versions.length === 0 && <div className="rounded-xl p-4 text-sm" style={{ background: "#f7f8f6", color: "var(--ciq-ink-soft)" }}>No earlier published versions yet.</div>}{versions.map((version, index) => <div key={version.version_id} className="flex items-center justify-between gap-3 rounded-xl border p-3" style={{ borderColor: "var(--ciq-line)" }}><div><div className="text-sm font-semibold">Version {versions.length - index}</div><div className="text-xs" style={{ color: "var(--ciq-ink-soft)" }}>{new Date(version.created_at).toLocaleString()}</div></div>{canRollback && <button onClick={() => onRollback(version.version_id)} className="rounded-lg border px-2.5 py-1.5 text-xs font-semibold" style={{ borderColor: "var(--ciq-line)" }}>Restore as draft</button>}</div>)}</div></div></div>;
+  useEscapeClose(onClose);
+  return <div role="dialog" aria-modal="true" aria-label={`Change history for ${card.name}`} className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4"><div className="w-full max-w-lg rounded-3xl bg-white p-5"><div className="flex items-start justify-between"><div><div className="text-xs font-bold uppercase tracking-wide" style={{ color: "var(--ciq-teal)" }}>Change history</div><h2 className="mt-1 font-display text-xl font-extrabold">{card.name}</h2></div><button type="button" aria-label="Close" onClick={onClose} className="rounded-full border p-2" style={{ borderColor: "var(--ciq-line)" }}><X className="h-4 w-4" /></button></div><div className="mt-4 space-y-2">{versions.length === 0 && <div className="rounded-xl p-4 text-sm" style={{ background: "#f7f8f6", color: "var(--ciq-ink-soft)" }}>No earlier published versions yet.</div>}{versions.map((version, index) => <div key={version.version_id} className="flex items-center justify-between gap-3 rounded-xl border p-3" style={{ borderColor: "var(--ciq-line)" }}><div><div className="text-sm font-semibold">Version {versions.length - index}</div><div className="text-xs" style={{ color: "var(--ciq-ink-soft)" }}>{new Date(version.created_at).toLocaleString()}</div></div>{canRollback && <button onClick={() => onRollback(version.version_id)} className="rounded-lg border px-2.5 py-1.5 text-xs font-semibold" style={{ borderColor: "var(--ciq-line)" }}>Restore as draft</button>}</div>)}</div></div></div>;
 }
 
 const PREVIEW_PROFILES = {
@@ -728,14 +764,15 @@ const PREVIEW_PROFILES = {
 };
 
 function DraftPreview({ card, canEdit, canPublish, saving, onClose, onPublish, onDiscard, onRecommendationPreview }) {
+  useEscapeClose(onClose);
   const [impact, setImpact] = useState(null);
   const [checking, setChecking] = useState(false);
   const checkImpact = async (answers) => { setChecking(true); try { setImpact(await onRecommendationPreview(answers)); } finally { setChecking(false); } };
-  return <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
+  return <div role="dialog" aria-modal="true" aria-label={`Draft preview for ${card.name}`} className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4">
     <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white p-5" style={{ color: "var(--ciq-ink)" }}>
       <div className="flex items-start justify-between gap-3">
         <div><div className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--ciq-teal)" }}>Draft preview</div><h2 className="mt-1 font-display text-2xl font-extrabold">{card.name}</h2><p className="mt-1 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>{card.issuer} · {(card.variants || [card.network]).filter(Boolean).join(" · ")}</p></div>
-        <button onClick={onClose} className="rounded-full border p-2" style={{ borderColor: "var(--ciq-line)" }}><X className="h-4 w-4" /></button>
+        <button type="button" aria-label="Close" onClick={onClose} className="rounded-full border p-2" style={{ borderColor: "var(--ciq-line)" }}><X className="h-4 w-4" /></button>
       </div>
       <div className="mt-5"><CreditCardVisual card={card} size="sm" /></div>
       <div className="mt-5 grid grid-cols-2 gap-3">

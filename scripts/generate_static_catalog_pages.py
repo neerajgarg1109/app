@@ -171,7 +171,7 @@ def page(title, description, canonical, destination, body, image_url=None, struc
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(description, quote=True)}">
 <link rel="canonical" href="{html.escape(canonical, quote=True)}">
 <meta property="og:title" content="{html.escape(title, quote=True)}"><meta property="og:description" content="{html.escape(description, quote=True)}"><meta property="og:url" content="{html.escape(canonical, quote=True)}"><meta property="og:type" content="website"><meta property="og:site_name" content="FindMyBest.cards">{image_meta}<script type="application/ld+json">{schema_markup}</script>
-<style>body{{margin:0;background:#f8f7ff;color:#172033;font:16px/1.55 Inter,Arial,sans-serif}}header,main,footer{{max-width:960px;margin:auto;padding:24px}}header{{max-width:1280px;display:flex;justify-content:space-between;align-items:center;gap:16px}}header nav{{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}}a{{color:#4538c8}}.nav-action{{border:1px solid #d8d5e8;border-radius:999px;background:white;color:#4538c8;padding:8px 13px;font:700 14px Inter,Arial,sans-serif;text-decoration:none;cursor:pointer}}h1{{font-size:38px;line-height:1.15}}.cta{{display:inline-block;background:#5b4ff0;color:white;text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:700}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}}.card,.share{{background:white;border:1px solid #e4e2f1;border-radius:16px;padding:16px}}.share{{margin-top:24px}}.share-links{{display:flex;flex-wrap:wrap;gap:8px}}.share-links a,.share-links button{{border:1px solid #d8d5e8;border-radius:10px;background:white;color:#4538c8;padding:9px 12px;font:600 14px Inter,Arial,sans-serif;text-decoration:none;cursor:pointer}}.muted{{color:#5d6478}}li{{margin:7px 0}}@media(max-width:600px){{header{{align-items:flex-start}}header nav{{gap:8px}}header nav>a:last-child{{display:none}}h1{{font-size:32px}}}}{BRAND_CSS}{MAIN_NAV_CSS}{SEO_CSS}{FOOTER_CSS}</style>
+<style>body{{margin:0;background:#f3f5f9;color:#111318;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}}header,main,footer{{max-width:980px;margin:auto;padding:24px}}header{{max-width:1280px;display:flex;justify-content:space-between;align-items:center;gap:16px}}header nav{{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}}a{{color:#0862d0}}.nav-action{{border:1px solid #d5dbe6;border-radius:999px;background:#fff;color:#111318;padding:8px 14px;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}}.nav-action:hover{{border-color:#0862d0;color:#0862d0}}h1{{font-size:clamp(2rem,4.5vw,3rem);line-height:1.08;letter-spacing:-.035em;font-weight:700;color:#111318}}h2{{letter-spacing:-.025em;color:#111318}}.cta{{display:inline-block;background:#0862d0;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;transition:filter .16s ease}}.cta:hover{{filter:brightness(.93);text-decoration:none}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}}.card,.share{{background:#fff;border:1px solid #e5e8ef;border-radius:24px;padding:24px;box-shadow:0 2px 12px -6px rgba(17,19,24,.06)}}.share{{margin-top:28px}}.share-links{{display:flex;flex-wrap:wrap;gap:8px}}.share-links a,.share-links button{{border:1px solid #d5dbe6;border-radius:999px;background:#fff;color:#0862d0;padding:9px 16px;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}}.share-links a:hover,.share-links button:hover{{border-color:#0862d0;background:#f3f5f9;text-decoration:none}}.muted{{color:#626873}}li{{margin:7px 0}}@media(max-width:600px){{header{{align-items:flex-start}}header nav{{gap:8px}}header nav>a:last-child{{display:none}}h1{{font-size:2rem}}.card,.share{{padding:18px;border-radius:20px}}}}{BRAND_CSS}{MAIN_NAV_CSS}{SEO_CSS}{FOOTER_CSS}</style>
 <link rel="stylesheet" href="{ORIGIN}/public-ui.css"><script defer src="{ORIGIN}/card-navigation-search.js"></script><script defer src="{ORIGIN}/public-ui.js"></script></head>
 <body><a class="skip-link" href="#main">Skip to content</a>{render_header(ORIGIN, back_action)}{render_navigation(ORIGIN, canonical)}<main id="main" tabindex="-1">{body}{social_links(title, canonical)}<p><a class="cta" href="{html.escape(destination, quote=True)}">{next_label}</a></p><p class="page-jumps"><a href="#main">Back to top ↑</a></p></main>{render_footer(ORIGIN)}{affiliate_script}</body></html>'''
 
@@ -1312,11 +1312,14 @@ homepage = BUILD / "index.html"
 home_source = homepage.read_text().replace("%REACT_APP_PUBLIC_APP_URL%", ORIGIN)
 home_source = re.sub(r'<noscript><h1>.*?</noscript>', '<noscript>Enable JavaScript for the personalised finder. The research links below work without it.</noscript>', home_source, count=1, flags=re.S)
 home_source = re.sub(r'<div id="root">.*?</div><!--cardiq-prerender-end-->', '<div id="root"></div>', home_source, count=1, flags=re.S)
-home_discovery = (discovery_links(CARDS, comparisons=TOP_COMPARISONS[:4], card_limit=4)
-                  + topic_cluster_links(card_limit=3, comparison_limit=6)
-                  + editorial_trust_links())
-home_source = home_source.replace('<div id="root"></div>', '<div id="root">' + render_homepage_copy(CARDS, ORIGIN, home_discovery) + '</div><!--cardiq-prerender-end-->', 1)
-home_source = home_source.replace("</head>", f'<script defer src="{ORIGIN}/card-navigation-search.js"></script><script defer src="{ORIGIN}/public-ui.js"></script></head>', 1)
+home_source = home_source.replace('<div id="root"></div>', '<div id="root">' + render_homepage_copy(CARDS, ORIGIN) + '</div><!--cardiq-prerender-end-->', 1)
+head_scripts = "".join(
+    f'<script defer src="{ORIGIN}/{script}"></script>'
+    for script in ("card-navigation-search.js", "public-ui.js")
+    if f'/{script}"' not in home_source
+)
+if head_scripts:
+    home_source = home_source.replace("</head>", f"{head_scripts}</head>", 1)
 homepage.write_text(home_source)
 
 # Only utility screens, dated change logs, inactive products and alternate
@@ -1342,7 +1345,7 @@ for document_path in BUILD.rglob("index.html"):
 # IndexNow uses a public, host-verification key file at the site root.
 (BUILD / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n")
 (BUILD / "catalog-manifest.json").write_text(json.dumps({
-    "source": CATALOG_SOURCE, "origin": ORIGIN, "card_ids": [card["id"] for card in CARDS], "comparison_urls": comparison_canonicals, "priority_comparisons": [row["slug"] for row in TOP_COMPARISONS],
+    "source": CATALOG_SOURCE, "origin": ORIGIN, "card_ids": [card["id"] for card in CARDS if card.get("active", True)], "comparison_urls": comparison_canonicals, "priority_comparisons": [row["slug"] for row in TOP_COMPARISONS],
 }, indent=2))
 
 print(f"Generated {len(CARDS)} card, {len(issuers)} issuer, {len(published_categories)} category and {len(comparison_canonicals)} canonical comparison pages")

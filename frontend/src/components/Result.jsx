@@ -11,7 +11,7 @@ import { contactNameError, contactPhoneError, contactEmailError } from "../conta
 import { recordProductEvent } from "../productAnalytics";
 import { formatCustomerDate } from "../formatDate";
 
-export default function Result({ scored, resultId, answers, refining = false, onRefine, onSaveResult, onRestart, shared = false }) {
+export default function Result({ scored, resultId, ownerToken, answers, refining = false, onRefine, onSaveResult, onRestart, shared = false }) {
   const best = scored[0];
   const alternates = scored.slice(1, 3);
   const card = best.card;
@@ -52,6 +52,12 @@ export default function Result({ scored, resultId, answers, refining = false, on
 
   useEffect(() => { getCommunityRating(card.id).then(setCommunity).catch(() => {}); }, [card.id]);
 
+  const getOwnerToken = () => {
+    if (ownerToken) return ownerToken;
+    if (!resultId) return "";
+    try { return sessionStorage.getItem(`ciq_result_owner_${resultId}`) || ""; } catch (e) { return ""; }
+  };
+
   const compareCards = scored.slice(0, 3).map((s) => ({ ...s.card, _confidence: s.confidence, _valueEstimate: s.valueEstimate, _reasons: s.reasons }));
 
   const handleEmail = async (event) => {
@@ -66,17 +72,18 @@ export default function Result({ scored, resultId, answers, refining = false, on
     }
     setEmailState("sending");
     try {
+      const activeOwnerToken = getOwnerToken();
       await attachResultLead(resultId, {
         name: emailName.trim(),
         email: emailAddress.trim(),
         phone: emailPhone.trim(),
         contact_consent: true,
-      });
-      await emailResult(resultId);
+      }, activeOwnerToken);
+      await emailResult(resultId, activeOwnerToken);
       setSentTo(emailAddress.trim());
       setEmailState("sent");
       recordProductEvent("lead_submitted", resultId);
-      sessionStorage.setItem(`ciq_contact_prompt_${resultId}`, "submitted");
+      try { sessionStorage.setItem(`ciq_contact_prompt_${resultId}`, "submitted"); } catch (e) {}
       setShowEmailForm(false);
     } catch (e) {
       setEmailState("error");
@@ -84,7 +91,9 @@ export default function Result({ scored, resultId, answers, refining = false, on
   };
 
   const dismissContactPrompt = () => {
-    if (resultId) sessionStorage.setItem(`ciq_contact_prompt_${resultId}`, "skipped");
+    if (resultId) {
+      try { sessionStorage.setItem(`ciq_contact_prompt_${resultId}`, "skipped"); } catch (e) {}
+    }
     setShowEmailForm(false);
   };
 
@@ -112,7 +121,7 @@ export default function Result({ scored, resultId, answers, refining = false, on
     setHandoffState("working");
     try {
       if (withReminder) await scheduleReviewFollowup(card.id, reviewEmail, resultId);
-      localStorage.setItem("ciq_last_handoff", JSON.stringify({ resultId, cardName: card.name, at: new Date().toISOString(), reviewReminder: withReminder }));
+      try { localStorage.setItem("ciq_last_handoff", JSON.stringify({ resultId, cardName: card.name, at: new Date().toISOString(), reviewReminder: withReminder })); } catch (e) {}
       trackApplyClick(card.id, resultId).catch(() => {});
       recordProductEvent("apply_clicked", resultId);
       if (target) target.location = card.applyUrl; else window.location.href = card.applyUrl;
@@ -126,6 +135,11 @@ export default function Result({ scored, resultId, answers, refining = false, on
 
   const saveResultLocally = () => { onSaveResult?.(card.name); setSaved(true); };
   const submitReport = async () => {
+    if (reportState === "sending" || reportText.trim().length < 10) return;
+    if (reportEmail.trim() && contactEmailError(reportEmail)) {
+      setReportState("error");
+      return;
+    }
     setReportState("sending");
     try { await reportCardInformation(card.id, reportText, reportEmail); setReportState("sent"); }
     catch (e) { setReportState("error"); }
@@ -206,7 +220,7 @@ export default function Result({ scored, resultId, answers, refining = false, on
       // benefits
       ctx.fillStyle = "#55615c";
       ctx.font = "500 32px Inter, sans-serif";
-      card.highlights.slice(0, 3).forEach((h, i) => {
+      (card.highlights || []).slice(0, 3).forEach((h, i) => {
         ctx.fillStyle = "#0d9488";
         ctx.fillText("\u2713", 92, 910 + i * 54);
         ctx.fillStyle = "#334039";
@@ -247,6 +261,7 @@ export default function Result({ scored, resultId, answers, refining = false, on
       </header>
       <CustomerNav onHome={onRestart} />
 
+      <main>
       <section className="ciq-container text-center ciq-fade-up">
         <div className="mx-auto inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold" style={{ background: "#e6f5f0", color: "var(--ciq-teal)" }}>
           <Sparkles className="h-3.5 w-3.5" /> Best suited to your needs
@@ -439,20 +454,27 @@ export default function Result({ scored, resultId, answers, refining = false, on
         <section className="ciq-container mt-8">
           <div className="rounded-2xl border p-4 text-left text-xs leading-relaxed" style={{ borderColor: "var(--ciq-line)", background: "#f1f3f0", color: "var(--ciq-ink-soft)" }}>
             <div className="font-display text-xs font-bold uppercase tracking-wide" style={{ color: "var(--ciq-ink)" }}>Important information</div>
-            <p className="mt-2">Card details checked {formatCustomerDate(card.verifiedOn)}. Joining fee: {card.joiningFee}. {card.termsNote}</p>
+            <p className="mt-2">Card details checked {formatCustomerDate(card.verifiedOn)}. {card.joiningFee ? `Joining fee: ${card.joiningFee}. ` : ""}{card.termsNote}</p>
             <p className="mt-2">FindMyBest.cards ranks fit using your answers and our published catalogue facts. Match scores are editorial estimates—not approval odds, customer reviews or paid placements. The issuing bank alone decides eligibility.</p>
             <p className="mt-2 text-[10px] leading-relaxed">Card images, product names and trademarks belong to their respective owners and are shown only for product identification. FindMyBest.cards is a comparison platform and is not endorsed by any issuer unless expressly stated. We may earn a commission from some application links.</p>
             <a href={card.officialApplyUrl || card.applyUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-semibold underline" style={{ color: "var(--ciq-teal)" }}>Check current issuer terms</a>
-            <button onClick={() => setShowReport(true)} className="ml-4 inline-flex items-center gap-1 font-semibold underline" style={{ color: "var(--ciq-ink-soft)" }}><Flag className="h-3 w-3" /> Report outdated information</button>
+            <button onClick={() => { setReportText(""); setReportEmail(""); setReportState("idle"); setShowReport(true); }} className="ml-4 inline-flex items-center gap-1 font-semibold underline" style={{ color: "var(--ciq-ink-soft)" }}><Flag className="h-3 w-3" /> Report outdated information</button>
           </div>
         </section>
       )}
+      </main>
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-white/90 backdrop-blur" style={{ borderColor: "var(--ciq-line)" }}>
         <div className="ciq-container py-3">
-          <button onClick={() => { setHandoffState("idle"); setShowHandoff(true); }} disabled={applicationsUnavailable} className="ciq-press inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)", boxShadow: "0 16px 30px -14px rgba(13,148,136,0.7)" }}>
-            {card.applicationsOpen === null ? "Check issuer availability" : applicationsUnavailable ? "Applications unavailable" : `Apply on ${card.issuer}`} <ExternalLink className="h-5 w-5" />
-          </button>
+          {card.active !== false && card.applicationsOpen === null && (card.officialApplyUrl || card.applyUrl) ? (
+            <a href={card.officialApplyUrl || card.applyUrl} target="_blank" rel="noopener noreferrer" className="ciq-press inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-semibold text-white" style={{ background: "var(--ciq-teal-600)", boxShadow: "0 16px 30px -14px rgba(13,148,136,0.7)" }}>
+              Check issuer availability <ExternalLink className="h-5 w-5" />
+            </a>
+          ) : (
+            <button onClick={() => { setHandoffState("idle"); setShowHandoff(true); }} disabled={applicationsUnavailable} className="ciq-press inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)", boxShadow: "0 16px 30px -14px rgba(13,148,136,0.7)" }}>
+              {card.applicationsOpen === null ? "Check issuer availability" : applicationsUnavailable ? "Applications unavailable" : `Apply on ${card.issuer}`} <ExternalLink className="h-5 w-5" />
+            </button>
+          )}
           {card.affiliateDisclosureRequired && <p className="mt-1.5 text-center text-[9px]" style={{ color: "var(--ciq-ink-soft)" }}>FindMyBest.cards may earn a commission. Rankings are unaffected.</p>}
         </div>
       </div>
@@ -487,7 +509,7 @@ export default function Result({ scored, resultId, answers, refining = false, on
         </CardDialog>
       )}
       {showValueForm && <CardDialog label="Calculate your value" onClose={() => !refining && setShowValueForm(false)}><div className="max-h-[92dvh] overscroll-contain w-full max-w-md overflow-y-auto rounded-t-3xl bg-white p-5 sm:rounded-3xl"><div className="flex items-start justify-between"><div><h2 className="font-display text-xl font-extrabold">Calculate your value</h2><p className="mt-1 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>No contact details required. Approximate monthly amounts are enough.</p></div><button aria-label="Close spending form" disabled={refining} onClick={() => setShowValueForm(false)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border" style={{ borderColor: "var(--ciq-line)" }}><X className="h-4 w-4" /></button></div><form onSubmit={event => { event.preventDefault(); personalizeValue(); }}><div className="mt-5 grid grid-cols-2 gap-3"><ValueInput label="Total card spend" value={valueInputs.monthlySpend} onChange={(value) => setValueInputs((x) => ({ ...x, monthlySpend: value }))} required /><ValueInput label="Online shopping" value={valueInputs.onlineSpend} onChange={(value) => setValueInputs((x) => ({ ...x, onlineSpend: value }))} /><ValueInput label="Dining & delivery" value={valueInputs.diningSpend} onChange={(value) => setValueInputs((x) => ({ ...x, diningSpend: value }))} /><ValueInput label="Travel" value={valueInputs.travelSpend} onChange={(value) => setValueInputs((x) => ({ ...x, travelSpend: value }))} /><ValueInput label="Fuel & utilities" value={valueInputs.fuelSpend} onChange={(value) => setValueInputs((x) => ({ ...x, fuelSpend: value }))} /><ValueInput label="International" value={valueInputs.internationalSpend} onChange={(value) => setValueInputs((x) => ({ ...x, internationalSpend: value }))} /><ValueInput label="Lounge visits / year" value={valueInputs.loungeVisits} onChange={(value) => setValueInputs((x) => ({ ...x, loungeVisits: value }))} plain /></div>{valueError && <p role="alert" className="mt-3 text-sm text-red-700">We couldn’t recalculate your value. Your amounts are saved here. Please try again.</p>}<button type="submit" disabled={refining} className="mt-5 w-full rounded-2xl py-3.5 font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>{refining ? "Recalculating…" : "Show my personalized value"}</button></form><p className="mt-3 text-center text-xs" style={{ color: "var(--ciq-ink-soft)" }}>These figures are used only to calculate this recommendation.</p></div></CardDialog>}
-      {showReport && <CardDialog label="Report outdated information" onClose={() => setShowReport(false)}><div className="max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-3xl bg-white p-5 sm:rounded-3xl"><div className="flex items-start justify-between"><div><h2 className="font-display text-xl font-extrabold">Report outdated information</h2><p className="mt-1 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>Tell us what changed. We’ll review it against issuer sources.</p></div><button aria-label="Close report form" onClick={() => setShowReport(false)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border" style={{ borderColor: "var(--ciq-line)" }}><X className="h-4 w-4" /></button></div>{reportState === "sent" ? <div className="mt-5 rounded-2xl p-4 text-sm" style={{ background: "#e6f5f0", color: "var(--ciq-teal)" }}>Thank you. Your report has been recorded for review.</div> : <><label className="mt-5 block text-sm font-semibold">What changed? (at least 10 characters)<textarea rows="5" value={reportText} onChange={(e) => setReportText(e.target.value)} placeholder="For example: the annual fee changed on the issuer page…" className="mt-1 w-full rounded-2xl border p-3 text-base" style={{ borderColor: "var(--ciq-line)" }} /></label><label className="mt-3 block text-sm font-semibold">Email for follow-up (optional)<input type="email" autoComplete="email" value={reportEmail} onChange={(e) => setReportEmail(e.target.value)} placeholder="you@email.com" className="mt-1 w-full rounded-2xl border p-3 text-base" style={{ borderColor: "var(--ciq-line)" }} /></label>{reportState === "error" && <p role="alert" className="mt-2 text-xs" style={{ color: "#b4433f" }}>Please provide at least 10 characters and a valid optional email.</p>}<button disabled={reportState === "sending" || reportText.trim().length < 10} onClick={submitReport} className="mt-4 w-full rounded-2xl py-3 font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>{reportState === "sending" ? "Sending…" : "Submit report"}</button></>}</div></CardDialog>}
+      {showReport && <CardDialog label="Report outdated information" onClose={() => reportState !== "sending" && setShowReport(false)}><div className="max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-3xl bg-white p-5 sm:rounded-3xl"><div className="flex items-start justify-between"><div><h2 className="font-display text-xl font-extrabold">Report outdated information</h2><p className="mt-1 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>Tell us what changed. We’ll review it against issuer sources.</p></div><button aria-label="Close report form" disabled={reportState === "sending"} onClick={() => setShowReport(false)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border" style={{ borderColor: "var(--ciq-line)" }}><X className="h-4 w-4" /></button></div>{reportState === "sent" ? <div className="mt-5 rounded-2xl p-4 text-sm" style={{ background: "#e6f5f0", color: "var(--ciq-teal)" }}>Thank you. Your report has been recorded for review.</div> : <><label className="mt-5 block text-sm font-semibold">What changed? (at least 10 characters)<textarea rows="5" value={reportText} onChange={(e) => setReportText(e.target.value)} placeholder="For example: the annual fee changed on the issuer page…" className="mt-1 w-full rounded-2xl border p-3 text-base" style={{ borderColor: "var(--ciq-line)" }} /></label><label className="mt-3 block text-sm font-semibold">Email for follow-up (optional)<input type="email" autoComplete="email" value={reportEmail} onChange={(e) => setReportEmail(e.target.value)} placeholder="you@email.com" className="mt-1 w-full rounded-2xl border p-3 text-base" style={{ borderColor: "var(--ciq-line)" }} /></label>{reportState === "error" && <p role="alert" className="mt-2 text-xs" style={{ color: "#b4433f" }}>Please provide at least 10 characters and a valid optional email.</p>}<button disabled={reportState === "sending" || reportText.trim().length < 10} onClick={submitReport} className="mt-4 w-full rounded-2xl py-3 font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>{reportState === "sending" ? "Sending…" : "Submit report"}</button></>}</div></CardDialog>}
     </div>
   );
 }

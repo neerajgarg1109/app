@@ -154,9 +154,9 @@ def main():
                 product_overlap = len(product_words & words(url + " " + alt))
                 basename = Path(urlparse(url).path).name.lower()
                 generic = any(term in basename for term in ("feecharges", "rightline", "category-bg", "mega-menu", "logo", "icon"))
-                is_curated = url == curated or url == CURATED_IMAGES.get(card["id"])
-                if official_image_host(page, url, curated) and not generic and (is_curated or (overlap >= 2 and product_overlap > 0)):
-                    candidates.append((rank + (100 if url == curated else 0), url, alt))
+                is_trusted = url in trusted_urls
+                if official_image_host(page, url, curated) and not generic and (is_trusted or (overlap >= 2 and product_overlap > 0)):
+                    candidates.append((rank + (100 if url == curated else (50 if is_trusted else 0)), url, alt))
             candidates.sort(reverse=True)
             if args.debug:
                 print({"id": card["id"], "candidate_urls": [{"score": rank, "url": url, "alt": alt} for rank, url, alt in candidates[:12]]})

@@ -79,12 +79,13 @@ function RouteLoading() {
   );
 }
 
-function QuizApp() {
+function QuizApp({ startAtQuiz = false }) {
   const requestSequence = useRef(0);
-  const [screen, setScreen] = useState("landing"); // landing | quiz | analyzing | result
+  const [screen, setScreen] = useState(startAtQuiz ? "quiz" : "landing"); // landing | quiz | analyzing | result
   const [answers, setAnswers] = useState(null);
   const [scored, setScored] = useState(null);
   const [resultId, setResultId] = useState(null);
+  const [ownerToken, setOwnerToken] = useState(null);
   const [error, setError] = useState(null);
   const [refining, setRefining] = useState(false);
   const [savedResult, setSavedResult] = useState(() => {
@@ -98,11 +99,20 @@ function QuizApp() {
     window.scrollTo(0, 0);
   }, [screen]);
 
-  useEffect(() => { recordProductEvent("landing_view"); }, []);
+  useEffect(() => {
+    recordProductEvent(startAtQuiz ? "quiz_started" : "landing_view");
+  }, [startAtQuiz]);
 
   const clearProgress = () => {
-    localStorage.removeItem("ciq_quiz_progress");
+    try { localStorage.removeItem("ciq_quiz_progress"); } catch (e) {}
     setSavedProgress(null);
+  };
+
+  const storeOwnerToken = (id, token) => {
+    setOwnerToken(token || null);
+    if (id && token) {
+      try { sessionStorage.setItem(`ciq_result_owner_${id}`, token); } catch (e) {}
+    }
   };
 
   const startFresh = () => {
@@ -116,6 +126,7 @@ function QuizApp() {
     // keep saved progress so the user can resume
     try { setSavedProgress(JSON.parse(localStorage.getItem("ciq_quiz_progress") || "null")); } catch (e) {}
     setScreen("landing");
+    if (window.location.hash.startsWith("#/quiz")) window.location.hash = "#/";
   };
 
   const handleQuizComplete = async (ans) => {
@@ -135,6 +146,7 @@ function QuizApp() {
       clearProgress();
       setScored(data.scored);
       setResultId(data.result_id);
+      storeOwnerToken(data.result_id, data.owner_token);
       recordProductEvent("result_viewed", data.result_id);
       setScreen("result");
     } catch (e) {
@@ -148,22 +160,29 @@ function QuizApp() {
     setAnswers(null);
     setScored(null);
     setResultId(null);
+    setOwnerToken(null);
     setError(null);
     clearProgress();
     setScreen("landing");
+    if (window.location.hash.startsWith("#/quiz")) window.location.hash = "#/";
   };
 
   const refineResult = async (changes) => {
+    const request = ++requestSequence.current;
     setError(null);
     setRefining(true);
     try {
       const nextAnswers = { ...answers, ...changes };
       const data = await submitQuiz(nextAnswers);
+      if (request !== requestSequence.current) return false;
       if (!data?.scored?.length) throw new Error("No recommendations returned");
       setAnswers(nextAnswers); setScored(data.scored); setResultId(data.result_id);
+      storeOwnerToken(data.result_id, data.owner_token);
+      recordProductEvent("result_viewed", data.result_id);
       window.scrollTo({ top: 0, behavior: "smooth" });
       return true;
     } catch (e) {
+      if (request !== requestSequence.current) return false;
       setError("We couldn't update your recommendation. Your previous result is still available. Please try again.");
       return false;
     } finally { setRefining(false); }
@@ -171,7 +190,8 @@ function QuizApp() {
 
   const saveResult = (name) => {
     const saved = { resultId, cardName: name, savedAt: new Date().toISOString() };
-    localStorage.setItem("ciq_saved_result", JSON.stringify(saved)); setSavedResult(saved);
+    try { localStorage.setItem("ciq_saved_result", JSON.stringify(saved)); } catch (e) {}
+    setSavedResult(saved);
   };
 
   const hasResume = savedProgress && savedProgress.answers && Object.keys(savedProgress.answers).length > 0;
@@ -192,7 +212,7 @@ function QuizApp() {
         <>
           {error && <p role="alert" className="ciq-container px-5 py-4 text-sm">{error}</p>}
           <Suspense fallback={<RouteLoading />}>
-            <Result scored={scored} resultId={resultId} answers={answers} refining={refining} onRefine={refineResult} onSaveResult={saveResult} onRestart={restart} />
+            <Result scored={scored} resultId={resultId} ownerToken={ownerToken} answers={answers} refining={refining} onRefine={refineResult} onSaveResult={saveResult} onRestart={restart} />
           </Suspense>
         </>
       )}
@@ -234,7 +254,8 @@ function App() {
         <a className="ciq-skip" href="#main" onClick={skipToContent}>Skip to content</a>
         <Suspense fallback={<RouteLoading />}>
           <Routes>
-            <Route path="/" element={<QuizApp />} />
+            <Route path="/" element={<QuizApp key="home" />} />
+            <Route path="/quiz" element={<QuizApp key="quiz" startAtQuiz />} />
             <Route path="/r/:resultId" element={<SharedResult />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/review/:token" element={<CardReview />} />

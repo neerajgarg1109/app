@@ -1,99 +1,87 @@
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import Landing from "./Landing";
-import { getCards, getCardUpdates, getResult, getSiteContent } from "../api";
+import { getResult } from "../api";
 
-jest.mock("../api", () => ({ getCards: jest.fn(), getCardUpdates: jest.fn(), getResult: jest.fn(), getSiteContent: jest.fn() }));
+jest.mock("../api", () => ({ getResult: jest.fn() }));
 jest.mock("react-router-dom", () => ({ Link: ({ to, children, ...props }) => <a href={to} {...props}>{children}</a> }));
 global.IS_REACT_ACT_ENVIRONMENT = true;
 
-test("presents the commercial proposition with transparent trust links", async () => {
+test("renders the minimal homepage mockup while keeping the original header and main menu", async () => {
   getResult.mockResolvedValue({ scored: [] });
-  getCardUpdates.mockResolvedValue({ updates: [] });
-  getSiteContent.mockResolvedValue({ featured_cards: [] });
-  getCards.mockResolvedValue([
-    { issuer: "Bank A", verifiedOn: "2026-09-10" },
-    { issuer: "Bank B", verifiedOn: "2026-10-17" },
-  ]);
   const container = document.createElement("div");
   const root = createRoot(container);
   const onStart = jest.fn();
   await act(async () => root.render(<Landing onStart={onStart} />));
-  await act(async () => Promise.resolve());
+
   expect(container.querySelectorAll("main")).toHaveLength(1);
+  expect(container.querySelector("header").className).toContain("ciq-container--wide");
+  expect(container.querySelector("header a").getAttribute("href")).toBe("/");
+  expect(container.querySelector("header [role='search']")).not.toBeNull();
+  expect(container.querySelector('nav[aria-label="Main navigation"]')).not.toBeNull();
+
   const hero = container.querySelector("main section");
+  expect(hero.querySelector("h1").textContent).toBe("Stop letting the wrong credit card cost you rewards.");
+  expect(hero.textContent).toContain("The right card for how you spend. No sponsored rankings.");
+  expect(hero.textContent).toContain("Yours, not sponsored.");
+
   await act(async () => hero.querySelector("button").click());
   expect(onStart).toHaveBeenCalledTimes(1);
-  expect(hero.querySelector("a").getAttribute("href")).toBe("/compare/");
-  expect(container.querySelector("header a").getAttribute("href")).toBe("/");
-  expect(container.textContent).toContain("Check fees, MITC exclusions");
-  expect(container.textContent).toContain("Clear comparisons. Honest trade-offs. Built around you.");
-  expect(container.textContent).not.toContain("Independent.");
-  expect(container.textContent).not.toContain("Evidence-led");
-  expect(container.textContent).not.toContain("How FindMyBest.cards makes money");
-  expect(container.textContent).not.toContain("confident recommendation");
-  expect(container.textContent).toContain("2 Indian credit cards across 2 banks and issuers");
-  expect(container.textContent).toContain("No Sponsored Rankings");
-  expect(container.textContent).toContain("What would you like to do?");
-  expect(container.textContent).toContain("Head-to-Head Comparisons");
-  expect(container.textContent).toContain("The Rupee Calculator");
-  expect(container.textContent).toContain("Read credit card guides");
-  expect(container.textContent).not.toContain("More FindMyBest.cards tools");
-  expect(container.textContent).not.toContain("Close a card");
-  expect(container.textContent).not.toContain("Invite-only cards");
-  expect(container.textContent).toContain("Compare Cards");
-  expect(container.textContent).toContain("Guides & News");
-  const topicLinks = Array.from(container.querySelectorAll('a[href]')).map((link) => link.getAttribute("href"));
-  expect(topicLinks).toContain("/categories/cashback/");
-  expect(topicLinks).toContain("/lounges/");
-  expect(topicLinks).toContain("/categories/online-shopping/");
-  expect(topicLinks).toContain("/compare/");
-  expect(topicLinks).toContain("/calculator/");
-  expect(topicLinks).toContain("/reward-calculator/");
-  expect(topicLinks).toContain("/lounge-checker/");
-  expect(topicLinks).toContain("/methodology/");
-  const expectedStaticIntents = [
-    ["Search cards", "/catalog/"],
-    ["New card launches", "/guides/news/"],
-    ["The Rupee Calculator", "/calculator/"],
-    ["Wallet Optimizer", "/wallet-picker/"],
-    ["Reward & transfer partner calculator", "/reward-calculator/"],
-    ["Check a merchant category code", "/mcc-checker/"],
-    ["Lounge access & spend checker", "/lounge-checker/"],
-    ["Explore restricted-access cards", "/guides/invite-only-credit-cards/"],
-    ["Browse by issuer", "/catalog/#issuers"],
-    ["Issuer help & card closure", "/help/issuers/"],
-    ["Track card changes", "/alerts/"],
-  ];
-  for (const [label, path] of expectedStaticIntents) {
-    const link = Array.from(container.querySelectorAll("a[href]")).find((item) => item.textContent.includes(label));
-    expect(link?.getAttribute("href")).toBe(`${process.env.PUBLIC_URL || ""}${path}`);
-  }
-  expect(container.textContent.match(/Find my best card/g)).toHaveLength(1);
-  expect(container.textContent).not.toContain("Search and explore all cards");
-  const closureLink = Array.from(container.querySelectorAll("a")).find((link) => link.textContent === "Close a card");
-  expect(closureLink).toBeUndefined();
-  const guides = Array.from(container.querySelectorAll("a")).find((link) => link.textContent.includes("credit card guides"));
-  expect(guides.getAttribute("href")).toContain("/guides/");
-  expect(container.querySelector("header").className).toContain("ciq-container--wide");
-  expect(container.querySelector("h1").className).toContain("lg:text-6xl");
-  expect(container.querySelector(".lg\\:grid-cols-3")).not.toBeNull();
-  const choices = Array.from(container.querySelectorAll("section")).find((section) => section.textContent.includes("Start with what you need"));
-  expect(choices.querySelectorAll('a[href="/wallet-picker/"]')).toHaveLength(1);
+  expect(hero.querySelector("a").getAttribute("href")).toBe("/catalog/");
+
+  const hrefs = Array.from(container.querySelectorAll("main a[href]")).map((link) => link.getAttribute("href"));
+  expect(hrefs).toEqual([
+    "/catalog/",
+    "/guides/best-cashback-credit-cards-india/",
+    "/categories/travel/",
+    "/categories/online-shopping/",
+    "/guides/best-lifetime-free-credit-cards-india/",
+    "/catalog/#categories",
+    "/compare/sbi-cashback-vs-hdfc-millennia/",
+    "/compare/hdfc-infinia-vs-axis-magnus/",
+    "/compare/amazon-pay-icici-vs-flipkart-axis/",
+    "/compare/",
+    "/methodology/",
+    "/guides/news/",
+  ]);
+
+  expect(container.textContent).toContain("What matters to you?");
+  expect(container.textContent).toContain("Side by side. No guesswork.");
+  expect(container.textContent).toContain("Numbers you can check.");
+  expect(container.textContent).toContain("Commissions don’t affect rankings.");
+  expect(container.textContent).not.toContain("What would you like to do?");
+  expect(container.textContent).not.toContain("Explore popular cards and comparisons");
+
   await act(async () => root.unmount());
 });
 
-test("refreshes a saved result label instead of showing a cached card name", async () => {
-  getCardUpdates.mockResolvedValue({ updates: [] });
-  getSiteContent.mockResolvedValue({ featured_cards: [] });
-  getCards.mockResolvedValue([]);
+test("supports resuming an in-progress quiz and refreshing a saved result label", async () => {
   getResult.mockResolvedValue({ scored: [{ card: { name: "Current Card Name" } }] });
   const container = document.createElement("div");
   const root = createRoot(container);
-  await act(async () => root.render(<Landing onStart={jest.fn()} savedResult={{ resultId: "saved-1", cardName: "Old Card Name" }} />));
+  const onResume = jest.fn();
+  await act(async () => root.render(
+    <Landing
+      onStart={jest.fn()}
+      onResume={onResume}
+      resumeStep={3}
+      savedResult={{ resultId: "saved-1", cardName: "Old Card Name" }}
+    />
+  ));
   await act(async () => Promise.resolve());
+
+  expect(container.textContent).toContain("Resume where you left off · Question 3");
+  expect(container.textContent).toContain("Start a new questionnaire");
   expect(getResult).toHaveBeenCalledWith("saved-1");
   expect(container.textContent).toContain("Open saved result · Current Card Name");
   expect(container.textContent).not.toContain("Old Card Name");
+
+  await act(async () => {
+    Array.from(container.querySelectorAll("button"))
+      .find((btn) => btn.textContent.includes("Resume where you left off"))
+      .click();
+  });
+  expect(onResume).toHaveBeenCalledTimes(1);
+
   await act(async () => root.unmount());
 });

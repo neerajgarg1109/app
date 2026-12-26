@@ -107,7 +107,7 @@ export default function MccChecker() {
       } catch { /* Keep scanning; unsupported frames are transient. */ }
     }
     frameRef.current = requestAnimationFrame(detectWithJsQr);
-  }, [applyPayload, cameraOn, stopCamera]);
+  }, [applyPayload, cameraOn]);
 
   useEffect(() => {
     if (cameraOn) frameRef.current = requestAnimationFrame(detectWithJsQr);
@@ -241,7 +241,7 @@ export default function MccChecker() {
             return <li key={card.id} className="rounded-xl border p-3 text-sm" style={{ borderColor: "var(--ciq-line)" }}><a className="font-semibold" target="_top" href={`${BASE}/cards/${encodeURIComponent(card.id)}/`}>{card.name}</a><p className="mt-1 text-xs">{card.rewardLine}</p>{watchouts.length > 0 && <p className="mt-1 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Issuer watchouts: {watchouts.join("; ")}</p>}<p className="mt-2 text-xs"><a target="_top" href={`${BASE}/compare/`}>Compare cards</a> · <a target="_top" href={`${BASE}/calculator/`}>Estimate value</a></p></li>;
           })}</ul></div>}
         </>}
-        {current?.amount && <p className="mt-2 text-sm"><strong>Encoded amount:</strong> ₹{current.amount}</p>}
+        {current?.amount && !(result.record && current?.type === "upi") && <p className="mt-2 text-sm"><strong>Encoded amount:</strong> ₹{current.amount}</p>}
       </section>}
 
       <section className="mt-5 rounded-2xl border p-4 text-sm leading-relaxed" style={{ borderColor: "var(--ciq-line)", background: "rgba(255,255,255,.7)" }}><h2 className="font-display font-extrabold">Accuracy and card terms</h2><p className="mt-1">Static UPI and BharatQR payloads can encode the merchant’s registered MCC. Rare PSP routing or settlement differences may result in a different MCC reaching the card issuer. A displayed category is indicative; it cannot confirm final reward eligibility or surcharge. Category labels follow network MCC references such as the <a target="_top" href="https://usa.visa.com/content/dam/VCOM/download/merchants/visa-merchant-data-standards-manual.pdf">Visa Merchant Data Standards Manual</a>.</p><p className="mt-2"><a target="_top" href={`${PUBLIC_ORIGIN}/methodology/`}>How we research card terms</a> · <a target="_top" href={`${PUBLIC_ORIGIN}/calculator/`}>Estimate card value after fees</a> · <a target="_top" href={`${PUBLIC_ORIGIN}/reward-calculator/`}>Compare reward points and transfer values</a> · <a target="_top" href={`${PUBLIC_ORIGIN}/lounge-checker/`}>Check lounge spend eligibility</a> · <a target="_top" href={`${PUBLIC_ORIGIN}/compare/`}>Compare cards side by side</a></p></section>

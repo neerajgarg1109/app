@@ -1,18 +1,20 @@
-from fastapi import FastAPI, APIRouter, HTTPException, Header, Response, Request, Query
+from fastapi import FastAPI, APIRouter, BackgroundTasks, HTTPException, Header, Response, Request, Query
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from starlette.responses import RedirectResponse
 from motor.motor_asyncio import AsyncIOMotorClient
-from pymongo.errors import DuplicateKeyError
+from pymongo.errors import DuplicateKeyError, OperationFailure
 import os
 import re
 import ipaddress
 import logging
 import httpx
 import math
+import time
+from collections import deque
 from html import escape
 from html.parser import HTMLParser
-from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse
+from urllib.parse import urlparse, parse_qsl, urlencode, urlunparse, urljoin
 from pathlib import Path
 from pydantic import BaseModel, Field, EmailStr, field_validator
 from typing import List, Dict, Optional, Any, Literal
@@ -28,7 +30,7 @@ from cards_seed import CARDS, seed_cards, recommend_cards, card_economics_profil
 from card_images import normalize_card_image, validate_card_image_url, MAX_IMAGE_BYTES
 from restricted_access import restricted_access
 from email_transport import deliver_email, EmailConfigurationError, EmailDeliveryError
-from issuer_source_monitor import run_issuer_source_check
+from issuer_source_monitor import run_issuer_source_check, _safe_public_host
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -57,11 +59,75 @@ async def _ensure_product_event_index():
     await db.product_events.create_index(keys, unique=True, name=name)
 
 
+_rate_limit_buckets: Dict[tuple, deque] = {}
+_RATE_LIMIT_MAX_BUCKETS = 10_000
+
+
+def _rate_limit_client_ip(request: Request) -> str:
+    direct_host = request.client.host if request.client and request.client.host else "unknown"
+    trust_proxy = os.environ.get("TRUST_PROXY_HEADERS", "true").lower() in {"1", "true", "yes"}
+    if not trust_proxy:
+        return direct_host
+    try:
+        direct_ip = ipaddress.ip_address(direct_host)
+    except ValueError:
+        return direct_host
+    if not (direct_ip.is_private or direct_ip.is_loopback or direct_ip.is_link_local or direct_ip.is_unspecified):
+        return direct_host
+    forwarded_for = request.headers.get("x-forwarded-for", "")
+    if forwarded_for:
+        for raw in reversed(forwarded_for.split(",")):
+            candidate = raw.strip()
+            if not candidate:
+                continue
+            try:
+                parsed = ipaddress.ip_address(candidate)
+            except ValueError:
+                continue
+            if not (parsed.is_private or parsed.is_loopback or parsed.is_link_local or parsed.is_reserved or parsed.is_unspecified):
+                return str(parsed)
+    return direct_host
+
+
+def _check_rate_limit(request: Optional[Request], bucket: str, max_requests: int, window_seconds: int = 60) -> None:
+    if request is None or os.environ.get("RATE_LIMIT_ENABLED", "true").lower() not in {"1", "true", "yes"}:
+        return
+    client_host = _rate_limit_client_ip(request)
+    key = (bucket, client_host)
+    now = time.monotonic()
+    cutoff = now - window_seconds
+    if key not in _rate_limit_buckets and len(_rate_limit_buckets) >= _RATE_LIMIT_MAX_BUCKETS:
+        stale_keys = [k for k, events in _rate_limit_buckets.items() if not events or events[-1] <= cutoff]
+        for stale_key in stale_keys:
+            _rate_limit_buckets.pop(stale_key, None)
+        while len(_rate_limit_buckets) >= _RATE_LIMIT_MAX_BUCKETS:
+            _rate_limit_buckets.pop(next(iter(_rate_limit_buckets)), None)
+    dq = _rate_limit_buckets.get(key)
+    if dq is None:
+        dq = deque()
+        _rate_limit_buckets[key] = dq
+    while dq and dq[0] <= cutoff:
+        dq.popleft()
+    if len(dq) >= max_requests:
+        raise HTTPException(status_code=429, detail="Too many requests. Please wait a moment and try again.")
+    dq.append(now)
+
+
+def _csv_cell(value: Any) -> Any:
+    if isinstance(value, str) and value and value[0] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + value
+    return value
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     """Initialize database state and background work using FastAPI's lifespan API."""
     global _link_monitor_task, _issuer_source_monitor_task
     await seed_cards(db)
+    try:
+        await db.cards.create_index("id", unique=True, name="unique_card_id")
+    except (DuplicateKeyError, OperationFailure) as exc:
+        logger.error("Could not create unique_card_id index (check for duplicate card IDs in db.cards): %s", exc)
     await _ensure_product_event_index()
     await db.product_events.create_index("created_at", name="product_event_created_at")
     await db.partner_conversions.create_index("external_id", unique=True, name="unique_partner_conversion")
@@ -729,6 +795,17 @@ class AdminCardIn(BaseModel):
     imageUrl: Optional[str] = None
     active: bool = True
     applicationsOpen: Optional[bool] = True
+    recommendationEligible: Optional[bool] = None
+    secured: Optional[bool] = None
+    availabilityNote: Optional[str] = None
+    termsNote: Optional[str] = None
+    coBrandPartner: Optional[str] = None
+    lifetimeFree: Optional[bool] = None
+    rewardCalculationNote: Optional[str] = None
+    verifiedRewardTerms: Optional[Dict[str, Any]] = None
+    verifiedLoungeTerms: Optional[Dict[str, Any]] = None
+    homepagePlacement: Optional[Dict[str, Any]] = None
+    catalogBatch: Optional[str] = None
 
 
 class RecommendationPreviewIn(BaseModel):
@@ -785,9 +862,19 @@ RESULT_READ_PROJECTION = {
     "result_id": 1,
     "answers": 1,
     "lead_id": 1,
+    "owner_token_hash": 1,
     "scored": {"$slice": PUBLIC_RECOMMENDATION_LIMIT},
     "scored_ids": {"$slice": PUBLIC_RECOMMENDATION_LIMIT},
 }
+
+
+def _require_result_owner(result: dict, token: Optional[str]) -> None:
+    expected_hash = result.get("owner_token_hash")
+    if not expected_hash or not token:
+        raise HTTPException(status_code=403, detail="Result owner token required")
+    provided_hash = hashlib.sha256(token.encode("utf-8")).hexdigest()
+    if not secrets.compare_digest(provided_hash, expected_hash):
+        raise HTTPException(status_code=403, detail="Result owner token required")
 
 
 def _card_summary_for_client(card: dict) -> dict:
@@ -801,10 +888,18 @@ def _card_summary_for_client(card: dict) -> dict:
 
 
 def _require_admin(token: Optional[str], minimum: str = "viewer") -> str:
-    roles = {ADMIN_VIEWER_TOKEN: "viewer", ADMIN_EDITOR_TOKEN: "editor", ADMIN_PUBLISHER_TOKEN: "publisher", ADMIN_TOKEN: "owner"}
-    roles = {secret: role for secret, role in roles.items() if secret}
-    role = roles.get(token)
     levels = {"viewer": 0, "editor": 1, "publisher": 2, "owner": 3}
+    role = None
+    if token:
+        for secret, candidate_role in (
+            (ADMIN_TOKEN, "owner"),
+            (ADMIN_PUBLISHER_TOKEN, "publisher"),
+            (ADMIN_EDITOR_TOKEN, "editor"),
+            (ADMIN_VIEWER_TOKEN, "viewer"),
+        ):
+            if secret and secrets.compare_digest(token, secret):
+                role = candidate_role
+                break
     if not role:
         raise HTTPException(status_code=401, detail="Unauthorized")
     if levels[role] < levels[minimum]:
@@ -876,6 +971,16 @@ def _admin_card_doc(payload: AdminCardIn, card_id: str, existing: Optional[dict]
     values["sourceUrls"] = list(dict.fromkeys(filter(None, [_validated_apply_url(v) for v in values["sourceUrls"]])))
     for text_field in ("rewardCurrency", "rewardRedemption", "forexMarkup", "fuelBenefits", "eligibilityNote"):
         values[text_field] = (values.get(text_field) or "").strip() or None
+    for optional_field in (
+        "recommendationEligible", "secured", "availabilityNote", "termsNote",
+        "coBrandPartner", "lifetimeFree", "rewardCalculationNote",
+        "verifiedRewardTerms", "verifiedLoungeTerms", "homepagePlacement", "catalogBatch",
+    ):
+        if optional_field not in payload.model_fields_set:
+            if existing and optional_field in existing:
+                values[optional_field] = existing[optional_field]
+            else:
+                values.pop(optional_field, None)
     if values.get("editorial"):
         editorial = values["editorial"]
         editorial["summary"] = editorial["summary"].strip()
@@ -1046,7 +1151,8 @@ async def track_apply_click(card_id: str, payload: ApplyClickIn):
 
 
 @api_router.post("/cards/{card_id}/report")
-async def report_card_information(card_id: str, payload: CardReportIn):
+async def report_card_information(card_id: str, payload: CardReportIn, request: Request):
+    _check_rate_limit(request, "card_report", 20)
     issue = payload.issue.strip()
     if len(issue) < 10 or len(issue) > 1000:
         raise HTTPException(status_code=422, detail="Please describe the issue in 10–1,000 characters")
@@ -1057,7 +1163,8 @@ async def report_card_information(card_id: str, payload: CardReportIn):
 
 
 @api_router.post("/cards/{card_id}/review-followup")
-async def create_review_followup(card_id: str, payload: ReviewFollowupIn):
+async def create_review_followup(card_id: str, payload: ReviewFollowupIn, request: Request):
+    _check_rate_limit(request, "review_followup", 20)
     if not payload.review_consent:
         raise HTTPException(status_code=422, detail="Review-reminder consent is required")
     if not await db.cards.find_one({"id": card_id, **CATALOG_QUERY}, {"_id": 1}):
@@ -1076,7 +1183,8 @@ async def create_review_followup(card_id: str, payload: ReviewFollowupIn):
 
 
 @api_router.post("/experience-feedback", status_code=201)
-async def create_experience_feedback(payload: ExperienceFeedbackIn):
+async def create_experience_feedback(payload: ExperienceFeedbackIn, request: Request):
+    _check_rate_limit(request, "experience_feedback", 20)
     feedback = (payload.feedback or "").strip()
     if payload.rating < 1 or payload.rating > 5:
         raise HTTPException(status_code=422, detail="Rating must be between 1 and 5")
@@ -1096,7 +1204,8 @@ async def create_experience_feedback(payload: ExperienceFeedbackIn):
 
 
 @api_router.post("/card-alerts", status_code=201)
-async def subscribe_card_alerts(payload: CardAlertSubscriptionIn):
+async def subscribe_card_alerts(payload: CardAlertSubscriptionIn, request: Request):
+    _check_rate_limit(request, "card_alerts", 20)
     if not payload.alert_consent:
         raise HTTPException(status_code=422, detail="Card-alert consent is required")
     scope_value = (payload.scope_value or "").strip()
@@ -1142,17 +1251,25 @@ async def send_card_change_alert(payload: AdminCardAlertSendIn, x_admin_token: O
     if payload.source_url not in allowed_sources:
         raise HTTPException(status_code=422, detail="Source URL must already be a verified source for this card")
     existing = await db.card_alert_campaigns.find_one({"idempotency_key": payload.idempotency_key}, {"_id": 0})
+    now = datetime.now(timezone.utc)
     if existing:
-        return {"status": "in_progress" if existing.get("delivery_state") == "sending" else "already_sent",
-                "sent": existing.get("sent", 0), "failed": existing.get("failed", 0)}
+        if existing.get("delivery_state") == "sending":
+            started = existing.get("sending_started_at") or existing.get("created_at")
+            if started and started.tzinfo is None:
+                started = started.replace(tzinfo=timezone.utc)
+            stalled = bool(started and now - started > timedelta(minutes=15))
+            status = "needs_review" if stalled else "in_progress"
+        else:
+            status = "already_sent"
+        return {"status": status, "sent": existing.get("sent", 0), "failed": existing.get("failed", 0)}
     # MongoDB's built-in unique _id atomically reserves this campaign even when
     # multiple workers receive the same request at the same time.
     campaign_id = "card-alert:" + payload.idempotency_key
     try:
         await db.card_alert_campaigns.insert_one({"_id": campaign_id,
             "campaign_id": str(uuid.uuid4()), "idempotency_key": payload.idempotency_key,
-            "delivery_state": "sending", "sent": 0, "failed": 0,
-            "created_at": datetime.now(timezone.utc)})
+            "delivery_state": "sending", "sending_started_at": now, "sent": 0, "failed": 0,
+            "created_at": now})
     except DuplicateKeyError:
         return {"status": "in_progress", "sent": 0, "failed": 0}
     query = {"status": "active", "$or": [
@@ -1228,8 +1345,9 @@ async def public_card_updates(limit: int = 50):
 
 
 @api_router.post("/product-events", status_code=202)
-async def record_product_event(payload: ProductEventIn):
+async def record_product_event(payload: ProductEventIn, request: Request):
     """Record a deduplicated, anonymous funnel event without arbitrary metadata."""
+    _check_rate_limit(request, "product_events", 120)
     now = datetime.now(timezone.utc)
     dimensions = {"event": payload.event, "session_id": payload.session_id, "result_id": payload.result_id,
                   "card_id": payload.card_id, "channel": payload.channel, "page_type": payload.page_type,
@@ -1459,8 +1577,22 @@ async def calculate_reward_returns(payload: RewardCalculatorIn):
     }
 
 
+async def _send_welcome_email_task(result_id: str, name: str, email: str, card_name: str) -> None:
+    try:
+        welcome_html = _build_welcome_email(name, card_name)
+        await send_email(
+            to=email,
+            subject="Welcome to FindMyBest.cards — your match is ready",
+            html=welcome_html,
+        )
+        await db.quiz_results.update_one({"result_id": result_id}, {"$set": {"welcome_sent": True}})
+    except Exception as e:
+        logger.error("Welcome email failed (non-fatal): %s", type(e).__name__)
+
+
 @api_router.post("/quiz/submit")
-async def submit_quiz(payload: QuizSubmitIn):
+async def submit_quiz(payload: QuizSubmitIn, background_tasks: BackgroundTasks, request: Request):
+    _check_rate_limit(request, "quiz_submit", 30)
     cards = await db.cards.find(RECOMMENDABLE_QUERY, {"_id": 0}).to_list(None)
     if not cards:
         raise HTTPException(status_code=503, detail="Card catalog unavailable")
@@ -1471,15 +1603,19 @@ async def submit_quiz(payload: QuizSubmitIn):
     scored = scored[:PUBLIC_RECOMMENDATION_LIMIT]
     top = scored[0]
     result_id = str(uuid.uuid4())
+    owner_token = secrets.token_urlsafe(32)
+    owner_token_hash = hashlib.sha256(owner_token.encode("utf-8")).hexdigest()
     now = datetime.now(timezone.utc)
 
     lead_id = None
+    lead_email = None
     if payload.lead:
         lead_id = str(uuid.uuid4())
+        lead_email = payload.lead.email.strip().lower()
         lead_doc = {
             "lead_id": lead_id,
             "name": payload.lead.name,
-            "email": payload.lead.email,
+            "email": lead_email,
             "phone": payload.lead.phone,
             "contact_consent": payload.lead.contact_consent,
             "consent_recorded_at": now if payload.lead.contact_consent else None,
@@ -1490,10 +1626,12 @@ async def submit_quiz(payload: QuizSubmitIn):
 
     result_doc = {
         "result_id": result_id,
+        "owner_token_hash": owner_token_hash,
         "answers": payload.answers,
         "recommended_card_id": top["card"]["id"],
         "scored_ids": [s["card"]["id"] for s in scored],
-        # Keep shared results and emails stable when issuer facts change later.
+        # Saved snapshots backstop historical cards that are later removed;
+        # active cards are refreshed from the current catalog on read.
         "scored": scored,
         "lead_id": lead_id,
         "email_sent": False,
@@ -1502,26 +1640,18 @@ async def submit_quiz(payload: QuizSubmitIn):
     await db.quiz_results.insert_one(dict(result_doc))
 
     # Mark any matching partial session as completed (so no reminder is sent)
-    if payload.lead:
+    if lead_email:
         await db.partial_sessions.update_one(
-            {"email": payload.lead.email}, {"$set": {"completed": True}}
+            {"email": lead_email}, {"$set": {"completed": True}}
         )
-
-    # Best-effort welcome email the moment a lead submits (does not block the response on failure)
-    if payload.lead:
-        try:
-            welcome_html = _build_welcome_email(payload.lead.name, top["card"]["name"])
-            await send_email(
-                to=payload.lead.email,
-                subject="Welcome to FindMyBest.cards — your match is ready",
-                html=welcome_html,
-            )
-            await db.quiz_results.update_one({"result_id": result_id}, {"$set": {"welcome_sent": True}})
-        except Exception as e:
-            logger.error(f"Welcome email failed (non-fatal): {e}")
+        # Queue welcome email in the background so slow provider responses do not block submit.
+        background_tasks.add_task(
+            _send_welcome_email_task, result_id, payload.lead.name, lead_email, top["card"]["name"]
+        )
 
     return {
         "result_id": result_id,
+        "owner_token": owner_token,
         "scored": [
             {"card": s["card"], "score": s["score"], "confidence": s.get("confidence"), "reasons": s["reasons"], "valueEstimate": s.get("valueEstimate")}
             for s in scored
@@ -1530,10 +1660,18 @@ async def submit_quiz(payload: QuizSubmitIn):
 
 
 @api_router.post("/results/{result_id}/lead")
-async def attach_result_lead(result_id: str, payload: LeadIn):
+async def attach_result_lead(
+    result_id: str,
+    payload: LeadIn,
+    request: Request,
+    x_result_owner_token: Optional[str] = Header(None),
+):
+    _check_rate_limit(request, "result_lead", 20)
     result = await db.quiz_results.find_one({"result_id": result_id}, {"_id": 0})
     if not result:
         raise HTTPException(status_code=404, detail="Result not found")
+    _require_result_owner(result, x_result_owner_token)
+    lead_email = payload.email.strip().lower()
     lead_id = result.get("lead_id") or str(uuid.uuid4())
     now = datetime.now(timezone.utc)
     await db.leads.update_one(
@@ -1541,7 +1679,7 @@ async def attach_result_lead(result_id: str, payload: LeadIn):
         {"$set": {
             "lead_id": lead_id,
             "name": payload.name,
-            "email": payload.email,
+            "email": lead_email,
             "phone": payload.phone,
             "contact_consent": payload.contact_consent,
             "consent_recorded_at": now if payload.contact_consent else None,
@@ -1552,7 +1690,7 @@ async def attach_result_lead(result_id: str, payload: LeadIn):
     )
     await db.quiz_results.update_one({"result_id": result_id}, {"$set": {"lead_id": lead_id}})
     await db.partial_sessions.update_one(
-        {"email": payload.email}, {"$set": {"completed": True}}
+        {"email": lead_email}, {"$set": {"completed": True}}
     )
     return {"status": "saved", "lead_id": lead_id}
 
@@ -1606,11 +1744,17 @@ async def get_result(result_id: str):
 
 
 @api_router.post("/results/{result_id}/email")
-async def email_result(result_id: str):
+async def email_result(
+    result_id: str,
+    request: Request,
+    x_result_owner_token: Optional[str] = Header(None),
+):
     """Send the recommendation to the lead email stored server-side (G4: no caller email)."""
+    _check_rate_limit(request, "result_email", 10)
     result = await db.quiz_results.find_one({"result_id": result_id}, RESULT_READ_PROJECTION)
     if not result:
         raise HTTPException(status_code=404, detail="Result not found")
+    _require_result_owner(result, x_result_owner_token)
     lead = await db.leads.find_one({"lead_id": result.get("lead_id")}, {"_id": 0})
     if not lead or not lead.get("email"):
         raise HTTPException(status_code=404, detail="No contact on file for this result")
@@ -1625,7 +1769,8 @@ async def email_result(result_id: str):
 
 
 @api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
+async def create_status_check(input: StatusCheckCreate, request: Request):
+    _check_rate_limit(request, "status_check", 30)
     status_obj = StatusCheck(**input.model_dump())
     await db.status_checks.insert_one(status_obj.model_dump())
     return status_obj
@@ -1723,14 +1868,14 @@ def _date_query(date_from: Optional[str], date_to: Optional[str]) -> dict:
     if date_from:
         try:
             cond["$gte"] = datetime.fromisoformat(date_from).replace(tzinfo=timezone.utc)
-        except ValueError:
-            pass
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail="Invalid date_from format; expected YYYY-MM-DD") from exc
     if date_to:
         try:
             end = datetime.fromisoformat(date_to).replace(tzinfo=timezone.utc) + timedelta(days=1)
             cond["$lt"] = end
-        except ValueError:
-            pass
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail="Invalid date_to format; expected YYYY-MM-DD") from exc
     return {"created_at": cond} if cond else {}
 
 
@@ -1906,7 +2051,7 @@ async def export_admin_cards(format: str = "json", x_admin_token: Optional[str] 
     writer = csv.DictWriter(buf, fieldnames=fields)
     writer.writeheader()
     for card in cards:
-        writer.writerow({key: card.get(key, "") for key in fields})
+        writer.writerow({key: _csv_cell(card.get(key, "")) for key in fields})
     return Response(content=buf.getvalue(), media_type="text/csv", headers={"Content-Disposition": "attachment; filename=findmybest-cards.csv"})
 
 
@@ -1955,17 +2100,34 @@ async def update_admin_card_apply_link(
 
 
 async def _check_destination(url: str) -> dict:
-    parsed = urlparse(url)
-    if parsed.scheme != "https" or not _host_ok(parsed.hostname or "") or parsed.hostname in {"localhost", "localhost.localdomain"}:
-        return {"healthy": False, "status_code": None, "final_url": None, "error": "Unsafe destination URL"}
+    current = url
+    max_redirects = 4
     try:
-        async with httpx.AsyncClient(timeout=12, follow_redirects=True) as checker:
-            response = await checker.head(url)
-            if response.status_code in {403, 405}:
-                response = await checker.get(url, headers={"Range": "bytes=0-0"})
-        final_url = str(response.url)
-        healthy = response.status_code < 400 and urlparse(final_url).scheme == "https"
-        return {"healthy": healthy, "status_code": response.status_code, "final_url": final_url, "error": None}
+        async with httpx.AsyncClient(timeout=12, follow_redirects=False, trust_env=False) as checker:
+            for _ in range(max_redirects + 1):
+                parsed = urlparse(current)
+                host = (parsed.hostname or "").lower()
+                if (
+                    parsed.scheme != "https"
+                    or parsed.username
+                    or parsed.password
+                    or not _host_ok(host)
+                    or not await asyncio.to_thread(_safe_public_host, host)
+                ):
+                    return {"healthy": False, "status_code": None, "final_url": None, "error": "Unsafe destination URL"}
+                response = await checker.head(current)
+                if response.status_code in {403, 405}:
+                    response = await checker.get(current, headers={"Range": "bytes=0-0"})
+                if response.status_code in {301, 302, 303, 307, 308}:
+                    location = response.headers.get("location")
+                    if not location:
+                        return {"healthy": False, "status_code": response.status_code, "final_url": None, "error": "Redirect missing destination"}
+                    current = urljoin(str(response.url), location)
+                    continue
+                final_url = str(response.url)
+                healthy = response.status_code < 400 and urlparse(final_url).scheme == "https"
+                return {"healthy": healthy, "status_code": response.status_code, "final_url": final_url, "error": None}
+        return {"healthy": False, "status_code": None, "final_url": None, "error": "Exceeded redirect limit"}
     except Exception as error:
         return {"healthy": False, "status_code": None, "final_url": None, "error": str(error)[:300]}
 
@@ -2165,10 +2327,9 @@ async def admin_leads(date_from: Optional[str] = None, date_to: Optional[str] = 
 
 
 @api_router.get("/admin/leads.csv")
-async def admin_leads_csv(token: Optional[str] = None, date_from: Optional[str] = None, date_to: Optional[str] = None, x_admin_token: Optional[str] = Header(None)):
-    """CSV export. Accepts token via header OR ?token= (so a browser download link works)."""
-    provided = x_admin_token or token
-    _require_admin(provided)
+async def admin_leads_csv(date_from: Optional[str] = None, date_to: Optional[str] = None, x_admin_token: Optional[str] = Header(None)):
+    """CSV export. Requires X-Admin-Token header (no token in query strings/logs)."""
+    _require_admin(x_admin_token)
     q = _date_query(date_from, date_to)
     leads = await db.leads.find(q, {"_id": 0}).sort("created_at", -1).to_list(5000)
     results = await db.quiz_results.find({}, {"_id": 0}).to_list(10000)
@@ -2186,13 +2347,13 @@ async def admin_leads_csv(token: Optional[str] = None, date_from: Optional[str] 
         card = card_map.get(r["recommended_card_id"]) if r else None
         created = l.get("created_at")
         writer.writerow([
-            l.get("name", ""),
-            l.get("email", ""),
-            l.get("phone", "") or "",
-            card["name"] if card else "",
+            _csv_cell(l.get("name", "")),
+            _csv_cell(l.get("email", "")),
+            _csv_cell(l.get("phone", "") or ""),
+            _csv_cell(card["name"] if card else ""),
             "yes" if (r and r.get("email_sent")) else "no",
             created.isoformat() if hasattr(created, "isoformat") else str(created or ""),
-            l.get("result_id", ""),
+            _csv_cell(l.get("result_id", "")),
         ])
     csv_data = buf.getvalue()
     return Response(
@@ -2241,7 +2402,7 @@ async def admin_insights(date_from: Optional[str] = None, date_to: Optional[str]
             for k, v in items
         ]
 
-    incomplete = await db.partial_sessions.count_documents({"completed": {"$ne": True}})
+    incomplete = await db.partial_sessions.count_documents({**q, "completed": {"$ne": True}})
 
     apply_events = await db.apply_events.find(q, {"_id": 0}).to_list(10000)
     partner_clicks = [event for event in apply_events if event.get("link_type") == "partner"]
@@ -2302,14 +2463,16 @@ class PartialIn(BaseModel):
 
 
 @api_router.post("/quiz/partial")
-async def save_partial(payload: PartialIn):
+async def save_partial(payload: PartialIn, request: Request):
     """Record a started-but-unfinished quiz keyed by email (for reminder emails)."""
+    _check_rate_limit(request, "quiz_partial", 30)
     now = datetime.now(timezone.utc)
+    normalized_email = payload.email.strip().lower()
     await db.partial_sessions.update_one(
-        {"email": payload.email},
+        {"email": normalized_email},
         {
             "$set": {
-                "email": payload.email,
+                "email": normalized_email,
                 "name": payload.name,
                 "answers": payload.answers,
                 "step": payload.step,
@@ -2350,20 +2513,36 @@ def _build_reminder_email(name: str) -> str:
 @api_router.post("/admin/send-reminders")
 async def send_reminders(x_admin_token: Optional[str] = Header(None)):
     _require_admin(x_admin_token, "editor")
-    pending = await db.partial_sessions.find(
-        {"completed": {"$ne": True}, "reminder_sent": {"$ne": True}, "reminder_consent": True}, {"_id": 0}
-    ).to_list(1000)
+    now = datetime.now(timezone.utc)
+    query = {
+        "completed": {"$ne": True},
+        "reminder_sent": {"$ne": True},
+        "reminder_consent": True,
+        "reminder_state": {"$nin": ["claimed", "needs_review"]},
+    }
+    pending = await db.partial_sessions.find(query, {"_id": 0}).to_list(1000)
     sent = 0
     for p in pending:
+        claimed = await db.partial_sessions.find_one_and_update(
+            {**query, "email": p["email"]},
+            {"$set": {"reminder_state": "claimed", "reminder_claimed_at": now}},
+        )
+        if not claimed:
+            continue
         try:
             html = _build_reminder_email(p.get("name") or "there")
             await send_email(to=p["email"], subject="Finish finding your FindMyBest.cards match", html=html)
             await db.partial_sessions.update_one(
-                {"email": p["email"]}, {"$set": {"reminder_sent": True}}
+                {"email": p["email"]},
+                {"$set": {"reminder_sent": True, "reminder_sent_at": now, "reminder_state": "sent"}},
             )
             sent += 1
         except Exception as e:
-            logger.error(f"Reminder email failed for {p.get('email')}: {e}")
+            await db.partial_sessions.update_one(
+                {"email": p["email"]},
+                {"$set": {"reminder_state": "needs_review"}},
+            )
+            logger.error("Reminder email failed (manual review needed): %s", type(e).__name__)
     return {"status": "success", "reminders_sent": sent, "pending": len(pending)}
 
 

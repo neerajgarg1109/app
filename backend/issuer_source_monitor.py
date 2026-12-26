@@ -51,31 +51,37 @@ class _VisibleText(HTMLParser):
         self.skip_depth = 0
         self.parts = []
         self.links = []
+        self._open_links = []
 
     def handle_starttag(self, tag, attrs):
         if tag == "a":
             href = dict(attrs).get("href")
             if href:
-                self.links.append({"href": href, "text_parts": []})
+                link = {"href": href, "text_parts": []}
+                self.links.append(link)
+                self._open_links.append(link)
+            else:
+                self._open_links.append(None)
         if tag in {"script", "style", "noscript", "svg", "template", "head"}:
             self.skip_depth += 1
 
     def handle_endtag(self, tag):
-        if tag == "a" and self.links:
-            link = self.links[-1]
-            link["text"] = " ".join(link.pop("text_parts"))
+        if tag == "a" and self._open_links:
+            link = self._open_links.pop()
+            if link is not None and "text_parts" in link:
+                link["text"] = " ".join(link.pop("text_parts"))
         if tag in {"script", "style", "noscript", "svg", "template", "head"} and self.skip_depth:
             self.skip_depth -= 1
 
     def handle_data(self, data):
-        if self.links:
-            text = re.sub(r"\s+", " ", data).strip()
-            if text:
-                self.links[-1]["text_parts"].append(text)
-        if not self.skip_depth:
-            text = re.sub(r"\s+", " ", data).strip()
-            if text:
-                self.parts.append(text)
+        if self.skip_depth:
+            return
+        text = re.sub(r"\s+", " ", data).strip()
+        if not text:
+            return
+        self.parts.append(text)
+        if self._open_links and self._open_links[-1] is not None and "text_parts" in self._open_links[-1]:
+            self._open_links[-1]["text_parts"].append(text)
 
 
 def _safe_public_host(host):
@@ -135,7 +141,7 @@ async def _content_fingerprint(body, content_type):
         parser = _VisibleText()
         parser.feed(body.decode("utf-8", errors="replace"))
         content = "\n".join(parser.parts)
-        # Ignore whitespace-only edits and normalize Unicode before comparison.
+        # Ignore whitespace-only edits before comparison.
         text_content = "\n".join(re.sub(r"\s+", " ", part).strip() for part in parser.parts if part.strip())
         normalized = re.sub(rb"\s+", b" ", content.encode("utf-8")).strip()
     elif content_type.startswith("text/") or content_type in {"application/json", "application/xml"}:

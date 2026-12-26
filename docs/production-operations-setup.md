@@ -87,8 +87,8 @@ python ops/monitor.py
 ```
 
 The restore drill requires `mongodump`, `mongorestore`, Python `cryptography`,
-`pymongo`, and a local disposable MongoDB service. It preserves 261 synthetic
-catalogue records, BSON IDs/dates and index definitions. It does not restore a
+`pymongo`, and a local disposable MongoDB service. It preserves the synthetic
+catalogue records loaded from `backend/cards_catalog.json`, BSON IDs/dates and index definitions. It does not restore a
 real production archive, and therefore cannot certify production recovery.
 
 The load test uses 50 closed-loop users, a one-second think time, anonymous quiz

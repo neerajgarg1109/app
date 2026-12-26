@@ -220,10 +220,10 @@ def test_date_filters():
         print_result(False, f"Exception: {str(e)}")
         return False
     
-    # Test 2c: GET /api/admin/leads.csv?token=...&date_from=2030-01-01 should return only header
-    print("\n2c. GET /api/admin/leads.csv?token=...&date_from=2030-01-01")
+    # Test 2c: GET /api/admin/leads.csv?date_from=2030-01-01 with header auth should return only header
+    print("\n2c. GET /api/admin/leads.csv?date_from=2030-01-01")
     try:
-        resp = requests.get(f"{BASE_URL}/admin/leads.csv?token={ADMIN_TOKEN}&date_from=2030-01-01", timeout=30)
+        resp = requests.get(f"{BASE_URL}/admin/leads.csv?date_from=2030-01-01", headers={"X-Admin-Token": ADMIN_TOKEN}, timeout=30)
         print(f"Status: {resp.status_code}")
         print(f"Content-Type: {resp.headers.get('Content-Type')}")
         
@@ -296,7 +296,8 @@ def test_partial_sessions_and_reminders():
             "name": "R4 Abandon",
             "email": partial_email,
             "answers": {"goal": "shopping"},
-            "step": 1
+            "step": 1,
+            "reminder_consent": True
         }
         resp = requests.post(f"{BASE_URL}/quiz/partial", json=payload, timeout=30)
         print(f"Status: {resp.status_code}")
@@ -584,11 +585,17 @@ def test_regression():
             print_result(False, f"Failed to create result: {resp.status_code}")
             all_passed = False
         else:
-            result_id = resp.json()["result_id"]
+            result_data = resp.json()
+            result_id = result_data["result_id"]
+            owner_token = result_data.get("owner_token", "")
             print(f"Created result_id: {result_id}")
             
             # Now test email endpoint
-            resp2 = requests.post(f"{BASE_URL}/results/{result_id}/email", timeout=30)
+            resp2 = requests.post(
+                f"{BASE_URL}/results/{result_id}/email",
+                headers={"X-Result-Owner-Token": owner_token},
+                timeout=30,
+            )
             print(f"POST /api/results/{result_id}/email status: {resp2.status_code}")
             
             if resp2.status_code != 200:
@@ -611,7 +618,7 @@ def test_regression():
     # 4e: GET /api/admin/leads.csv with wrong token (should return 401)
     print("\n4e. GET /api/admin/leads.csv with wrong token should return 401")
     try:
-        resp = requests.get(f"{BASE_URL}/admin/leads.csv?token=wrong-token", timeout=30)
+        resp = requests.get(f"{BASE_URL}/admin/leads.csv", headers={"X-Admin-Token": "wrong-token"}, timeout=30)
         print(f"Status: {resp.status_code}")
         
         if resp.status_code != 401:

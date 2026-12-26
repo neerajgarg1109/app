@@ -14,7 +14,7 @@ jest.mock("../api", () => ({
   createAdminCard: jest.fn(), updateAdminCard: jest.fn(), publishAdminCard: jest.fn(),
   discardAdminCardDraft: jest.fn(), getAdminCardHistory: jest.fn(), rollbackAdminCard: jest.fn(),
   archiveAdminCard: jest.fn(), previewAdminCardRecommendation: jest.fn(), exportAdminCards: jest.fn(),
-  importAdminCards: jest.fn(), leadsCsvUrl: jest.fn(), sendReminders: jest.fn(),
+  importAdminCards: jest.fn(), downloadAdminLeadsCsv: jest.fn(), sendReminders: jest.fn(),
   moderateAdminCardReview: jest.fn(), sendAdminReviewReminders: jest.fn(),
   getAdminApplyLinkHealth: jest.fn(), checkAdminApplyLinks: jest.fn(), importAdminReconciliation: jest.fn(),
   getAdminSiteContent: jest.fn(), updateAdminSiteContent: jest.fn(),

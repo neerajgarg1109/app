@@ -63,8 +63,9 @@ export async function submitQuiz(answers, lead) {
   return data; // { result_id, scored }
 }
 
-export async function attachResultLead(resultId, lead) {
-  const { data } = await http.post(`/results/${resultId}/lead`, lead);
+export async function attachResultLead(resultId, lead, ownerToken) {
+  const headers = ownerToken ? { "X-Result-Owner-Token": ownerToken } : undefined;
+  const { data } = await http.post(`/results/${encodeURIComponent(resultId)}/lead`, lead, { headers });
   return data;
 }
 
@@ -79,9 +80,10 @@ export async function sendReminders(token) {
   return data; // { reminders_sent, pending }
 }
 
-export async function emailResult(resultId) {
-  const { data } = await http.post(`/results/${resultId}/email`);
-  return data; // { status, sent_to }
+export async function emailResult(resultId, ownerToken) {
+  const headers = ownerToken ? { "X-Result-Owner-Token": ownerToken } : undefined;
+  const { data } = await http.post(`/results/${encodeURIComponent(resultId)}/email`, {}, { headers });
+  return data; // { status, email_id }
 }
 
 export async function getResult(resultId) {
@@ -206,9 +208,13 @@ export async function importAdminReconciliation(token, rows) {
   return data;
 }
 
-export function leadsCsvUrl(token, params = {}) {
-  const q = new URLSearchParams({ token, ...params }).toString();
-  return `${API}/admin/leads.csv?${q}`;
+export async function downloadAdminLeadsCsv(token, params = {}) {
+  const { data } = await http.get("/admin/leads.csv", {
+    headers: { "X-Admin-Token": token },
+    params,
+    responseType: "blob",
+  });
+  return data;
 }
 
 export async function compareCards(ids) {

@@ -38,6 +38,7 @@ jobs:
           docker run --detach --name cardiq-load-api --network host --cpus 1 --memory 512m
           -e MONGO_URL=mongodb://127.0.0.1:27017 -e DB_NAME=cardiq_isolated_load
           -e EMAIL_PROVIDER=disabled -e ENABLE_APPLY_LINK_MONITOR=false
+          -e ENABLE_ISSUER_SOURCE_MONITOR=false -e RATE_LIMIT_ENABLED=false
           cardiq-load-api
       - name: Wait for database-aware readiness
         run: |

@@ -36,3 +36,12 @@ test("invalid destinations leave the existing footer intact", async () => {
   await flush();
   expect(Array.from(document.querySelectorAll('a')).map(a => a.href)).toEqual(Object.values(routes).map(url => "https://findmybest.cards" + url));
 });
+
+test("skips fetching when React footer lacks static data attributes", async () => {
+  document.body.innerHTML = '<footer class="customer-footer"><div class="customer-footer-grid"><section>React links</section></div></footer>';
+  const fetchSpy = jest.fn();
+  run(fetchSpy);
+  await flush();
+  expect(fetchSpy).not.toHaveBeenCalled();
+  expect(document.querySelector('section').textContent).toBe("React links");
+});

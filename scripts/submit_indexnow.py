@@ -42,7 +42,7 @@ def submit(origin, key, *, open_url=urlopen):
     with open_url(request, timeout=30) as response:
         status = response.status
         body = response.read().decode("utf-8", errors="replace")
-    if status != 200:
+    if status not in (200, 202):
         raise RuntimeError(f"IndexNow returned HTTP {status}: {body}")
     print(f"IndexNow accepted {len(urls)} deployed sitemap URLs (HTTP {status}).")
 

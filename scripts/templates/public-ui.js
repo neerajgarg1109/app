@@ -170,7 +170,13 @@
     compare.addEventListener('click', () => location.assign('/#/cards?mode=compare'));
   }
   function openSection() {
-    const section = document.querySelector('.browse-groups details:target');
+    let section = document.querySelector('.browse-groups details:target');
+    if (!section && location.hash.length > 1) {
+      try {
+        const candidate = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (candidate && candidate.matches('.browse-groups details')) section = candidate;
+      } catch {}
+    }
     if (section) section.open = true;
   }
   openSection();

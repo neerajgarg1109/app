@@ -76,21 +76,21 @@ function FeatureSection({ id, eyebrow, title, description, features, updatesLink
       <p className="ciq-highlight-summary">{summary}</p>
       <div className="ciq-highlight-footer">
         <a href={`${process.env.PUBLIC_URL}/cards/${encodeURIComponent(card.id)}/`} className="ciq-press ciq-highlight-action">View details <ArrowRight className="h-3.5 w-3.5" /></a>
-        {card.applyUrl && card.active !== false && card.applicationsOpen !== false && <a href={card.applyUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" onClick={() => trackApplication(card)} className="ciq-highlight-secondary">Apply now <ExternalLink className="h-3 w-3" /></a>}
+        {card.applyUrl && card.active !== false && card.applicationsOpen !== false && card.applicationsOpen !== null && <a href={card.applyUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" onClick={() => trackApplication(card)} className="ciq-highlight-secondary">Apply now <ExternalLink className="h-3 w-3" /></a>}
         {card.verifiedOn && <span className="ciq-highlight-date">Checked <time dateTime={card.verifiedOn}>{formatCustomerDate(card.verifiedOn)}</time></span>}
       </div>
     </article>)}</div>
   </section>;
-  return <section className={embedded ? "min-w-0" : "ciq-container ciq-container--wide mt-12"} aria-labelledby={`${id}-title`}>
+  return <section className="ciq-container ciq-container--wide mt-12" aria-labelledby={`${id}-title`}>
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
         <div className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--ciq-teal)" }}>{eyebrow}</div>
         <h2 id={`${id}-title`} className="mt-1 font-display text-2xl font-extrabold" style={{ color: "var(--ciq-ink)" }}>{title}</h2>
         <p className="mt-1 max-w-2xl text-sm" style={{ color: "var(--ciq-ink-soft)" }}>{description}</p>
       </div>
-      {updatesLink && !embedded && <a href={`${process.env.PUBLIC_URL}/guides/news/`} className="text-sm font-semibold underline" style={{ color: "var(--ciq-teal)" }}>See all card updates</a>}
+      {updatesLink && <a href={`${process.env.PUBLIC_URL}/guides/news/`} className="text-sm font-semibold underline" style={{ color: "var(--ciq-teal)" }}>See all card updates</a>}
     </div>
-    <div className={`mt-5 grid gap-4 ${embedded ? "" : "lg:grid-cols-2"}`}>
+    <div className="mt-5 grid gap-4 lg:grid-cols-2">
         {features.map(({ card, label, commercial, summary }) => (
           <article key={`${label}-${card.id}`} className="rounded-3xl border bg-white p-5" style={{ borderColor: commercial ? "#c9c1ff" : "#b9e4da" }}>
             <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider" style={{ color: commercial ? "#5142d8" : "var(--ciq-teal)" }}>
@@ -103,7 +103,7 @@ function FeatureSection({ id, eyebrow, title, description, features, updatesLink
                 <p className="mt-0.5 text-xs font-semibold" style={{ color: "var(--ciq-teal)" }}>{card.issuer}</p>
                 <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}>{summary}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {card.applyUrl && card.active !== false && card.applicationsOpen !== false && <a href={card.applyUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" onClick={() => trackApplication(card)} className="ciq-press inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-white" style={{ background: "var(--ciq-teal-600)" }}>Apply now <ExternalLink className="h-4 w-4" /></a>}
+                  {card.applyUrl && card.active !== false && card.applicationsOpen !== false && card.applicationsOpen !== null && <a href={card.applyUrl} target="_blank" rel="sponsored nofollow noopener noreferrer" onClick={() => trackApplication(card)} className="ciq-press inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-white" style={{ background: "var(--ciq-teal-600)" }}>Apply now <ExternalLink className="h-4 w-4" /></a>}
                   <a href={`${process.env.PUBLIC_URL}/cards/${encodeURIComponent(card.id)}/`} className="ciq-press inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>View details <ArrowRight className="h-4 w-4" /></a>
                 </div>
               </div>
@@ -112,6 +112,5 @@ function FeatureSection({ id, eyebrow, title, description, features, updatesLink
           </article>
         ))}
       </div>
-      {updatesLink && embedded && <a href={`${process.env.PUBLIC_URL}/guides/news/`} className="mt-4 inline-block text-sm font-semibold underline" style={{ color: "var(--ciq-teal)" }}>See all card updates</a>}
     </section>;
 }

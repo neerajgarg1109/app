@@ -1,19 +1,67 @@
-"""Render shared homepage copy before the React application loads."""
+"""Render shared minimal homepage copy before the React application loads."""
 import json
 from html import escape
 from pathlib import Path
 from public_footer import render_footer, CSS
 from public_navigation import render_navigation, render_header, CSS as NAV_CSS
 from public_brand import CSS as BRAND_CSS
-from guide_blog import news_section
 
-COPY = json.loads((Path(__file__).resolve().parents[1] / 'frontend/src/data/homeCopy.json').read_text())
+ROOT = Path(__file__).resolve().parents[1]
+COPY = json.loads((ROOT / 'frontend/src/data/homeCopy.json').read_text())
+HOME_CSS = (ROOT / 'frontend/src/components/Landing.css').read_text()
 
 
 def render_homepage_copy(cards, origin, discovery_html=''):
-    count, issuers = len(cards), len({c['issuer'] for c in cards})
-    fill = lambda text: escape(text.replace('{cards}', str(count)).replace('{issuers}', str(issuers)))
-    pillars = ''.join(f'<article><h2>{fill(title)}</h2><p>{fill(text)}</p></article>' for title, text in COPY['pillars'])
-    tools = ''.join(f'<article><h3><a href="{origin}{tool["url"]}">{fill(tool["title"])}</a></h3><p>{fill(tool["text"])}</p></article>' for tool in COPY['tools'])
-    research = ''.join(f'<li><a href="{origin}{path}">{escape(title)}</a></li>' for title, path in COPY["research"])
-    return f'''<style>{CSS}{BRAND_CSS}{NAV_CSS}.homepage-copy{{max-width:1120px;margin:auto;padding:32px 20px;font:16px/1.7 Inter,Arial,sans-serif;color:#202337}}.homepage-copy h1{{font-size:clamp(32px,5vw,60px);line-height:1.15}}.homepage-copy .grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}}.homepage-copy a{{color:#5142bd}}</style>{render_header(origin)}{render_navigation(origin, origin+'/')}<main class="homepage-copy"><h1>{fill(COPY['headline'])}</h1><p>{fill(COPY['subheadline'])}</p><p><span>{fill(COPY['primaryCta'])}</span> · <a href="{origin}/calculator/">Calculate annual card value</a> · <a href="{origin}/compare/">{fill(COPY['secondaryCta'])}</a></p><p>About a minute to enter your preferences. Savings and approval depend on your spending and issuer terms.</p><section class="grid" aria-label="Our research principles">{pillars}</section><section><h2>Compare fees and rewards</h2><ul>{research}</ul></section><section><h2>Start with what you need</h2><div class="grid">{tools}</div></section>{discovery_html}</main>{news_section(origin)}{render_footer(origin)}'''
+    del cards  # Kept for backwards compatibility with callers.
+    esc = escape
+    tiles = ''.join(
+        f'<a class="hm-tile" href="{origin}{esc(item["href"])}">'
+        f'<b>{esc(item["title"])}</b>'
+        f'<span>{esc(item["text"])}</span>'
+        f'<em>{esc(item["cta"])} ›</em>'
+        f'</a>'
+        for item in COPY['categories']
+    )
+    comparisons = ''.join(
+        f'<a href="{origin}{esc(item["href"])}">{esc(item["label"])}</a>'
+        for item in COPY['comparisons']
+    )
+    methodology_links = ''.join(
+        f'<a href="{origin}{esc(item["href"])}">{esc(item["label"])} ›</a>'
+        for item in COPY['methodologyLinks']
+    )
+    return (
+        f'<style>{CSS}{BRAND_CSS}{NAV_CSS}{HOME_CSS}</style>'
+        f'<div class="hm-shell">'
+        f'{render_header(origin)}'
+        f'{render_navigation(origin, origin + "/")}'
+        f'<main class="home-minimal">'
+        f'<section class="hm-first">'
+        f'<h1>{esc(COPY["headline"])}</h1>'
+        f'<p class="hm-sub">{esc(COPY["subheadline"])}</p>'
+        f'<div class="hm-cta">'
+        f'<a class="hm-pill" href="{origin}{esc(COPY["primaryCtaHref"])}">{esc(COPY["primaryCta"])}</a>'
+        f'<a href="{origin}{esc(COPY["secondaryCtaHref"])}">{esc(COPY["secondaryCta"])} ›</a>'
+        f'</div>'
+        f'<div class="hm-card" aria-hidden="true"><i></i><span>{esc(COPY["cardLabel"])}</span></div>'
+        f'</section>'
+        f'<section class="hm-soft" aria-labelledby="home-categories-title">'
+        f'<h2 id="home-categories-title">{esc(COPY["categoriesHeading"])}</h2>'
+        f'<div class="hm-grid">{tiles}</div>'
+        f'<div class="hm-cta"><a href="{origin}{esc(COPY["categoriesMoreHref"])}">{esc(COPY["categoriesMoreLabel"])} ›</a></div>'
+        f'</section>'
+        f'<section aria-labelledby="home-comparisons-title">'
+        f'<h2 id="home-comparisons-title">{esc(COPY["comparisonsHeading"])}</h2>'
+        f'<div class="hm-list">{comparisons}</div>'
+        f'<div class="hm-cta"><a href="{origin}{esc(COPY["comparisonsMoreHref"])}">{esc(COPY["comparisonsMoreLabel"])} ›</a></div>'
+        f'</section>'
+        f'<section class="hm-soft" aria-labelledby="home-methodology-title">'
+        f'<h2 id="home-methodology-title">{esc(COPY["methodologyHeading"])}</h2>'
+        f'<p class="hm-sub">{esc(COPY["methodologyText"])}</p>'
+        f'<div class="hm-cta">{methodology_links}</div>'
+        f'</section>'
+        f'{discovery_html}'
+        f'</main>'
+        f'{render_footer(origin)}'
+        f'</div>'
+    )

@@ -55,7 +55,7 @@ class ComparisonEngineTests(unittest.TestCase):
         self.assertIn('Effective 1 December 2026', body)
         self.assertIn('₹30,000', body)
         self.assertIn('₹50,000', body)
-        self.assertIn('https://www.sbicard.com/en/customer-notices.page.page', body)
+        self.assertIn('https://www.sbicard.com/en/customer-notices.page', body)
 
     def test_au_zenith_plus_comparisons_do_not_repeat_obsolete_forex_markup(self):
         au = BY_ID['au-zenith-plus-credit-card']

@@ -230,7 +230,8 @@ class StaticCatalogTests(unittest.TestCase):
         sitemap = (BUILD / "sitemap.xml").read_text()
         for route in ("index.html", "catalog/index.html", "compare/index.html", "guides/news/index.html"):
             source = (BUILD / route).read_text()
-            self.assertIn("Explore credit card topics", source, route)
+            if route != "index.html":
+                self.assertIn("Explore credit card topics", source, route)
             self.assertIn("cashback", source.lower(), route)
             self.assertIn("travel", source.lower(), route)
             self.assertIn("shopping", source.lower(), route)
@@ -894,18 +895,27 @@ class StaticCatalogTests(unittest.TestCase):
         footer = json.loads((ROOT / 'frontend/src/data/footerContent.json').read_text())
         source = (BUILD / 'index.html').read_text()
         self.assertIn('<h1>' + html.escape(copy['headline']) + '</h1>', source)
-        self.assertIn(str(len(CARD_IDS)) + ' Indian credit cards', source)
-        self.assertIn(copy['primaryCta'], source)
-        self.assertIn(copy['secondaryCta'], source)
-        for tool in copy['tools']:
-            self.assertIn(html.escape(tool['title']), source)
-        news_items = [item for item in json.loads((ROOT / 'frontend/src/data/cardNews.json').read_text()) if item.get('active')]
-        newest = max(news_items, key=lambda item: (bool(item.get('featured')), item['verifiedOn']))
-        news_section = re.search(r'<section class="top-news".*?</section>', source, re.S)
-        self.assertIsNotNone(news_section)
-        self.assertEqual(news_section.group(0).count('class="post-card news-card"'), 1)
-        self.assertIn(html.escape(newest['headline']), news_section.group(0))
-        self.assertIn(newest['sourceUrl'], news_section.group(0))
+        self.assertIn(html.escape(copy['subheadline']), source)
+        self.assertIn(html.escape(copy['primaryCta']), source)
+        self.assertIn(html.escape(copy['secondaryCta']), source)
+        self.assertIn(html.escape(copy['cardLabel']), source)
+        self.assertIn(html.escape(copy['categoriesHeading']), source)
+        for item in copy['categories']:
+            self.assertIn(html.escape(item['title']), source)
+            self.assertIn(f'href="{ORIGIN}{item["href"]}"', source)
+        self.assertIn(html.escape(copy['categoriesMoreLabel']), source)
+        self.assertIn(f'href="{ORIGIN}{copy["categoriesMoreHref"]}"', source)
+        self.assertIn(html.escape(copy['comparisonsHeading']), source)
+        for item in copy['comparisons']:
+            self.assertIn(html.escape(item['label']), source)
+            self.assertIn(f'href="{ORIGIN}{item["href"]}"', source)
+        self.assertIn(html.escape(copy['comparisonsMoreLabel']), source)
+        self.assertIn(f'href="{ORIGIN}{copy["comparisonsMoreHref"]}"', source)
+        self.assertIn(html.escape(copy['methodologyHeading']), source)
+        self.assertIn(html.escape(copy['methodologyText']), source)
+        for item in copy['methodologyLinks']:
+            self.assertIn(html.escape(item['label']), source)
+            self.assertIn(f'href="{ORIGIN}{item["href"]}"', source)
         for path in self.pages + [BUILD / 'index.html']:
             text = path.read_text()
             self.assertIn('<meta name="cuelinks-verification" content="VERIFY-CL-XDN19F2J"', text, path)
@@ -1420,7 +1430,7 @@ class StaticCatalogTests(unittest.TestCase):
 
     def test_indexable_pages_use_static_destinations_for_public_routes(self):
         sitemap_urls = [node.text or "" for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")]
-        allowed_client_only_routes = set()
+        allowed_client_only_routes = {"quiz"}
         found_hash_routes = set()
         for url in sitemap_urls:
             relative = unquote(urlparse(url).path).strip("/")
@@ -1561,7 +1571,7 @@ class StaticCatalogTests(unittest.TestCase):
                     self.assertTrue(parsed.path == "/" or parsed.path.endswith("/"), href)
 
     def test_high_priority_pages_link_to_related_comparisons_and_cards(self):
-        for relative in ("index.html", "catalog/index.html", "compare/index.html"):
+        for relative in ("catalog/index.html", "compare/index.html"):
             source = (BUILD / relative).read_text()
             block = re.search(r'<section class="discovery-links">(.*?)</section>', source, re.S)
             self.assertIsNotNone(block, relative)
