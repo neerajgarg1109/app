@@ -33,16 +33,16 @@ export default function CardDetails({ card, heading = "Card details", compact = 
         <div className="mt-2 text-sm font-bold leading-relaxed" style={{ color: "var(--ciq-ink)" }}>{card.rewardLine || "See issuer terms for the current rewards programme."}</div>
         <div className="mt-4 grid grid-cols-2 gap-2">
           {facts.map(([label, value]) => (
-            <div key={label} className="rounded-xl p-3" style={{ background: "#f7f8f6" }}>
+            <div key={label} className="rounded-xl p-3" style={{ background: "#f3f5f9" }}>
               <div className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: "var(--ciq-ink-soft)" }}>{label}</div>
               <div className="mt-1 text-xs font-bold leading-relaxed" style={{ color: "var(--ciq-ink)" }}>{value}</div>
             </div>
           ))}
         </div>
-        {(card.bestFor || []).length > 0 && <div className="mt-3 flex flex-wrap gap-2">{card.bestFor.slice(0, 5).map((tag) => <span key={tag} className="rounded-full px-2.5 py-1 text-xs font-semibold capitalize" style={{ background: "#eeeaff", color: "#4538c8" }}>{tag}</span>)}</div>}
+        {(card.bestFor || []).length > 0 && <div className="mt-3 flex flex-wrap gap-2">{card.bestFor.slice(0, 5).map((tag) => <span key={tag} className="rounded-full px-2.5 py-1 text-xs font-semibold capitalize" style={{ background: "#e8f1fd", color: "#0862d0" }}>{tag}</span>)}</div>}
       </section>
 
-      <section className="rounded-2xl border p-4" style={{ borderColor: "#b9e4da", background: "linear-gradient(145deg,#f2faf7,#ffffff)" }}>
+      <section className="rounded-2xl border p-4" style={{ borderColor: "#e5e8ef", background: "#f3f5f9" }}>
         <div className="text-[10px] font-bold uppercase tracking-wider" style={{ color: "var(--ciq-teal)" }}>Quick decision</div>
         <h3 className="mt-1 font-display text-lg font-extrabold" style={{ color: "var(--ciq-ink)" }}>Is this card right for you?</h3>
         <p className="mt-2 text-sm leading-relaxed" style={{ color: "var(--ciq-ink)" }}>{editorial.summary}</p>
@@ -65,7 +65,7 @@ export default function CardDetails({ card, heading = "Card details", compact = 
         <ul className="mt-3 space-y-2.5">
           {(card.highlights || []).slice(0, 5).map((item) => (
             <li key={item} className="flex items-start gap-2 text-sm leading-relaxed" style={{ color: "var(--ciq-ink)" }}>
-              <span className="mt-0.5 grid h-5 w-5 flex-shrink-0 place-items-center rounded-full" style={{ background: "#e6f5f0" }}>
+              <span className="mt-0.5 grid h-5 w-5 flex-shrink-0 place-items-center rounded-full" style={{ background: "#e8f1fd" }}>
                 <Check className="h-3 w-3" style={{ color: "var(--ciq-teal-600)" }} />
               </span>
               <span>{item}</span>
@@ -97,7 +97,7 @@ export default function CardDetails({ card, heading = "Card details", compact = 
 
       <SharePanel card={card} />
 
-      <div className="rounded-xl border p-3 text-xs leading-relaxed" style={{ borderColor: "var(--ciq-line)", background: "#f7f8f6", color: "var(--ciq-ink-soft)" }}>
+      <div className="rounded-xl border p-3 text-xs leading-relaxed" style={{ borderColor: "var(--ciq-line)", background: "#f3f5f9", color: "var(--ciq-ink-soft)" }}>
         <div className="flex items-center gap-1.5 font-bold" style={{ color: "var(--ciq-ink)" }}><ShieldCheck className="h-4 w-4" /> Checked against issuer information</div>
         <p className="mt-1.5">Last checked {formatCustomerDate(card.verifiedOn) || "date not recorded"}. {card.availabilityNote || "Availability and approval are decided by the issuer."}</p>
         {card.termsNote && <p className="mt-1.5">Worth knowing: {card.termsNote}</p>}

@@ -178,19 +178,19 @@ export default function MccChecker() {
 
   const current = result?.payload;
   const badge = current?.status === "dynamic" ? "Dynamic gateway QR" : current?.status === "missing-mcc" ? "MCC not encoded (0000 / missing)" : result?.record?.riskLabel || "MCC not in this reference list";
-  const badgeStyle = result?.record?.risk === "standard" ? { background: "#e9f8f1", color: "#176b4a" } : { background: "#fff2df", color: "#85520a" };
+  const badgeStyle = result?.record?.risk === "standard" ? { background: "#e8f1fd", color: "#0862d0" } : { background: "#fff2df", color: "#85520a" };
 
   return <div className="ciq-shell min-h-screen pb-12" onPaste={onPaste}>
     {!embedded && <header className="ciq-container ciq-container--wide flex items-center justify-between py-5"><Logo size="md" /><Link to="/" className="rounded-full border bg-white px-3 py-2 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)" }}><ArrowLeft className="mr-1 inline h-4 w-4" /> Home</Link></header>}
     {!embedded && <CustomerNav />}
     <main className="ciq-container max-w-4xl">
-      {!embedded && <section className="pt-5 text-center"><span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl text-white" style={{ background: "linear-gradient(145deg,#604ee8,#0e9e98)" }}><QrCode className="h-6 w-6" /></span>
+      {!embedded && <section className="pt-5 text-center"><span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl text-white" style={{ background: "linear-gradient(140deg,#2a8cff,#0a3f91)" }}><QrCode className="h-6 w-6" /></span>
         <p className="mt-4 text-xs font-bold uppercase tracking-wider" style={{ color: "var(--ciq-teal)" }}>On-device QR reader and merchant lookup</p>
         <h1 className="mt-2 font-display text-3xl font-extrabold">Indian MCC &amp; QR Code Checker</h1>
         <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}>Read a static UPI or BharatQR merchant category code, or look up a merchant category by code or keyword.</p>
       </section>}
 
-      {!embedded && <aside className="mt-6 flex gap-3 rounded-2xl border p-4" style={{ borderColor: "#b9e4da", background: "#effaf7" }}><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" style={{ color: "#176b4a" }} /><p className="text-sm"><strong>100% Private:</strong> QR images and camera frames are decoded locally in your browser. Nothing is uploaded to any server.</p></aside>}
+      {!embedded && <aside className="mt-6 flex gap-3 rounded-2xl border p-4" style={{ borderColor: "#e5e8ef", background: "#f3f5f9" }}><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" style={{ color: "#0862d0" }} /><p className="text-sm"><strong>100% Private:</strong> QR images and camera frames are decoded locally in your browser. Nothing is uploaded to any server.</p></aside>}
 
       <section className="mt-5 grid gap-4 lg:grid-cols-2">
         <article className="rounded-3xl border bg-white p-5" style={{ borderColor: "var(--ciq-line)" }}>

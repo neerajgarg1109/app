@@ -114,7 +114,7 @@ export default function RewardCalculator() {
               {selected.length === 10 && " Remove a card to add another."}
             </p>
             {selected.length > 0 && <div className="mb-3 flex flex-wrap gap-2">{cards.filter(card => selected.includes(card.id)).map(card =>
-              <button key={card.id} type="button" className="rounded-xl border bg-teal-50 px-3 py-2 text-left text-xs font-semibold" aria-label={`Remove ${card.name}`} onClick={() => toggle(card.id)}>{card.name} ×</button>
+              <button key={card.id} type="button" className="rounded-xl border bg-[#e8f1fd] px-3 py-2 text-left text-xs font-semibold" aria-label={`Remove ${card.name}`} onClick={() => toggle(card.id)}>{card.name} ×</button>
             )}</div>}
             <div className="max-h-56 space-y-2 overflow-y-auto">{visible.map((card) =>
               <label key={card.id} className="flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm">

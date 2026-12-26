@@ -107,7 +107,7 @@ export default function ComparisonWorkspace({ cards, selected, loading, error, o
                 ? `${matches.length} matching card${matches.length === 1 ? "" : "s"}`
                 : "No other cards match. Try a different card or bank."}</p>
               {matches.slice(0, limit).map(card => <button type="button" key={card.id} onClick={() => add(card.id)} aria-label={`Add ${card.name} to comparison`}
-                className="flex w-full items-center justify-between gap-3 rounded-lg border-t px-3 py-3 text-left hover:bg-violet-50">
+                className="flex w-full items-center justify-between gap-3 rounded-lg border-t px-3 py-3 text-left hover:bg-[#f3f5f9]">
                 <span className="w-16 shrink-0"><CreditCardVisual card={card} size="thumbnail" /></span>
                 <span className="min-w-0 flex-1 [overflow-wrap:anywhere]"><span className="block text-sm font-bold">{card.name}</span><span className="text-xs">{card.issuer}</span></span>
                 <Plus className="h-4 w-4 shrink-0" />

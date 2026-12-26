@@ -18,18 +18,18 @@
 .ciq-track {
   height: 6px;
   border-radius: 999px;
-  background: #e6e3f7;
+  background: #dfe3eb;
   overflow: hidden;
 }
 .ciq-track-fill {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #5b4ff0, #8b5cf6, #22c7b8);
+  background: #0862d0;
   transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Text selection */
 ::selection {
-  background: #5b4ff0;
+  background: #0862d0;
   color: #fff;
 }

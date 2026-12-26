@@ -27,7 +27,7 @@ export default function CardUpdates() {
       <div className="mt-7 space-y-4">
         {!error && updates.length === 0 && <div className="rounded-2xl border bg-white p-6 text-center text-sm">There are no published card updates yet.</div>}
         {updates.map((item) => <article key={item.campaign_id} className="rounded-2xl border bg-white p-5" style={{ borderColor: "var(--ciq-line)" }}>
-          <div className="flex flex-wrap items-center justify-between gap-2"><span className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase" style={{ background: item.change_type === "devaluation" ? "#fff3cd" : "#eef9f6", color: "var(--ciq-ink)" }}>{LABELS[item.change_type] || item.change_type}</span><span className="text-xs" style={{ color: "var(--ciq-ink-soft)" }}>{item.effective_date ? `Effective ${formatCustomerDate(item.effective_date)}` : `Published ${formatCustomerDate(item.created_at)}`}</span></div>
+          <div className="flex flex-wrap items-center justify-between gap-2"><span className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase" style={{ background: item.change_type === "devaluation" ? "#fff3cd" : "#e8f1fd", color: "var(--ciq-ink)" }}>{LABELS[item.change_type] || item.change_type}</span><span className="text-xs" style={{ color: "var(--ciq-ink-soft)" }}>{item.effective_date ? `Effective ${formatCustomerDate(item.effective_date)}` : `Published ${formatCustomerDate(item.created_at)}`}</span></div>
           <h2 className="mt-3 font-display text-lg font-extrabold">{item.title}</h2>
           <p className="mt-1 text-xs font-semibold" style={{ color: "var(--ciq-teal)" }}>{item.card_name} · {item.issuer}</p>
           <p className="mt-3 text-sm leading-relaxed">{item.summary}</p>

@@ -92,7 +92,7 @@ export default function Quiz({ onComplete, onExit, error }) {
                 className="ciq-card-hover ciq-press w-full rounded-2xl border bg-white p-4 text-left"
                 style={{
                   borderColor: active ? "var(--ciq-teal-600)" : "var(--ciq-line)",
-                  boxShadow: active ? "0 0 0 3px rgba(91,79,240,0.16), 0 14px 28px -22px rgba(69,56,200,.65)" : "0 1px 2px rgba(23,32,51,0.04)",
+                  boxShadow: active ? "0 0 0 3px rgba(8,98,208,0.16), 0 10px 24px -20px rgba(17,19,24,.24)" : "0 2px 10px -6px rgba(17,19,24,0.06)",
                 }}
               >
                 <div className="flex items-center justify-between">
@@ -100,7 +100,7 @@ export default function Quiz({ onComplete, onExit, error }) {
                   <span
                     className="grid h-6 w-6 place-items-center rounded-full border-2 transition-colors"
                     style={{
-                      borderColor: active ? "var(--ciq-teal-600)" : "#cdd3cf",
+                      borderColor: active ? "var(--ciq-teal-600)" : "#d5dbe6",
                       background: active ? "var(--ciq-teal-600)" : "transparent",
                     }}
                   >

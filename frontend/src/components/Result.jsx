@@ -176,7 +176,7 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
       const ctx = canvas.getContext("2d");
 
       // background
-      ctx.fillStyle = "#f6f7f5";
+      ctx.fillStyle = "#f3f5f9";
       ctx.fillRect(0, 0, W, H);
 
       // Use the issuer artwork in exported results as well as on the page.
@@ -211,7 +211,7 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
       ctx.fillText("My best card from FindMyBest.cards", 90, 740);
 
       // confidence pill
-      ctx.fillStyle = "#0d9488";
+      ctx.fillStyle = "#0862d0";
       roundRect(ctx, 90, 770, 300, 70, 35); ctx.fill();
       ctx.fillStyle = "#ffffff";
       ctx.font = "700 36px Inter, sans-serif";
@@ -221,7 +221,7 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
       ctx.fillStyle = "#55615c";
       ctx.font = "500 32px Inter, sans-serif";
       (card.highlights || []).slice(0, 3).forEach((h, i) => {
-        ctx.fillStyle = "#0d9488";
+        ctx.fillStyle = "#0862d0";
         ctx.fillText("\u2713", 92, 910 + i * 54);
         ctx.fillStyle = "#334039";
         ctx.fillText(truncate(h, 46), 140, 910 + i * 54);
@@ -263,7 +263,7 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
 
       <main>
       <section className="ciq-container text-center ciq-fade-up">
-        <div className="mx-auto inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold" style={{ background: "#e6f5f0", color: "var(--ciq-teal)" }}>
+        <div className="mx-auto inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold" style={{ background: "#e8f1fd", color: "var(--ciq-teal)" }}>
           <Sparkles className="h-3.5 w-3.5" /> Best suited to your needs
         </div>
         <h1 className="mt-3 font-display text-3xl font-extrabold" style={{ color: "var(--ciq-ink)" }}>{card.name}</h1>
@@ -272,8 +272,8 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
           <div className="mt-3 inline-flex items-center gap-2 rounded-full border px-3 py-1.5" style={{ borderColor: "var(--ciq-line)", background: "#fff" }}>
             <span className="relative grid h-6 w-6 place-items-center">
               <svg viewBox="0 0 36 36" className="h-6 w-6 -rotate-90">
-                <circle cx="18" cy="18" r="15" fill="none" stroke="#eef0ec" strokeWidth="5" />
-                <circle cx="18" cy="18" r="15" fill="none" stroke="#0d9488" strokeWidth="5" strokeLinecap="round"
+                <circle cx="18" cy="18" r="15" fill="none" stroke="#f3f5f9" strokeWidth="5" />
+                <circle cx="18" cy="18" r="15" fill="none" stroke="#0862d0" strokeWidth="5" strokeLinecap="round"
                   strokeDasharray={`${(best.confidence / 100) * 94.2} 94.2`} />
               </svg>
             </span>
@@ -302,7 +302,7 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
         <RecommendationReasons reasons={best.reasons} tradeOffs={tradeOffs} />
 
         {best.valueEstimate && <div className="mt-3 overflow-hidden rounded-2xl border bg-white" style={{ borderColor: "var(--ciq-line)" }}>
-          <div className="p-4 text-white" style={{ background: "linear-gradient(135deg,#4538c8,#6555ed 55%,#159d9a)" }}>
+          <div className="p-4 text-white" style={{ background: "linear-gradient(140deg,#2a8cff,#0a3f91)" }}>
             <div className="text-xs font-semibold uppercase tracking-wide text-white/75">Estimated first-year value</div>
             <div className="mt-1 font-display text-3xl font-extrabold">Up to {formatRupees(best.valueEstimate.headlinePotential)}</div>
             <div className="mt-1 text-xs text-white/80">Includes estimated rewards and benefits with a clear rupee value. Caps, exclusions and usage conditions apply.</div>
@@ -398,7 +398,7 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
           <ul className="mt-3 space-y-2.5">
             {benefitHighlights.map((h) => (
               <li key={h} className="flex items-start gap-2 text-sm" style={{ color: "var(--ciq-ink)" }}>
-                <span className="mt-0.5 grid h-5 w-5 flex-shrink-0 place-items-center rounded-full" style={{ background: "#e6f5f0" }}>
+                <span className="mt-0.5 grid h-5 w-5 flex-shrink-0 place-items-center rounded-full" style={{ background: "#e8f1fd" }}>
                   <Check className="h-3 w-3" style={{ color: "var(--ciq-teal-600)" }} />
                 </span>
                 {h}
@@ -421,7 +421,7 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
                   <div className="truncate text-xs" style={{ color: "var(--ciq-ink-soft)" }}>{alt.card.rewardLine}</div>
                 </div>
                 {typeof alt.confidence === "number" && (
-                  <span className="flex-shrink-0 rounded-full px-2 py-0.5 text-xs font-bold" style={{ background: "#e6f5f0", color: "var(--ciq-teal)" }}>{alt.confidence}%</span>
+                  <span className="flex-shrink-0 rounded-full px-2 py-0.5 text-xs font-bold" style={{ background: "#e8f1fd", color: "var(--ciq-teal)" }}>{alt.confidence}%</span>
                 )}
                 <ChevronRight className="h-4 w-4 flex-shrink-0" style={{ color: "var(--ciq-ink-soft)" }} />
               </button>
@@ -434,7 +434,7 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
         <div className="rounded-2xl border bg-white p-4 sm:p-5" style={{ borderColor: "var(--ciq-line)" }}>
           {experienceState === "sent" ? (
             <div className="flex items-center gap-3" role="status">
-              <span className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full" style={{ background: "#e6f5f0" }}><Check className="h-5 w-5" style={{ color: "var(--ciq-teal-600)" }} /></span>
+              <span className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full" style={{ background: "#e8f1fd" }}><Check className="h-5 w-5" style={{ color: "var(--ciq-teal-600)" }} /></span>
               <div><div className="font-display text-sm font-bold">Thanks for helping us improve FindMyBest.cards.</div><p className="mt-0.5 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Your feedback has been recorded anonymously.</p></div>
             </div>
           ) : (
@@ -442,7 +442,7 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
               <div className="font-display text-sm font-bold">How was your FindMyBest.cards experience?</div>
               <p className="mt-1 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Rate this recommendation—not the card or issuer.</p>
               <div className="mt-3 flex gap-1" role="group" aria-label="Rate your FindMyBest.cards experience">
-                {[1, 2, 3, 4, 5].map((value) => <button key={value} type="button" onClick={() => { setExperienceRating(value); setExperienceState("idle"); }} aria-label={`${value} out of 5`} aria-pressed={experienceRating === value} className="rounded-lg p-2 focus:outline-none focus:ring-2" style={{ color: value <= experienceRating ? "#f0ad2d" : "#cfd5d1" }}><Star className={`h-7 w-7 ${value <= experienceRating ? "fill-current" : ""}`} /></button>)}
+                {[1, 2, 3, 4, 5].map((value) => <button key={value} type="button" onClick={() => { setExperienceRating(value); setExperienceState("idle"); }} aria-label={`${value} out of 5`} aria-pressed={experienceRating === value} className="rounded-lg p-2 focus:outline-none focus:ring-2" style={{ color: value <= experienceRating ? "#f0ad2d" : "#d5dbe6" }}><Star className={`h-7 w-7 ${value <= experienceRating ? "fill-current" : ""}`} /></button>)}
               </div>
               {experienceRating > 0 && <div className="mt-3"><textarea rows="3" aria-label="Optional feedback on your recommendation" maxLength="1500" value={experienceFeedback} onChange={(e) => setExperienceFeedback(e.target.value)} placeholder="What worked well, or what should we improve? (optional)" className="w-full rounded-xl border p-3 text-sm outline-none focus:ring-2" style={{ borderColor: "var(--ciq-line)" }} />{experienceState === "error" && <p className="mt-2 text-xs" style={{ color: "#b4433f" }}>We couldn’t save your feedback. Please try again.</p>}<div className="mt-2 flex items-center justify-between gap-3"><span className="text-[10px]" style={{ color: "var(--ciq-ink-soft)" }}>Anonymous · no contact details required</span><button type="button" onClick={sendExperienceFeedback} disabled={experienceState === "sending"} className="rounded-xl px-4 py-2 text-sm font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>{experienceState === "sending" ? "Sending…" : "Share feedback"}</button></div></div>}
             </>
@@ -452,7 +452,7 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
 
       {card.verifiedOn && (
         <section className="ciq-container mt-8">
-          <div className="rounded-2xl border p-4 text-left text-xs leading-relaxed" style={{ borderColor: "var(--ciq-line)", background: "#f1f3f0", color: "var(--ciq-ink-soft)" }}>
+          <div className="rounded-2xl border p-4 text-left text-xs leading-relaxed" style={{ borderColor: "var(--ciq-line)", background: "#f3f5f9", color: "var(--ciq-ink-soft)" }}>
             <div className="font-display text-xs font-bold uppercase tracking-wide" style={{ color: "var(--ciq-ink)" }}>Important information</div>
             <p className="mt-2">Card details checked {formatCustomerDate(card.verifiedOn)}. {card.joiningFee ? `Joining fee: ${card.joiningFee}. ` : ""}{card.termsNote}</p>
             <p className="mt-2">FindMyBest.cards ranks fit using your answers and our published catalogue facts. Match scores are editorial estimates—not approval odds, customer reviews or paid placements. The issuing bank alone decides eligibility.</p>
@@ -467,11 +467,11 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
       <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-white/90 backdrop-blur" style={{ borderColor: "var(--ciq-line)" }}>
         <div className="ciq-container py-3">
           {card.active !== false && card.applicationsOpen === null && (card.officialApplyUrl || card.applyUrl) ? (
-            <a href={card.officialApplyUrl || card.applyUrl} target="_blank" rel="noopener noreferrer" className="ciq-press inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-semibold text-white" style={{ background: "var(--ciq-teal-600)", boxShadow: "0 16px 30px -14px rgba(13,148,136,0.7)" }}>
+            <a href={card.officialApplyUrl || card.applyUrl} target="_blank" rel="noopener noreferrer" className="ciq-press inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-semibold text-white" style={{ background: "var(--ciq-teal-600)", boxShadow: "0 16px 30px -14px rgba(8,98,208,0.28)" }}>
               Check issuer availability <ExternalLink className="h-5 w-5" />
             </a>
           ) : (
-            <button onClick={() => { setHandoffState("idle"); setShowHandoff(true); }} disabled={applicationsUnavailable} className="ciq-press inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)", boxShadow: "0 16px 30px -14px rgba(13,148,136,0.7)" }}>
+            <button onClick={() => { setHandoffState("idle"); setShowHandoff(true); }} disabled={applicationsUnavailable} className="ciq-press inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)", boxShadow: "0 16px 30px -14px rgba(8,98,208,0.28)" }}>
               {card.applicationsOpen === null ? "Check issuer availability" : applicationsUnavailable ? "Applications unavailable" : `Apply on ${card.issuer}`} <ExternalLink className="h-5 w-5" />
             </button>
           )}
@@ -509,7 +509,7 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
         </CardDialog>
       )}
       {showValueForm && <CardDialog label="Calculate your value" onClose={() => !refining && setShowValueForm(false)}><div className="max-h-[92dvh] overscroll-contain w-full max-w-md overflow-y-auto rounded-t-3xl bg-white p-5 sm:rounded-3xl"><div className="flex items-start justify-between"><div><h2 className="font-display text-xl font-extrabold">Calculate your value</h2><p className="mt-1 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>No contact details required. Approximate monthly amounts are enough.</p></div><button aria-label="Close spending form" disabled={refining} onClick={() => setShowValueForm(false)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border" style={{ borderColor: "var(--ciq-line)" }}><X className="h-4 w-4" /></button></div><form onSubmit={event => { event.preventDefault(); personalizeValue(); }}><div className="mt-5 grid grid-cols-2 gap-3"><ValueInput label="Total card spend" value={valueInputs.monthlySpend} onChange={(value) => setValueInputs((x) => ({ ...x, monthlySpend: value }))} required /><ValueInput label="Online shopping" value={valueInputs.onlineSpend} onChange={(value) => setValueInputs((x) => ({ ...x, onlineSpend: value }))} /><ValueInput label="Dining & delivery" value={valueInputs.diningSpend} onChange={(value) => setValueInputs((x) => ({ ...x, diningSpend: value }))} /><ValueInput label="Travel" value={valueInputs.travelSpend} onChange={(value) => setValueInputs((x) => ({ ...x, travelSpend: value }))} /><ValueInput label="Fuel & utilities" value={valueInputs.fuelSpend} onChange={(value) => setValueInputs((x) => ({ ...x, fuelSpend: value }))} /><ValueInput label="International" value={valueInputs.internationalSpend} onChange={(value) => setValueInputs((x) => ({ ...x, internationalSpend: value }))} /><ValueInput label="Lounge visits / year" value={valueInputs.loungeVisits} onChange={(value) => setValueInputs((x) => ({ ...x, loungeVisits: value }))} plain /></div>{valueError && <p role="alert" className="mt-3 text-sm text-red-700">We couldn’t recalculate your value. Your amounts are saved here. Please try again.</p>}<button type="submit" disabled={refining} className="mt-5 w-full rounded-2xl py-3.5 font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>{refining ? "Recalculating…" : "Show my personalized value"}</button></form><p className="mt-3 text-center text-xs" style={{ color: "var(--ciq-ink-soft)" }}>These figures are used only to calculate this recommendation.</p></div></CardDialog>}
-      {showReport && <CardDialog label="Report outdated information" onClose={() => reportState !== "sending" && setShowReport(false)}><div className="max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-3xl bg-white p-5 sm:rounded-3xl"><div className="flex items-start justify-between"><div><h2 className="font-display text-xl font-extrabold">Report outdated information</h2><p className="mt-1 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>Tell us what changed. We’ll review it against issuer sources.</p></div><button aria-label="Close report form" disabled={reportState === "sending"} onClick={() => setShowReport(false)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border" style={{ borderColor: "var(--ciq-line)" }}><X className="h-4 w-4" /></button></div>{reportState === "sent" ? <div className="mt-5 rounded-2xl p-4 text-sm" style={{ background: "#e6f5f0", color: "var(--ciq-teal)" }}>Thank you. Your report has been recorded for review.</div> : <><label className="mt-5 block text-sm font-semibold">What changed? (at least 10 characters)<textarea rows="5" value={reportText} onChange={(e) => setReportText(e.target.value)} placeholder="For example: the annual fee changed on the issuer page…" className="mt-1 w-full rounded-2xl border p-3 text-base" style={{ borderColor: "var(--ciq-line)" }} /></label><label className="mt-3 block text-sm font-semibold">Email for follow-up (optional)<input type="email" autoComplete="email" value={reportEmail} onChange={(e) => setReportEmail(e.target.value)} placeholder="you@email.com" className="mt-1 w-full rounded-2xl border p-3 text-base" style={{ borderColor: "var(--ciq-line)" }} /></label>{reportState === "error" && <p role="alert" className="mt-2 text-xs" style={{ color: "#b4433f" }}>Please provide at least 10 characters and a valid optional email.</p>}<button disabled={reportState === "sending" || reportText.trim().length < 10} onClick={submitReport} className="mt-4 w-full rounded-2xl py-3 font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>{reportState === "sending" ? "Sending…" : "Submit report"}</button></>}</div></CardDialog>}
+      {showReport && <CardDialog label="Report outdated information" onClose={() => reportState !== "sending" && setShowReport(false)}><div className="max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-3xl bg-white p-5 sm:rounded-3xl"><div className="flex items-start justify-between"><div><h2 className="font-display text-xl font-extrabold">Report outdated information</h2><p className="mt-1 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>Tell us what changed. We’ll review it against issuer sources.</p></div><button aria-label="Close report form" disabled={reportState === "sending"} onClick={() => setShowReport(false)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border" style={{ borderColor: "var(--ciq-line)" }}><X className="h-4 w-4" /></button></div>{reportState === "sent" ? <div className="mt-5 rounded-2xl p-4 text-sm" style={{ background: "#e8f1fd", color: "var(--ciq-teal)" }}>Thank you. Your report has been recorded for review.</div> : <><label className="mt-5 block text-sm font-semibold">What changed? (at least 10 characters)<textarea rows="5" value={reportText} onChange={(e) => setReportText(e.target.value)} placeholder="For example: the annual fee changed on the issuer page…" className="mt-1 w-full rounded-2xl border p-3 text-base" style={{ borderColor: "var(--ciq-line)" }} /></label><label className="mt-3 block text-sm font-semibold">Email for follow-up (optional)<input type="email" autoComplete="email" value={reportEmail} onChange={(e) => setReportEmail(e.target.value)} placeholder="you@email.com" className="mt-1 w-full rounded-2xl border p-3 text-base" style={{ borderColor: "var(--ciq-line)" }} /></label>{reportState === "error" && <p role="alert" className="mt-2 text-xs" style={{ color: "#b4433f" }}>Please provide at least 10 characters and a valid optional email.</p>}<button disabled={reportState === "sending" || reportText.trim().length < 10} onClick={submitReport} className="mt-4 w-full rounded-2xl py-3 font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>{reportState === "sending" ? "Sending…" : "Submit report"}</button></>}</div></CardDialog>}
     </div>
   );
 }
@@ -518,7 +518,7 @@ function EmailField({ icon: Icon, label, value, onChange, placeholder, type = "t
   return (
     <label className="block">
       <span className="mb-1.5 block text-sm font-semibold" style={{ color: "var(--ciq-ink)" }}>{label}</span>
-      <span className="flex items-center gap-2 rounded-2xl border px-3.5 py-3 focus-within:ring-2 focus-within:ring-violet-600" style={{ borderColor: error ? "#d9534f" : "var(--ciq-line)" }}>
+      <span className="flex items-center gap-2 rounded-2xl border px-3.5 py-3 focus-within:ring-2 focus-within:ring-blue-600" style={{ borderColor: error ? "#d9534f" : "var(--ciq-line)" }}>
         <Icon className="h-4 w-4" style={{ color: "var(--ciq-ink-soft)" }} />
         <input required type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-invalid={Boolean(error)} className="min-w-0 flex-1 bg-transparent text-base outline-none" {...inputProps} />
       </span>
@@ -546,11 +546,11 @@ function formatRupees(value) {
 }
 
 function ValuePart({ label, value }) {
-  return <div className="rounded-xl p-2.5" style={{ background: "#f7f8f6" }}><div className="text-[10px] uppercase tracking-wide" style={{ color: "var(--ciq-ink-soft)" }}>{label}</div><div className="mt-1 font-bold" style={{ color: "var(--ciq-ink)" }}>{value}</div></div>;
+  return <div className="rounded-xl p-2.5" style={{ background: "#f3f5f9" }}><div className="text-[10px] uppercase tracking-wide" style={{ color: "var(--ciq-ink-soft)" }}>{label}</div><div className="mt-1 font-bold" style={{ color: "var(--ciq-ink)" }}>{value}</div></div>;
 }
 
 function ValueInput({ label, value, onChange, required, plain }) {
-  return <label className="min-w-0 text-sm font-semibold">{label}{required && " *"}<div className="mt-1 flex items-center rounded-xl border px-3 py-2.5 focus-within:ring-2 focus-within:ring-violet-600" style={{ borderColor: "var(--ciq-line)" }}>{!plain && <span className="mr-1" style={{ color: "var(--ciq-ink-soft)" }}>₹</span>}<input type="number" required={required} min={required ? "1" : "0"} step={plain ? "1" : "any"} inputMode={plain ? "numeric" : "decimal"} value={value} onChange={(e) => onChange(e.target.value)} className="min-w-0 flex-1 bg-transparent text-base outline-none" placeholder="0" /></div></label>;
+  return <label className="min-w-0 text-sm font-semibold">{label}{required && " *"}<div className="mt-1 flex items-center rounded-xl border px-3 py-2.5 focus-within:ring-2 focus-within:ring-blue-600" style={{ borderColor: "var(--ciq-line)" }}>{!plain && <span className="mr-1" style={{ color: "var(--ciq-ink-soft)" }}>₹</span>}<input type="number" required={required} min={required ? "1" : "0"} step={plain ? "1" : "any"} inputMode={plain ? "numeric" : "decimal"} value={value} onChange={(e) => onChange(e.target.value)} className="min-w-0 flex-1 bg-transparent text-base outline-none" placeholder="0" /></div></label>;
 }
 
 function roundRect(ctx, x, y, w, h, r) {

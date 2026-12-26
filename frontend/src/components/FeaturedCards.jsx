@@ -92,7 +92,7 @@ function FeatureSection({ id, eyebrow, title, description, features, updatesLink
     </div>
     <div className="mt-5 grid gap-4 lg:grid-cols-2">
         {features.map(({ card, label, commercial, summary }) => (
-          <article key={`${label}-${card.id}`} className="rounded-3xl border bg-white p-5" style={{ borderColor: commercial ? "#c9c1ff" : "#b9e4da" }}>
+          <article key={`${label}-${card.id}`} className="rounded-3xl border bg-white p-5" style={{ borderColor: commercial ? "#c6d0df" : "#e5e8ef" }}>
             <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider" style={{ color: commercial ? "#5142d8" : "var(--ciq-teal)" }}>
               {commercial ? <BadgeIndianRupee className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />} {label}
             </div>

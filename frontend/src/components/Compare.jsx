@@ -51,11 +51,11 @@ function ComparisonTable({ cards, rows }) {
   }, [cards.length]);
   return (
     <>
-      {scrollable && <p className="shrink-0 bg-violet-50 px-4 py-2 text-xs font-semibold text-violet-900">
+      {scrollable && <p className="shrink-0 bg-[#e8f1fd] px-4 py-2 text-xs font-semibold text-[#0862d0]">
         Scroll sideways to compare all {cards.length} cards.
       </p>}
       <div ref={region} role="region" aria-label="Card comparison" tabIndex={0}
-        className="min-h-0 max-h-[75dvh] overflow-auto focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-600">
+        className="min-h-0 max-h-[75dvh] overflow-auto focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600">
         <table className="w-full table-fixed border-separate border-spacing-0 text-left text-sm leading-relaxed [overflow-wrap:anywhere]"
           style={{ minWidth: 112 + cards.length * 182 }}>
           <caption className="sr-only">Fees, rewards and benefits by card</caption>

@@ -50,9 +50,9 @@ function Analyzing({ onHome }) {
       <main className="grid min-h-[65vh] place-items-center">
       <div className="ciq-container text-center">
         <div className="relative mx-auto grid h-24 w-24 place-items-center">
-          <span className="absolute h-24 w-24 rounded-full ciq-ring" style={{ background: "rgba(13,148,136,0.25)" }} />
-          <span className="absolute h-24 w-24 rounded-full ciq-ring" style={{ background: "rgba(13,148,136,0.18)", animationDelay: "0.5s" }} />
-          <span className="grid h-16 w-16 place-items-center rounded-full text-white" style={{ background: "linear-gradient(140deg,#6d5dfc,#4538c8 60%,#12b8aa)" }}>
+          <span className="absolute h-24 w-24 rounded-full ciq-ring" style={{ background: "rgba(8,98,208,0.18)" }} />
+          <span className="absolute h-24 w-24 rounded-full ciq-ring" style={{ background: "rgba(8,98,208,0.12)", animationDelay: "0.5s" }} />
+          <span className="grid h-16 w-16 place-items-center rounded-full text-white" style={{ background: "linear-gradient(140deg,#2a8cff,#0a3f91)" }}>
             <Loader2 className="h-7 w-7 ciq-spin" />
           </span>
         </div>

@@ -230,13 +230,13 @@ export default function CardExplorer() {
               <div className="mt-4 grid grid-cols-2 gap-2">
                 <button type="button" aria-pressed={ownedCardId === card.id} aria-label={`I have this card, ${card.name}`}
                   onClick={() => markOwned(card.id)}
-                  className="flex min-h-11 items-center justify-center gap-1 rounded-xl border px-1 text-xs font-semibold aria-pressed:border-[var(--ciq-teal)] aria-pressed:bg-violet-50 aria-pressed:text-[var(--ciq-teal)]">
+                  className="flex min-h-11 items-center justify-center gap-1 rounded-xl border px-1 text-xs font-semibold aria-pressed:border-[var(--ciq-teal)] aria-pressed:bg-[#e8f1fd] aria-pressed:text-[var(--ciq-teal)]">
                   {ownedCardId === card.id ? <><Check className="h-4 w-4 shrink-0" /> This is my card</> : "I have this card"}
                 </button>
                 <button type="button" disabled={compareFull} aria-pressed={comparing}
                   aria-label={`${comparing ? "Remove from comparison" : "Add to compare"}, ${card.name}`}
                   onClick={() => toggleCompare(card.id)}
-                  className="flex min-h-11 items-center justify-center gap-1 rounded-xl border border-[var(--ciq-teal)] px-1 text-xs font-semibold text-[var(--ciq-teal)] aria-pressed:bg-violet-50 disabled:border-[var(--ciq-line)] disabled:text-[var(--ciq-ink-soft)]">
+                  className="flex min-h-11 items-center justify-center gap-1 rounded-xl border border-[var(--ciq-teal)] px-1 text-xs font-semibold text-[var(--ciq-teal)] aria-pressed:bg-[#e8f1fd] disabled:border-[var(--ciq-line)] disabled:text-[var(--ciq-ink-soft)]">
                   {comparing ? <><Check className="h-4 w-4 shrink-0" /> Added to compare</> : <><GitCompare className="h-4 w-4 shrink-0" /> {compareFull ? "Compare tray full" : "Add to compare"}</>}
                 </button>
               </div>
@@ -285,7 +285,7 @@ export default function CardExplorer() {
             <div className="mt-1 flex gap-2 overflow-x-auto p-1">
               {compareCards.map(card => <button type="button" key={card.id} onClick={() => toggleCompare(card.id)}
                 aria-label={`Remove ${card.name} from comparison`}
-                className="flex min-h-10 shrink-0 items-center gap-2 rounded-xl bg-violet-50 px-3 text-sm font-medium text-[var(--ciq-teal)]">
+                className="flex min-h-10 shrink-0 items-center gap-2 rounded-xl bg-[#e8f1fd] px-3 text-sm font-medium text-[var(--ciq-teal)]">
                 {card.id === ownedCardId ? "Your card: " : ""}{card.name}<X className="h-4 w-4 shrink-0" />
               </button>)}
             </div>

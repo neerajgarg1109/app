@@ -45,5 +45,5 @@ export default function SharePanel({ card }) {
 }
 
 function ShareButton({ label, onClick, primary = false, icon: Icon }) {
-  return <button type="button" onClick={onClick} className="flex items-center justify-center gap-1 rounded-xl border px-2 py-2 text-xs font-semibold" style={{ borderColor: primary ? "var(--ciq-teal-600)" : "var(--ciq-line)", background: primary ? "#e6f5f0" : "#fff", color: primary ? "var(--ciq-teal)" : "var(--ciq-ink)" }}>{Icon && <Icon className="h-3.5 w-3.5" />}{label}</button>;
+  return <button type="button" onClick={onClick} className="flex items-center justify-center gap-1 rounded-xl border px-2 py-2 text-xs font-semibold" style={{ borderColor: primary ? "var(--ciq-teal-600)" : "var(--ciq-line)", background: primary ? "#e8f1fd" : "#fff", color: primary ? "var(--ciq-teal)" : "var(--ciq-ink)" }}>{Icon && <Icon className="h-3.5 w-3.5" />}{label}</button>;
 }
