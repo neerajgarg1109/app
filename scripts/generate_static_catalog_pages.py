@@ -851,7 +851,7 @@ for route_slug, left_id, right_id, custom in comparison_routes:
     if route_slug != meta['slug']:
         continue  # Preserve old URLs with full content and the preferred canonical; no duplicate sitemap entry.
     comparison_canonicals.append(canonical)
-    comparison_posts.append({'slug':route_slug,'title':f'{left["name"]} vs {right["name"]}','description':comparison_excerpt(left, right),'priorityRank':next((i for i,row in enumerate(TOP_COMPARISONS) if row['slug']==route_slug),None),'url':canonical,'destination':destination,'body':body,'category':'Card comparisons','artwork':[{'url':card['imageUrl'],'name':card['name']} for card in (left,right) if card.get('imageUrl')]})
+    comparison_posts.append({'slug':route_slug,'title':f'{left["name"]} vs {right["name"]}','description':comparison_excerpt(left, right),'priorityRank':next((i for i,row in enumerate(TOP_COMPARISONS) if row['slug']==route_slug),None),'url':canonical,'destination':destination,'body':body,'category':'Card comparisons','verifiedOn':max(left.get('verifiedOn') or '', right.get('verifiedOn') or '') or None,'artwork':[{'url':card['imageUrl'],'name':card['name']} for card in (left,right) if card.get('imageUrl')]})
     comparison_links.append(f'<li><a href="{canonical}">{html.escape(left["name"])} vs {html.escape(right["name"])}</a></li>')
 
 priority_order = {row['slug']: i for i, row in enumerate(TOP_COMPARISONS)}
@@ -967,7 +967,14 @@ for guide_slug, guide_title, guide_description, destination, guidance in guides:
     else:
         guide_body = f'<h1>{html.escape(guide_title)}</h1><p>{html.escape(guide_description)}</p><h2>What to do next</h2><p>{html.escape(guidance)}</p><p class="muted">Issuer terms and official service channels remain authoritative. FindMyBest.cards does not provide approval or legal advice.</p>'
     topic = "Card updates" if guide_slug == "new-credit-cards" else "Access & eligibility" if guide_slug == "invite-only-credit-cards" else "Card management"
-    guide_posts.append({"slug": guide_slug, "title": guide_title, "description": guide_description, "url": canonical, "destination": destination, "body": guide_body, "category": topic})
+    verified_on = (
+        max((item["verifiedOn"] for item in active_news if item.get("verifiedOn")), default=None)
+        if guide_slug == "new-credit-cards"
+        else (max((card.get("verifiedOn") or "" for card, _ in access_records), default="") or None)
+        if guide_slug == "invite-only-credit-cards"
+        else None
+    )
+    guide_posts.append({"slug": guide_slug, "title": guide_title, "description": guide_description, "url": canonical, "destination": destination, "body": guide_body, "category": topic, "verifiedOn": verified_on})
 
 # High-intent editorial guides are generated from the same catalogue records as card pages.
 # This keeps fees, card availability and card links synchronized when the catalogue changes.
@@ -1023,7 +1030,8 @@ for guide_slug, guide_title, category_id, guidance in editorial_guides:
     ]}
     if is_cashback:
         schema["@graph"][0]["dateModified"] = "2026-12-22"
-    guide_posts.append({"slug": guide_slug, "title": guide_title, "description": guidance, "standfirst": description, "url": canonical, "destination": destination, "body": body, "category": "Choosing a card", "schema": schema, "artwork": [{"url": card["imageUrl"], "name": card["name"]} for card in shortlist if card.get("imageUrl")][:2]})
+    guide_verified_on = max(([card.get("verifiedOn") or "" for card in shortlist] + (["2026-12-22"] if is_cashback else [])), default="") or None
+    guide_posts.append({"slug": guide_slug, "title": guide_title, "description": guidance, "standfirst": description, "url": canonical, "destination": destination, "body": body, "category": "Choosing a card", "verifiedOn": guide_verified_on, "schema": schema, "artwork": [{"url": card["imageUrl"], "name": card["name"]} for card in shortlist if card.get("imageUrl")][:2]})
 
 # Only publish issuer-specific closure pages where an official channel has been reviewed.
 for support in ISSUER_SUPPORT:

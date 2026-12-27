@@ -745,7 +745,7 @@ class StaticCatalogTests(unittest.TestCase):
     def test_guides_prioritizes_curated_comparisons_and_unique_factual_excerpts(self):
         from comparison_engine import TOP_COMPARISONS, comparison_excerpt
         source = (BUILD / 'guides/index.html').read_text()
-        cards = re.findall(r'<article class="post-card".*?</article>', source, re.S)
+        cards = re.findall(r'<article class="post-card" data-topic="Card comparisons".*?</article>', source, re.S)
         priority_count = len(TOP_COMPARISONS)
         self.assertGreater(len(cards), 20)
         for card, priority in zip(cards[:priority_count], TOP_COMPARISONS):
@@ -1758,11 +1758,12 @@ class StaticCatalogTests(unittest.TestCase):
         source = path.read_text()
         schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S).group(1))
         self.assertEqual(schema["@type"], "Blog")
-        expected = {f"{ORIGIN}/guides/{page.parent.name}/" for page in (BUILD / "guides").glob("*/index.html") if not page.parent.name.startswith(("close-", "news"))}
-        expected |= {self.documents[page].meta["canonical"] for page in (BUILD / "compare").glob("*/index.html")}
-        self.assertEqual({post["url"] for post in schema["blogPost"]}, expected)
-        self.assertTrue(expected.issubset(set(self.documents[path].links)))
+        expected_guides = {f"{ORIGIN}/guides/{page.parent.name}/" for page in (BUILD / "guides").glob("*/index.html") if not page.parent.name.startswith(("close-", "news"))}
+        expected_comparisons = {self.documents[page].meta["canonical"] for page in (BUILD / "compare").glob("*/index.html")}
+        self.assertEqual({post["url"] for post in schema["blogPost"]}, expected_guides)
+        self.assertTrue((expected_guides | expected_comparisons).issubset(set(self.documents[path].links)))
         self.assertEqual(source.count("<h1>"), 1)
+        self.assertIn('Credit card guides', source)
         self.assertIn('aria-label="Search guides"', source)
         self.assertIn('aria-label="Filter guides by topic"', source)
         self.assertIn('aria-live="polite"', source)
@@ -1813,11 +1814,16 @@ class StaticCatalogTests(unittest.TestCase):
 
     def test_article_library_is_visible_before_news(self):
         source = (BUILD / "guides" / "index.html").read_text()
-        self.assertLess(source.index('id="all-guides"'), source.index('class="top-news"'))
+        self.assertLess(source.index('class="top-news"'), source.index('id="all-guides"'))
+        self.assertLess(source.index('data-topic="Choosing a card"'), source.index('data-topic="Card comparisons"'))
+        self.assertIn('id="show-all-comparisons"', source)
         self.assertIn('All articles &amp; guides', source)
         self.assertIn('data-filter="Card comparisons"', source)
         self.assertIn('Read the comparison', source)
         self.assertGreaterEqual(source.count('class="post-card" data-topic='), 8)
+        news_block = re.search(r'<section class="top-news".*?</section>', source, re.S).group(0)
+        self.assertIn(f'{ORIGIN}/guides/news/', news_block)
+        self.assertNotIn('target="_blank"', news_block)
 
     def test_journal_articles_have_one_heading_and_related_reading(self):
         for path in (BUILD / "guides").glob("*/index.html"):

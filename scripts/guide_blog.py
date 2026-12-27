@@ -81,14 +81,26 @@ def shell(title, description, canonical, content, origin, schema, script=''):
 {render_footer(origin)}{script}<script type="text/javascript">var cId = '334577';(function(d, t){{var s = document.createElement('script');s.type = 'text/javascript';s.async = true;s.src = (document.location.protocol == 'https:' ? 'https://cdn0.cuelinks.com/js/' : 'http://cdn0.cuelinks.com/js/') + 'cuelinksv2.js';document.getElementsByTagName('body')[0].appendChild(s);}}());</script></body></html>'''
 
 
+def format_checked_date(value):
+    if not value:
+        return ''
+    try:
+        parsed = date.fromisoformat(str(value)[:10])
+    except ValueError:
+        return ''
+    return parsed.strftime('%d %b %Y').lstrip('0')
+
+
 def article_card(post, featured=False):
     category, title, url = (escape(post[key]) for key in ('category', 'title', 'url'))
     read_label = 'Read the comparison' if post['category'] == 'Card comparisons' else 'Read the guide'
     data = f'data-topic="{category}" data-search="{escape(post["title"] + " " + post["description"] + " " + post["category"])}"'
     badge = '<span class="popular-comparison">Popular Comparison</span>' if post.get('priorityRank') is not None else ''
+    checked_label = format_checked_date(post.get('verifiedOn'))
+    checked_html = f'<time datetime="{escape(str(post["verifiedOn"])[:10])}">Checked {checked_label}</time>' if checked_label else ''
     return f'''<article class="{'featured-post' if featured else 'post-card'}" {data}>
 <a class="cover-link" href="{url}" aria-label="Read {title}">{cover(post)}</a>
-<div class="post-card-content">{badge}<div class="article-meta"><span>{'Editor’s pick · ' if featured else ''}{category}</span><span>{minutes(post['body'])} min read</span></div>
+<div class="post-card-content">{badge}<div class="article-meta"><span>{'Editor’s pick · ' if featured else ''}{category}</span><span>{minutes(post['body'])} min read</span>{checked_html}</div>
 <h{'2' if featured else '3'}><a href="{url}">{title}</a></h{'2' if featured else '3'}><p>{escape(post['description'])}</p>
 <a class="read-link" href="{url}">{read_label} <span aria-hidden="true">↗</span></a></div></article>'''
 
@@ -108,9 +120,10 @@ def news_section(origin):
     for item in featured[:1]:
         checked = date.fromisoformat(item['verifiedOn'])
         label = checked.strftime('%d %B %Y').lstrip('0')
+        canonical = f"{origin}/guides/news/{escape(item['id'])}/"
         post = {'slug': item['id']}
-        cards.append(f'''<article class="post-card news-card"><a class="cover-link" href="{escape(item['sourceUrl'])}" target="_blank" rel="noopener noreferrer" aria-label="Read official source: {escape(item['headline'])}">{cover(post)}</a>
-<div class="post-card-content"><div class="article-meta"><span>{escape(item['statusLabel'])}</span><time datetime="{checked.isoformat()}">Verified {label}</time></div><h3><a href="{escape(item['sourceUrl'])}" target="_blank" rel="noopener noreferrer">{escape(item['headline'])}</a></h3><p>{escape(item['summary'])}</p><p class="news-caveat">{escape(item['availabilityNote'])}</p><a class="read-link" href="{escape(item['sourceUrl'])}" target="_blank" rel="noopener noreferrer">Read at {escape(item['sourceLabel'])} <span aria-hidden="true">↗</span></a></div></article>''')
+        cards.append(f'''<article class="post-card news-card"><a class="cover-link" href="{canonical}" aria-label="Read update: {escape(item['headline'])}">{cover(post)}</a>
+<div class="post-card-content"><div class="article-meta"><span>{escape(item['statusLabel'])}</span><time datetime="{checked.isoformat()}">Verified {label}</time></div><h3><a href="{canonical}">{escape(item['headline'])}</a></h3><p>{escape(item['summary'])}</p><p class="news-caveat">{escape(item['availabilityNote'])}</p><a class="read-link" href="{canonical}">Read the update <span aria-hidden="true">→</span></a></div></article>''')
     if not cards:
         return ''
     return f'''<section class="top-news" aria-labelledby="news-title"><div class="news-heading"><div><p class="eyebrow">THE LATEST FROM ISSUERS</p><h2 id="news-title">News <span>&amp; rule updates</span></h2><p>Fee, benefit and rewards changes with links to official sources.</p></div><a class="read-link" href="{origin}/guides/news/">View all updates <span aria-hidden="true">→</span></a></div><div class="article-grid">{''.join(cards)}</div><p class="news-disclosure">Dates show when FindMyBest.cards checked the source. Issuer terms control; check the notice for your specific card. <span>Editorial corrections: <a href="mailto:hi@findmybest.cards">hi@findmybest.cards</a>.</span></p></section>'''
@@ -153,19 +166,35 @@ def render_news_archive(origin, share):
 
 def render_index(posts, origin, share):
     posts = [post for post in posts if post['category'] != 'Card management']
-    ordered = sorted(posts, key=lambda post: (0, post['priorityRank']) if post.get('priorityRank') is not None else (2, post['slug']) if post['category'] == 'Card comparisons' else (1, post['slug']))
-    categories = list(dict.fromkeys(post['category'] for post in posts))
+    ordered = sorted(
+        posts,
+        key=lambda post: (
+            (1, post['priorityRank']) if post.get('priorityRank') is not None
+            else (2, post['slug']) if post['category'] == 'Card comparisons'
+            else (0, post['slug'])
+        ),
+    )
+    guide_only = [post for post in ordered if post['category'] != 'Card comparisons']
+    comparison_count = len(ordered) - len(guide_only)
+    categories = list(dict.fromkeys(post['category'] for post in ordered))
     filters = '<button type="button" data-filter="all" aria-pressed="true">All articles</button>' + ''.join(f'<button type="button" data-filter="{escape(cat)}" aria-pressed="false">{escape(cat)}</button>' for cat in categories)
     cards = ''.join(article_card(post) for post in ordered)
-    description = 'Find the card that fits your spending. Check fees + 18% GST, reward caps and exclusions before you apply.'
-    content = f'''<section class="journal-hero wrap"><p class="eyebrow">THE FINDMYBEST.CARDS JOURNAL</p><h1>News, offers <span>&amp; insights</span></h1><p class="hero-description">{description}</p></section>
+    description = 'Guides, comparisons and rule updates for Indian credit cards. Check fees + 18% GST, reward caps and exclusions before you apply.'
+    show_more = (
+        f'<div class="library-actions" id="comparison-actions" hidden>'
+        f'<button type="button" class="show-more-btn" id="show-all-comparisons">Show all {comparison_count} comparisons</button>'
+        f'<a class="read-link" href="{origin}/compare/">Open comparison directory <span aria-hidden="true">›</span></a>'
+        f'</div>'
+        if comparison_count > 6 else ''
+    )
+    content = f'''<section class="journal-hero wrap"><p class="eyebrow">THE FINDMYBEST.CARDS JOURNAL</p><h1>Credit card guides <span>&amp; news</span></h1><p class="hero-description">{description}</p></section>
 <div class="wrap journal-content">
+{news_section(origin)}
 <section id="all-guides" class="article-library" aria-labelledby="library-title"><div class="library-heading"><div><p class="eyebrow">THE FULL FINDMYBEST.CARDS LIBRARY</p><h2 id="library-title">All articles &amp; guides</h2></div><label class="search-label"><span>Search guides</span><input type="search" id="guide-search" placeholder="Search a topic or issuer…" aria-label="Search guides"></label></div>
 <div class="topic-filters" role="group" aria-label="Filter guides by topic">{filters}</div><p id="result-count" class="result-count" role="status" aria-live="polite">{len(posts)} articles to explore</p>
-<div class="article-grid">{cards}</div><div id="no-results" class="empty-state" hidden><h3>No guides found</h3><p>Try another topic or issuer.</p><button type="button" id="reset-search">Show all guides</button></div></section>
-{news_section(origin)}
+<div class="article-grid">{cards}</div>{show_more}<div id="no-results" class="empty-state" hidden><h3>No guides found</h3><p>Try another topic or issuer.</p><button type="button" id="reset-search">Show all guides</button></div></section>
 <section class="editorial-note"><p class="eyebrow">A LITTLE CLARITY GOES A LONG WAY</p><h2>Useful advice, with the fine print.</h2><p>Our guides connect you to maintained card details and official issuer sources. Shortlists are editorial starting points, not approval promises or paid rankings.</p><a class="read-link" href="{origin}/methodology/">How we research cards <span aria-hidden="true">↗</span></a></section><div class="index-share">{share}</div></div>'''
-    schema = {'@context': 'https://schema.org', '@type': 'Blog', 'name': 'FindMyBest.cards Journal', 'description': description, 'url': f'{origin}/guides/', 'blogPost': [{'@type': 'BlogPosting', 'headline': p['title'], 'url': p['url'], 'description': p['description']} for p in ordered]}
+    schema = {'@context': 'https://schema.org', '@type': 'Blog', 'name': 'FindMyBest.cards Journal', 'description': description, 'url': f'{origin}/guides/', 'blogPost': [{'@type': 'BlogPosting', 'headline': p['title'], 'url': p['url'], 'description': p['description']} for p in guide_only]}
     script = '<script>' + (TEMPLATES / 'guide-blog.js').read_text() + '</script>'
     return shell('Credit Card Guides & Comparisons in India | FindMyBest.cards', description, f'{origin}/guides/', content, origin, schema, script)
 
