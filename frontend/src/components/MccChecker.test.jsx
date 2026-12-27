@@ -77,3 +77,17 @@ test("search tab surfaces indicative Indian brand MCC suggestions without claimi
   await act(async () => brandBox.querySelector("button").click());
   expect(container.querySelector('[aria-label="Lookup result"]').textContent).toContain("5812");
 });
+
+test("search tab resolves Hinglish everyday terms to valid indicative MCCs", async () => {
+  await act(async () => container.querySelector("#mcc-tab-search").click());
+  const search = container.querySelector('[aria-label="Search MCC codes"]');
+  for (const [term, expectedCode] of [["bijli", "4900"], ["kirana", "5411"], ["dawai", "5912"]]) {
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(Object.getPrototypeOf(search), "value").set.call(search, term);
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    const brandBox = container.querySelector('[aria-label="Indicative brand MCC matches"]');
+    expect(brandBox).not.toBeNull();
+    expect(brandBox.textContent).toContain(expectedCode);
+  }
+});

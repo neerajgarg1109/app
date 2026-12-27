@@ -168,7 +168,7 @@ export default function MccChecker() {
   };
 
   const matches = useMemo(() => query.trim() ? searchMccCodes(query, 1000) : [], [query]);
-  const brandMatches = useMemo(() => query.trim() ? searchBrandMccs(query, 6) : [], [query]);
+  const brandMatches = useMemo(() => query.trim() ? searchBrandMccs(query, 8) : [], [query]);
   const recommendations = useMemo(() => {
     const record = result?.record;
     if (!record) return [];
@@ -292,7 +292,7 @@ export default function MccChecker() {
                   aria-label="Search MCC codes"
                   value={query}
                   onChange={(event) => { setQuery(event.target.value); setSearchHint(""); setResult(null); }}
-                  placeholder="Try 5411, Swiggy, IOCL, grocery, rent…"
+                  placeholder="Try 5411, Swiggy, IOCL, kirana, bijli, rent…"
                   className="w-full min-w-0 bg-transparent py-2.5 text-base outline-none"
                   style={{ color: "#111318" }}
                 />
