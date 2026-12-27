@@ -283,17 +283,37 @@ def listing_action(card, source):
     return f'<span>{html.escape(label)}</span>'
 
 
-def card_links(cards, source, *, notes=None, placeholder="e.g. SBI Cashback", show_issuer=True, initial_limit=0):
+def card_links(cards, source, *, notes=None, placeholder="e.g. SBI Cashback", show_issuer=True, initial_limit=0, tags=None, badges=None, filters=None, compact=False):
     notes = notes or {}
+    tags = tags or {}
+    badges = badges or {}
     label = "Search by card or issuer" if show_issuer else "Search cards"
     controls = directory_controls(label, placeholder, sortable=True) if len(cards) >= 6 else ""
+    if controls and filters:
+        chips = "".join(
+            f'<button type="button" data-dir-filter="{html.escape(fid, quote=True)}" aria-pressed="{"true" if fid == "all" else "false"}">{html.escape(flabel)}</button>'
+            for fid, flabel in filters
+        )
+        filter_bar = f'<div class="directory-filter-chips" role="group" aria-label="Filter cards" data-dir-filters hidden>{chips}</div>'
+        controls = controls.replace('<div class="directory-info">', filter_bar + '<div class="directory-info">', 1)
     limit_attr = f' data-initial-limit="{initial_limit}"' if initial_limit and len(cards) > initial_limit else ""
-    return f'<section id="card-list" data-directory="cards"{limit_attr}>{controls}<div class="grid directory-cards">' + "".join(
+    grid_cls = "grid directory-cards directory-cards--compact" if compact else "grid directory-cards"
+    note_cls = ' class="card-note"' if compact else ''
+    fee_cls = ' class="card-fee-line"' if compact else ''
+    def render_badges(cid):
+        items = badges.get(cid) or []
+        if not items:
+            return ''
+        spans = ''.join(f'<span class="card-badge{" card-badge--" + tone if tone else ""}">{html.escape(text)}</span>' for text, tone in items)
+        return f'<div class="card-badges">{spans}</div>'
+    return f'<section id="card-list" data-directory="cards"{limit_attr}>{controls}<div class="{grid_cls}">' + "".join(
         f'<article class="card" data-fee="{card["annualFeeAmount"] if card.get("annualFeeAmount") is not None else ""}" '
-        f'data-search="{html.escape(card["name"] + " " + card["issuer"], quote=True)}">{card_artwork(card, placeholder=True)}<h2><a href="{ORIGIN}/cards/{html.escape(card["id"])}/">{html.escape(card["name"])}</a></h2>'
+        + (f'data-tags="{html.escape(" ".join(tags.get(card["id"], ())), quote=True)}" ' if tags else '')
+        + f'data-search="{html.escape(card["name"] + " " + card["issuer"], quote=True)}">{card_artwork(card, placeholder=True)}<h2><a href="{ORIGIN}/cards/{html.escape(card["id"])}/">{html.escape(card["name"])}</a></h2>'
         + (f'<p class="muted">{html.escape(card["issuer"])}</p>' if show_issuer else '')
-        + f'<p>{html.escape(explicit_fee_tax(notes.get(card["id"], card.get("rewardLine", ""))))}</p>'
-        f'<p><strong>Annual fee:</strong> {html.escape(fee_copy(card))}</p>'
+        + render_badges(card["id"])
+        + f'<p{note_cls}>{html.escape(explicit_fee_tax(notes.get(card["id"], card.get("rewardLine", ""))))}</p>'
+        f'<p{fee_cls}><strong>Annual fee:</strong> {html.escape(fee_copy(card))}</p>'
         f'<p><a href="{ORIGIN}/cards/{html.escape(card["id"])}/">View details</a> '
         + listing_action(card, source) + '</p></article>'
         for card in cards
@@ -1092,9 +1112,75 @@ updates_body = f'''<h1>FindMyBest.cards catalogue source-check history</h1>
 <p>For announced launches and benefit changes, use the <a href="{ORIGIN}/guides/news/">sourced credit-card news archive</a>. For the research process and downloadable source-linked data, read the <a href="{ORIGIN}/methodology/">FindMyBest.cards methodology</a>.</p>'''
 write(Path("updates"), page("Indian credit card catalogue updates | FindMyBest.cards", updates_description, f"{ORIGIN}/updates/", f"{ORIGIN}/guides/news/", updates_body))
 
+def _lounge_text(card):
+    return " ".join([*(card.get("loungeBenefits") or []), *[line for line in card.get("highlights", []) if "lounge" in line.lower()]])
+
+
+def _lounge_note(card):
+    candidates = [*(card.get("loungeBenefits") or []), *[line for line in card.get("highlights", []) if "lounge" in line.lower()]]
+    for line in candidates:
+        clean = re.sub(r"\s+", " ", re.sub(r";\s*$", "", re.sub(r"\.;", ".", str(line)))).strip()
+        if "lounge" in clean.lower():
+            if len(clean) > 155:
+                clean = clean[:152].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+            return clean
+    return card.get("rewardLine", "")
+
+
+def _lounge_tags(card):
+    txt = _lounge_text(card).lower()
+    cleaned = re.sub(r"(?:does not|doesn.t|no)\s+(?:include|offer|have)?\s*(?:free|complimentary)?\s*(?:overseas|international)[^.;]*", "", txt)
+    has_i = ("does not include free overseas" not in txt) and any(k in cleaned for k in ("international", "overseas", "outside india", "global lounge", "priority pass"))
+    has_d = "domestic" in txt or "india" in txt or not has_i
+    tags = []
+    if has_d:
+        tags.append("domestic")
+    if has_i:
+        tags.append("international")
+    if card.get("annualFeeAmount") == 0 or "lifetime free" in str(card.get("feeType", "")).lower():
+        tags.append("ltf")
+    if "spend" in txt and "no spend" not in txt:
+        tags.append("spend")
+    return tags
+
+
+def _lounge_badges(tags):
+    items = []
+    if "domestic" in tags and "international" in tags:
+        items.append(("Domestic & Intl", ""))
+    elif "international" in tags:
+        items.append(("International", ""))
+    elif "domestic" in tags:
+        items.append(("Domestic", "neutral"))
+    if "ltf" in tags:
+        items.append(("Lifetime free", "neutral"))
+    elif "spend" in tags:
+        items.append(("Spend rule", "amber"))
+    return items
+
+
 lounge_cards = [card for card in CARDS if has_current_lounge(card)]
-lounge_description = f"Complete directory of {len(lounge_cards)} Indian credit cards mentioning domestic or international airport lounge access, with visit caps and spend rules."
-lounge_body = f'<h1>All airport lounge credit cards (domestic &amp; international)</h1><p>{html.escape(lounge_description)}</p><p>Need domestic-only spend rules? See <a href="{ORIGIN}/categories/domestic-lounge/">domestic airport lounge cards &amp; spend thresholds</a>.</p><p><a class="cta cta--secondary" href="{ORIGIN}/lounge-checker/">Check spend thresholds in Lounge Checker →</a></p><p class="muted">Access rules can depend on airport, terminal, network, spend thresholds and quarterly limits. Confirm current eligibility in the linked issuer terms before travelling.</p>{card_links(lounge_cards, "lounges", placeholder="e.g. HDFC Regalia Gold", initial_limit=24)}'
+lounge_tags_map = {card["id"]: _lounge_tags(card) for card in lounge_cards}
+lounge_notes_map = {card["id"]: _lounge_note(card) for card in lounge_cards}
+lounge_badges_map = {card["id"]: _lounge_badges(lounge_tags_map[card["id"]]) for card in lounge_cards}
+lounge_filters = [
+    ("all", f"All ({len(lounge_cards)})"),
+    ("domestic", f"Domestic ({sum(1 for t in lounge_tags_map.values() if 'domestic' in t)})"),
+    ("international", f"International ({sum(1 for t in lounge_tags_map.values() if 'international' in t)})"),
+    ("ltf", f"Lifetime free ({sum(1 for t in lounge_tags_map.values() if 'ltf' in t)})"),
+    ("spend", f"Spend-based ({sum(1 for t in lounge_tags_map.values() if 'spend' in t)})"),
+]
+lounge_description = f"Compare {len(lounge_cards)} Indian credit cards with domestic or international airport lounge access, visit caps and spend rules."
+lounge_body = f'''<section class="tool-hero">
+<h1>Airport lounge credit cards</h1>
+<p class="tool-hero-sub">{len(lounge_cards)} Indian credit cards with domestic or international airport lounge access.</p>
+<div class="lounge-hero-actions">
+<a class="cta" href="{ORIGIN}/lounge-checker/">Check lounge spend rules →</a>
+<a class="cta cta--secondary" href="{ORIGIN}/categories/domestic-lounge/">Domestic spend rules</a>
+</div>
+<p class="tool-privacy-line">Access depends on airport, terminal, network, spend thresholds and quarterly limits — confirm issuer terms before travelling.</p>
+</section>
+{card_links(lounge_cards, "lounges", notes=lounge_notes_map, placeholder="e.g. HDFC Regalia Gold", initial_limit=24, tags=lounge_tags_map, badges=lounge_badges_map, filters=lounge_filters, compact=True)}'''
 write(Path("lounges"), page("All airport lounge cards in India: Directory | FindMyBest", lounge_description, f"{ORIGIN}/lounges/", f"{ORIGIN}/categories/travel/", lounge_body))
 
 restricted_cards = [(card, access) for card in CARDS

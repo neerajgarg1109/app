@@ -332,19 +332,23 @@
     const controls = directory.querySelector('.directory-controls');
     if (!controls) continue;
     const input = controls.querySelector('input');
-    const reset = controls.querySelector('button');
+    const reset = controls.querySelector('.directory-info button') || controls.querySelector('button');
     const count = controls.querySelector('[role="status"]');
     const empty = controls.querySelector('.directory-empty');
     const sort = controls.querySelector('select');
+    const filterWrap = controls.querySelector('[data-dir-filters]');
+    const filterBtns = filterWrap ? [...filterWrap.querySelectorAll('[data-dir-filter]')] : [];
     const list = directory.querySelector('.grid, ul, .article-grid');
     const items = [...list.children].map((element, index) => ({
       element, index,
       text: words(element.dataset.search || element.textContent),
+      tags: (element.dataset.tags || '').split(/\s+/).filter(Boolean),
       fee: element.dataset.fee ? Number(element.dataset.fee) : Infinity,
       name: element.querySelector('h2, a')?.textContent || '',
     }));
     const limit = Number(directory.dataset.initialLimit || 0);
     let expanded = !limit || items.length <= limit;
+    let activeFilter = 'all';
     let moreWrap = null;
     let moreBtn = null;
     if (!expanded) {
@@ -359,12 +363,13 @@
     }
     const update = () => {
       const tokens = words(input.value).split(' ').filter(Boolean);
-      const filtering = tokens.length > 0;
+      const filtering = tokens.length > 0 || activeFilter !== 'all';
       const cap = (expanded || filtering || Boolean(sort?.value)) ? Infinity : limit;
       let matching = 0;
       let visible = 0;
-      for (const {element, text} of items) {
-        const match = tokens.every(token => text.includes(token));
+      for (const {element, text, tags} of items) {
+        const tagOk = activeFilter === 'all' || tags.includes(activeFilter);
+        const match = tagOk && tokens.every(token => text.includes(token));
         if (match) matching++;
         const show = match && matching <= cap;
         element.hidden = !show;
@@ -374,7 +379,7 @@
         ? 'Showing ' + visible + ' of ' + matching + ' ' + directory.dataset.directory
         : visible + ' of ' + items.length + ' ' + directory.dataset.directory;
       empty.hidden = matching !== 0;
-      reset.disabled = !input.value && !sort?.value;
+      reset.disabled = !input.value && !sort?.value && activeFilter === 'all';
       if (moreWrap) moreWrap.hidden = visible >= matching;
     };
     const reorder = () => {
@@ -384,11 +389,25 @@
       list.append(...ordered.map(item => item.element));
       update();
     };
+    if (filterWrap && filterBtns.length) {
+      filterWrap.hidden = false;
+      for (const btn of filterBtns) {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.dirFilter || 'all';
+          for (const other of filterBtns) other.setAttribute('aria-pressed', String(other === btn));
+          update();
+        });
+      }
+    }
     input.addEventListener('input', update);
     sort?.addEventListener('change', reorder);
     reset.addEventListener('click', () => {
       input.value = '';
       if (sort) sort.value = '';
+      if (filterBtns.length) {
+        activeFilter = 'all';
+        for (const btn of filterBtns) btn.setAttribute('aria-pressed', String(btn.dataset.dirFilter === 'all'));
+      }
       reorder();
       input.focus();
     });

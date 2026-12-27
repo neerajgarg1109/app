@@ -239,7 +239,7 @@ ISSUER_THEMES = {
 def fallback_card_face(card, *, compact=False):
     issuer = str(card.get('issuer') or '').strip()
     start, end, monogram = ISSUER_THEMES.get(issuer, ('#333c4d', '#1a202b', ''.join(w[0] for w in issuer.split()[:2]).upper() or 'CB'))
-    short_issuer = issuer
+    short_issuer = 'Standard Chartered' if issuer == 'Standard Chartered Bank' else issuer
     for suffix in (' Small Finance Bank', ' Bank of India', ' Mahindra Bank', ' India'):
         if short_issuer.endswith(suffix):
             short_issuer = short_issuer[:-len(suffix)].strip()

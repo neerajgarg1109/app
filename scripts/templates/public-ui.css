@@ -218,8 +218,8 @@ main .directory-cards > article > .product-image--empty {
 }
 .card-face-fallback--compact .card-face-fallback__chip { width: 22px; height: 16px; border-radius: 4px; }
 .card-face-fallback__issuer {
-  font-size: 9px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: rgba(255,255,255,0.78);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 65%;
+  font-size: 8.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: rgba(255,255,255,0.78);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 74%;
 }
 .card-face-fallback__meta { min-width: 0; }
 .card-face-fallback__name {
@@ -231,10 +231,42 @@ main .directory-cards > article > .product-image--empty {
 .card-face-fallback__note { display: block; margin-top: 2px; font-size: 8px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.56); white-space: nowrap; }
 .card-face-fallback__net { font-size: 9px; font-weight: 600; letter-spacing: 0.06em; color: rgba(255,255,255,0.82); flex-shrink: 0; white-space: nowrap; }
 main .card-intro .card-face-fallback { width: 220px; flex-shrink: 0; margin: 0; }
+.lounge-hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 16px 0 0; }
+.lounge-hero-actions .cta {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px;
+  border-radius: 999px; font-size: 14px; font-weight: 600; text-decoration: none; box-sizing: border-box;
+  background: #0862d0; color: #fff; border: 1px solid #0862d0;
+}
+.lounge-hero-actions .cta:hover { background: #064fa8; border-color: #064fa8; text-decoration: none; }
+.lounge-hero-actions .cta.cta--secondary { background: #fff; color: #111318; border-color: #d5dbe6; }
+.lounge-hero-actions .cta.cta--secondary:hover { background: #f3f5f9; border-color: #0862d0; color: #0862d0; }
+.directory-filter-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 2px; }
+.directory-filter-chips[hidden] { display: none; }
+.directory-filter-chips button {
+  min-height: 36px; padding: 6px 13px; border-radius: 999px; border: 1px solid #d5dbe6;
+  background: #fff; color: #3c424d; font: 600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif; cursor: pointer;
+}
+.directory-filter-chips button:hover { border-color: #0862d0; color: #0862d0; }
+.directory-filter-chips button[aria-pressed="true"] { background: #0862d0; border-color: #0862d0; color: #fff; }
+.directory-info button { min-height: 44px; padding: 0 12px; }
+.card-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.card-badge {
+  display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; line-height: 1.2; background: #e8f1fd; color: #0862d0;
+}
+.card-badge--neutral { background: #f3f5f9; color: #4b525f; }
+.card-badge--amber { background: #fff3dc; color: #8a5200; }
+main .directory-cards--compact > article { gap: 9px; padding: 20px; }
+main .directory-cards--compact > article > h2 { font-size: 18px; }
+main .directory-cards--compact > article > p.card-note {
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 14px; line-height: 1.5; color: #4b525f;
+}
+main .directory-cards--compact > article > p.card-fee-line { font-size: 13px; line-height: 1.4; color: #3c424d; }
 main .directory-more { display: flex; align-items: center; justify-content: center; margin: 22px 0 6px; }
 main .directory-more button {
-  border: 1px solid #d5dbe6; border-radius: 999px; background: #fff; color: #111318;
-  padding: 11px 22px; font: 600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif; cursor: pointer;
+  min-height: 44px; border: 1px solid #d5dbe6; border-radius: 999px; background: #fff; color: #111318;
+  padding: 10px 22px; font: 600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif; cursor: pointer;
 }
 main .directory-more button:hover { border-color: #0862d0; color: #0862d0; background: #f3f5f9; }
 @media (max-width: 640px) {
@@ -242,6 +274,8 @@ main .directory-more button:hover { border-color: #0862d0; color: #0862d0; backg
   main .card-intro .card-face-fallback .card-face-fallback__chip { width: 20px; height: 14px; border-radius: 3px; }
   main .card-intro .card-face-fallback .card-face-fallback__name { font-size: 11px; }
   main .directory-cards > article > .product-image--empty { height: 112px; }
+  .lounge-hero-actions .cta { width: 100%; }
+  .directory-filter-chips button { min-height: 40px; }
 }
 
 /* Minimal tool pages & filterable MCC reference table */

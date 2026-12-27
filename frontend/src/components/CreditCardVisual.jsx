@@ -95,7 +95,7 @@ export default function CreditCardVisual({ card, floating = false, size = "md" }
   const [start, end, monogram] = cardTheme(card.issuer);
   const isThumb = size === "thumbnail";
   const isSmall = size === "sm";
-  const shortIssuer = String(card.issuer || "").replace(/\s*(Small Finance Bank|Bank of India|Mahindra Bank|India)$/i, "").trim() || monogram;
+  const shortIssuer = (card.issuer === "Standard Chartered Bank" ? "Standard Chartered" : String(card.issuer || "").replace(/\s*(Small Finance Bank|Bank of India|Mahindra Bank|India)$/i, "").trim()) || monogram;
   const network = cleanNetworkLabel(card.network);
 
   return (
