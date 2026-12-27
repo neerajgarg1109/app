@@ -944,16 +944,19 @@ for category in CATEGORIES:
         if len(cat_page_title) > 60:
             cat_page_title = f'All {category_title(category)} in India | FindMyBest'
     elif category["id"] == "domestic-lounge":
-        intent_callout = f'<p>Comparing international lounge access too? Browse <a href="{ORIGIN}/lounges/">all airport lounge credit cards</a>, or verify your spend window in the <a href="{ORIGIN}/lounge-checker/">lounge access checker</a>.</p>'
-        cat_h1 = "Domestic airport lounge cards & spend thresholds"
-        cat_page_title = "Domestic lounge cards & spend rules | FindMyBest.cards"
+        intent_callout = (f'<div class="lounge-hero-actions" style="justify-content:flex-start;margin-bottom:14px">'
+                          f'<a class="cta" href="{ORIGIN}/lounge-checker/">Check if your card qualifies →</a>'
+                          f'<a class="cta cta--secondary" href="{ORIGIN}/lounges/">← All lounge cards</a></div>')
+        cat_h1 = "Domestic airport lounge credit cards"
+        cat_page_title = "Domestic airport lounge cards | FindMyBest.cards"
     else:
         cat_h1 = f'{category_title(category)} in India'
         cat_page_title = f'{category_title(category)} in India | FindMyBest.cards'
         if len(cat_page_title) > 60:
             cat_page_title = f'{category_title(category)} in India | FindMyBest'
-    cat_tools_line = f'<p class="muted">Spot excluded merchant categories with the <a href="{ORIGIN}/mcc-checker/">MCC &amp; QR checker</a>, compare lounge spend windows in the <a href="{ORIGIN}/lounge-checker/">lounge checker</a>, or track recent issuer revisions on <a href="{ORIGIN}/guides/news/">card news &amp; rule updates</a>.</p>'
-    body = (f'<nav class="card-breadcrumb" aria-label="Breadcrumb"><a href="{ORIGIN}/catalog/">Credit cards</a> / {html.escape(category_title(category))}</nav>'
+    cat_tools_line = f'<p class="muted">Spot excluded merchant categories with the <a href="{ORIGIN}/mcc-checker/">MCC &amp; QR checker</a>, check lounge eligibility in the <a href="{ORIGIN}/lounge-checker/">lounge checker</a>, or track recent issuer revisions on <a href="{ORIGIN}/guides/news/">card news &amp; updates</a>.</p>'
+    crumb_parent = f'<a href="{ORIGIN}/lounges/">Airport lounge cards</a> / Domestic' if category["id"] == "domestic-lounge" else f'<a href="{ORIGIN}/catalog/">Credit cards</a> / {html.escape(category_title(category))}'
+    body = (f'<nav class="card-breadcrumb" aria-label="Breadcrumb">{crumb_parent}</nav>'
             f'<h1>{html.escape(cat_h1)}</h1><p>{html.escape(description)}</p>{intent_callout}'
             f'<div class="page-jumps"><a href="#card-list">See {len(matches)} matching cards ↓</a></div>'
             f'{category_research(category["id"], ORIGIN)}{examples}'
@@ -1155,7 +1158,7 @@ def _lounge_badges(tags):
     if "ltf" in tags:
         items.append(("Lifetime free", "neutral"))
     elif "spend" in tags:
-        items.append(("Spend rule", "amber"))
+        items.append(("Min. spend", "amber"))
     return items
 
 
@@ -1168,15 +1171,14 @@ lounge_filters = [
     ("domestic", f"Domestic ({sum(1 for t in lounge_tags_map.values() if 'domestic' in t)})"),
     ("international", f"International ({sum(1 for t in lounge_tags_map.values() if 'international' in t)})"),
     ("ltf", f"Lifetime free ({sum(1 for t in lounge_tags_map.values() if 'ltf' in t)})"),
-    ("spend", f"Spend-based ({sum(1 for t in lounge_tags_map.values() if 'spend' in t)})"),
+    ("spend", f"Min. spend ({sum(1 for t in lounge_tags_map.values() if 'spend' in t)})"),
 ]
-lounge_description = f"Compare {len(lounge_cards)} Indian credit cards with domestic or international airport lounge access, visit caps and spend rules."
+lounge_description = f"Compare {len(lounge_cards)} Indian credit cards with domestic or international airport lounge access, visit caps and spend requirements."
 lounge_body = f'''<section class="tool-hero">
 <h1>Airport lounge credit cards</h1>
 <p class="tool-hero-sub">{len(lounge_cards)} Indian credit cards with domestic or international airport lounge access.</p>
 <div class="lounge-hero-actions">
-<a class="cta" href="{ORIGIN}/lounge-checker/">Check lounge spend rules →</a>
-<a class="cta cta--secondary" href="{ORIGIN}/categories/domestic-lounge/">Domestic spend rules</a>
+<a class="cta" href="{ORIGIN}/lounge-checker/">Check if your card qualifies →</a>
 </div>
 <p class="tool-privacy-line">Access depends on airport, terminal, network, spend thresholds and quarterly limits — confirm issuer terms before travelling.</p>
 </section>
@@ -1537,11 +1539,12 @@ wallet_picker_body = f'''<h1>My Wallet: Best Card for This Spend</h1>
 wallet_schema = {"@context": "https://schema.org", "@type": "WebApplication", "name": "FindMyBest.cards My Wallet Card Picker", "url": f"{ORIGIN}/wallet-picker/", "description": "Compare illustrative credit card rewards for a purchase using cards already in your wallet. Wallet selections are stored locally in the browser.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript and local browser storage for wallet persistence.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": ORG_SCHEMA}
 write(Path("wallet-picker"), page("Best Card for This Spend: My Wallet Picker | FindMyBest.cards", "Choose cards you hold and compare estimated rewards, annual fees, caps and issuer watchouts for a purchase. Your wallet stays in your browser.", f"{ORIGIN}/wallet-picker/", f"{ORIGIN}/wallet-picker/", wallet_picker_body, structured_data=wallet_schema, include_affiliate=False))
 
-lounge_checker_body = f'''<h1>2026 lounge access and spend criteria checker</h1>
-<p>Compare published domestic and international lounge access rules, visit quotas and spend windows. The interactive checker evaluates your selected cards or saved wallet entirely in your browser.</p>
+lounge_checker_body = f'''<p class="card-breadcrumb"><a href="{ORIGIN}/lounges/">← All airport lounge credit cards</a></p>
+<h1>Airport lounge eligibility checker (2026)</h1>
+<p>Check whether your card qualifies for domestic or international lounge visits and how much you need to spend first. Runs completely in your browser using your selected cards or saved wallet.</p>
 <p class="card"><strong>Privacy:</strong> Wallet card IDs and lounge spend inputs stay in browser localStorage. Nothing is uploaded. Always confirm eligible lounge terminals and transaction settlement timing before travel.</p>
 <section class="card" aria-label="Lounge access checker">{embedded_tool("lounge-checker", "2026 Lounge Access and Spend Criteria Checker", 1450)}</section>
-<h2>Selected issuer rules at a glance</h2><p>These examples are a compact reference, not a complete list of cards or lounge locations. Thresholds apply to the issuer-defined window; confirm the current product terms before relying on access.</p>
+<h2>Quick reference: spending requirements</h2><p>These examples are a compact reference, not a complete list of cards or lounge locations. Thresholds apply to the issuer-defined window; confirm the current product terms before relying on access.</p>
 <div class="table-scroll"><table><thead><tr><th scope="col">Card / programme</th><th scope="col">Access rule in the published terms</th><th scope="col">Window and important note</th></tr></thead><tbody>
 <tr><td>Axis ACE</td><td>Domestic lounge access; 4 visits per year listed</td><td>₹50,000 eligible settled spend in the previous 3 calendar months. Settlement can take up to five working days.</td></tr>
 <tr><td>Axis ATLAS, Magnus and Horizon</td><td>Domestic spend test waived for these listed premium cards</td><td>Visit quotas and network variants differ; check the exact card programme and current lounge list.</td></tr>
