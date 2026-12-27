@@ -10,8 +10,9 @@ test("shows distinct value and reward calculators in navigation", async () => {
  await act(async () => root.render(<CustomerNav />));
  const links = Array.from(container.querySelectorAll(".main-navigation-links a:not(.nav-search-trigger)"));
  expect(links.map(a => a.getAttribute("href"))).toEqual(["/", "/catalog/", "/compare/", "/quiz/", "/calculator/", "/guides/", "/reward-calculator/", "/mcc-checker/", "/wallet-picker/", "/lounge-checker/", "/lounges/"]);
- expect(container.querySelectorAll(".main-navigation-links > a")).toHaveLength(6);
- expect(container.querySelectorAll("#nav-tools > a")).toHaveLength(5);
+ expect(container.querySelectorAll(".main-navigation-links > a")).toHaveLength(11);
+ expect(container.querySelector(".nav-toggle")).toBeNull();
+ expect(container.querySelector("#nav-tools")).toBeNull();
  expect(links[4].textContent).toContain("Value Calculator");
  expect(links[6].textContent).toBe("Reward & Transfer Calculator");
  expect(links[0].getAttribute("aria-current")).toBe("page");

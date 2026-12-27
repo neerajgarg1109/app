@@ -62,9 +62,7 @@ def render_navigation(origin, canonical, journal=False):
         links.append(f'<a href="{html.escape(url, quote=True)}"{home_class}{current}>{html.escape(item["label"])}</a>')
     modifier = ' journal-main-navigation' if journal else ''
     return f'''<nav id="site-main-navigation" class="main-navigation{modifier}" aria-label="Main navigation" data-public-navigation><div class="main-navigation-links">
-{"".join(links[:6])}
-<button hidden type="button" class="nav-toggle" aria-label="More tools and guides" aria-expanded="false" aria-controls="nav-tools">More</button>
-<div class="nav-more-links" id="nav-tools">{"".join(links[6:])}</div>
+{"".join(links)}
 </div></nav>'''
 
 

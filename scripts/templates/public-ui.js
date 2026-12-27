@@ -1,7 +1,6 @@
 // Enhance the static links in place. The full lists are available without JavaScript.
 (() => {
   const nav = document.querySelector('.main-navigation[data-public-navigation]');
-  const toggle = nav?.querySelector('.nav-toggle');
   const mobileMenu = document.querySelector('[data-public-menu]');
   function closeMenu() {
     nav?.classList.remove('is-mobile-open');
@@ -22,18 +21,6 @@
     });
     document.addEventListener('click', event => {
       if (!event.composedPath().includes(nav) && !event.composedPath().includes(mobileMenu)) closeMenu();
-    });
-  }
-  if (toggle) {
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
-    });
-    nav.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.focus();
-      }
     });
   }
 
@@ -61,7 +48,6 @@
       closeMenu();
       searchPanel.hidden = false;
       searchRoot.classList.add('is-open');
-      toggle?.setAttribute('aria-expanded', 'false');
       searchTrigger.setAttribute('aria-expanded', 'true');
       input.setAttribute('aria-expanded', 'true');
       loadSearch();

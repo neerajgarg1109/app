@@ -31,17 +31,15 @@ function activeDestination() {
 }
 
 export default function CustomerNav({ onHome } = {}) {
-  const [expanded, setExpanded] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [, setRouteTick] = useState(0);
-  const toggle = useRef(null);
   const nav = useRef(null);
   useEffect(() => {
     const syncRoute = () => setRouteTick((tick) => tick + 1);
     window.addEventListener("hashchange", syncRoute);
     window.addEventListener("popstate", syncRoute);
-    const closeMenu = () => { setExpanded(false); setMobileOpen(false); };
-    const toggleMenu = () => { setExpanded(false); setMobileOpen(value => !value); };
+    const closeMenu = () => setMobileOpen(false);
+    const toggleMenu = () => setMobileOpen(value => !value);
     const outside = event => {
       if (!event.composedPath().includes(nav.current) && !(event.target instanceof Element && event.target.closest(".header-menu-toggle"))) closeMenu();
     };
@@ -65,7 +63,7 @@ export default function CustomerNav({ onHome } = {}) {
       className: href === "/" ? "nav-home-link" : undefined,
       "aria-current": active === href ? "page" : undefined,
       onClick: (event) => {
-        setExpanded(false); setMobileOpen(false);
+        setMobileOpen(false);
         if (href === "/" && onHome) { event.preventDefault(); onHome(); }
       },
     };
@@ -77,16 +75,12 @@ export default function CustomerNav({ onHome } = {}) {
 
   return (
     <nav ref={nav} id="site-main-navigation" data-menu-ready className={`main-navigation${mobileOpen ? " is-mobile-open" : ""}`} aria-label="Main navigation" onKeyDown={(event) => {
-      if (event.key === "Escape" && expanded) { setExpanded(false); toggle.current.focus(); }
       if (event.key === "Escape" && mobileOpen) {
         setMobileOpen(false); document.querySelector(".header-menu-toggle")?.focus();
       }
     }}>
       <div className="main-navigation-links">
-        {NAV_ITEMS.slice(0, 6).map(link)}
-        <button type="button" ref={toggle} className="nav-toggle" aria-label="More tools and guides"
-          aria-expanded={expanded} aria-controls="nav-tools" onClick={() => setExpanded(!expanded)}>More</button>
-        <div className="nav-more-links" id="nav-tools">{NAV_ITEMS.slice(6).map(link)}</div>
+        {NAV_ITEMS.map(link)}
       </div>
     </nav>
   );
