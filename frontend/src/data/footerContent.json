@@ -85,6 +85,14 @@
           "url": "/methodology/"
         },
         {
+          "label": "Privacy policy",
+          "url": "/privacy/"
+        },
+        {
+          "label": "Terms of use",
+          "url": "/terms/"
+        },
+        {
           "label": "Follow on X (@findMyBestCards)",
           "url": "https://x.com/findMyBestCards"
         }

@@ -25,7 +25,9 @@ from comparison_engine import YEAR as COMPARISON_SEO_YEAR, valid_comparison_rout
 BUILD = Path(os.environ.get("CARDIQ_BUILD_DIR", ROOT / "frontend" / "build"))
 MANIFEST = json.loads((BUILD / "catalog-manifest.json").read_text())
 CARD_IDS = MANIFEST["card_ids"]
+NOINDEX_URLS = set(MANIFEST.get("noindex_urls") or [])
 CARDS_BY_ID = {card["id"]: card for card in json.loads((ROOT / "backend" / "cards_catalog.json").read_text())}
+ALL_CARD_IDS = [cid for cid, card in CARDS_BY_ID.items() if card.get("active", True)]
 ORIGIN = os.environ.get("CARDIQ_PUBLIC_ORIGIN", MANIFEST["origin"]).rstrip("/")
 
 
@@ -105,7 +107,7 @@ class Document(HTMLParser):
 
 
 def generated_pages():
-    roots = [BUILD / "about", BUILD / "cards", BUILD / "issuers", BUILD / "categories", BUILD / "catalog", BUILD / "methodology", BUILD / "quiz", BUILD / "calculator", BUILD / "reward-calculator", BUILD / "mcc-checker", BUILD / "wallet-picker", BUILD / "lounge-checker", BUILD / "alerts", BUILD / "help", BUILD / "compare", BUILD / "updates", BUILD / "lounges", BUILD / "restricted-cards", BUILD / "guides"]
+    roots = [BUILD / "about", BUILD / "privacy", BUILD / "terms", BUILD / "cards", BUILD / "issuers", BUILD / "categories", BUILD / "catalog", BUILD / "methodology", BUILD / "quiz", BUILD / "calculator", BUILD / "reward-calculator", BUILD / "mcc-checker", BUILD / "wallet-picker", BUILD / "lounge-checker", BUILD / "alerts", BUILD / "help", BUILD / "compare", BUILD / "updates", BUILD / "lounges", BUILD / "restricted-cards", BUILD / "guides"]
     return [path for root in roots for path in root.rglob("index.html")] + [root / "index.html" for root in roots if (root / "index.html").exists()]
 
 
@@ -391,10 +393,11 @@ class StaticCatalogTests(unittest.TestCase):
         urls = {node.text for node in ET.parse(BUILD / "sitemap.xml").findall("{*}url/{*}loc")}
         for section in ("cards", "categories", "issuers", "guides"):
             expected = {f"{ORIGIN}/{p.parent.relative_to(BUILD).as_posix()}/"
-                        for p in (BUILD / section).rglob("index.html")}
+                        for p in (BUILD / section).rglob("index.html")} - NOINDEX_URLS
             self.assertSetEqual(expected, {u for u in urls if u.startswith(f"{ORIGIN}/{section}/")})
         required = {
-            f"{ORIGIN}/", f"{ORIGIN}/catalog/", f"{ORIGIN}/compare/",
+            f"{ORIGIN}/", f"{ORIGIN}/about/", f"{ORIGIN}/privacy/", f"{ORIGIN}/terms/",
+            f"{ORIGIN}/catalog/", f"{ORIGIN}/compare/",
             f"{ORIGIN}/calculator/", f"{ORIGIN}/lounges/",
             f"{ORIGIN}/mcc-checker/",
             f"{ORIGIN}/wallet-picker/",
@@ -936,6 +939,8 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn('<meta name="cuelinks-verification" content="VERIFY-CL-XDN19F2J"', text, path)
             if path not in (
                 BUILD / "about" / "index.html",
+                BUILD / "privacy" / "index.html",
+                BUILD / "terms" / "index.html",
                 BUILD / "quiz" / "index.html",
                 BUILD / "calculator" / "index.html",
                 BUILD / "reward-calculator" / "index.html",
@@ -1005,7 +1010,7 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn('href="#main"', source)
             self.assertIn('id="main" tabindex="-1"', source)
         catalogue = (BUILD / 'catalog/index.html').read_text()
-        self.assertEqual(catalogue.count('<article class="card" data-fee='), len(CARD_IDS))
+        self.assertEqual(catalogue.count('<article class="card" data-fee='), len(ALL_CARD_IDS))
         self.assertLess(catalogue.index('class="directory-controls"'), catalogue.index('<article class="card"'))
         self.assertIn('<details id="issuers">', catalogue)
         self.assertNotIn("getElementById('guide-search')", (BUILD / 'guides/news/index.html').read_text())
@@ -1073,7 +1078,7 @@ class StaticCatalogTests(unittest.TestCase):
 
     def test_navigation_search_index_links_to_existing_canonical_pages(self):
         index = json.loads((BUILD / 'card-search-index.json').read_text())
-        self.assertEqual({card['id'] for card in index}, set(CARD_IDS))
+        self.assertEqual({card['id'] for card in index}, set(ALL_CARD_IDS))
         self.assertTrue((BUILD / 'card-navigation-search.js').stat().st_size)
         for card in index:
             self.assertEqual(set(card), {'id', 'name', 'issuer'})
@@ -1133,7 +1138,7 @@ class StaticCatalogTests(unittest.TestCase):
 
     def test_every_card_has_substantial_sourced_editorial_content(self):
         pages = list((BUILD / "cards").glob("*/index.html"))
-        self.assertEqual({path.parent.name for path in pages}, set(CARD_IDS))
+        self.assertEqual({path.parent.name for path in pages}, set(ALL_CARD_IDS))
         for path in pages:
             source = path.read_text()
             self.assertIn("FindMyBest.cards editorial view", source)
@@ -1272,7 +1277,7 @@ class StaticCatalogTests(unittest.TestCase):
 
     def test_every_card_has_financial_product_schema_without_invalid_review_markup(self):
         pages = list((BUILD / "cards").glob("*/index.html"))
-        self.assertEqual(len(pages), len(CARD_IDS))
+        self.assertEqual(len(pages), len(ALL_CARD_IDS))
         for path in pages:
             source = path.read_text()
             schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)[1])

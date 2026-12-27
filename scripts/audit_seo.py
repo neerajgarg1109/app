@@ -54,15 +54,17 @@ def audit(build):
     # Check the inventory independently. A sitemap can be perfectly valid
     # even when a selection bug has suppressed most of the catalog.
     inventory = build / 'catalog-manifest.json'
+    noindex_urls = set()
     if inventory.is_file():
         manifest = json.loads(inventory.read_text())
         root = manifest['origin'].rstrip('/')
+        noindex_urls = set(manifest.get('noindex_urls') or [])
         expected = {f'{root}/cards/{card_id}/' for card_id in manifest['card_ids']}
         expected.update(manifest['comparison_urls'])
         for section in ('categories', 'issuers', 'guides'):
             expected.update(f'{root}/{p.parent.relative_to(build).as_posix()}/'
                             for p in (build / section).rglob('index.html'))
-        for url in sorted(expected.difference(urls)):
+        for url in sorted(expected.difference(urls, noindex_urls)):
             errors.append(f'Maintained page missing from sitemap: {url}')
     def local_path(url):
         path = unquote(urlparse(url).path).lstrip('/')
@@ -100,13 +102,23 @@ def audit(build):
             local_target = local_path(local_url)
             if not local_target.is_file(): errors.append(f'Broken internal link in {url}: {link}')
     # Check targets outside the sitemap once, independent of traversal order.
-    # Application hand-offs and utility pages can legitimately be noindex.
+    # Application hand-offs, utility pages, and explicitly pruned clones/thin
+    # pages declared in catalog-manifest.json can legitimately be noindex.
     for url in sorted(linked_urls.difference(urls)):
         parsed = urlparse(url)
         if parsed.netloc != origin or not parsed.path.startswith(('/cards/', '/categories/', '/issuers/', '/guides/', '/compare/')):
             continue
         target = local_path(url)
         if target.name == 'index.html' and target.is_file():
+            if url in noindex_urls:
+                try:
+                    target_page = Page(target.read_text())
+                except (ValueError, OSError) as e:
+                    errors.append(f'Invalid noindex document: {url}: {e}')
+                    continue
+                if not any('noindex' in directive.lower() for directive in target_page.robots):
+                    errors.append(f'Expected noindex on declared pruned page: {url}')
+                continue
             errors.append(f'Internal research link outside canonical sitemap: {url}')
     for label, values in [('title', titles), ('description', descriptions), ('sitemap URL', urls)]:
         for value, count in Counter(values).items():

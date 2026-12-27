@@ -61,3 +61,19 @@ test("annotates missing or invalid payloads, then clears the error when QR text 
   expect(container.querySelector('[aria-label="Lookup result"]').textContent).toContain("Grocery stores and supermarkets");
   expect(container.querySelector('a[href$="/calculator/"]').target).toBe("_top");
 });
+
+test("search tab surfaces indicative Indian brand MCC suggestions without claiming certainty", async () => {
+  await act(async () => container.querySelector("#mcc-tab-search").click());
+  const search = container.querySelector('[aria-label="Search MCC codes"]');
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(Object.getPrototypeOf(search), "value").set.call(search, "swiggy");
+    search.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  const brandBox = container.querySelector('[aria-label="Indicative brand MCC matches"]');
+  expect(brandBox).not.toBeNull();
+  expect(brandBox.textContent).toMatch(/indicative/i);
+  expect(brandBox.textContent).toContain("Swiggy");
+  expect(brandBox.textContent).toContain("5812");
+  await act(async () => brandBox.querySelector("button").click());
+  expect(container.querySelector('[aria-label="Lookup result"]').textContent).toContain("5812");
+});

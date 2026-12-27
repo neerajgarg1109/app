@@ -106,6 +106,11 @@ class ComparisonEngineTests(unittest.TestCase):
             self.assertFalse(any(node['@type']=='FAQPage' for node in schema['@graph']))
             self.assertEqual(body.count('<details><summary>'),4)
             self.assertIn('Frequently asked questions', body)
+            self.assertIn('class="comparison-tldr"', body)
+            self.assertLess(body.index('class="comparison-tldr"'), body.index('id="verdict"'))
+            if row['slug'] == 'sbi-cashback-vs-hdfc-millennia':
+                self.assertIn('At ₹30,000/month online spend', meta['metaDescription'])
+                self.assertIn('₹6,000/yr', meta['metaDescription'])
 
     def test_fee_copy_is_explicit_without_taxing_spend_or_rewards(self):
         from financial_copy import fee_copy, explicit_fee_tax

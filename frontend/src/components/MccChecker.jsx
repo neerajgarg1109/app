@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Camera, CameraOff, Search, Upload, QrCode } from "lucide-react";
 import { getMccByCode, searchMccCodes } from "../data/indianMccCodes";
+import { searchBrandMccs } from "../data/indianBrandMccs";
 import { decodeQrImage, getQrDecoder, parseQrMccPayload } from "../utils/qrMccParser";
 import SiteHeader from "./SiteHeader";
 
@@ -167,6 +168,7 @@ export default function MccChecker() {
   };
 
   const matches = useMemo(() => query.trim() ? searchMccCodes(query, 1000) : [], [query]);
+  const brandMatches = useMemo(() => query.trim() ? searchBrandMccs(query, 6) : [], [query]);
   const recommendations = useMemo(() => {
     const record = result?.record;
     if (!record) return [];
@@ -290,7 +292,7 @@ export default function MccChecker() {
                   aria-label="Search MCC codes"
                   value={query}
                   onChange={(event) => { setQuery(event.target.value); setSearchHint(""); setResult(null); }}
-                  placeholder="Try 5411, grocery, fuel, rent, IRCTC…"
+                  placeholder="Try 5411, Swiggy, IOCL, grocery, rent…"
                   className="w-full min-w-0 bg-transparent py-2.5 text-base outline-none"
                   style={{ color: "#111318" }}
                 />
@@ -316,7 +318,26 @@ export default function MccChecker() {
 
           {(query.trim() || searchHint) && <p role="status" className="mt-3 text-sm" style={{ color: "#626873" }}>{searchHint || (matches.length
             ? `${matches.length} matching ${matches.length === 1 ? "category" : "categories"}`
-            : "No category found. Try another keyword or a four-digit code.")}</p>}
+            : brandMatches.length
+              ? `${brandMatches.length} indicative brand ${brandMatches.length === 1 ? "match" : "matches"} below`
+              : "No category found. Try another keyword or a four-digit code.")}</p>}
+
+          {brandMatches.length > 0 && (
+            <div aria-label="Indicative brand MCC matches" className="mt-3 rounded-2xl border p-3.5" style={{ background: "#f3f5f9", borderColor: "#e5e8ef" }}>
+              <p className="text-xs font-semibold" style={{ color: "#4f5662" }}>Indicative brand / app MCCs <span className="font-normal">— verify live QR before paying</span></p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {brandMatches.map((brand) => (
+                  <button
+                    key={brand.name}
+                    type="button"
+                    onClick={() => chooseCode(brand.codes[0])}
+                    className="min-h-10 rounded-full border bg-white px-3.5 py-1.5 text-left text-xs font-semibold transition-colors hover:border-[#0862d0] hover:text-[#0862d0]"
+                    style={{ borderColor: "#d5dbe6", color: "#111318" }}
+                  >{brand.name} · <span className="font-mono">{brand.codes.join(" / ")}</span></button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {matches.length > 0 && !(result?.payload?.type === "manual" && result.payload.mcc && matches.length === 1) && (
             <div id="mcc-matches" role="group" className="mt-3 flex flex-wrap gap-2" aria-label="MCC search results">

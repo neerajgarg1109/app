@@ -124,6 +124,52 @@ def _trim_words(value, limit):
     return clipped.rstrip(' ,;:-+')
 
 
+def top_verdict_summary(cardA, cardB, monthly=30000):
+    """Build an honest above-the-fold summary: net rupee gap when modeled, fee gap otherwise."""
+    shared = [key for key in CATEGORIES if rules_for(cardA).get(key) and rules_for(cardB).get(key)]
+    a_name, b_name = short_name(cardA), short_name(cardB)
+    if shared:
+        cat = shared[0]
+        res_a = estimate(cardA, monthly=monthly, category=cat, year='renewal')
+        res_b = estimate(cardB, monthly=monthly, category=cat, year='renewal')
+        if res_a['net'] is not None and res_b['net'] is not None:
+            cat_label = 'online spend' if cat == 'online' else CATEGORIES[cat].lower()
+            net_a = money(res_a['net']).removesuffix('.00')
+            net_b = money(res_b['net']).removesuffix('.00')
+            diff = round(res_a['net'] - res_b['net'], 2)
+            if diff == 0:
+                lead_html = f'At ₹{monthly:,}/month {escape(cat_label)}, <strong>{escape(a_name)} and {escape(b_name)} tie</strong> at {escape(net_a)}/year net after renewal fee and 18% GST.'
+                meta_text = f'At ₹{monthly:,}/month {cat_label}, {a_name} and {b_name} tie at {net_a}/yr after fees & 18% GST. Compare caps, exclusions & sources.'
+            else:
+                winner, loser, w_net, l_net = (a_name, b_name, net_a, net_b) if diff > 0 else (b_name, a_name, net_b, net_a)
+                gap = money(abs(diff)).removesuffix('.00')
+                lead_html = f'At ₹{monthly:,}/month {escape(cat_label)}, <strong>{escape(winner)} comes out {escape(gap)}/year ahead</strong> of {escape(loser)} ({escape(w_net)} vs {escape(l_net)} net after renewal fee &amp; 18% GST).'
+                meta_text = f'At ₹{monthly:,}/month {cat_label}, {winner} leads {loser} by {gap}/yr after fees & 18% GST ({w_net} vs {l_net}). Compare caps & exclusions.'
+            note_html = '<span class="comparison-tldr-note">Modeled renewal-year estimate on eligible spend only; merchant exclusions and caps apply.</span>'
+            return {
+                'html': f'<p class="comparison-tldr" role="note">{lead_html}{note_html}</p>',
+                'meta': meta_text if len(meta_text) <= 160 else None,
+            }
+    fee_a, fee_b = cardA.get('annualFeeAmount'), cardB.get('annualFeeAmount')
+    if fee_a is not None and fee_b is not None:
+        gst_a = money(Decimal(str(fee_a)) * Decimal('1.18')).removesuffix('.00')
+        gst_b = money(Decimal(str(fee_b)) * Decimal('1.18')).removesuffix('.00')
+        if fee_a == fee_b:
+            fee_txt = f'Both list <strong>{escape(gst_a)}/year</strong> incl. 18% GST before waivers'
+        else:
+            higher, lower = (a_name, b_name) if fee_a > fee_b else (b_name, a_name)
+            gap = money(abs(Decimal(str(fee_a)) - Decimal(str(fee_b))) * Decimal('1.18')).removesuffix('.00')
+            fee_txt = f'<strong>{escape(higher)} costs {escape(gap)}/year more</strong> than {escape(lower)} incl. 18% GST ({escape(gst_a)} vs {escape(gst_b)} before waivers)'
+        return {
+            'html': (
+                f'<p class="comparison-tldr" role="note">Annual fee snapshot: {fee_txt}.'
+                '<span class="comparison-tldr-note">Rewards use different point or mile currencies, so compare redemption fit and waiver spend below.</span></p>'
+            ),
+            'meta': None,
+        }
+    return {'html': '', 'meta': None}
+
+
 def generateComparisonSeoMeta(cardA, cardB, customOverride=None, origin='https://findmybest.cards'):
     priority = next((p for p in TOP_COMPARISONS if {p['cardA'], p['cardB']} == {cardA['id'], cardB['id']}), {})
     custom = {**priority, **(customOverride or {})}
@@ -149,7 +195,8 @@ def generateComparisonSeoMeta(cardA, cardB, customOverride=None, origin='https:/
         title = f'{a} vs {b}: fees & rewards'
         if len(title) > 60:
             title = f'{a} vs {b}'
-    desc = f'Compare {a} and {b}: joining and renewal fees, rewards, waiver spend and exclusions with issuer sources.'
+    tldr = top_verdict_summary(cardA, cardB)
+    desc = tldr['meta'] or f'Compare {a} and {b}: joining and renewal fees, rewards, waiver spend and exclusions with issuer sources.'
     if len(desc) > 160:
         desc = f'Compare {a} and {b}: fees, rewards, waiver spend and exclusions.'
     if len(desc) > 160:
@@ -437,7 +484,9 @@ def render_comparison_page(left, right, meta, cards, custom=None, extra='', deci
             alt_cards.append(f'<article class="card">{artwork(c)}<h3>{escape(c["name"])}</h3><p>{escape(fee_copy(c))}</p><p>{escape(c.get("eligibilityNote") or c.get("availabilityNote") or "Subject to issuer approval.")}</p>{fd_html}{cta(c,pair,"fallback_footer_ltf",origin)}</article>')
         fallback=f'<section id="alternatives" class="comparison-block"><h2>Application unsuccessful? Explore FD-backed and no-annual-fee alternatives</h2><p>Compare the deposit commitment, fees and eligibility. These are not guaranteed offers; KYC, income and issuer conditions still apply.</p><div class="grid">{"".join(alt_cards)}</div></section>'
     sticky=f'<div class="comparison-sticky">{cta(left,pair,"sticky_mobile_bar",origin,short_name(left))}{cta(right,pair,"sticky_mobile_bar",origin,short_name(right))}</div>'
-    body=f'<nav aria-label="Breadcrumb"><a href="{origin}/">Home</a> / <a href="{origin}/compare/">Compare cards</a></nav><h1>{escape(meta["h1"])}</h1><nav class="page-jumps" aria-label="In this comparison"><a href="#verdict">Verdict</a><a href="#spending">Costs &amp; spending</a><a href="#terms">Exclusions</a><a href="#related-research-title">Related cards</a></nav><p>{escape(meta["metaDescription"])}</p>'+verdict+decision_extra+spending+exclusions+fallback+research_links+sticky
+    tldr = top_verdict_summary(left, right)
+    meta_lead_html = '' if (tldr['meta'] and meta['metaDescription'] == tldr['meta']) else f'<p>{escape(meta["metaDescription"])}</p>'
+    body=f'<nav aria-label="Breadcrumb"><a href="{origin}/">Home</a> / <a href="{origin}/compare/">Compare cards</a></nav><h1>{escape(meta["h1"])}</h1>{tldr["html"]}<nav class="page-jumps" aria-label="In this comparison"><a href="#verdict">Verdict</a><a href="#spending">Costs &amp; spending</a><a href="#terms">Exclusions</a><a href="#related-research-title">Related cards</a></nav>{meta_lead_html}'+verdict+decision_extra+spending+exclusions+fallback+research_links+sticky
     graph=[{'@type':'Organization','@id':origin+'/#organization','name':'FindMyBest.cards','url':origin+'/','email':'hi@findmybest.cards','sameAs':['https://x.com/findMyBestCards'],'contactPoint':{'@type':'ContactPoint','contactType':'editorial feedback','email':'hi@findmybest.cards'}},{'@type':'WebSite','@id':origin+'/#website','name':'FindMyBest.cards','url':origin+'/'},{'@type':'WebPage','@id':meta['canonicalUrl'],'url':meta['canonicalUrl'],'name':meta['title'],'description':meta['metaDescription'],'isPartOf':{'@id':origin+'/#website'}},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':name,'item':url} for i,(name,url) in enumerate([('Home',origin+'/'),('Compare Cards',origin+'/compare/'),(short_name(left)+' vs '+short_name(right),meta['canonicalUrl'])],1)]},{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i,'name':c['name'],'url':f'{origin}/cards/{c["id"]}/'} for i,c in enumerate((left,right),1)]}]
     for c in (left,right):
         node={'@type':'FinancialProduct','@id':f'{origin}/cards/{c["id"]}/#product','name':c['name'],'brand':{'@type':'Organization','name':c['issuer']},'feesAndCommissionsSpecification':fee_copy(c),'url':f'{origin}/cards/{c["id"]}/'}

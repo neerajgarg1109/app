@@ -1040,6 +1040,59 @@ for row in TOP_COMPARISONS:
     ]
     comparison_routes += [(alias, row['cardA'], row['cardB'], row) for alias in dict.fromkeys(aliases) if alias and alias != row['slug']]
 comparison_canonicals = []
+pruned_comparison_urls = set()
+# White-label partner and affinity skins whose fees, rewards and key perks
+# mirror an indexed canonical base card in the same issuer family.
+CLONE_CARD_IDS = frozenset({
+    # SBI Card PRIME partner bank variants (canonical: sbi-prime)
+    "sbi-bom-sbi-card-prime",
+    "sbi-uco-bank-sbi-card-prime",
+    "sbi-psb-sbi-card-prime",
+    "sbi-city-union-bank-sbi-card-prime",
+    "sbi-karnataka-bank-sbi-card-prime",
+    "sbi-south-indian-bank-sbi-card-prime",
+    # SBI Card SimplySAVE partner bank variants (canonical: sbi-simplysave)
+    "sbi-bom-simplysave-sbi-card",
+    "sbi-uco-bank-simplysave-sbi-card",
+    "sbi-psb-simplysave-sbi-card",
+    "sbi-city-union-bank-simplysave-sbi-card",
+    "sbi-karnataka-bank-simplysave-sbi-card",
+    "sbi-south-indian-bank-simplysave-sbi-card",
+    # SBI Card ELITE & Doctor's partner variants (canonicals: sbi-elite, sbi-doctors-sbi-card)
+    "sbi-uco-bank-sbi-card-elite",
+    "sbi-card-kvb-sbi-card-elite",
+    "sbi-doctors-ima-sbi-card",
+    # BOBCARD identical-terms affinity/partner variants
+    # (canonicals: bobcard-icai-exclusive-bobcard, bobcard-vikram-bobcard,
+    #  bobcard-indian-coast-guard-rakshamah-bobcard, bobcard-pragati-bobcard)
+    "bobcard-icsi-diamond-bobcard",
+    "bobcard-cma-one-bobcard",
+    "bobcard-ujjivan-sfb-platinum-bobcard",
+    "bobcard-assam-rifles-the-sentinel-bobcard",
+    "bobcard-ujjivan-sfb-elite-bobcard",
+    "bobcard-nainital-bank-renaissance-bobcard",
+})
+UNCONFIRMED_CARD_IDS = frozenset(
+    card["id"]
+    for card in CARDS
+    if card.get("active", True)
+    and (
+        "not been confirmed" in (card.get("rewardCalculationNote") or "").lower()
+        or "could not be confirmed" in (card.get("rewardLine") or "").lower()
+    )
+)
+PRUNED_CARD_IDS = CLONE_CARD_IDS | UNCONFIRMED_CARD_IDS
+# Issuers with only 1–2 cards and under ~200 rendered words stay browsable via
+# catalog and card links but opt out of indexing until issuer depth grows.
+THIN_ISSUER_SLUGS = frozenset({
+    "indian-bank",
+    "utkarsh-small-finance-bank",
+    "csb-bank",
+    "karur-vysya-bank",
+})
+priority_card_ids = {card_id for row in TOP_COMPARISONS for card_id in (row["cardA"], row["cardB"])}
+assert not (PRUNED_CARD_IDS & priority_card_ids), f"Refusing to prune TOP_COMPARISONS card: {PRUNED_CARD_IDS & priority_card_ids}"
+
 comparison_styles = (ROOT / 'scripts/templates/comparison.css').read_text()
 shutil.copyfile(ROOT / 'scripts/templates/comparison-calculator.js', BUILD / 'comparison-calculator.js')
 seen_comparison_routes = set()
@@ -1108,6 +1161,8 @@ for route_slug, left_id, right_id, custom in comparison_routes:
         head += f'<script defer src="{ORIGIN}/comparison-calculator.js"></script>'
     write(Path('compare') / route_slug, page(meta['title'], meta['metaDescription'], canonical, destination, body, structured_data=schema, head_extra=head))
     comparison_canonicals.append(canonical)
+    if left['id'] in PRUNED_CARD_IDS or right['id'] in PRUNED_CARD_IDS:
+        pruned_comparison_urls.add(canonical)
     comparison_posts.append({'slug':route_slug,'title':f'{left["name"]} vs {right["name"]}','description':comparison_excerpt(left, right),'priorityRank':next((i for i,row in enumerate(TOP_COMPARISONS) if row['slug']==route_slug),None),'url':canonical,'destination':destination,'body':body,'category':'Card comparisons','verifiedOn':max(left.get('verifiedOn') or '', right.get('verifiedOn') or '') or None,'artwork':[{'url':card['imageUrl'],'name':card['name']} for card in (left,right) if card.get('imageUrl')]})
     comparison_links.append(f'<li><a href="{canonical}">{html.escape(left["name"])} vs {html.escape(right["name"])}</a></li>')
 
@@ -1467,6 +1522,56 @@ about_body = f'''<h1>About FindMyBest.cards</h1>
 about_schema = {"@context": "https://schema.org", "@graph": [{"@type": "AboutPage", "@id": f"{ORIGIN}/about/", "url": f"{ORIGIN}/about/", "name": "About FindMyBest.cards", "description": "Meet FindMyBest.cards: independent Indian credit card research built from nearly two decades of hands-on card experience, linked issuer MITCs and clear fees.", "inLanguage": "en-IN", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "mainEntity": {"@id": f"{ORIGIN}/#organization"}}, ORG_SCHEMA]}
 write(Path("about"), page("About FindMyBest.cards | Independent Indian Card Research", "Meet FindMyBest.cards: independent Indian credit card research built from nearly two decades of hands-on card experience, linked issuer MITCs and clear fees.", f"{ORIGIN}/about/", f"{ORIGIN}/methodology/", about_body, structured_data=about_schema, include_affiliate=False))
 
+privacy_body = f'''<nav class="card-breadcrumb" aria-label="Breadcrumb"><a href="{ORIGIN}/">Home</a> / Privacy policy</nav>
+<h1>Privacy policy</h1>
+<p>FindMyBest.cards is designed so you can research credit cards and use every calculator or checker without creating an account or sharing your phone number or email.</p>
+<h2>What stays on your device</h2>
+<ul>
+<li><strong>MCC &amp; QR Checker:</strong> Uploaded QR images and live camera frames are decoded inside your browser and are not uploaded to our servers.</li>
+<li><strong>Saved wallet, lounge checks &amp; quiz progress:</strong> Cards you save to My Wallet, spend figures entered in the Lounge Checker, and in-progress quiz answers are stored locally in your browser’s <code>localStorage</code>. You can clear them anytime by clearing site data.</li>
+<li><strong>No required sign-in:</strong> Browsing cards, reading comparisons, and running calculators never require registration.</li>
+</ul>
+<h2>What we process when you visit or contact us</h2>
+<ul>
+<li><strong>Standard server logs:</strong> Our hosting and CDN providers receive standard request metadata (such as IP address, browser type, requested URL, and timestamp) to serve pages reliably and protect against abuse.</li>
+<li><strong>Email correspondence:</strong> If you email <a href="mailto:hi@findmybest.cards">hi@findmybest.cards</a> with a correction or question, we use your address only to reply and maintain card records. We do not sell or rent contact lists.</li>
+<li><strong>External &amp; partner links:</strong> Outbound issuer or partner application links route through <code>/go/</code> (excluded from search indexing) and take you to third-party sites governed by their own privacy policies and terms.</li>
+</ul>
+<h2>Your choices &amp; updates</h2>
+<p>You can block cookies or clear local browser storage at any time without breaking core research pages. Read our <a href="{ORIGIN}/terms/">terms of use</a> or <a href="{ORIGIN}/methodology/">editorial methodology</a> for how data and disclosures work. Questions about privacy can be sent to <a href="mailto:hi@findmybest.cards">hi@findmybest.cards</a>.</p>
+<p class="muted">Privacy policy published <time datetime="2026-12-27">27 December 2026</time>.</p>'''
+privacy_schema = {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebPage", "@id": f"{ORIGIN}/privacy/", "url": f"{ORIGIN}/privacy/", "name": "Privacy Policy | FindMyBest.cards", "description": "Read how FindMyBest.cards handles privacy: on-device QR scans, browser-stored wallets and quiz answers, no required logins, and minimal logs.", "inLanguage": "en-IN", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "isPartOf": {"@id": f"{ORIGIN}/#website"}},
+    {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": f"{ORIGIN}/"}, {"@type": "ListItem", "position": 2, "name": "Privacy policy", "item": f"{ORIGIN}/privacy/"}]},
+    ORG_SCHEMA,
+]}
+write(Path("privacy"), page("Privacy Policy | FindMyBest.cards", "Read how FindMyBest.cards handles privacy: on-device QR scans, browser-stored wallets and quiz answers, no required logins, and minimal logs.", f"{ORIGIN}/privacy/", f"{ORIGIN}/methodology/", privacy_body, structured_data=privacy_schema, include_affiliate=False))
+
+terms_body = f'''<nav class="card-breadcrumb" aria-label="Breadcrumb"><a href="{ORIGIN}/">Home</a> / Terms of use</nav>
+<h1>Terms of use</h1>
+<p>By using FindMyBest.cards, you agree to these straightforward terms covering our independent Indian credit card research, tools, and outbound links.</p>
+<h2>Informational research only</h2>
+<p>FindMyBest.cards provides independent credit card comparisons, guides, and client-side calculators for general information. Nothing on this site is personal financial, legal, credit, or tax advice.</p>
+<h2>Issuer terms always control</h2>
+<p>Card fees (displayed with applicable 18% GST where noted), waiver thresholds, reward rates, monthly caps, MCC exclusions, lounge access spend criteria, and eligibility rules can change at any time. Always confirm live terms in the issuing bank’s MITC or official product page before applying or spending. Final credit approval and limits are decided solely by the issuing bank.</p>
+<h2>Calculators &amp; estimates</h2>
+<p>Outputs from the Value Calculator, Reward &amp; Transfer Calculator, My Wallet Picker, Lounge Checker, MCC &amp; QR Checker, and Card Finder Quiz are estimates derived from dated catalogue records and the inputs you enter. They do not guarantee rewards, lounge entry, surcharge waivers, or approval odds.</p>
+<h2>Affiliate disclosure</h2>
+<p>Some outbound links on FindMyBest.cards are partner links from which we may earn a commission at no extra cost to you. Compensation does not buy higher quiz match scores, better comparison verdicts, or preferred rankings. See our <a href="{ORIGIN}/methodology/">methodology and disclosures</a> for details.</p>
+<h2>Trademarks, open data &amp; corrections</h2>
+<ul>
+<li>Card names, images, and trademarks belong to their respective banks and co-brand partners.</li>
+<li>Our downloadable Indian MCC reference dataset (<code>/indian-mcc-codes.json</code>) is published under CC BY 4.0 with attribution to FindMyBest.cards.</li>
+<li>Spotted an outdated fee or broken link? Email <a href="mailto:hi@findmybest.cards">hi@findmybest.cards</a> and we will review it promptly.</li>
+</ul>
+<p class="muted">Terms of use published <time datetime="2026-12-27">27 December 2026</time>. Also see our <a href="{ORIGIN}/privacy/">privacy policy</a>.</p>'''
+terms_schema = {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebPage", "@id": f"{ORIGIN}/terms/", "url": f"{ORIGIN}/terms/", "name": "Terms of Use | FindMyBest.cards", "description": "Terms of use for FindMyBest.cards: independent credit card research, informational calculators, issuer-authoritative terms, and affiliate disclosures.", "inLanguage": "en-IN", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "isPartOf": {"@id": f"{ORIGIN}/#website"}},
+    {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": f"{ORIGIN}/"}, {"@type": "ListItem", "position": 2, "name": "Terms of use", "item": f"{ORIGIN}/terms/"}]},
+    ORG_SCHEMA,
+]}
+write(Path("terms"), page("Terms of Use | FindMyBest.cards", "Terms of use for FindMyBest.cards: independent credit card research, informational calculators, issuer-authoritative terms, and affiliate disclosures.", f"{ORIGIN}/terms/", f"{ORIGIN}/methodology/", terms_body, structured_data=terms_schema, include_affiliate=False))
+
 def embedded_tool(route, title, initial_height):
     # Allow native scrolling until the same-origin React app is ready. Track
     # layout changes as results, validation messages and issuer filters change.
@@ -1559,6 +1664,24 @@ _top_mcc_rows = "".join(
     f'<td class="mcc-status-cell"><span class="mcc-pill mcc-pill--{"standard" if _mcc_by_code[code]["risk"] == "standard" else "watchout"}">{html.escape(_mcc_by_code[code]["riskLabel"])}</span></td></tr>'
     for code in TOP_INDIAN_MCC_CODES if code in _mcc_by_code
 )
+_brand_uri = (ROOT / "frontend/src/data/indianBrandMccs.js").as_uri()
+_brand_dump = subprocess.run(
+    [_node_bin, "--input-type=module", "-e", f"import {{ INDIAN_BRAND_MCCS, INDIAN_SHOP_TYPES }} from '{_brand_uri}'; console.log(JSON.stringify({{ brands: INDIAN_BRAND_MCCS, shopTypes: INDIAN_SHOP_TYPES }}));"],
+    text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True, cwd=ROOT,
+)
+_brand_data = json.loads(_brand_dump.stdout)
+_brand_rows = "".join(
+    f'<tr><th scope="row">{html.escape(b["name"])}</th>'
+    f'<td>{" ".join(f"<code>{html.escape(code)}</code>" for code in b["codes"])}</td>'
+    f'<td>{html.escape(b["altNote"])}</td></tr>'
+    for b in _brand_data["brands"]
+)
+_shop_rows = "".join(
+    f'<tr><th scope="row">{html.escape(s["shopType"])}</th>'
+    f'<td>{" ".join(f"<code>{html.escape(code)}</code>" for code in s["codes"])}</td>'
+    f'<td>{html.escape(s["guidance"])}</td></tr>'
+    for s in _brand_data["shopTypes"]
+)
 mcc_checker_body = f'''<section class="tool-hero">
 <h1>Indian MCC &amp; QR Code Checker</h1>
 <p class="tool-hero-sub">Scan a static UPI or BharatQR code, or look up any merchant category code.</p>
@@ -1581,6 +1704,16 @@ mcc_checker_body = f'''<section class="tool-hero">
 <div class="mcc-ref-actions"><button type="button" class="mcc-show-more" data-mcc-show-more hidden>Show all 40 codes</button><a class="mcc-dataset-link" href="{ORIGIN}/indian-mcc-codes.json">Download open JSON dataset ({len(_mcc_all)} codes) ›</a></div>
 <p class="mcc-footnote">*Standard reward eligible means not broadly excluded across most Indian cards; issuer-specific caps, routing and exclusions still apply. Confirm in your card’s MITC.</p>
 </section>
+<section class="mcc-ref-card" aria-labelledby="shop-types-heading">
+<div class="mcc-ref-head"><h2 id="shop-types-heading">Common Indian shop types &amp; typical MCCs</h2></div>
+<p class="mcc-ref-intro">Quick reference for everyday offline and online payment types in India—kirana, medical, fuel, bills, rent and school fees.</p>
+<div class="mcc-table-wrap"><table class="mcc-ref-table"><caption class="sr-only">Common Indian shop types and typical MCC codes</caption><thead><tr><th scope="col">Shop / spend type</th><th scope="col">Typical MCCs</th><th scope="col">What to watch out for</th></tr></thead><tbody>{_shop_rows}</tbody></table></div>
+</section>
+<section class="mcc-ref-card" aria-labelledby="brand-mcc-heading">
+<div class="mcc-ref-head"><h2 id="brand-mcc-heading">Popular Indian apps &amp; merchants (indicative)</h2><p class="mcc-ref-count">{len(_brand_data["brands"])} brands</p></div>
+<p class="mcc-ref-intro">Commonly reported MCCs only—merchants can switch payment gateways or entities by city and checkout flow. Always scan the live QR before making a large payment.</p>
+<div class="mcc-table-wrap table-scroll"><table class="mcc-ref-table"><caption class="sr-only">Indicative MCCs commonly reported for popular Indian apps and merchants</caption><thead><tr><th scope="col">App / merchant</th><th scope="col">Reported MCCs</th><th scope="col">Routing note</th></tr></thead><tbody>{_brand_rows}</tbody></table></div>
+</section>
 <details class="mcc-disclosure"><summary>How to read UPI &amp; BharatQR results</summary><div class="mcc-disclosure-body"><ul>
 <li><strong>UPI tags:</strong> Payloads may encode merchant category (<code>mc</code>), payee name (<code>pn</code>), VPA (<code>pa</code>), amount (<code>am</code>) and org ID (<code>orgid</code>).</li>
 <li><strong>BharatQR / EMVCo tags:</strong> Tag <code>52</code> carries MCC, tag <code>59</code> merchant name, and tag <code>60</code> city. Dynamic gateway QRs do not encode the final checkout MCC.</li>
@@ -1600,20 +1733,52 @@ wallet_picker_body = f'''<h1>My Wallet: Best Card for This Spend</h1>
 wallet_schema = {"@context": "https://schema.org", "@type": "WebApplication", "name": "FindMyBest.cards My Wallet Card Picker", "url": f"{ORIGIN}/wallet-picker/", "description": "Compare illustrative credit card rewards for a purchase using cards already in your wallet. Wallet selections are stored locally in the browser.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript and local browser storage for wallet persistence.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": ORG_SCHEMA}
 write(Path("wallet-picker"), page("Best Card for This Spend: My Wallet Picker | FindMyBest.cards", "Choose cards you hold and compare estimated rewards, annual fees, caps and issuer watchouts for a purchase. Your wallet stays in your browser.", f"{ORIGIN}/wallet-picker/", f"{ORIGIN}/wallet-picker/", wallet_picker_body, structured_data=wallet_schema, include_affiliate=False))
 
+TOP_25_LOUNGE_MATRIX = [
+    ("hdfc-infinia-credit-card", "HDFC Infinia Metal", "Unlimited (card swipe)", "Unlimited Priority Pass", "Check issuer terms"),
+    ("axis-axis-bank-magnus-credit-card", "Axis Bank MAGNUS", "Unlimited (programme limits)", "Unlimited PP (+4 guests/yr)", "₹50,000 / prev. 3 calendar months (new-card waiver)"),
+    ("axis-axis-bank-atlas-credit-card", "Axis Bank ATLAS", "Tier-based (Silver–Platinum)", "Check issuer terms", "No domestic spend test listed"),
+    ("axis-axis-horizon-credit-card", "Axis Bank HORIZON", "6/qtr (MC) · 8/qtr (Visa)", "Check issuer terms", "No domestic spend test listed"),
+    ("axis-axis-bank-select-credit-card", "Axis Bank SELECT", "2 / quarter", "Priority Pass (separate rules)", "₹50,000 / prev. 3 months"),
+    ("axis-axis-bank-ace-credit-card", "Axis Bank ACE", "4 / calendar year", "Check issuer terms", "₹50,000 / prev. 3 calendar months (new-card waiver)"),
+    ("axis-scapia-axis-bank-credit-card", "Scapia Axis Bank", "Included (check quota)", "Check issuer terms", "₹20,000 / month"),
+    ("hdfc-tata-neu-infinity", "Tata Neu Infinity HDFC", "8 / year", "4 / year", "₹50,000 / calendar quarter"),
+    ("hdfc-tata-neu-plus", "Tata Neu Plus HDFC", "4 / year", "None listed", "₹50,000 / calendar quarter"),
+    ("sbi-tata-neu-infinity-sbi-card", "Tata Neu Infinity SBI", "8 / year (2 / quarter)", "4 / year (1 / qtr, PP)", "₹75,000 / prev. calendar quarter"),
+    ("sbi-tata-neu-plus-sbi-card", "Tata Neu Plus SBI", "4 / year (1 / quarter)", "None", "₹50,000 / prev. calendar quarter"),
+    ("sbi-elite", "SBI Card ELITE", "Up to 8 / year (2 / qtr)", "Up to 6 / year (PP)", "Check issuer terms"),
+    ("sbi-prime", "SBI Card PRIME", "Up to 8 / year (qtrly limits)", "Up to 4 / year (PP)", "Check issuer terms"),
+    ("sbi-indigo-sbi-card-elite", "IndiGo SBI Card ELITE", "Yearly & quarterly limits", "Check issuer terms", "₹1,00,000 / prev. quarter"),
+    ("sbi-indigo-sbi-card", "IndiGo SBI Card", "Yearly & quarterly limits", "Check issuer terms", "₹50,000 / prev. quarter"),
+    ("icici-emeralde-private-metal-credit-card", "ICICI Emeralde Private Metal", "Check issuer terms", "Unlimited (primary holder)", "Check issuer terms"),
+    ("icici-sapphiro-card", "ICICI Bank Sapphiro", "Check issuer quota", "Check issuer terms", "₹75,000 / prev. quarter"),
+    ("icici-coral-credit-card", "ICICI Bank Coral", "1 / quarter", "Check issuer terms", "Verify (conflicting ₹35k / ₹75k pages)"),
+    ("au-ixigo-au-credit-card", "ixigo AU", "8 / year (2 / quarter)", "1 / year (Priority Pass)", "₹50,000 / prev. calendar quarter"),
+    ("au-vetta-credit-card", "AU Vetta", "1 / quarter", "1 / quarter (PP terms)", "₹50,000 / calendar quarter"),
+    ("au-zenith-plus-credit-card", "AU Zenith+", "Up to 16 / year (4 / qtr)", "Up to 16 / year (4 / qtr)", "Check issuer terms"),
+    ("idfc-wealth", "IDFC FIRST Wealth", "1 / quarter", "1 / quarter", "₹20,000 / current month (next-month access)"),
+    ("idfc-select", "IDFC FIRST Select", "1 / quarter", "Check issuer terms", "₹20,000 / prev. calendar month"),
+    ("idfc-metal-credit-card-mayura", "IDFC FIRST Mayura", "4 / quarter", "4 / quarter", "₹20,000 / current month (next-month access)"),
+    ("amex-platinum-travel-credit-card", "Amex Platinum Travel", "2 / calendar quarter", "PP fee waived (no free visits)", "₹70k Q3 → ₹1,00,000 / qtr (Q4 2026+)"),
+]
+_top_lounge_rows = "".join(
+    f'<tr><th scope="row"><a href="{ORIGIN}/cards/{cid}/">{html.escape(label)}</a></th>'
+    f'<td>{html.escape(dom)}</td><td>{html.escape(intl)}</td><td>{html.escape(spend)}</td>'
+    f'<td>{time_tag(cards_by_id[cid].get("verifiedOn")) if cards_by_id.get(cid, {}).get("verifiedOn") else "—"}</td></tr>'
+    for cid, label, dom, intl, spend in TOP_25_LOUNGE_MATRIX
+    if cid in cards_by_id
+)
 lounge_checker_body = f'''<p class="card-breadcrumb"><a href="{ORIGIN}/lounges/">← All airport lounge credit cards</a></p>
 <h1>Airport lounge eligibility checker (2026)</h1>
 <p>Check whether your card qualifies for domestic or international lounge visits and how much you need to spend first. Runs completely in your browser using your selected cards or saved wallet.</p>
 <p class="card"><strong>Privacy:</strong> Wallet card IDs and lounge spend inputs stay in browser localStorage. Nothing is uploaded. Always confirm eligible lounge terminals and transaction settlement timing before travel.</p>
 <section class="card" aria-label="Lounge access checker">{embedded_tool("lounge-checker", "2026 Lounge Access and Spend Criteria Checker", 1450)}</section>
-<h2>Quick reference: spending requirements</h2><p>These examples are a compact reference, not a complete list of cards or lounge locations. Thresholds apply to the issuer-defined window; confirm the current product terms before relying on access.</p>
-<div class="table-scroll"><table><thead><tr><th scope="col">Card / programme</th><th scope="col">Access rule in the published terms</th><th scope="col">Window and important note</th></tr></thead><tbody>
-<tr><td>Axis ACE</td><td>Domestic lounge access; 4 visits per year listed</td><td>₹50,000 eligible settled spend in the previous 3 calendar months. Settlement can take up to five working days.</td></tr>
-<tr><td>Axis ATLAS, Magnus and Horizon</td><td>Domestic spend test waived for these listed premium cards</td><td>Visit quotas and network variants differ; check the exact card programme and current lounge list.</td></tr>
-<tr><td>SBI Tata Neu Infinity</td><td>Domestic: up to 2 visits per quarter, 8 per year; international: 1 per quarter, 4 per year</td><td>Domestic gate: ₹75,000 previous calendar quarter. International access uses Priority Pass; primary-card conditions apply.</td></tr>
-<tr><td>SBI Tata Neu Plus</td><td>Domestic: 1 visit per quarter, 4 per year</td><td>Domestic gate: ₹50,000 previous calendar quarter.</td></tr>
-<tr><td>ICICI Coral and variant-specific programmes</td><td>Verify before use</td><td>Publicly available rule pages can conflict or vary by card variant; check current issuer terms.</td></tr>
-</tbody></table></div>
-<h2>How spend eligibility is estimated</h2><p>The checker compares your entered amount only with a matching rule window such as the previous calendar quarter or previous three calendar months. It calculates the exact shortfall where a threshold is verified. Unknown thresholds remain marked for issuer confirmation. A qualifying amount does not guarantee entry: settlement buffers, card-network validation, participating terminal lists, visit caps and guest fees can apply.</p>
+<section class="card" aria-labelledby="top-25-lounge-heading" style="margin-top:24px">
+<h2 id="top-25-lounge-heading">Top 25 Indian credit cards: lounge spend matrix</h2>
+<p>Published domestic and international visit quotas alongside recorded minimum spend thresholds and windows. Rows marked “Check issuer terms” have unconfirmed or variant-specific criteria—never assume access is unlocked without checking the issuer.</p>
+<div class="table-scroll"><table><caption>Airport lounge visit quotas and spend requirements for 25 popular Indian credit cards</caption><thead><tr><th scope="col">Card</th><th scope="col">Domestic</th><th scope="col">International</th><th scope="col">Min. spend &amp; window</th><th scope="col">Checked</th></tr></thead><tbody>{_top_lounge_rows}</tbody></table></div>
+<p class="muted">Threshold timing varies (for example, previous calendar quarter vs previous 3 calendar months). Settlement can take up to five working days. Browse all <a href="{ORIGIN}/lounges/">{len(lounge_cards)} airport lounge cards</a> or <a href="{ORIGIN}/categories/domestic-lounge/">domestic lounge cards</a>.</p>
+</section>
+<h2>How spend eligibility is estimated</h2><p>The checker compares your entered amount only with a matching rule window such as the previous calendar quarter or previous three calendar months. It calculates the exact shortfall where a threshold is verified. Unknown thresholds remain marked for issuer confirmation. A qualifying amount does not guarantee entry: settlement buffers, card-network validation, participating terminal lists, visit caps and guest fees can apply. Always check current issuer terms before travel.</p>
 <p>Sources: <a href="https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf">Axis Bank lounge programme terms</a> · <a href="https://www.sbicard.com/en/personal/credit-cards/tata-neu-infinity-sbi-card.html">SBI Tata Neu Infinity card terms</a> · <a href="https://www.sbicard.com/en/personal/sbi-credit-card.page">SBI card terms and benefits</a>.</p>
 <p><a href="{ORIGIN}/wallet-picker/">Choose cards from your saved wallet</a> · <a href="{ORIGIN}/calculator/">Estimate annual card value after fees</a> · <a href="{ORIGIN}/reward-calculator/">Compare reward points</a> · <a href="{ORIGIN}/mcc-checker/">Check merchant category codes</a> · <a href="{ORIGIN}/methodology/">Read our research methodology</a></p>'''
 lounge_schema = {"@context": "https://schema.org", "@type": "WebApplication", "name": "FindMyBest.cards Lounge Access Checker 2026", "url": f"{ORIGIN}/lounge-checker/", "description": "Compare Indian credit card lounge access rules, spend thresholds, windows and visit quotas using a client-side checker.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript for personalized spend eligibility estimates.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": ORG_SCHEMA}
@@ -1670,21 +1835,25 @@ quiz_body = f'''<h1>Credit card finder quiz for India</h1>
 quiz_schema = {"@context": "https://schema.org", "@type": "WebApplication", "name": "FindMyBest.cards Credit Card Finder Quiz", "url": f"{ORIGIN}/quiz/", "description": "Interactive 6-question quiz to match Indian credit cards by spending habits, fee comfort, rewards, lounge access and application route. No login required.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript to run the interactive card finder quiz.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": ORG_SCHEMA}
 write(Path("quiz"), page("Credit Card Finder Quiz for India | FindMyBest.cards", "Answer 6 quick questions to find the best Indian credit card for how you spend. Free, no login, no sponsored rankings, and issuer-sourced card terms.", f"{ORIGIN}/quiz/", f"{ORIGIN}/quiz/", quiz_body, structured_data=quiz_schema, include_affiliate=False))
 
-# Publish all maintained canonical research pages. The downloadable sample
-# below is deliberately independent of indexing and of how many articles exist.
+# Publish all maintained canonical research pages while keeping exact partner
+# clones, unconfirmed-reward stubs and ultra-thin issuer pages browsable with
+# noindex, follow so search crawlers focus on unique, verified pages.
 core_paths = (
-    "/", "/about/", "/quiz/", "/catalog/", "/methodology/", "/calculator/", "/reward-calculator/",
+    "/", "/about/", "/privacy/", "/terms/", "/quiz/", "/catalog/", "/methodology/", "/calculator/", "/reward-calculator/",
     "/mcc-checker/", "/wallet-picker/", "/lounge-checker/", "/compare/",
     "/updates/", "/lounges/", "/restricted-cards/", "/guides/", "/guides/news/",
 )
+indexed_cards = [card for card in CARDS if card.get("active", True) and card["id"] not in PRUNED_CARD_IDS]
+indexed_comparison_urls = [url for url in comparison_canonicals if url not in pruned_comparison_urls]
+indexed_issuers = [issuer for issuer in issuers if slug(issuer) not in THIN_ISSUER_SLUGS]
 sitemap_urls = [
     *(ORIGIN + path for path in core_paths),
     *(post["url"] for post in guide_posts),
     *(post["url"] for post in news_posts),
-    *(f"{ORIGIN}/issuers/{slug(issuer)}/" for issuer in issuers),
+    *(f"{ORIGIN}/issuers/{slug(issuer)}/" for issuer in indexed_issuers),
     *(f"{ORIGIN}/categories/{category['id']}/" for category in published_categories),
-    *(f"{ORIGIN}/cards/{card['id']}/" for card in CARDS if card.get("active", True)),
-    *comparison_canonicals,
+    *(f"{ORIGIN}/cards/{card['id']}/" for card in indexed_cards),
+    *indexed_comparison_urls,
 ]
 
 # Maintain the existing source-linked export, including the cards used by
@@ -1708,7 +1877,7 @@ def dataset_priority(card):
 
 
 dataset_cards = sorted(
-    (card for card in CARDS if card.get("active", True)),
+    indexed_cards,
     key=dataset_priority, reverse=True,
 )[:72]
 dataset_fields = [
@@ -1775,6 +1944,8 @@ sitemap_lastmod = {
     f"{ORIGIN}/quiz/": cards_latest,
     f"{ORIGIN}/catalog/": cards_latest,
     f"{ORIGIN}/about/": "2026-12-27",
+    f"{ORIGIN}/privacy/": "2026-12-27",
+    f"{ORIGIN}/terms/": "2026-12-27",
     f"{ORIGIN}/methodology/": "2026-12-20",
     f"{ORIGIN}/calculator/": cards_latest,
     f"{ORIGIN}/reward-calculator/": cards_latest,
@@ -1792,18 +1963,18 @@ for post in guide_posts:
     sitemap_lastmod[post["url"]] = post.get("verifiedOn")
 for post in news_posts:
     sitemap_lastmod[post["url"]] = post.get("verifiedOn")
-for issuer in issuers:
+for issuer in indexed_issuers:
     sitemap_lastmod[f"{ORIGIN}/issuers/{slug(issuer)}/"] = max((card.get("verifiedOn") or "" for card in CARDS if card["issuer"] == issuer), default="") or None
 for category in published_categories:
     cat_lm = max((card.get("verifiedOn") or "" for card in CARDS if category_match(card, category)), default="") or ""
     if category["id"] == "domestic-lounge":
         cat_lm = max(cat_lm, "2026-12-27")
     sitemap_lastmod[f"{ORIGIN}/categories/{category['id']}/"] = cat_lm or None
-for card in CARDS:
-    if card.get("active", True):
-        sitemap_lastmod[f"{ORIGIN}/cards/{card['id']}/"] = card.get("verifiedOn")
+for card in indexed_cards:
+    sitemap_lastmod[f"{ORIGIN}/cards/{card['id']}/"] = card.get("verifiedOn")
 for post in comparison_posts:
-    sitemap_lastmod[post["url"]] = post.get("verifiedOn")
+    if post["url"] not in pruned_comparison_urls:
+        sitemap_lastmod[post["url"]] = post.get("verifiedOn")
 def _sitemap_entry(url):
     lm = str(sitemap_lastmod.get(url) or "")[:10]
     lm_tag = f"<lastmod>{lm}</lastmod>" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", lm) else ""
@@ -1815,8 +1986,8 @@ def _sitemap_entry(url):
     f"> Independent, source-linked Indian credit card research, fee-adjusted calculators, and on-device tools.\n\n"
     f"All fees are stated alongside applicable 18% GST. Reward caps, exclusions, and eligibility terms link directly to official issuer pages and PDFs.\n\n"
     f"## Key Directories\n"
-    f"- [All Credit Cards ({len(CARDS)} cards, {len(issuers)} issuers)]({ORIGIN}/catalog/)\n"
-    f"- [Head-to-Head Comparisons ({len(comparison_posts)} pairs)]({ORIGIN}/compare/)\n"
+    f"- [All Credit Cards ({len(indexed_cards)} indexed / {len(CARDS)} tracked across {len(issuers)} issuers)]({ORIGIN}/catalog/)\n"
+    f"- [Head-to-Head Comparisons ({len(indexed_comparison_urls)} indexed pairs)]({ORIGIN}/compare/)\n"
     f"- [Airport Lounge Credit Cards ({len(lounge_cards)} cards)]({ORIGIN}/lounges/)\n"
     f"- [Guides & Card News]({ORIGIN}/guides/)\n"
     f"- [Invite-Only & Restricted Cards]({ORIGIN}/guides/invite-only-credit-cards/)\n\n"
@@ -1830,6 +2001,8 @@ def _sitemap_entry(url):
     f"## Open Data & Methodology\n"
     f"- [Methodology & Disclosures]({ORIGIN}/methodology/)\n"
     f"- [About FindMyBest.cards]({ORIGIN}/about/)\n"
+    f"- [Privacy Policy]({ORIGIN}/privacy/)\n"
+    f"- [Terms of Use]({ORIGIN}/terms/)\n"
     f"- [Card Terms Dataset (CSV)]({ORIGIN}/card-terms-data.csv)\n"
     f"- [Indian MCC Reference ({len(_mcc_all)} codes, JSON, CC BY 4.0)]({ORIGIN}/indian-mcc-codes.json)\n"
     f"- [Sitemap]({ORIGIN}/sitemap.xml)\n\n"
@@ -1850,10 +2023,17 @@ if head_scripts:
     home_source = home_source.replace("</head>", f"{head_scripts}</head>", 1)
 homepage.write_text(home_source)
 
-# Only utility screens, dated change logs, inactive products and alternate
-# comparison paths opt out. Sitemap selection must never switch off indexing.
+# Utility screens, dated change logs, inactive products, alternate comparison
+# paths, exact white-label clones, unconfirmed-reward cards and ultra-thin
+# issuer stubs stay browsable but opt out of search indexing.
 excluded_paths = {"/alerts/", "/help/issuers/"}
 excluded_paths.update(f"/cards/{card['id']}/" for card in CARDS if not card.get("active", True))
+pruned_research_urls = (
+    {f"{ORIGIN}/cards/{card_id}/" for card_id in PRUNED_CARD_IDS}
+    | {f"{ORIGIN}/issuers/{issuer_slug}/" for issuer_slug in THIN_ISSUER_SLUGS}
+    | set(pruned_comparison_urls)
+)
+excluded_paths.update(url.removeprefix(ORIGIN) for url in pruned_research_urls)
 canonical_pairs = set(comparison_canonicals)
 for document_path in BUILD.rglob("index.html"):
     relative = document_path.relative_to(BUILD).parent.as_posix()
@@ -1873,7 +2053,17 @@ for document_path in BUILD.rglob("index.html"):
 # IndexNow uses a public, host-verification key file at the site root.
 (BUILD / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY + "\n")
 (BUILD / "catalog-manifest.json").write_text(json.dumps({
-    "source": CATALOG_SOURCE, "origin": ORIGIN, "card_ids": [card["id"] for card in CARDS if card.get("active", True)], "comparison_urls": comparison_canonicals, "priority_comparisons": [row["slug"] for row in TOP_COMPARISONS],
+    "source": CATALOG_SOURCE,
+    "origin": ORIGIN,
+    "card_ids": [card["id"] for card in indexed_cards],
+    "comparison_urls": indexed_comparison_urls,
+    "noindex_urls": sorted(pruned_research_urls),
+    "priority_comparisons": [row["slug"] for row in TOP_COMPARISONS],
 }, indent=2))
 
-print(f"Generated {len(CARDS)} card, {len(issuers)} issuer, {len(published_categories)} category and {len(comparison_canonicals)} canonical comparison pages")
+print(
+    f"Generated {len(CARDS)} card ({len(indexed_cards)} indexed, {len(PRUNED_CARD_IDS)} noindex), "
+    f"{len(issuers)} issuer ({len(indexed_issuers)} indexed), {len(published_categories)} category, "
+    f"{len(comparison_canonicals)} canonical comparison ({len(indexed_comparison_urls)} indexed) pages; "
+    f"sitemap={len(sitemap_urls)} URLs"
+)

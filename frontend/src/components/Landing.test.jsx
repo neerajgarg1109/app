@@ -21,7 +21,7 @@ test("renders the minimal homepage mockup while keeping the original header and 
   expect(container.querySelector('nav[aria-label="Main navigation"]')).not.toBeNull();
 
   const hero = container.querySelector("main section");
-  expect(hero.querySelector("h1").textContent).toBe("Stop letting the wrong credit card cost you rewards.");
+  expect(hero.querySelector("h1").textContent).toBe("Compare Indian credit cards. Stop leaving rewards behind.");
   expect(hero.textContent).toContain("The right card for how you spend. No sponsored rankings.");
   expect(hero.textContent).toContain("Free tools, no login required");
   expect(hero.textContent).toContain("MCC & QR Checker");
