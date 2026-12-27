@@ -23,7 +23,8 @@ test("shows authentic artwork, handles failures, and resets for a different card
   expect(container.querySelector("img").alt).toBe("Test Card card");
   await act(async () => container.querySelector("img").dispatchEvent(new Event("error")));
   expect(container.querySelector("img")).toBeNull();
-  expect(container.textContent).toContain("Artwork unavailable");
+  expect(container.firstChild.getAttribute("aria-label")).toBe("Test Card: illustrative card placeholder");
+  expect(container.textContent).toContain("TB");
   await act(async () => root.render(<CreditCardVisual card={{ ...card, id: "next", imageUrl: "/cards/next.png" }} />));
   expect(container.querySelector("img").getAttribute("src")).toBe("/cards/next.png");
   await act(async () => root.unmount());

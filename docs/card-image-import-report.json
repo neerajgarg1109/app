@@ -56,43 +56,23 @@
   },
   {
     "id": "axis-axis-bank-ace-credit-card",
-    "status": "imported",
-    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/ace.webp?sfvrsn=750b2a98_1",
-    "size": [
-      244,
-      154
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/ace.webp?sfvrsn=750b2a98_1"
   },
   {
     "id": "axis-flipkart-axisbank-credit-card",
-    "status": "imported",
-    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/flipkart.webp?sfvrsn=7e61908d_3",
-    "size": [
-      244,
-      154
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/flipkart.webp?sfvrsn=7e61908d_3"
   },
   {
     "id": "axis-airtel-axis-bank-credit-card",
-    "status": "imported",
-    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/airtel.webp?sfvrsn=3cedec32_1",
-    "size": [
-      244,
-      154
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/airtel.webp?sfvrsn=3cedec32_1"
   },
   {
     "id": "axis-indianoil-axis-bank-credit-card",
-    "status": "imported",
-    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/indianoil.webp?sfvrsn=69a9e92b_1",
-    "size": [
-      244,
-      154
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/indianoil.webp?sfvrsn=69a9e92b_1"
   },
   {
     "id": "axis-axis-bank-select-credit-card",
@@ -101,13 +81,8 @@
   },
   {
     "id": "axis-axis-bank-my-zone-credit-card",
-    "status": "imported",
-    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/myzone.webp?sfvrsn=dfa008eb_1",
-    "size": [
-      244,
-      154
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/myzone.webp?sfvrsn=dfa008eb_1"
   },
   {
     "id": "axis-axis-bank-neo-credit-card",
@@ -121,29 +96,18 @@
   },
   {
     "id": "axis-axis-horizon-credit-card",
-    "status": "imported",
-    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/horizon.webp?sfvrsn=8943841e_1",
-    "size": [
-      244,
-      154
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/horizon.webp?sfvrsn=8943841e_1"
   },
   {
     "id": "axis-rewards-credit-card",
-    "status": "unresolved",
-    "page": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
-    "candidates": 1
+    "status": "existing",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/rewards.webp"
   },
   {
     "id": "axis-fibe-axis-bank-credit-card",
-    "status": "imported",
-    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/fibeaxis-bank.webp?sfvrsn=cacc3e64_1",
-    "size": [
-      244,
-      154
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/fibeaxis-bank.webp?sfvrsn=cacc3e64_1"
   },
   {
     "id": "axis-privilege",
@@ -272,9 +236,8 @@
   },
   {
     "id": "amex-platinum-travel-credit-card",
-    "status": "unresolved",
-    "page": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
-    "candidates": 0
+    "status": "existing",
+    "source": "https://icm.aexp-static.com/Internet/internationalcardshop/en_in/images/cards/bold_plat_travel_in.jpg"
   },
   {
     "id": "amex-membership-rewards-credit-card",
@@ -283,9 +246,8 @@
   },
   {
     "id": "amex-smart-earn-credit-card",
-    "status": "unresolved",
-    "page": "https://www.americanexpress.com/in/credit-cards/smart-earn-credit-card/",
-    "candidates": 0
+    "status": "existing",
+    "source": "https://icm.aexp-static.com/Internet/internationalcardshop/en_in/images/cards/en_in-smart-earn-credit-card.png"
   },
   {
     "id": "hdfc-tata-neu-infinity",
@@ -319,19 +281,13 @@
   },
   {
     "id": "axis-flipkart-axis-bank-super-elite-credit-card",
-    "status": "imported",
-    "source": "https://www.axis.bank.in/images/default-source/cards-images/flipkart-superelite-card-design.jpg?sfvrsn=be7d2401_5",
-    "size": [
-      853,
-      557
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://www.axis.bank.in/images/default-source/cards-images/flipkart-superelite-card-design.jpg?sfvrsn=be7d2401_5"
   },
   {
     "id": "axis-google-pay-flex-axis-bank-credit-card",
-    "status": "unresolved",
-    "page": "https://www.axis.bank.in/cards/credit-card/google-pay-flex-axis-bank-credit-card",
-    "candidates": 1
+    "status": "existing",
+    "source": "https://www.axis.bank.in/images/default-source/l4-banner/credit-card/google-pay-flex-credit-card-1366x400.png"
   },
   {
     "id": "axis-indianoil-premium-credit-card",
@@ -340,23 +296,13 @@
   },
   {
     "id": "axis-indigo-axis-bank-credit-card",
-    "status": "imported",
-    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/indigo-credit-card-blue.webp?sfvrsn=ebed652b_1",
-    "size": [
-      244,
-      154
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/indigo-credit-card-blue.webp?sfvrsn=ebed652b_1"
   },
   {
     "id": "axis-indigo-axis-bank-premium-credit-card",
-    "status": "imported",
-    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/indigo-credit-card-red.webp?sfvrsn=731dbc72_1",
-    "size": [
-      244,
-      154
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/indigo-credit-card-red.webp?sfvrsn=731dbc72_1"
   },
   {
     "id": "axis-lic-axis-bank-platinum-credit-card",
@@ -365,13 +311,8 @@
   },
   {
     "id": "axis-lic-axis-bank-signature-credit-card",
-    "status": "imported",
-    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/signature-lifestyle-benefits.webp?sfvrsn=f30d0a43_1",
-    "size": [
-      244,
-      154
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/signature-lifestyle-benefits.webp?sfvrsn=f30d0a43_1"
   },
   {
     "id": "axis-miles-more-credit-card",
@@ -380,23 +321,13 @@
   },
   {
     "id": "axis-my-zone-easy-credit-card",
-    "status": "imported",
-    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/myzone.webp?sfvrsn=dfa008eb_1",
-    "size": [
-      244,
-      154
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/myzone.webp?sfvrsn=dfa008eb_1"
   },
   {
     "id": "axis-privilege-easy-credit-card",
-    "status": "imported",
-    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/privilege.webp?sfvrsn=5f9521ce_4",
-    "size": [
-      244,
-      154
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/privilege.webp?sfvrsn=5f9521ce_4"
   },
   {
     "id": "axis-samsung-axis-bank-signature-credit-card",
@@ -420,113 +351,58 @@
   },
   {
     "id": "au-altura-credit-card",
-    "status": "imported",
-    "source": "https://aemassets.au.bank.in/is/image/aubank/altura-1?fmt=webp",
-    "size": [
-      807,
-      1280
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://aemassets.au.bank.in/is/image/aubank/altura-1?fmt=webp"
   },
   {
     "id": "au-altura-plus-credit-card",
-    "status": "imported",
-    "source": "https://aemassets.au.bank.in/is/image/aubank/altura_plus_blue?fmt=webp",
-    "size": [
-      807,
-      1280
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://aemassets.au.bank.in/is/image/aubank/altura_plus_blue?fmt=webp"
   },
   {
     "id": "au-ananta-credit-card",
-    "status": "imported",
-    "source": "https://aemassets.au.bank.in/is/image/aubank/Ananta?fmt=webp",
-    "size": [
-      750,
-      1190
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://aemassets.au.bank.in/is/image/aubank/Ananta?fmt=webp"
   },
   {
     "id": "au-cheq-au-credit-card",
-    "status": "imported",
-    "source": "https://aemassets.au.bank.in/is/image/aubank/CheQ-credit-card-without-name-V?fmt=webp",
-    "size": [
-      812,
-      1280
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://aemassets.au.bank.in/is/image/aubank/CheQ-credit-card-without-name-V?fmt=webp"
   },
   {
     "id": "au-ixigo-au-credit-card",
-    "status": "imported",
-    "source": "https://aemassets.au.bank.in/is/image/aubank/ixigo-4?fmt=webp",
-    "size": [
-      807,
-      1280
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://aemassets.au.bank.in/is/image/aubank/ixigo-4?fmt=webp"
   },
   {
     "id": "au-laksya-credit-card",
-    "status": "imported",
-    "source": "https://aemassets.au.bank.in/is/image/aubank/Laksya?fmt=webp",
-    "size": [
-      750,
-      1190
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://aemassets.au.bank.in/is/image/aubank/Laksya?fmt=webp"
   },
   {
     "id": "au-lit-credit-card",
-    "status": "imported",
-    "source": "https://aemassets.au.bank.in/is/image/aubank/lit?fmt=webp",
-    "size": [
-      808,
-      1280
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://aemassets.au.bank.in/is/image/aubank/lit?fmt=webp"
   },
   {
     "id": "au-nomo-credit-card",
-    "status": "imported",
-    "source": "https://aemassets.au.bank.in/is/image/aubank/nomo_card?fmt=webp",
-    "size": [
-      469,
-      744
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://aemassets.au.bank.in/is/image/aubank/nomo_card?fmt=webp"
   },
   {
     "id": "au-paytm-au-credit-card",
-    "status": "imported",
-    "source": "https://aemassets.au.bank.in/is/image/aubank/1875x2974-Paytm-Rupay-Platinum-active?fmt=webp",
-    "size": [
-      807,
-      1280
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://aemassets.au.bank.in/is/image/aubank/1875x2974-Paytm-Rupay-Platinum-active?fmt=webp"
   },
   {
     "id": "au-prathama-credit-card",
-    "status": "imported",
-    "source": "https://aemassets.au.bank.in/is/image/aubank/Prathama?fmt=webp",
-    "size": [
-      750,
-      1190
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://aemassets.au.bank.in/is/image/aubank/Prathama?fmt=webp"
   },
   {
     "id": "au-swipeup-program-xcite-credit-card",
-    "status": "imported",
-    "source": "https://aemassets.au.bank.in/is/image/aubank/Xcite?fmt=webp",
-    "size": [
-      504,
-      800
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://aemassets.au.bank.in/is/image/aubank/Xcite?fmt=webp"
   },
   {
     "id": "au-swipeup-program-xcite-ace-credit-card",
@@ -540,77 +416,48 @@
   },
   {
     "id": "au-tejas-credit-card",
-    "status": "imported",
-    "source": "https://aemassets.au.bank.in/is/image/aubank/Tejas?fmt=webp",
-    "size": [
-      750,
-      1190
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://aemassets.au.bank.in/is/image/aubank/Tejas?fmt=webp"
   },
   {
     "id": "au-vetta-credit-card",
-    "status": "imported",
-    "source": "https://aemassets.au.bank.in/is/image/aubank/Vetta?fmt=webp",
-    "size": [
-      469,
-      744
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://aemassets.au.bank.in/is/image/aubank/Vetta?fmt=webp"
   },
   {
     "id": "au-zenith-credit-card",
-    "status": "imported",
-    "source": "https://aemassets.au.bank.in/is/image/aubank/zenith?fmt=webp",
-    "size": [
-      750,
-      1190
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://aemassets.au.bank.in/is/image/aubank/zenith?fmt=webp"
   },
   {
     "id": "au-zenith-plus-credit-card",
-    "status": "imported",
-    "source": "https://aemassets.au.bank.in/is/image/aubank/zenith_plus?fmt=webp",
-    "size": [
-      750,
-      1190
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://aemassets.au.bank.in/is/image/aubank/zenith_plus?fmt=webp"
   },
   {
     "id": "au-instapay",
-    "status": "imported",
-    "source": "https://aemassets.au.bank.in/is/image/aubank/instapay-2?fmt=webp",
-    "size": [
-      807,
-      1280
-    ],
-    "reviewedOn": "2026-10-26"
+    "status": "existing",
+    "source": "https://aemassets.au.bank.in/is/image/aubank/instapay-2?fmt=webp"
   },
   {
     "id": "federal-celesta-credit-card",
-    "status": "unresolved",
-    "page": "https://www.federal.bank.in/celesta-credit-card",
-    "candidates": 0
+    "status": "existing",
+    "source": "https://www.federal.bank.in/documents/10180/0/Celesta++Master-01.png"
   },
   {
     "id": "federal-imperio-credit-card",
-    "status": "unresolved",
-    "page": "https://www.federal.bank.in/imperio-credit-card",
-    "candidates": 0
+    "status": "existing",
+    "source": "https://www.federal.bank.in/documents/10180/0/Imperio+Master.png"
   },
   {
     "id": "federal-signet-credit-card",
-    "status": "unresolved",
-    "page": "https://www.federal.bank.in/signet-credit-card",
-    "candidates": 0
+    "status": "existing",
+    "source": "https://www.federal.bank.in/documents/10180/0/Signet+Master+Card.png"
   },
   {
     "id": "federal-wave",
-    "status": "unresolved",
-    "page": "https://www.federal.bank.in/rupay-wave-credit-card",
-    "candidates": 0
+    "status": "existing",
+    "source": "https://www.federal.bank.in/documents/10180/0/wave+rupay+card.png"
   },
   {
     "id": "sbi-shaurya-sbi-card",
@@ -829,15 +676,13 @@
   },
   {
     "id": "rbl-cookies",
-    "status": "unresolved",
-    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/cookies-credit-card",
-    "candidates": 5
+    "status": "existing",
+    "source": "https://d34s92jlbrwuc5.cloudfront.net/2025-06/rbl-bank-cookies-credit-card_1.webp?VersionId=wdnZD6pEmUBTRPAXWXD1jRUgGYrc4WDj"
   },
   {
     "id": "rbl-icon",
-    "status": "unresolved",
-    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/icon-credit-card",
-    "candidates": 0
+    "status": "existing",
+    "source": "https://d34s92jlbrwuc5.cloudfront.net/2025-06/rbl-bank-icon-credit-card_1.webp?VersionId=K9yvxtb1chCTzuZd4F33o_WJxiw10jOk"
   },
   {
     "id": "rbl-indianoil-rbl-bank",
@@ -871,39 +716,33 @@
   },
   {
     "id": "rbl-platinum-delight",
-    "status": "unresolved",
-    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-delight-credit-card",
-    "candidates": 0
+    "status": "existing",
+    "source": "https://d34s92jlbrwuc5.cloudfront.net/2025-06/rbl-bank-platinum-delight-credit-card.webp?VersionId=KEVt2Jgiu0CHiJVMrdxES6.qr_RXu3eL"
   },
   {
     "id": "rbl-rbl-bank-bankbazaar-savemax-pro",
-    "status": "unresolved",
-    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-bankbazaar-savemax-pro-credit-card",
-    "candidates": 0
+    "status": "existing",
+    "source": "https://d34s92jlbrwuc5.cloudfront.net/2025-06/rbl-bank-bankbazaar-savemax-pro-credit-card_1.webp?VersionId=WPuajtLo.GbcI80gUIvLy1XqYVZl86_N"
   },
   {
     "id": "rbl-rbl-bank-patanjali-vishisht",
-    "status": "unresolved",
-    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-patanjali-vishisht-credit-card",
-    "candidates": 0
+    "status": "existing",
+    "source": "https://d34s92jlbrwuc5.cloudfront.net/2026-01/rbl-bank-patanjali-vishisht-credit-card_3.webp?VersionId=_jOLpAIRYSyvRJivBUdeUa5CSQTuABYc"
   },
   {
     "id": "rbl-rbl-bank-patanjali-swarn",
-    "status": "unresolved",
-    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-patanjali-swarn-credit-card",
-    "candidates": 0
+    "status": "existing",
+    "source": "https://d34s92jlbrwuc5.cloudfront.net/2026-01/rbl-bank-patanjali-swarn-credit-card_3.webp?VersionId=TAMWJQiPik9PjoTg3U47rpzsrREuaiEv"
   },
   {
     "id": "rbl-rbl-bank-play",
-    "status": "unresolved",
-    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-play-credit-card",
-    "candidates": 0
+    "status": "existing",
+    "source": "https://d34s92jlbrwuc5.cloudfront.net/2025-06/rbl-bank-play-credit-card_1.webp?VersionId=crdyV8pS0I0rSxhiUakHuEUG6KSKMKD2"
   },
   {
     "id": "rbl-rbl-bank-quick-pay",
-    "status": "unresolved",
-    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-quick-pay-credit-card",
-    "candidates": 0
+    "status": "existing",
+    "source": "https://d34s92jlbrwuc5.cloudfront.net/2025-09/rbl-bank-quick-pay-credit-card.webp?VersionId=9dEHG2UQN.fWd245gGGAL2QY13gGM9aO"
   },
   {
     "id": "rbl-rbl-bank-shoppers-stop-gold",
@@ -972,9 +811,8 @@
   },
   {
     "id": "idfc-quantum-plus-credit-card",
-    "status": "unresolved",
-    "page": "https://www.idfcfirst.bank.in/credit-card/quantum-plus-credit-card",
-    "candidates": 2
+    "status": "existing",
+    "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/quantum-cc/Quantum-Banner-1-Updated-002.png"
   },
   {
     "id": "idfc-indigo-credit-card",
@@ -998,9 +836,8 @@
   },
   {
     "id": "icici-csk-card",
-    "status": "unresolved",
-    "page": "https://www.icici.bank.in/personal-banking/cards/credit-card/csk-card",
-    "candidates": 0
+    "status": "existing",
+    "source": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/credit-card/csk/csk-mobile.webp"
   },
   {
     "id": "icici-emirates-emeralde-credit-card",
@@ -1124,250 +961,1309 @@
   },
   {
     "id": "hdfc-millennia-credit-card",
-    "status": "imported",
-    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/calculators/millennia-credit-card-savings-calculator/millennia_Card_Facia.png",
-    "size": [
-      266,
-      220
-    ],
-    "score": 12
+    "status": "existing",
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/calculators/millennia-credit-card-savings-calculator/millennia_Card_Facia.png"
   },
   {
     "id": "hdfc-moneyback-plus-credit-card",
-    "status": "unresolved",
-    "page": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card",
-    "candidates": 6
+    "status": "existing",
+    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/moneyback-plus-credit-card?fmt=png-alpha"
   },
   {
     "id": "hdfc-freedom-credit-card",
-    "status": "unresolved",
-    "page": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
-    "candidates": 6
+    "status": "existing",
+    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/freedom-credit-card?fmt=webp-alpha"
   },
   {
     "id": "hdfc-phonepe-hdfc-bank-uno-credit-card",
-    "status": "imported",
-    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/card-facias-gen?fmt=webp-alpha",
-    "size": [
-      500,
-      300
-    ],
-    "score": 17
+    "status": "existing",
+    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/card-facias-gen?fmt=webp-alpha"
   },
   {
     "id": "hdfc-phonepe-hdfc-bank-ultimo-credit-card",
-    "status": "imported",
-    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/card-facias-gen?fmt=webp-alpha",
-    "size": [
-      500,
-      300
-    ],
-    "score": 17
+    "status": "existing",
+    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/card-facias-gen?fmt=webp-alpha"
   },
   {
     "id": "hdfc-infinia-credit-card",
-    "status": "imported",
-    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/infinia-credit-card?fmt=webp-alpha",
-    "size": [
-      500,
-      300
-    ],
-    "score": 17
+    "status": "existing",
+    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/infinia-credit-card?fmt=webp-alpha"
   },
   {
     "id": "hdfc-diners-club-black-metal-edition-credit-card",
-    "status": "imported",
-    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/hero-banner-d?fmt=webp",
-    "size": [
-      500,
-      300
-    ],
-    "score": 27
+    "status": "existing",
+    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/hero-banner-d?fmt=webp"
   },
   {
     "id": "hdfc-pixel-play-credit-card",
-    "status": "imported",
-    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/pixel-play-credit-card-desktop?fmt=webp",
-    "size": [
-      500,
-      300
-    ],
-    "score": 12
+    "status": "existing",
+    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/pixel-play-credit-card-desktop?fmt=webp"
   },
   {
     "id": "hdfc-pixel-go-credit-card",
-    "status": "unresolved",
-    "page": "https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card",
-    "candidates": 2
+    "status": "existing",
+    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/pixel-go-compare-card?fmt=webp-alpha"
   },
   {
     "id": "hdfc-hdfc-bank-upi-rupay-credit-card",
-    "status": "imported",
-    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/calculators/upi-rupay-credit-card-savings-calculator/upi_rupay_facia.png",
-    "size": [
-      266,
-      218
-    ],
-    "score": 17
+    "status": "existing",
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/calculators/upi-rupay-credit-card-savings-calculator/upi_rupay_facia.png"
   },
   {
     "id": "hdfc-regalia-gold-credit-card",
-    "status": "imported",
-    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/calculators/regalia-gold-loan-calculator/facie-regalia-gold.png",
-    "size": [
-      274,
-      228
-    ],
-    "score": 17
+    "status": "existing",
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/calculators/regalia-gold-loan-calculator/facie-regalia-gold.png"
   },
   {
     "id": "hdfc-diners-privilege-credit-card",
-    "status": "imported",
-    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/diners-privilege-credit-card-benefit-carousel-welcome-benefits?fmt=webp-alpha",
-    "size": [
-      500,
-      300
-    ],
-    "score": 17
+    "status": "existing",
+    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/diners-privilege-credit-card-benefit-carousel-welcome-benefits?fmt=webp-alpha"
   },
   {
     "id": "hdfc-swiggy-hdfc-bank-credit-card",
-    "status": "imported",
-    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/swiggy-desktop-banner-v2-1920x550?fmt=webp",
-    "size": [
-      500,
-      300
-    ],
-    "score": 12
+    "status": "existing",
+    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/swiggy-desktop-banner-v2-1920x550?fmt=webp"
   },
   {
     "id": "hdfc-swiggy-ornge-hdfc-bank-credit-card",
-    "status": "imported",
-    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/facia?fmt=webp-alpha",
-    "size": [
-      500,
-      300
-    ],
-    "score": 17
+    "status": "existing",
+    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/facia?fmt=webp-alpha"
   },
   {
     "id": "hdfc-swiggy-blck-hdfc-bank-credit-card",
-    "status": "imported",
-    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/facia-swiggy-blck-cc?fmt=webp-alpha",
-    "size": [
-      500,
-      300
-    ],
-    "score": 17
+    "status": "existing",
+    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/facia-swiggy-blck-cc?fmt=webp-alpha"
   },
   {
     "id": "hdfc-marriott-bonvoy-credit-card",
-    "status": "imported",
-    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/Card-Facia-Marriott-Bonvoy?fmt=webp-alpha",
-    "size": [
-      500,
-      300
-    ],
-    "score": 17
+    "status": "existing",
+    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/Card-Facia-Marriott-Bonvoy?fmt=webp-alpha"
   },
   {
     "id": "hdfc-indianoil-hdfc-bank-credit-card",
-    "status": "imported",
-    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/transaction-benefits-additional-benefits?fmt=webp-alpha",
-    "size": [
-      500,
-      300
-    ],
-    "score": 12
+    "status": "existing",
+    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/transaction-benefits-additional-benefits?fmt=webp-alpha"
   },
   {
     "id": "hdfc-irctc-credit-card",
+    "status": "existing",
+    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/Card-Facia-IRCTC?fmt=webp-alpha"
+  },
+  {
+    "id": "punjab-national-bank-pnb-rupay-platinum",
+    "status": "existing",
+    "source": "https://creditcard.pnb.bank.in/images/rupay_platinum.jpg"
+  },
+  {
+    "id": "punjab-national-bank-pnb-rupay-select",
+    "status": "existing",
+    "source": "https://creditcard.pnb.bank.in/images/rupay_select.jpg"
+  },
+  {
+    "id": "punjab-national-bank-pnb-rupay-millennial",
+    "status": "existing",
+    "source": "https://creditcard.pnb.bank.in/images/pnb_rupay_milin.jpg"
+  },
+  {
+    "id": "punjab-national-bank-pnb-visa-classic",
+    "status": "existing",
+    "source": "https://creditcard.pnb.bank.in/images/thum_clasic.jpg"
+  },
+  {
+    "id": "punjab-national-bank-pnb-visa-gold",
+    "status": "existing",
+    "source": "https://creditcard.pnb.bank.in/images/types_gold.jpg"
+  },
+  {
+    "id": "punjab-national-bank-pnb-visa-platinum",
+    "status": "existing",
+    "source": "https://creditcard.pnb.bank.in/images/visa-pplatinum-card.png"
+  },
+  {
+    "id": "punjab-national-bank-pnb-visa-signature",
+    "status": "existing",
+    "source": "https://creditcard.pnb.bank.in/images/visa-signature-card.png"
+  },
+  {
+    "id": "bobcard-bobcard-eterna",
+    "status": "existing",
+    "source": "https://media.bobcard.co.in//media/b4pj5ukl/bobcard-eterna_1920-x-1253.png"
+  },
+  {
+    "id": "bobcard-bobcard-etihad-guest-premium",
+    "status": "existing",
+    "source": "https://media.bobcard.co.in//media/qjmjd45y/etihad-premium-card.png"
+  },
+  {
+    "id": "bobcard-bobcard-etihad-guest",
+    "status": "existing",
+    "source": "https://media.bobcard.co.in//media/wzrczpii/etihad-base-card.png"
+  },
+  {
+    "id": "bobcard-bobcard-premier",
+    "status": "existing",
+    "source": "https://media.bobcard.co.in//media/gi1doffr/bobcard-premier_1920-x-1253-px.png"
+  },
+  {
+    "id": "bobcard-bobcard-tiara",
+    "status": "existing",
+    "source": "https://media.bobcard.co.in/media/irwcbwv4/tiara-card-cutout-01.png"
+  },
+  {
+    "id": "bobcard-bobcard-cashback",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/bobcard-cashback",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/bobcard-cashback (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "bobcard-bobcard-easy",
+    "status": "existing",
+    "source": "https://media.bobcard.co.in//media/d2cgmf1f/bobcard-easy_1920-x-1253.png"
+  },
+  {
+    "id": "bobcard-bobcard-select",
+    "status": "existing",
+    "source": "https://media.bobcard.co.in//media/yscnf1yg/bobcard-select_1920-x-1253-px.png"
+  },
+  {
+    "id": "bobcard-snapdeal-bobcard",
+    "status": "existing",
+    "source": "https://media.bobcard.co.in//media/cyoco1ml/bobcard-snapdeal_1920-x-1253-px.png"
+  },
+  {
+    "id": "bobcard-hpcl-energie-bobcard",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/hpcl-energie",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/hpcl-energie (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "bobcard-irctc-bobcard",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/irctc",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/irctc (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "bobcard-bobcard-scapia",
+    "status": "existing",
+    "source": "https://media.bobcard.co.in//media/ozfnyysf/scapia-card-1-3.png"
+  },
+  {
+    "id": "bobcard-bobcard-uni-goldx",
+    "status": "existing",
+    "source": "https://media.bobcard.co.in//media/c0kp4pou/bobcard.png"
+  },
+  {
+    "id": "bobcard-bobcard-one",
+    "status": "existing",
+    "source": "https://media.bobcard.co.in//media/2kzlsrds/bobcard-one_1253-x-1920-px.png"
+  },
+  {
+    "id": "bobcard-bobcard-prime",
+    "status": "existing",
+    "source": "https://media.bobcard.co.in//media/5synwitx/bobcard-prime_1920-x-1253-px.png"
+  },
+  {
+    "id": "idbi-bank-idbi-bank-aspire-platinum",
+    "status": "existing",
+    "source": "https://www.idbibank.in/assets/images/Aspire-Platinum-Card.jpg"
+  },
+  {
+    "id": "idbi-bank-idbi-bank-royale-signature",
+    "status": "unresolved",
+    "page": "https://www.idbibank.in/royale-signature-credit-card.aspx",
+    "candidates": 0
+  },
+  {
+    "id": "idbi-bank-idbi-bank-euphoria-world",
+    "status": "existing",
+    "source": "https://www.idbibank.in/Banner/Euphoria-World-Credit-Card-Responsive.jpg"
+  },
+  {
+    "id": "idbi-bank-idbi-bank-imperium-platinum",
+    "status": "existing",
+    "source": "https://www.idbibank.in/Banner/Imperium-Platinum-Credit-Card-Desktop.jpg"
+  },
+  {
+    "id": "yes-bank-yes-bank-marquee",
+    "status": "unresolved",
+    "page": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "yes-bank-yes-bank-reserv",
+    "status": "error",
+    "page": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/reserv-credit-card",
+    "error": "404 Client Error: Not Found for url: https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/reserv-credit-card"
+  },
+  {
+    "id": "yes-bank-yes-bank-elite",
+    "status": "unresolved",
+    "page": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/elite-plus-credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "yes-bank-yes-bank-select",
+    "status": "unresolved",
+    "page": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/select-credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "yes-bank-yes-bank-ace",
+    "status": "unresolved",
+    "page": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/ace-credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "yes-bank-yes-bank-wellness",
+    "status": "error",
+    "page": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/wellness-credit-card",
+    "error": "404 Client Error: Not Found for url: https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/wellness-credit-card"
+  },
+  {
+    "id": "yes-bank-yes-bank-wellness-plus",
+    "status": "error",
+    "page": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/wellness-plus-credit-card",
+    "error": "404 Client Error: Not Found for url: https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/wellness-plus-credit-card"
+  },
+  {
+    "id": "yes-bank-yes-bank-rupay-credit-card",
+    "status": "unresolved",
+    "page": "https://www.yesbank.in/personal-banking/yes-individual/cards/credit-cards/rupay-credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "sbm-kredit-pe",
+    "status": "error",
+    "page": "https://www.sbm.bank.in/smart_banking/pdf/Kredit-PE-MITC.pdf",
+    "error": "403 Client Error: Forbidden for url: https://www.sbm.bank.in/smart_banking/pdf/Kredit-PE-MITC.pdf"
+  },
+  {
+    "id": "rbl-salaryse-up",
+    "status": "existing",
+    "source": "https://webassets.rbl.bank.in/2024-10/salary-se-benefits_1.png"
+  },
+  {
+    "id": "cub-salaryse-level-up",
+    "status": "existing",
+    "source": "https://cdn.prod.website-files.com/68875ad5f637d6bc52db6a4e/69254e34528d5d512a8b13d7_68d0e02bf701dd565a1eab5b6e0ea4cb_digital%20card%20CVP%20image.avif"
+  },
+  {
+    "id": "cub-salaryse-level-up-virtual",
+    "status": "existing",
+    "source": "https://cdn.prod.website-files.com/68875ad5f637d6bc52db6a4e/69254e34528d5d512a8b13d7_68d0e02bf701dd565a1eab5b6e0ea4cb_digital%20card%20CVP%20image.avif"
+  },
+  {
+    "id": "pnb-zaggle-twin",
+    "status": "existing",
+    "source": "https://www.zaggle.in/_next/image?url=https%3A%2F%2Fzaggle-corporate-website.s3.ap-south-1.amazonaws.com%2Fuploads%2FUntitled%2520design%2520%25281%2529.jpg&w=1920&q=75"
+  },
+  {
+    "id": "federal-one",
     "status": "imported",
-    "source": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/Card-Facia-IRCTC?fmt=webp-alpha",
+    "source": "https://www.federal.bank.in/o/adaptive-media/image/1150442683/Preview-1000x0/One-card+1+%283%29.png?t=1781783709610",
     "size": [
-      500,
-      300
+      1000,
+      1027
     ],
     "score": 12
+  },
+  {
+    "id": "federal-scapia",
+    "status": "unresolved",
+    "page": "https://www.federal.bank.in/scapia",
+    "candidates": 0
+  },
+  {
+    "id": "federal-paisabazaar-paisaback",
+    "status": "unresolved",
+    "page": "https://www.federal.bank.in/paisabazaar-federal-cobranded-credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "indian-bank-one",
+    "status": "unresolved",
+    "page": "https://www.indianbank.in/wp-content/uploads/2019/03/Indian-Bank-launches-the-Indian-Bank-One-Co-Branded-Credit-Card-a-tech-enabled-credit-card-powered-by-Visa-and-RuPay.pdf",
+    "candidates": 0
+  },
+  {
+    "id": "utkarsh-supermoney-supercard",
+    "status": "unresolved",
+    "page": "https://www.utkarsh.bank.in/personal/cards/credit-card/supercard",
+    "candidates": 0
   },
   {
     "id": "kotak-indigo-credit-card",
-    "status": "imported",
-    "source": "https://www.kotak.bank.in/content/dam/Kotak/product_card_images/indigo-credit-card-base-t.jpg",
-    "size": [
-      358,
-      201
-    ],
-    "score": 12
+    "status": "existing",
+    "source": "https://www.kotak.bank.in/content/dam/Kotak/product_card_images/indigo-credit-card-base-t.jpg"
   },
   {
     "id": "kotak-indigo-premium-credit-card",
-    "status": "imported",
-    "source": "https://www.kotak.bank.in/content/dam/Kotak/product_card_images/indigo-xl-t.jpg",
-    "size": [
-      358,
-      201
-    ],
-    "score": 17
+    "status": "existing",
+    "source": "https://www.kotak.bank.in/content/dam/Kotak/product_card_images/indigo-xl-t.jpg"
   },
   {
     "id": "kotak-white-reserve-credit-card",
+    "status": "existing",
+    "source": "https://www.kotak.bank.in/content/dam/Kotak/herosliderbanner/White-Reserve-Card_360x216.jpg"
+  },
+  {
+    "id": "kotak-upi-rupay-credit-card",
     "status": "imported",
-    "source": "https://www.kotak.bank.in/content/dam/Kotak/herosliderbanner/White-Reserve-Card_360x216.jpg",
+    "source": "https://www.kotak.bank.in/content/dam/Kotak/herosliderbanner/kotak-upi-rupay-credit-card-new-m.jpg",
     "size": [
-      360,
-      216
+      640,
+      430
     ],
     "score": 17
   },
   {
     "id": "kotak-white-credit-card",
-    "status": "imported",
-    "source": "https://www.kotak.bank.in/content/dam/Kotak/product_card_images/Thumbnail-Banners-for-white-t.jpg",
-    "size": [
-      358,
-      201
-    ],
-    "score": 12
+    "status": "existing",
+    "source": "https://www.kotak.bank.in/content/dam/Kotak/product_card_images/Thumbnail-Banners-for-white-t.jpg"
   },
   {
     "id": "kotak-zen-credit-card",
-    "status": "imported",
-    "source": "https://www.kotak.bank.in/content/dam/Kotak/product_card_images/Thumbnail-Banners-for-Zen-t.jpg",
-    "size": [
-      358,
-      201
-    ],
-    "score": 12
+    "status": "existing",
+    "source": "https://www.kotak.bank.in/content/dam/Kotak/product_card_images/Thumbnail-Banners-for-Zen-t.jpg"
   },
   {
     "id": "kotak-811-dream-different-credit-card",
-    "status": "imported",
-    "source": "https://www.kotak.bank.in/content/dam/Kotak/product_card_images/811-dream-different-credit-card-t.jpg",
-    "size": [
-      293,
-      165
-    ],
-    "score": 22
+    "status": "existing",
+    "source": "https://www.kotak.bank.in/content/dam/Kotak/product_card_images/811-dream-different-credit-card-t.jpg"
   },
   {
-    "id": "rbl-salaryse-up",
+    "id": "sbi-eternal-sbi-card",
+    "status": "existing",
+    "source": "https://www.sbicard.com/static-resources/img/card/product-detail-assets/all-other-cards-left-banners/eternal-sbi-card/front-eternal-card.png"
+  },
+  {
+    "id": "icici-1838-reserve-credit-card",
+    "status": "existing",
+    "source": "https://www.icici.bank.in/content/dam/icicibank-revamp/images/productbannerv2/1838-first-view-cc-banner-mobile.webp"
+  },
+  {
+    "id": "pnb-kiwi-credit-card",
+    "status": "existing",
+    "source": "https://creditcard.pnb.bank.in/images/kiwi-co-branded-credit-card.png"
+  },
+  {
+    "id": "sbm-paisabazaar-paisa-plus-credit-card",
+    "status": "existing",
+    "source": "https://www.sbm.bank.in/images/cards/PB_paisaplus_Rupay_CC.webp"
+  },
+  {
+    "id": "sbm-niyo-global-credit-card",
+    "status": "existing",
+    "source": "https://www.sbm.bank.in/images/cards/consumer-niyo.webp"
+  },
+  {
+    "id": "sbm-magnet-credit-card",
+    "status": "existing",
+    "source": "https://www.sbm.bank.in/images/cards/SBM-Magnet-Gild-Card.webp"
+  },
+  {
+    "id": "csb-jupiter-edge-rupay",
+    "status": "existing",
+    "source": "https://jupiter.money/assets/images/credit-card/rupay-switch-cvp.lottie"
+  },
+  {
+    "id": "csb-jupiter-edge-plus-mastercard",
+    "status": "existing",
+    "source": "https://jupiter.money/assets/images/website-v2/l1-pages/credit-card/revamp/mc-card.webp"
+  },
+  {
+    "id": "yes-bank-novio-dual-credit-card",
+    "status": "unresolved",
+    "page": "https://yescreditcard.novio.in/",
+    "candidates": 0
+  },
+  {
+    "id": "axis-lic-axis-bank-rupay-credit-card",
+    "status": "error",
+    "page": "https://cug.axisbank.com/cards/credit-card/lic-axis-bank-rupay-credit-card",
+    "error": "403 Client Error: Site Disabled for url: https://cug.axisbank.com/cards/credit-card/lic-axis-bank-rupay-credit-card"
+  },
+  {
+    "id": "kotak-private-credit-card",
+    "status": "existing",
+    "source": "https://www.kotak.bank.in/content/dam/Kotak/herosliderbanner/kotak-private-credit-card-mobile-640x430.jpg"
+  },
+  {
+    "id": "bandhan-sparks-credit-card",
+    "status": "error",
+    "page": "https://creditcards.bandhan.bank.in/",
+    "error": "HTTPSConnectionPool(host='creditcards.bandhan.bank.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='creditcards.bandhan.bank.in', port=443) at 0x7f9182fbdbb0>, 'Connection to creditcards.bandhan.bank.in timed out. (connect timeout=10)'))"
+  },
+  {
+    "id": "bandhan-ignite-credit-card",
+    "status": "error",
+    "page": "https://creditcards.bandhan.bank.in/",
+    "error": "HTTPSConnectionPool(host='creditcards.bandhan.bank.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='creditcards.bandhan.bank.in', port=443) at 0x7f9182fbdfd0>, 'Connection to creditcards.bandhan.bank.in timed out. (connect timeout=10)'))"
+  },
+  {
+    "id": "bandhan-flare-credit-card",
+    "status": "error",
+    "page": "https://creditcards.bandhan.bank.in/",
+    "error": "HTTPSConnectionPool(host='creditcards.bandhan.bank.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='creditcards.bandhan.bank.in', port=443) at 0x7f9182fbc6b0>, 'Connection to creditcards.bandhan.bank.in timed out. (connect timeout=10)'))"
+  },
+  {
+    "id": "bandhan-lumina-credit-card",
+    "status": "error",
+    "page": "https://creditcards.bandhan.bank.in/",
+    "error": "HTTPSConnectionPool(host='creditcards.bandhan.bank.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='creditcards.bandhan.bank.in', port=443) at 0x7f9182fbd310>, 'Connection to creditcards.bandhan.bank.in timed out. (connect timeout=10)'))"
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-easemytrip-credit-card",
+    "status": "existing",
+    "source": "https://www.sc.bank.in/content/dam/sc/in/credit-cards/in-emt-card-banner.jpg"
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-smart-credit-card",
+    "status": "unresolved",
+    "page": "https://www.sc.bank.in/credit-cards/",
+    "candidates": 0
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-digismart-credit-card",
+    "status": "unresolved",
+    "page": "https://www.sc.bank.in/credit-cards/",
+    "candidates": 0
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-platinum-rewards-credit-card",
+    "status": "existing",
+    "source": "https://www.sc.bank.in/content/dam/sc/in/credit-cards/in-ltf-card-banner.jpg"
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-manhattan-platinum-credit-card",
+    "status": "unresolved",
+    "page": "https://www.sc.bank.in/credit-cards/",
+    "candidates": 0
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-supervalue-titanium-credit-card",
+    "status": "unresolved",
+    "page": "https://www.sc.bank.in/credit-cards/",
+    "candidates": 0
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-ultimate-credit-card",
+    "status": "unresolved",
+    "page": "https://www.sc.bank.in/credit-cards/",
+    "candidates": 0
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-rewards-credit-card",
+    "status": "unresolved",
+    "page": "https://www.sc.bank.in/credit-cards/",
+    "candidates": 0
+  },
+  {
+    "id": "standard-chartered-bank-standard-chartered-beyond-credit-card",
+    "status": "unresolved",
+    "page": "https://www.sc.bank.in/credit-cards/",
+    "candidates": 0
+  },
+  {
+    "id": "union-bank-of-india-union-bank-visa-gold-credit-card",
     "status": "imported",
-    "source": "https://webassets.rbl.bank.in/2024-10/salary-se-benefits_1.png",
+    "source": "https://www.unionbankofindia.bank.in/img/CMSImages/DetailsPage/SubCategory163fd4462024-03-12T11-26-30.jpg",
     "size": [
-      420,
-      505
+      440,
+      290
     ],
     "score": 12
   },
   {
-    "id": "pnb-zaggle-twin",
+    "id": "union-bank-of-india-union-bank-visa-platinum-credit-card",
+    "status": "unresolved",
+    "page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "candidates": 0
+  },
+  {
+    "id": "union-bank-of-india-union-bank-visa-signature-credit-card",
+    "status": "unresolved",
+    "page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "candidates": 0
+  },
+  {
+    "id": "union-bank-of-india-union-bank-rupay-platinum-credit-card",
+    "status": "unresolved",
+    "page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "candidates": 0
+  },
+  {
+    "id": "union-bank-of-india-union-bank-rupay-select-credit-card",
+    "status": "unresolved",
+    "page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "candidates": 0
+  },
+  {
+    "id": "union-bank-of-india-union-bank-unicorn-rupay-credit-card",
     "status": "imported",
-    "source": "https://www.zaggle.in/_next/image?url=https%3A%2F%2Fzaggle-corporate-website.s3.ap-south-1.amazonaws.com%2Fuploads%2FUntitled%2520design%2520%25281%2529.jpg&w=1920&q=75",
+    "source": "https://www.unionbankofindia.bank.in/img/CMSImages/DetailsPage/SubCategory12e50e4a2025-11-25T21-38-31.webp",
+    "size": [
+      440,
+      290
+    ],
+    "score": 17
+  },
+  {
+    "id": "union-bank-of-india-union-bank-nexteria-rupay-credit-card",
+    "status": "unresolved",
+    "page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "candidates": 0
+  },
+  {
+    "id": "union-bank-of-india-union-bank-uni-carbon-rupay-credit-card",
+    "status": "imported",
+    "source": "https://www.unionbankofindia.bank.in/img/CMSImages/DetailsPage/SubCategory1cbff65a2024-03-12T12-22-10.jpg",
+    "size": [
+      440,
+      290
+    ],
+    "score": 17
+  },
+  {
+    "id": "union-bank-of-india-union-bank-jcb-wellness-credit-card",
+    "status": "imported",
+    "source": "https://www.unionbankofindia.bank.in/img/CMSImages/DetailsPage/SubCategory77cca3f72024-03-12T11-06-39.jpg",
+    "size": [
+      440,
+      290
+    ],
+    "score": 17
+  },
+  {
+    "id": "union-bank-of-india-union-bank-jcb-health-credit-card",
+    "status": "imported",
+    "source": "https://www.unionbankofindia.bank.in/img/CMSImages/DetailsPage/SubCategory3b86ffe02024-03-12T11-08-37.jpg",
+    "size": [
+      440,
+      290
+    ],
+    "score": 17
+  },
+  {
+    "id": "union-bank-of-india-union-bank-divaa-icon-rupay-credit-card",
+    "status": "unresolved",
+    "page": "https://www.unionbankofindia.bank.in/en/details/divaa-credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "canara-bank-canara-bank-rupay-classic-credit-card",
+    "status": "error",
+    "page": "https://www.canarabank.bank.in/credit-cards",
+    "error": "403 Client Error: Forbidden for url: https://www.canarabank.bank.in/credit-cards"
+  },
+  {
+    "id": "canara-bank-canara-bank-gold-credit-card",
+    "status": "error",
+    "page": "https://www.canarabank.bank.in/credit-cards",
+    "error": "403 Client Error: Forbidden for url: https://www.canarabank.bank.in/credit-cards"
+  },
+  {
+    "id": "canara-bank-canara-bank-platinum-credit-card",
+    "status": "error",
+    "page": "https://www.canarabank.bank.in/credit-cards",
+    "error": "403 Client Error: Forbidden for url: https://www.canarabank.bank.in/credit-cards"
+  },
+  {
+    "id": "canara-bank-canara-bank-rupay-select-credit-card",
+    "status": "error",
+    "page": "https://www.canarabank.bank.in/pages/Rupay-Select-Credit-Card",
+    "error": "403 Client Error: Forbidden for url: https://www.canarabank.bank.in/pages/Rupay-Select-Credit-Card"
+  },
+  {
+    "id": "canara-bank-canara-bank-mastercard-world-credit-card",
+    "status": "error",
+    "page": "https://www.canarabank.bank.in/credit-cards",
+    "error": "403 Client Error: Forbidden for url: https://www.canarabank.bank.in/credit-cards"
+  },
+  {
+    "id": "equitas-small-finance-bank-equitas-tiga-credit-card",
+    "status": "error",
+    "page": "https://www.equitasbank.com/",
+    "error": "503 Server Error: Service Unavailable for url: https://equitas.bank.in/"
+  },
+  {
+    "id": "equitas-small-finance-bank-equitas-selfe-credit-card",
+    "status": "error",
+    "page": "https://www.equitasbank.com/",
+    "error": "503 Server Error: Service Unavailable for url: https://equitas.bank.in/"
+  },
+  {
+    "id": "equitas-small-finance-bank-equitas-powermiles-credit-card",
+    "status": "error",
+    "page": "https://www.equitasbank.com/",
+    "error": "503 Server Error: Service Unavailable for url: https://equitas.bank.in/"
+  },
+  {
+    "id": "equitas-small-finance-bank-equitas-command-credit-card",
+    "status": "error",
+    "page": "https://www.equitasbank.com/",
+    "error": "503 Server Error: Service Unavailable for url: https://equitas.bank.in/"
+  },
+  {
+    "id": "karur-vysya-bank-kvb-visa-platinum-credit-card",
+    "status": "error",
+    "page": "https://www.kvb.co.in/",
+    "error": "HTTPSConnectionPool(host='www.kvb.co.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='www.kvb.co.in', port=443): Failed to resolve 'www.kvb.co.in' ([Errno -2] Name or service not known)\"))"
+  },
+  {
+    "id": "karur-vysya-bank-kvb-visa-signature-credit-card",
+    "status": "error",
+    "page": "https://www.kvb.co.in/",
+    "error": "HTTPSConnectionPool(host='www.kvb.co.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='www.kvb.co.in', port=443): Failed to resolve 'www.kvb.co.in' ([Errno -2] Name or service not known)\"))"
+  },
+  {
+    "id": "dbs-bank-india-dbs-spark5-credit-card",
+    "status": "unresolved",
+    "page": "https://www.dbs.bank.in/in/credit-cards/spark.html",
+    "candidates": 0
+  },
+  {
+    "id": "dbs-bank-india-dbs-spark10-credit-card",
+    "status": "unresolved",
+    "page": "https://www.dbs.bank.in/in/credit-cards/spark.html",
+    "candidates": 0
+  },
+  {
+    "id": "dbs-bank-india-dbs-spark20-credit-card",
+    "status": "unresolved",
+    "page": "https://www.dbs.bank.in/in/credit-cards/spark.html",
+    "candidates": 0
+  },
+  {
+    "id": "dbs-bank-india-dbs-superx-credit-card",
+    "status": "unresolved",
+    "page": "https://www.dbs.bank.in/in/credit-cards/",
+    "candidates": 0
+  },
+  {
+    "id": "dbs-bank-india-dbs-superx-plus-credit-card",
+    "status": "unresolved",
+    "page": "https://www.dbs.bank.in/in/credit-cards/",
+    "candidates": 0
+  },
+  {
+    "id": "dbs-bank-india-dbs-vantage-credit-card",
+    "status": "unresolved",
+    "page": "https://www.dbs.bank.in/in/credit-cards/",
+    "candidates": 0
+  },
+  {
+    "id": "bank-of-india-boi-rupay-platinum-credit-card",
+    "status": "error",
+    "page": "https://bankofindia.bank.in/credit-card/",
+    "error": "403 Client Error: Forbidden for url: https://bankofindia.bank.in/credit-card/"
+  },
+  {
+    "id": "bank-of-india-boi-rupay-bharat-credit-card",
+    "status": "error",
+    "page": "https://bankofindia.bank.in/credit-card/rupay-bharat",
+    "error": "403 Client Error: Forbidden for url: https://bankofindia.bank.in/credit-card/rupay-bharat"
+  },
+  {
+    "id": "bank-of-india-boi-rupay-select-credit-card",
+    "status": "error",
+    "page": "https://bankofindia.bank.in/credit-card/",
+    "error": "403 Client Error: Forbidden for url: https://bankofindia.bank.in/credit-card/"
+  },
+  {
+    "id": "bank-of-india-boi-swadhan-rupay-platinum-credit-card",
+    "status": "error",
+    "page": "https://bankofindia.bank.in/credit-card/",
+    "error": "403 Client Error: Forbidden for url: https://bankofindia.bank.in/credit-card/"
+  },
+  {
+    "id": "bank-of-india-boi-visa-gold-credit-card",
+    "status": "error",
+    "page": "https://bankofindia.bank.in/credit-card/",
+    "error": "403 Client Error: Forbidden for url: https://bankofindia.bank.in/credit-card/"
+  },
+  {
+    "id": "bank-of-india-boi-visa-platinum-credit-card",
+    "status": "error",
+    "page": "https://bankofindia.bank.in/credit-card/",
+    "error": "403 Client Error: Forbidden for url: https://bankofindia.bank.in/credit-card/"
+  },
+  {
+    "id": "idbi-bank-lic-idbi-bank-lumine-rupay-platinum-credit-card",
+    "status": "error",
+    "page": "https://www.liccards.in/",
+    "error": "HTTPSConnectionPool(host='www.liccards.in', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "idbi-bank-lic-idbi-bank-eclat-rupay-select-credit-card",
+    "status": "error",
+    "page": "https://www.liccards.in/",
+    "error": "HTTPSConnectionPool(host='www.liccards.in', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "idfc-first-bank-lic-idfc-first-classic-credit-card",
+    "status": "imported",
+    "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/lic-cc/classic-card.webp",
+    "size": [
+      350,
+      405
+    ],
+    "score": 12
+  },
+  {
+    "id": "axis-bank-axis-bank-supermoney-rupay-credit-card",
+    "status": "imported",
+    "source": "https://www.axis.bank.in/images/default-source/l4-banner/card/creadit-cards/axis-bank-supermoney-credit-card-768x280.jpeg",
+    "size": [
+      768,
+      280
+    ],
+    "score": 12
+  },
+  {
+    "id": "axis-bank-axis-bank-cashback-credit-card",
+    "status": "imported",
+    "source": "https://www.axis.bank.in/images/default-source/l4-banner/credit-card/cashback-benefits-banner-tab-768x280.jpg",
+    "size": [
+      768,
+      280
+    ],
+    "score": 12
+  },
+  {
+    "id": "axis-bank-axis-bank-pride-platinum-credit-card",
+    "status": "imported",
+    "source": "https://www.axis.bank.in/images/default-source/l4-banner/card/phase-2-cards_copy-and-without-copy/axis-bank-pride-platinum-credit-card_copy/axis-bank-rewamp-banner-credit-cards--shopping-axis-bank-pride-platinum-credit-card-768x280-tab114aaf39-20d4-4568-8943-a1d281d1118e.webp",
+    "size": [
+      768,
+      280
+    ],
+    "score": 17
+  },
+  {
+    "id": "axis-bank-axis-bank-pride-signature-credit-card",
+    "status": "imported",
+    "source": "https://www.axis.bank.in/images/default-source/l4-banner/card/phase-2-cards_copy-and-without-copy/axis-bank-pride-signature-credit-card_copy/axis-bank-rewamp-banner-credit-cards--shopping-axis-bank-pride-platinum-credit-card-768x280-tab1b88c384-76da-4298-9617-aa4503626aed.webp",
+    "size": [
+      768,
+      280
+    ],
+    "score": 17
+  },
+  {
+    "id": "axis-bank-axis-bank-reserve-credit-card",
+    "status": "imported",
+    "source": "https://www.axis.bank.in/images/default-source/reserve-cc/webp/card-front.webp",
+    "size": [
+      252,
+      384
+    ],
+    "score": 12
+  },
+  {
+    "id": "axis-bank-ikea-family-credit-card-by-axis-bank",
+    "status": "unresolved",
+    "page": "https://www.axis.bank.in/cards/credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "axis-bank-axis-bank-magnus-for-burgundy-credit-card",
+    "status": "imported",
+    "source": "https://www.axis.bank.in/images/default-source/magnus/webp/card-front-lg.webp?sfvrsn=a0996d41_1",
+    "size": [
+      568,
+      491
+    ],
+    "score": 12
+  },
+  {
+    "id": "axis-bank-axis-bank-burgundy-private-the-one-card",
+    "status": "imported",
+    "source": "https://www.axis.bank.in/images/default-source/burgundy-private/privileges-banner-img.jpg?sfvrsn=25e394b2_1",
+    "size": [
+      1000,
+      500
+    ],
+    "score": 15
+  },
+  {
+    "id": "axis-bank-axis-bank-primus-credit-card",
+    "status": "unresolved",
+    "page": "https://www.axis.bank.in/cards/credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "axis-bank-axis-bank-olympus-credit-card",
+    "status": "unresolved",
+    "page": "https://www.axis.bank.in/cards/credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "axis-bank-miles-more-axis-bank-world-select-credit-card",
+    "status": "imported",
+    "source": "https://www.axis.bank.in/images/default-source/l4-banner/card/phase-2-cards_copy-and-without-copy/miles-and-more-axis-bank-credit-card_copy/axis-bank-rewamp-banner-credit-cards-shopping-miles-and-more-axis-bank-credit-card-768x280-tab34474320-1f4b-49d8-8f1d-42d01a97271f.webp",
+    "size": [
+      768,
+      280
+    ],
+    "score": 17
+  },
+  {
+    "id": "axis-bank-indianoil-easy-axis-bank-credit-card",
+    "status": "imported",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/indianoil.webp?sfvrsn=69a9e92b_1",
+    "size": [
+      244,
+      154
+    ],
+    "score": 17
+  },
+  {
+    "id": "axis-bank-flipkart-secured-axis-bank-credit-card",
+    "status": "imported",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/flipkart.webp?sfvrsn=7e61908d_4",
+    "size": [
+      245,
+      154
+    ],
+    "score": 12
+  },
+  {
+    "id": "hdfc-bank-hdfc-bank-pixel-times-rush-credit-card",
+    "status": "imported",
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/pixel-times-credit-card/images/pixel-x-times-hero-banner-360-x-418-new.jpg",
+    "size": [
+      360,
+      418
+    ],
+    "score": 17
+  },
+  {
+    "id": "hdfc-bank-hdfc-bank-pixel-times-move-credit-card",
+    "status": "imported",
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/pixel-times-credit-card/images/pixel-x-times-hero-banner-360-x-418-new.jpg",
+    "size": [
+      360,
+      418
+    ],
+    "score": 17
+  },
+  {
+    "id": "hdfc-bank-hdfc-bank-bizblack-metal-edition-credit-card",
+    "status": "unresolved",
+    "page": "https://www.hdfc.bank.in/business-credit-cards/biz-black-credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "hdfc-bank-hdfc-bank-bizfirst-credit-card",
+    "status": "unresolved",
+    "page": "https://www.hdfc.bank.in/business-credit-cards/biz-first-credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "hdfc-bank-hdfc-bank-bizgrow-credit-card",
+    "status": "unresolved",
+    "page": "https://www.hdfc.bank.in/business-credit-cards/biz-grow-credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "hdfc-bank-hdfc-bank-bizpower-credit-card",
+    "status": "unresolved",
+    "page": "https://www.hdfc.bank.in/business-credit-cards/biz-power-credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "hdfc-bank-hdfc-bank-upi-rupay-biz-credit-card",
+    "status": "unresolved",
+    "page": "https://www.hdfc.bank.in/business-credit-cards/hdfc-bank-upi-rupay-biz-credit-card",
+    "candidates": 1
+  },
+  {
+    "id": "hdfc-bank-hdfc-bank-shoppers-stop-credit-card",
+    "status": "imported",
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/calculators/shopper-stop-savings-calculator-mass/facia_shoppers_stop_mass.png",
+    "size": [
+      269,
+      218
+    ],
+    "score": 17
+  },
+  {
+    "id": "hdfc-bank-hdfc-bank-shoppers-stop-black-credit-card",
+    "status": "imported",
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/calculators/shopper-stop-black-calculator/facia_shoppers_stop_black.png",
+    "size": [
+      269,
+      218
+    ],
+    "score": 20
+  },
+  {
+    "id": "sbi-card-etihad-guest-sbi-card",
+    "status": "unresolved",
+    "page": "https://www.sbicard.com/en/personal/credit-cards/etihad-guest-sbi-card.html",
+    "candidates": 0
+  },
+  {
+    "id": "sbi-card-etihad-guest-sbi-premier-card",
+    "status": "unresolved",
+    "page": "https://www.sbicard.com/en/personal/credit-cards/etihad-guest-sbi-premier-card.html",
+    "candidates": 0
+  },
+  {
+    "id": "sbi-card-kvb-sbi-card-elite",
+    "status": "unresolved",
+    "page": "https://www.sbicard.com/en/personal/credit-cards/karur-vysya-bank-sbi-card-elite.html",
+    "candidates": 0
+  },
+  {
+    "id": "sbi-card-psb-sbi-card-elite",
+    "status": "unresolved",
+    "page": "https://www.sbicard.com/en/personal/credit-cards/psb-sbi-card-elite.html",
+    "candidates": 0
+  },
+  {
+    "id": "rbl-bank-rbl-bank-lumi-re-metal-credit-card",
+    "status": "unresolved",
+    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/lumiere-credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "rbl-bank-rbl-bank-nova-credit-card",
+    "status": "imported",
+    "source": "https://webassets.rbl.bank.in/2025-12/nova_mobile_video_image.webp",
+    "size": [
+      427,
+      356
+    ],
+    "score": 10
+  },
+  {
+    "id": "rbl-bank-rbl-bank-iglobe-credit-card",
+    "status": "unresolved",
+    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/iglobe-credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "rbl-bank-rbl-bank-dmi-finance-credit-card",
+    "status": "imported",
+    "source": "https://webassets.rbl.bank.in/2024-08/welcome-benefits-dmi-finance.png",
+    "size": [
+      421,
+      506
+    ],
+    "score": 17
+  },
+  {
+    "id": "rbl-bank-rbl-bank-paisabazaar-duet-credit-card",
+    "status": "unresolved",
+    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-paisabazaar-duet-credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "rbl-bank-rbl-bank-paisabazaar-duet-plus-credit-card",
+    "status": "unresolved",
+    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-paisabazaar-duet-plus-credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "rbl-bank-rbl-bank-insignia-preferred-banking-credit-card",
+    "status": "unresolved",
+    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/insignia-preferred-banking-credit-card",
+    "candidates": 12
+  },
+  {
+    "id": "rbl-bank-rbl-bank-movies-and-more-credit-card",
+    "status": "unresolved",
+    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-movies-and-more-credit-card",
+    "candidates": 2
+  },
+  {
+    "id": "rbl-bank-rbl-bank-blockbuster-credit-card",
+    "status": "unresolved",
+    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-blockbuster-credit-card",
+    "candidates": 0
+  },
+  {
+    "id": "rbl-bank-rbl-bank-binge-credit-card",
+    "status": "unresolved",
+    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/binge-credit-card",
+    "candidates": 3
+  },
+  {
+    "id": "rbl-bank-rbl-bank-myfirst-credit-card",
+    "status": "unresolved",
+    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/myfirst-credit-card",
+    "candidates": 3
+  },
+  {
+    "id": "rbl-bank-rbl-bank-easysaver-credit-card",
+    "status": "unresolved",
+    "page": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/easysaver-credit-card",
+    "candidates": 3
+  },
+  {
+    "id": "idfc-first-bank-idfc-first-business-max-credit-card",
+    "status": "unresolved",
+    "page": "https://www.idfcfirst.bank.in/credit-card/business-max-credit-card",
+    "candidates": 93
+  },
+  {
+    "id": "idfc-first-bank-idfc-first-business-multiplier-credit-card",
+    "status": "imported",
+    "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/business-multiplier/UPI-Desktop-image.png",
+    "size": [
+      1280,
+      650
+    ],
+    "score": 12
+  },
+  {
+    "id": "idfc-first-bank-idfc-first-business-credit-card",
+    "status": "unresolved",
+    "page": "https://www.idfcfirst.bank.in/credit-card/business-credit-card-sme",
+    "candidates": 37
+  },
+  {
+    "id": "kotak-mahindra-bank-pvr-inox-kotak-credit-card",
+    "status": "imported",
+    "source": "https://www.kotak.bank.in/content/dam/Kotak/mobile_images/pvr-inox-business-cc-m.jpg",
+    "size": [
+      640,
+      430
+    ],
+    "score": 15
+  },
+  {
+    "id": "kotak-mahindra-bank-kotak-biz-credit-card",
+    "status": "imported",
+    "source": "https://www.kotak.bank.in/content/dam/Kotak/mobile_images/biz-credit-card-hero-mobile.jpg",
+    "size": [
+      640,
+      430
+    ],
+    "score": 12
+  },
+  {
+    "id": "kotak-mahindra-bank-kotak-nri-royale-signature-credit-card",
+    "status": "imported",
+    "source": "https://www.kotak.bank.in/content/dam/Kotak/herosliderbanner/royale-mobile.jpg",
+    "size": [
+      640,
+      430
+    ],
+    "score": 10
+  },
+  {
+    "id": "bobcard-bobcard-empower",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/empower",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/empower (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "bobcard-pragati-bobcard",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/upgb-ggb-brkgb-pragati",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/upgb-ggb-brkgb-pragati (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "bobcard-nainital-bank-renaissance-bobcard",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/nainital-bank-renaissance",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/nainital-bank-renaissance (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "bobcard-icai-exclusive-bobcard",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/icai-exclusive-bobcard",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/icai-exclusive-bobcard (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "bobcard-icsi-diamond-bobcard",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/icsi-diamond",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/icsi-diamond (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "bobcard-cma-one-bobcard",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/cma-one",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/cma-one (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "bobcard-indian-army-yoddha-bobcard",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/indian-army-yoddha",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/indian-army-yoddha (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "bobcard-vikram-bobcard",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/vikram",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/vikram (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "bobcard-indian-navy-varunah-bobcard",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/indian-navy-varunah",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/indian-navy-varunah (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "bobcard-indian-coast-guard-rakshamah-bobcard",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/indian-coast-guard-rakshamah",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/indian-coast-guard-rakshamah (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "bobcard-assam-rifles-the-sentinel-bobcard",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/assam-rifles-the-sentinel",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/assam-rifles-the-sentinel (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "bobcard-pm-svanidhi-bobcard",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/pm-svanidhi",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/pm-svanidhi (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "bobcard-ujjivan-sfb-elite-bobcard",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/ujjivan-sfb-elite",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/ujjivan-sfb-elite (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "bobcard-ujjivan-sfb-platinum-bobcard",
+    "status": "error",
+    "page": "https://www.bobcard.co.in/credit-card-types/ujjivan-sfb-platinum",
+    "error": "HTTPSConnectionPool(host='www.bobcard.co.in', port=443): Max retries exceeded with url: /credit-card-types/ujjivan-sfb-platinum (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)')))"
+  },
+  {
+    "id": "dcb-bank-dcb-payless-platinum-credit-card",
+    "status": "imported",
+    "source": "https://www.dcb.bank.in/images/dcb-social.webp",
     "size": [
       1200,
-      900
+      630
     ],
-    "score": 12
+    "score": 55
+  },
+  {
+    "id": "dcb-bank-dcb-payless-select-credit-card",
+    "status": "imported",
+    "source": "https://www.dcb.bank.in/images/dcb-social.webp",
+    "size": [
+      1200,
+      630
+    ],
+    "score": 55
+  },
+  {
+    "id": "dcb-bank-dcb-niyo-credit-card",
+    "status": "imported",
+    "source": "https://www.dcb.bank.in/images/dcb-social.webp",
+    "size": [
+      1200,
+      630
+    ],
+    "score": 55
+  },
+  {
+    "id": "dcb-bank-dcb-zet-credit-card",
+    "status": "imported",
+    "source": "https://www.dcb.bank.in/images/dcb-social.webp",
+    "size": [
+      1200,
+      630
+    ],
+    "score": 55
+  },
+  {
+    "id": "dcb-bank-dcb-novio-credit-card",
+    "status": "imported",
+    "source": "https://www.dcb.bank.in/images/dcb-social.webp",
+    "size": [
+      1200,
+      630
+    ],
+    "score": 55
+  },
+  {
+    "id": "jammu-and-kashmir-bank-j-k-bank-eminent-credit-card",
+    "status": "error",
+    "page": "https://www.jkb.bank.in/transactions/services/credit-cards",
+    "error": "HTTPSConnectionPool(host='www.jkb.bank.in', port=443): Max retries exceeded with url: /transactions/services/credit-cards (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.jkb.bank.in', port=443) at 0x7f9183347a40>, 'Connection to www.jkb.bank.in timed out. (connect timeout=10)'))"
+  },
+  {
+    "id": "jammu-and-kashmir-bank-j-k-bank-platinum-privilege-credit-card",
+    "status": "error",
+    "page": "https://www.jkb.bank.in/transactions/services/credit-cards",
+    "error": "HTTPSConnectionPool(host='www.jkb.bank.in', port=443): Max retries exceeded with url: /transactions/services/credit-cards (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.jkb.bank.in', port=443) at 0x7f918295a540>, 'Connection to www.jkb.bank.in timed out. (connect timeout=10)'))"
+  },
+  {
+    "id": "jammu-and-kashmir-bank-j-k-bank-platinum-credit-card",
+    "status": "error",
+    "page": "https://www.jkb.bank.in/transactions/services/credit-cards",
+    "error": "HTTPSConnectionPool(host='www.jkb.bank.in', port=443): Max retries exceeded with url: /transactions/services/credit-cards (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.jkb.bank.in', port=443) at 0x7f9182fbccb0>, 'Connection to www.jkb.bank.in timed out. (connect timeout=10)'))"
+  },
+  {
+    "id": "city-union-bank-dhi-cub-credit-card",
+    "status": "error",
+    "page": "https://cityunionbank.bank.in/creditcard",
+    "error": "HTTPSConnectionPool(host='cityunionbank.bank.in', port=443): Max retries exceeded with url: /creditcard (Caused by ConnectTimeoutError(<HTTPSConnection(host='cityunionbank.bank.in', port=443) at 0x7f9182fbc0e0>, 'Connection to cityunionbank.bank.in timed out. (connect timeout=10)'))"
+  },
+  {
+    "id": "city-union-bank-cub-csk-rupay-platinum-credit-card",
+    "status": "error",
+    "page": "https://cityunionbank.bank.in/co-branded-creditcard",
+    "error": "HTTPSConnectionPool(host='cityunionbank.bank.in', port=443): Max retries exceeded with url: /co-branded-creditcard (Caused by ConnectTimeoutError(<HTTPSConnection(host='cityunionbank.bank.in', port=443) at 0x7f9182fbcc20>, 'Connection to cityunionbank.bank.in timed out. (connect timeout=10)'))"
+  },
+  {
+    "id": "city-union-bank-cub-csk-mastercard-platinum-credit-card",
+    "status": "error",
+    "page": "https://cityunionbank.bank.in/co-branded-creditcard",
+    "error": "HTTPSConnectionPool(host='cityunionbank.bank.in', port=443): Max retries exceeded with url: /co-branded-creditcard (Caused by ConnectTimeoutError(<HTTPSConnection(host='cityunionbank.bank.in', port=443) at 0x7f9183345fa0>, 'Connection to cityunionbank.bank.in timed out. (connect timeout=10)'))"
+  },
+  {
+    "id": "city-union-bank-cub-csk-mastercard-world-credit-card",
+    "status": "error",
+    "page": "https://cityunionbank.bank.in/co-branded-creditcard",
+    "error": "HTTPSConnectionPool(host='cityunionbank.bank.in', port=443): Max retries exceeded with url: /co-branded-creditcard (Caused by ConnectTimeoutError(<HTTPSConnection(host='cityunionbank.bank.in', port=443) at 0x7f91833aa450>, 'Connection to cityunionbank.bank.in timed out. (connect timeout=10)'))"
+  },
+  {
+    "id": "city-union-bank-cub-srh-rupay-platinum-credit-card",
+    "status": "error",
+    "page": "https://cityunionbank.bank.in/srh-bankingpartner",
+    "error": "HTTPSConnectionPool(host='cityunionbank.bank.in', port=443): Max retries exceeded with url: /srh-bankingpartner (Caused by ConnectTimeoutError(<HTTPSConnection(host='cityunionbank.bank.in', port=443) at 0x7f9182958380>, 'Connection to cityunionbank.bank.in timed out. (connect timeout=10)'))"
+  },
+  {
+    "id": "city-union-bank-cub-srh-mastercard-platinum-credit-card",
+    "status": "error",
+    "page": "https://cityunionbank.bank.in/srh-bankingpartner",
+    "error": "HTTPSConnectionPool(host='cityunionbank.bank.in', port=443): Max retries exceeded with url: /srh-bankingpartner (Caused by ConnectTimeoutError(<HTTPSConnection(host='cityunionbank.bank.in', port=443) at 0x7f9182959ca0>, 'Connection to cityunionbank.bank.in timed out. (connect timeout=10)'))"
+  },
+  {
+    "id": "city-union-bank-cub-srh-mastercard-world-credit-card",
+    "status": "error",
+    "page": "https://cityunionbank.bank.in/srh-bankingpartner",
+    "error": "HTTPSConnectionPool(host='cityunionbank.bank.in', port=443): Max retries exceeded with url: /srh-bankingpartner (Caused by ConnectTimeoutError(<HTTPSConnection(host='cityunionbank.bank.in', port=443) at 0x7f9183347560>, 'Connection to cityunionbank.bank.in timed out. (connect timeout=10)'))"
+  },
+  {
+    "id": "city-union-bank-cub-kavach-credit-card",
+    "status": "error",
+    "page": "https://cityunionbank.bank.in/cub-kavach-terms-and-conditions",
+    "error": "HTTPSConnectionPool(host='cityunionbank.bank.in', port=443): Max retries exceeded with url: /cub-kavach-terms-and-conditions (Caused by ConnectTimeoutError(<HTTPSConnection(host='cityunionbank.bank.in', port=443) at 0x7f91833aa900>, 'Connection to cityunionbank.bank.in timed out. (connect timeout=10)'))"
+  },
+  {
+    "id": "city-union-bank-cub-sastra-alumni-platinum-credit-card",
+    "status": "error",
+    "page": "https://cityunionbank.bank.in/creditcard",
+    "error": "HTTPSConnectionPool(host='cityunionbank.bank.in', port=443): Max retries exceeded with url: /creditcard (Caused by ConnectTimeoutError(<HTTPSConnection(host='cityunionbank.bank.in', port=443) at 0x7f9182fbe5a0>, 'Connection to cityunionbank.bank.in timed out. (connect timeout=10)'))"
+  },
+  {
+    "id": "city-union-bank-cub-sastra-alumni-rupay-select-credit-card",
+    "status": "error",
+    "page": "https://cityunionbank.bank.in/creditcard",
+    "error": "HTTPSConnectionPool(host='cityunionbank.bank.in', port=443): Max retries exceeded with url: /creditcard (Caused by ConnectTimeoutError(<HTTPSConnection(host='cityunionbank.bank.in', port=443) at 0x7f9182fbe630>, 'Connection to cityunionbank.bank.in timed out. (connect timeout=10)'))"
   }
 ]

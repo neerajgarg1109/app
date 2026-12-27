@@ -25,7 +25,7 @@ from guide_blog import render_index as render_blog_index, render_article as rend
 from public_navigation import CSS as MAIN_NAV_CSS, asset_url, directory_controls, render_public_assets, render_topbar
 from public_footer import CSS as FOOTER_CSS, render_footer
 from seo_content import CASHBACK_CHECKS, cashback_spending_examples
-from seo_content import CSS as SEO_CSS, product_facts, product_research, category_research, choosing_section, cashback_card_comparison, lifetime_free_examples, premium_fee_examples, fuel_card_comparison, shortlist_matches
+from seo_content import CSS as SEO_CSS, fallback_card_face, product_facts, product_research, category_research, choosing_section, cashback_card_comparison, lifetime_free_examples, premium_fee_examples, fuel_card_comparison, shortlist_matches
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
@@ -269,7 +269,7 @@ def category_match(card, definition):
 def card_artwork(card, *, placeholder=False):
     image = card.get("imageUrl")
     if not image:
-        return '<div class="product-image--empty" aria-hidden="true">Artwork unavailable</div>' if placeholder else ''
+        return f'<div class="product-image--empty" aria-hidden="true">{fallback_card_face(card, compact=True)}</div>' if placeholder else ''
     return f'<img class="product-image" src="{html.escape(image, quote=True)}" alt="{html.escape(card["name"], quote=True)} card" width="240" height="180" loading="lazy" decoding="async">'
 
 

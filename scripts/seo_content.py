@@ -203,6 +203,68 @@ def category_research(category_id, origin):
             f'<a href="{origin}/calculator/">Compare value using your own spending</a></p></section>')
 
 
+ISSUER_THEMES = {
+    'HDFC Bank': ('#1e3a5f', '#0d1f36', 'HDFC'),
+    'Axis Bank': ('#7d2144', '#451024', 'AXIS'),
+    'SBI Card': ('#16549a', '#0b2e59', 'SBI'),
+    'ICICI Bank': ('#8a3a1e', '#4e1d0d', 'ICICI'),
+    'Kotak Mahindra Bank': ('#9a1f2d', '#54101a', 'KOTAK'),
+    'IDFC FIRST Bank': ('#742336', '#42111d', 'IDFC'),
+    'BOBCARD': ('#a84414', '#66270a', 'BOB'),
+    'RBL Bank': ('#203b73', '#101f40', 'RBL'),
+    'YES BANK': ('#184a99', '#0b2859', 'YES'),
+    'Standard Chartered Bank': ('#0f5a78', '#073042', 'SC'),
+    'American Express': ('#4b5768', '#27303c', 'AMEX'),
+    'IndusInd Bank': ('#662144', '#381125', 'INDUS'),
+    'HSBC India': ('#8f2222', '#4f1010', 'HSBC'),
+    'Federal Bank': ('#184980', '#0c284a', 'FED'),
+    'Union Bank of India': ('#1e4682', '#10284c', 'UBI'),
+    'DBS Bank India': ('#9c2020', '#541010', 'DBS'),
+    'Canara Bank': ('#0f618a', '#08364f', 'CNB'),
+    'Bank of India': ('#1d4e89', '#0e2b4e', 'BOI'),
+    'DCB Bank': ('#1d3b7a', '#0f2147', 'DCB'),
+    'City Union Bank': ('#264b7d', '#132947', 'CUB'),
+    'Bandhan Bank': ('#164d73', '#0b2b42', 'BND'),
+    'Equitas Small Finance Bank': ('#1f536e', '#102d3d', 'EQS'),
+    'IDBI Bank': ('#126152', '#09362e', 'IDBI'),
+    'Jammu and Kashmir Bank': ('#165947', '#0b3328', 'JKB'),
+    'Karur Vysya Bank': ('#1e6145', '#103626', 'KVB'),
+    'Indian Bank': ('#1b4b8a', '#0e2a50', 'IB'),
+    'SBM Bank India': ('#28466e', '#15263d', 'SBM'),
+    'AU Small Finance Bank': ('#5c2d73', '#321640', 'AU'),
+    'Utkarsh Small Finance Bank': ('#235a70', '#123240', 'UTK'),
+}
+
+
+def fallback_card_face(card, *, compact=False):
+    issuer = str(card.get('issuer') or '').strip()
+    start, end, monogram = ISSUER_THEMES.get(issuer, ('#333c4d', '#1a202b', ''.join(w[0] for w in issuer.split()[:2]).upper() or 'CB'))
+    short_issuer = issuer
+    for suffix in (' Small Finance Bank', ' Bank of India', ' Mahindra Bank', ' India'):
+        if short_issuer.endswith(suffix):
+            short_issuer = short_issuer[:-len(suffix)].strip()
+            break
+    short_issuer = short_issuer or monogram
+    name = str(card.get('name') or 'Credit Card').strip()
+    title = name[:-11].strip() if name.lower().endswith('credit card') else name
+    if issuer and title.lower().startswith(issuer.lower() + ' ') and len(title[len(issuer):].strip()) >= 3:
+        title = title[len(issuer):].strip()
+    raw_net = str(card.get('network') or '').replace('|', '/').replace(',', '/').replace('+', '/').split('/')[0].strip()
+    low_net = raw_net.lower()
+    network = next((label for key, label in (('rupay', 'RuPay'), ('visa', 'Visa'), ('mastercard', 'Mastercard'), ('american express', 'Amex'), ('amex', 'Amex'), ('diners', 'Diners'), ('jcb', 'JCB')) if key in low_net), '')
+    cls = 'card-face-fallback card-face-fallback--compact' if compact else 'card-face-fallback'
+    net_html = f'<span class="card-face-fallback__net">{escape(network)}</span>' if network else ''
+    a11y = 'aria-hidden="true"' if compact else f'role="img" aria-label="{escape(name, quote=True)}: illustrative card placeholder"'
+    return (
+        f'<div class="{cls}" style="--cf-start:{start};--cf-end:{end}" {a11y}>'
+        f'<div class="card-face-fallback__top"><span class="card-face-fallback__chip" aria-hidden="true"></span>'
+        f'<span class="card-face-fallback__issuer">{escape(short_issuer)}</span></div>'
+        f'<div class="card-face-fallback__bottom"><div class="card-face-fallback__meta">'
+        f'<span class="card-face-fallback__name">{escape(title)}</span>'
+        f'<span class="card-face-fallback__note">Illustrative</span></div>{net_html}</div></div>'
+    )
+
+
 def product_facts(card, access, actions):
     fields = [('Joining fee', fee_copy(card, 'joiningFee')),
               ('Annual / renewal fee', fee_copy(card)),
@@ -212,7 +274,7 @@ def product_facts(card, access, actions):
         fields.append(('Security requirement', 'Fixed deposit or other issuer-specified security required; check deposit and closure conditions.'))
     facts = ''.join(f'<div><dt>{escape(k)}</dt><dd>{escape(str(v))}</dd></div>' for k, v in fields)
     image = card.get('imageUrl')
-    artwork = f'<img class="product-image" src="{escape(image, quote=True)}" alt="{escape(card["name"], quote=True)} official product artwork" width="240" height="180" decoding="async">' if image else ''
+    artwork = f'<img class="product-image" src="{escape(image, quote=True)}" alt="{escape(card["name"], quote=True)} official product artwork" width="240" height="180" decoding="async">' if image else fallback_card_face(card)
     return artwork, f'<section class="card" aria-labelledby="fees-title"><h2 id="fees-title">Fees and application requirements</h2><dl class="card-facts">{facts}</dl>{actions}<p class="muted">Read the complete fee wording: spend-based waivers and promotional offers have conditions. The issuer’s current application terms take precedence.</p></section>'
 
 

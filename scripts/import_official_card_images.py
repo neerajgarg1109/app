@@ -60,10 +60,10 @@ class Images(HTMLParser):
         if tag in {"img", "source"}:
             for key in ("src", "data-src", "data-lazy-src"):
                 if data.get(key):
-                    self.items.append((data[key], data.get("alt", "")))
+                    self.items.append((data[key], data.get("alt") or ""))
             for key in ("srcset", "data-srcset"):
                 if data.get(key):
-                    self.items.extend((part.strip().split()[0], data.get("alt", "")) for part in data[key].split(",") if part.strip())
+                    self.items.extend((part.strip().split()[0], data.get("alt") or "") for part in data[key].split(",") if part.strip())
         if tag == "meta" and data.get("property") in {"og:image", "twitter:image"} and data.get("content"):
             self.items.append((data["content"], data.get("property", "")))
 

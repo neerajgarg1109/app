@@ -947,9 +947,240 @@
     "page": "https://jupiter.money/edge-csb-rupay-credit-card/",
     "source": "https://jupiter.money/assets/images/credit-card/rupay-switch-cvp.lottie",
     "filename": "csb-jupiter-edge-rupay-extracted.png",
-    "size": [422, 660],
+    "size": [
+      422,
+      660
+    ],
     "reviewedOn": "2026-11-07",
     "sha256": "6fbd1343129b0cbe4bd61410739a6af20b3a371bb21bbe2c9a6cfa9a12110afc",
     "review": "Transparent still extracted from Jupiter's official RuPay card-switch animation at the full-card frame. The animation includes the Edge CSB Bank RuPay face; the original animation and SVG extraction are retained in output/artwork for provenance."
+  },
+  {
+    "id": "federal-one",
+    "page": "https://www.federal.bank.in/onecard",
+    "source": "https://www.federal.bank.in/o/adaptive-media/image/1150442683/Preview-1000x0/One-card+1+%283%29.png?t=1781783709610",
+    "filename": "federal-one-7563028314.png",
+    "size": [
+      1000,
+      1027
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "union-bank-of-india-union-bank-visa-gold-credit-card",
+    "page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "source": "https://www.unionbankofindia.bank.in/img/CMSImages/DetailsPage/SubCategory163fd4462024-03-12T11-26-30.jpg",
+    "filename": "union-bank-of-india-union-bank-visa-gold-credit-card-d1fbaf3f4d.jpg",
+    "size": [
+      440,
+      290
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "union-bank-of-india-union-bank-unicorn-rupay-credit-card",
+    "page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "source": "https://www.unionbankofindia.bank.in/img/CMSImages/DetailsPage/SubCategory12e50e4a2025-11-25T21-38-31.webp",
+    "filename": "union-bank-of-india-union-bank-unicorn-rupay-credit-card-f46ec4d839.webp",
+    "size": [
+      440,
+      290
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "union-bank-of-india-union-bank-uni-carbon-rupay-credit-card",
+    "page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "source": "https://www.unionbankofindia.bank.in/img/CMSImages/DetailsPage/SubCategory1cbff65a2024-03-12T12-22-10.jpg",
+    "filename": "union-bank-of-india-union-bank-uni-carbon-rupay-credit-card-d002a8f711.jpg",
+    "size": [
+      440,
+      290
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "union-bank-of-india-union-bank-jcb-wellness-credit-card",
+    "page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "source": "https://www.unionbankofindia.bank.in/img/CMSImages/DetailsPage/SubCategory77cca3f72024-03-12T11-06-39.jpg",
+    "filename": "union-bank-of-india-union-bank-jcb-wellness-credit-card-ff307dcedb.jpg",
+    "size": [
+      440,
+      290
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "union-bank-of-india-union-bank-jcb-health-credit-card",
+    "page": "https://www.unionbankofindia.bank.in/en/listing/credit-cards",
+    "source": "https://www.unionbankofindia.bank.in/img/CMSImages/DetailsPage/SubCategory3b86ffe02024-03-12T11-08-37.jpg",
+    "filename": "union-bank-of-india-union-bank-jcb-health-credit-card-0f40c64242.jpg",
+    "size": [
+      440,
+      290
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "idfc-first-bank-lic-idfc-first-classic-credit-card",
+    "page": "https://www.idfcfirst.bank.in/credit-card/lic-classic-credit-card",
+    "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/lic-cc/classic-card.webp",
+    "filename": "idfc-first-bank-lic-idfc-first-classic-credit-card-482ac465be.webp",
+    "size": [
+      350,
+      405
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "axis-bank-axis-bank-reserve-credit-card",
+    "page": "https://www.axis.bank.in/cards/credit-card/reserve-credit-card",
+    "source": "https://www.axis.bank.in/images/default-source/reserve-cc/webp/card-front.webp",
+    "filename": "axis-bank-axis-bank-reserve-credit-card-81ef40f1fe.webp",
+    "size": [
+      252,
+      384
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "axis-bank-indianoil-easy-axis-bank-credit-card",
+    "page": "https://www.axis.bank.in/cards/credit-card",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/indianoil.webp?sfvrsn=69a9e92b_1",
+    "filename": "axis-bank-indianoil-easy-axis-bank-credit-card-cdab7f9fb7.webp",
+    "size": [
+      244,
+      154
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "axis-bank-flipkart-secured-axis-bank-credit-card",
+    "page": "https://www.axis.bank.in/cards/credit-card",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/flipkart.webp?sfvrsn=7e61908d_4",
+    "filename": "axis-bank-flipkart-secured-axis-bank-credit-card-cc8623cc63.webp",
+    "size": [
+      245,
+      154
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "kotak-mahindra-bank-kotak-biz-credit-card",
+    "page": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/biz-credit-card.html",
+    "source": "https://www.kotak.bank.in/content/dam/Kotak/mobile_images/biz-credit-card-hero-mobile.jpg",
+    "filename": "kotak-mahindra-bank-kotak-biz-credit-card-8b601a2e40.jpg",
+    "size": [
+      640,
+      430
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "kotak-mahindra-bank-kotak-nri-royale-signature-credit-card",
+    "page": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/nri-royale-signature-card.html",
+    "source": "https://www.kotak.bank.in/content/dam/Kotak/herosliderbanner/royale-mobile.jpg",
+    "filename": "kotak-mahindra-bank-kotak-nri-royale-signature-credit-card-0cde9379f4.jpg",
+    "size": [
+      640,
+      430
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "hdfc-bank-hdfc-bank-shoppers-stop-credit-card",
+    "page": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-credit-card",
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/calculators/shopper-stop-savings-calculator-mass/facia_shoppers_stop_mass.png",
+    "filename": "hdfc-bank-hdfc-bank-shoppers-stop-credit-card-d439ab1943.png",
+    "size": [
+      269,
+      218
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "hdfc-bank-hdfc-bank-shoppers-stop-black-credit-card",
+    "page": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/calculators/shopper-stop-black-calculator/facia_shoppers_stop_black.png",
+    "filename": "hdfc-bank-hdfc-bank-shoppers-stop-black-credit-card-6e6176143b.png",
+    "size": [
+      269,
+      218
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "hdfc-bank-hdfc-bank-bizfirst-credit-card",
+    "page": "https://www.hdfc.bank.in/business-credit-cards/biz-first-credit-card",
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/calculators/biz-first/biz_first_facia.png",
+    "filename": "hdfc-bank-hdfc-bank-bizfirst-credit-card-ab97bd708f.png",
+    "size": [
+      266,
+      217
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "axis-bank-axis-bank-cashback-credit-card",
+    "page": "https://www.axis.bank.in/cards/credit-card/cashback-credit-card",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/cashback-facia.webp",
+    "filename": "axis-bank-axis-bank-cashback-credit-card-c2e718de62.png",
+    "size": [
+      244,
+      154
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "axis-bank-miles-more-axis-bank-world-select-credit-card",
+    "page": "https://www.axis.bank.in/cards/credit-card/miles-more-credit-card",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/milesandmore.webp",
+    "filename": "axis-bank-miles-more-axis-bank-world-select-credit-card-468d684f8c.webp",
+    "size": [
+      244,
+      154
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "axis-bank-axis-bank-pride-platinum-credit-card",
+    "page": "https://www.axis.bank.in/cards/credit-card/pride-platinum-credit-card",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/pride-platinum.webp",
+    "filename": "axis-bank-axis-bank-pride-platinum-credit-card-4c5ce6d394.webp",
+    "size": [
+      244,
+      154
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
+  },
+  {
+    "id": "axis-bank-axis-bank-pride-signature-credit-card",
+    "page": "https://www.axis.bank.in/cards/credit-card/pride-signature-credit-card",
+    "source": "https://www.axis.bank.in/images/default-source/creditcard/webp/pride-signature.webp",
+    "filename": "axis-bank-axis-bank-pride-signature-credit-card-6d0b3772cd.webp",
+    "size": [
+      244,
+      154
+    ],
+    "reviewedOn": "2026-12-27",
+    "review": "Visually checked official product artwork; exact issuer product association."
   }
 ]
