@@ -1000,7 +1000,7 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn('<div class="directory-controls" hidden>', source)
             self.assertIn('type="search"', source)
             self.assertIn('role="status"', source)
-            self.assertIn('/public-ui.js"', source)
+            self.assertRegex(source, r'/public-ui\.js(?:\?v=[a-f0-9]+)?"')
             self.assertIn('href="#main"', source)
             self.assertIn('id="main" tabindex="-1"', source)
         catalogue = (BUILD / 'catalog/index.html').read_text()
@@ -1088,7 +1088,7 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertLess(source.index('class="header-search"'), source.index('class="main-navigation'), path)
             self.assertIn('class="header-menu-toggle" data-public-menu', source, path)
             self.assertIn('data-card-search-index=', source, path)
-            self.assertIn('/card-navigation-search.js"', source, path)
+            self.assertRegex(source, r'/card-navigation-search\.js(?:\?v=[a-f0-9]+)?"', path)
 
     def test_every_generated_page_has_the_same_complete_footer(self):
         content = json.loads((ROOT / "frontend/src/data/footerContent.json").read_text())

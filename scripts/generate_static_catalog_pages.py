@@ -22,7 +22,7 @@ from comparison_editorial import render_comparison
 from card_phase3 import build_card_economics_section, build_rule_change_report_post
 from priority_comparisons import review_for, render_priority_comparison
 from guide_blog import render_index as render_blog_index, render_article as render_blog_article, render_news_archive, news_items
-from public_navigation import CSS as MAIN_NAV_CSS, directory_controls, render_topbar
+from public_navigation import CSS as MAIN_NAV_CSS, asset_url, directory_controls, render_public_assets, render_topbar
 from public_footer import CSS as FOOTER_CSS, render_footer
 from seo_content import CASHBACK_CHECKS, cashback_spending_examples
 from seo_content import CSS as SEO_CSS, product_facts, product_research, category_research, choosing_section, cashback_card_comparison, lifetime_free_examples, premium_fee_examples, fuel_card_comparison, shortlist_matches
@@ -204,7 +204,7 @@ def page(title, description, canonical, destination, body, image_url=None, struc
 <link rel="alternate" hreflang="en-IN" href="{html.escape(canonical, quote=True)}"><link rel="alternate" hreflang="x-default" href="{html.escape(canonical, quote=True)}">
 <meta property="og:title" content="{html.escape(title, quote=True)}"><meta property="og:description" content="{html.escape(description, quote=True)}"><meta property="og:url" content="{html.escape(canonical, quote=True)}"><meta property="og:type" content="website"><meta property="og:site_name" content="FindMyBest.cards">{image_meta}<script type="application/ld+json">{schema_markup}</script>
 <style>body{{margin:0;background:#f3f5f9;color:#111318;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}}main,footer{{max-width:980px;margin:auto;padding:24px}}a{{color:#0862d0}}.nav-action{{border:1px solid #d5dbe6;border-radius:999px;background:#fff;color:#111318;padding:8px 14px;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}}.nav-action:hover{{border-color:#0862d0;color:#0862d0}}h1{{font-size:clamp(2rem,4.5vw,3rem);line-height:1.08;letter-spacing:-.035em;font-weight:700;color:#111318}}h2{{letter-spacing:-.025em;color:#111318}}.cta{{display:inline-block;background:#0862d0;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;transition:filter .16s ease}}.cta:hover{{filter:brightness(.93);text-decoration:none}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}}.card,.share{{background:#fff;border:1px solid #e5e8ef;border-radius:24px;padding:24px;box-shadow:0 2px 12px -6px rgba(17,19,24,.06)}}.share{{margin-top:28px}}.share-links{{display:flex;flex-wrap:wrap;gap:8px}}.share-links a,.share-links button{{border:1px solid #d5dbe6;border-radius:999px;background:#fff;color:#0862d0;padding:9px 16px;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}}.share-links a:hover,.share-links button:hover{{border-color:#0862d0;background:#f3f5f9;text-decoration:none}}.muted{{color:#626873}}li{{margin:7px 0}}@media(max-width:600px){{h1{{font-size:2rem}}.card,.share{{padding:18px;border-radius:20px}}}}{BRAND_CSS}{MAIN_NAV_CSS}{SEO_CSS}{FOOTER_CSS}</style>
-<link rel="stylesheet" href="{ORIGIN}/public-ui.css"><script defer src="{ORIGIN}/card-navigation-search.js"></script><script defer src="{ORIGIN}/public-ui.js"></script></head>
+{render_public_assets(ORIGIN)}</head>
 <body><a class="skip-link" href="#main">Skip to content</a>{render_topbar(ORIGIN, canonical)}<main id="main" tabindex="-1">{body}{social_links(title, canonical)}<p><a class="cta" href="{html.escape(destination, quote=True)}">{next_label}</a></p><p class="page-jumps"><a href="#main">Back to top ↑</a></p></main>{render_footer(ORIGIN)}{affiliate_script}</body></html>'''
 
 
@@ -1647,9 +1647,9 @@ home_source = re.sub(r'<noscript><h1>.*?</noscript>', '<noscript>Enable JavaScri
 home_source = re.sub(r'<div id="root">.*?</div><!--cardiq-prerender-end-->', '<div id="root"></div>', home_source, count=1, flags=re.S)
 home_source = home_source.replace('<div id="root"></div>', '<div id="root">' + render_homepage_copy(CARDS, ORIGIN) + '</div><!--cardiq-prerender-end-->', 1)
 head_scripts = "".join(
-    f'<script defer src="{ORIGIN}/{script}"></script>'
+    f'<script defer src="{html.escape(asset_url(ORIGIN, script), quote=True)}"></script>'
     for script in ("card-navigation-search.js", "public-ui.js")
-    if f'/{script}"' not in home_source
+    if f'/{script}' not in home_source
 )
 if head_scripts:
     home_source = home_source.replace("</head>", f"{head_scripts}</head>", 1)

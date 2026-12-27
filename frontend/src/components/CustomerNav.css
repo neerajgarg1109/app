@@ -261,6 +261,8 @@ body.nav-scroll-lock { overflow: hidden; }
   letter-spacing: -0.02em;
 }
 .header-search-field input::placeholder { color: #86868b; }
+.header-search-field input::-webkit-search-cancel-button,
+.header-search-field input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
 .nav-curtain-close {
   flex: 0 0 auto;
   display: grid;
@@ -279,21 +281,24 @@ body.nav-scroll-lock { overflow: hidden; }
 .nav-curtain-close:hover { background: #d5d5dc; }
 
 .nav-search-panel {
-  max-height: min(62vh, 460px);
+  max-height: min(74vh, 620px);
   overflow-y: auto;
-  padding-top: 18px;
+  overflow-x: hidden;
+  padding: 18px 2px 4px;
   color: #1d1d1f;
-  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
 }
 .nav-search-panel[hidden] { display: none; }
-.nav-search-status { margin: 0 0 10px; color: #6e6e73; font-size: 13px; }
+.nav-search-status { margin: 0 0 12px; color: #6e6e73; font-size: 13px; }
 .nav-search-results {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 16px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 36px;
 }
+.nav-search-results [data-search-group="issuers"] { flex: 0 1 240px; min-width: min(100%, 180px); }
+.nav-search-results [data-search-group="cards"] { flex: 1 1 360px; min-width: min(100%, 260px); }
 .nav-search-results h2 {
-  margin: 4px 0 8px;
+  margin: 0 0 8px;
   color: #6e6e73;
   font: 500 12px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
 }
@@ -301,13 +306,13 @@ body.nav-scroll-lock { overflow: hidden; }
 .nav-search-results li { margin: 0; }
 .nav-search-results a {
   display: block;
-  padding: 8px 10px;
-  margin-inline: -10px;
+  padding: 6px 10px;
   border-radius: 10px;
   color: #1d1d1f;
   text-decoration: none;
   font-size: 15px;
   font-weight: 500;
+  overflow-wrap: anywhere;
 }
 .nav-search-results a:hover { background: #eef1f6; color: #0862d0; text-decoration: none; }
 .nav-search-results a small { display: block; color: #6e6e73; font-size: 12px; font-weight: 400; margin-top: 1px; }
@@ -315,7 +320,8 @@ body.nav-scroll-lock { overflow: hidden; }
 .nav-search-retry {
   min-height: 36px;
   padding: 6px 14px;
-  margin-top: 8px;
+  margin-top: 10px;
+  margin-bottom: 4px;
   border: 1px solid #d5dbe6;
   border-radius: 999px;
   background: #fff;

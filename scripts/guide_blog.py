@@ -8,7 +8,7 @@ from datetime import date
 from pathlib import Path
 from public_fonts import font_links
 from public_brand import CSS as BRAND_CSS
-from public_navigation import CSS as MAIN_NAV_CSS, directory_controls, render_topbar
+from public_navigation import CSS as MAIN_NAV_CSS, directory_controls, render_public_assets, render_topbar
 from public_footer import CSS as FOOTER_CSS, render_footer
 
 TEMPLATES = Path(__file__).with_name('templates')
@@ -71,7 +71,7 @@ def shell(title, description, canonical, content, origin, schema, script='', ima
 {font_links()}<title>{escape(title)}</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{escape(canonical)}">
 <link rel="alternate" hreflang="en-IN" href="{escape(canonical)}"><link rel="alternate" hreflang="x-default" href="{escape(canonical)}">
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{escape(canonical)}"><meta property="og:type" content="{og_type}"><meta property="og:site_name" content="FindMyBest.cards"><meta property="og:image" content="{escape(og_image)}">{dims}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{escape(og_image)}">
-<script type="application/ld+json">{schema_json}</script>{extra_schema_tag}<style>{styles}</style><link rel="stylesheet" href="{origin}/public-ui.css"><script defer src="{origin}/card-navigation-search.js"></script><script defer src="{origin}/public-ui.js"></script></head><body>
+<script type="application/ld+json">{schema_json}</script>{extra_schema_tag}<style>{styles}</style>{render_public_assets(origin)}</head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 {render_topbar(origin, canonical)}
 <main id="main" tabindex="-1">{content}</main>

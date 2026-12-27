@@ -1,4 +1,5 @@
 """Shared public menu for generated pages, sourced from the app's menu data."""
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -10,6 +11,27 @@ ITEMS = json.loads((ROOT / 'frontend/src/data/mainNavigation.json').read_text())
 MENUS = json.loads((ROOT / 'frontend/src/data/navigationMenus.json').read_text())
 STATIC_DESTINATIONS = {'/cards': '/catalog/', '/cards?mode=compare': '/compare/', '/calculator': '/calculator/', '/updates': '/guides/new-credit-cards/', '/restricted-cards': '/guides/invite-only-credit-cards/'}
 CSS = (ROOT / 'frontend/src/components/CustomerNav.css').read_text()
+
+_ASSET_FILES = {
+    'public-ui.css': ROOT / 'scripts/templates/public-ui.css',
+    'public-ui.js': ROOT / 'scripts/templates/public-ui.js',
+    'card-navigation-search.js': ROOT / 'frontend/src/utils/cardNavigationSearch.js',
+}
+
+
+def asset_url(origin, name):
+    path = _ASSET_FILES[name]
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+    return f'{origin}/{name}?v={digest}'
+
+
+def render_public_assets(origin):
+    return (
+        f'<link rel="stylesheet" href="{html.escape(asset_url(origin, "public-ui.css"), quote=True)}">'
+        f'<script defer src="{html.escape(asset_url(origin, "card-navigation-search.js"), quote=True)}"></script>'
+        f'<script defer src="{html.escape(asset_url(origin, "public-ui.js"), quote=True)}"></script>'
+    )
+
 
 SEARCH_ICON = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>'
 MENU_ICON = '<svg class="icon-menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg><svg class="icon-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
