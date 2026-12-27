@@ -24,7 +24,7 @@ export default function CreditCardVisual({ card, floating = false, size = "md" }
         style={{
           aspectRatio: "1.586 / 1",
           borderColor: "var(--ciq-line)",
-          boxShadow: "0 24px 50px -22px rgba(15,26,23,0.35)",
+          boxShadow: "0 12px 28px -18px rgba(17,19,24,0.22)",
         }}
       >
         <img

@@ -140,7 +140,7 @@ def render_news_archive(origin, share):
         canonical = f'{origin}/guides/news/{slug}/'
         title = item['headline']
         description = item['summary']
-        details = item.get('details') or [{'heading': 'What changed', 'body': item['summary']}]
+        details = item.get('details') or []
         detail_sections = ''.join(f'<section><h2>{escape(detail["heading"])}</h2><p>{escape(detail["body"])}</p></section>' for detail in details)
         official_sources = item.get('officialSources') or [{'label': item['sourceLabel'], 'url': item['sourceUrl']}]
         source_links = ''.join(f'<li><a href="{escape(source["url"])}" target="_blank" rel="noopener noreferrer">{escape(source["label"])}</a></li>' for source in official_sources)
@@ -220,13 +220,21 @@ def render_article(post, posts, origin, share):
         body += '<h2>Find your issuer’s closure guide</h2><ul>' + ''.join(
             f'<li><a href="{escape(p["url"])}">{escape(p["title"])}</a></li>' for p in issuer_guides
         ) + '</ul>'
-    back_url = f'{origin}/guides/close-credit-card-india/' if closing else f'{origin}/guides/'
-    back_label = '← Card closure guide' if closing else '← All guides'
+    if closing and post['slug'] != 'close-credit-card-india':
+        back_url, back_label = f'{origin}/guides/close-credit-card-india/', '← Card closure guide'
+    elif post.get('category') == 'Card updates' and post['slug'] != 'new-credit-cards':
+        back_url, back_label = f'{origin}/guides/news/', '← All news &amp; updates'
+    else:
+        back_url, back_label = f'{origin}/guides/', '← All guides'
     related = [p for p in posts if p['slug'] != post['slug'] and (p['category'] == 'Card management') == closing]
+    if post['slug'] == 'close-credit-card-india':
+        listed = {p['slug'] for p in posts if p['category'] == 'Card management' and p['slug'] != post['slug']}
+        related = [p for p in posts if p['slug'] not in listed and p['slug'] != post['slug']]
     related.sort(key=lambda p: p['category'] != post['category'])
     related_cards = ''.join(article_card(p) for p in related[:3])
     action_label = 'Compare fees. Check exclusions. Choose for your usual spending.' if not closing else 'Check your balance. Follow the issuer’s closure process.'
-    content = f'''<article class="reading-wrap"><a class="breadcrumb" href="{back_url}">{back_label}</a><header class="article-header"><p class="eyebrow">{escape(post['category'])}</p><h1>{escape(post['title'])}</h1><p class="standfirst">{escape(explicit_fee_tax(post.get('standfirst', post['description'])))}</p><p class="guide-action-label">{escape(action_label)}</p><div class="byline"><span class="author-mark">c</span><span>By <a href="{origin}/methodology/"><strong>FindMyBest.cards editorial</strong></a></span><span>·</span><span>{minutes(post['body'])} min read</span></div></header><div class="prose">{body}</div>
+    checked_html = f'<span>·</span><span>Checked {escape(format_checked_date(post["verifiedOn"]))}</span>' if format_checked_date(post.get('verifiedOn')) else ''
+    content = f'''<article class="reading-wrap"><a class="breadcrumb" href="{back_url}">{back_label}</a><header class="article-header"><p class="eyebrow">{escape(post['category'])}</p><h1>{escape(post['title'])}</h1><p class="standfirst">{escape(explicit_fee_tax(post.get('standfirst', post['description'])))}</p><p class="guide-action-label">{escape(action_label)}</p><div class="byline"><span>By <a href="{origin}/methodology/"><strong>FindMyBest.cards editorial</strong></a></span><span>·</span><span>{minutes(body)} min read</span>{checked_html}</div></header><div class="prose">{body}</div>
 <div class="article-next"><p>Ready to put this into practice?</p><a class="nav-cta" href="{escape(post['destination'])}">{next_label} <span aria-hidden="true">↗</span></a></div>{share}</article>
 <section class="wrap related-posts" aria-labelledby="related-title"><p class="eyebrow">KEEP EXPLORING</p><h2 id="related-title">A few more good reads</h2><div class="article-grid">{related_cards}</div></section>'''
     schema = post.get('schema') or {'@context': 'https://schema.org', '@type': 'Article', 'headline': post['title'], 'description': post['description'], 'url': post['url'], 'inLanguage': 'en-IN', 'author': {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'email': 'hi@findmybest.cards'}}

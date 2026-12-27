@@ -135,6 +135,9 @@ main .table-scroll tbody tr:nth-child(even) td { background: #fafbfd; }
 main .table-scroll tbody tr:last-child :is(th,td) { border-bottom: 0; }
 main .table-scroll :is(th,td) { min-width: 90px; overflow-wrap: break-word; }
 main .table-scroll tbody th { min-width: 115px; }
+main .table-scroll a.cta { white-space: nowrap; display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; font-size: 14px; }
+main .card:has(> .tool-frame) { padding: 0; border: 0; background: transparent; box-shadow: none; border-radius: 0; }
+main .tool-frame { display: block; width: 100%; border: 0; border-radius: 0; background: transparent; }
 @media (max-width: 640px) {
   html:has(.card-page-sticky,.comparison-sticky) { scroll-padding-bottom: 120px; }
   body > header, body > .site-header { padding-block: 12px; gap: 6px; }
@@ -154,7 +157,7 @@ main .table-scroll tbody th { min-width: 115px; }
   main :is(.directory-cards > article, .card-decision, .topic-clusters section, .discovery-links) { padding: 18px; border-radius: 20px; }
   main .directory-cards > article > img { height: 112px; }
   main .directory-links, .page-jumps { gap: 0 12px; }
-  main .card:has(> .tool-frame) { margin-inline: -8px; padding: 0; border-radius: 20px; }
+  main .card:has(> .tool-frame) { margin-inline: -8px; }
   main .search-label input { font-size: 16px; }
   main .topic-filters button { min-height: 42px; font-size: 13px; }
   main .search-label span, main .result-count { font-size: 14px; }
@@ -180,4 +183,26 @@ main button[data-compare-cards] {
 @media (max-width: 420px) {
   main .browse-groups details { flex-basis: 130px; }
   main .browse-groups summary { font-size: 13px; padding-inline: 10px; min-height: 44px; }
+}
+
+main .cta.cta--secondary {
+  background: #fff; color: #0862d0; border: 1px solid #d5dbe6;
+}
+main .cta.cta--secondary:hover { background: #f3f5f9; border-color: #0862d0; color: #0862d0; }
+.card-breadcrumb { font-size: 13px; color: #626873; margin: 0 0 6px; }
+.card-breadcrumb a { color: #0862d0; text-decoration: none; }
+.card-breadcrumb a:hover { text-decoration: underline; }
+.card-checked { margin: -8px 0 14px; font-size: 14px; color: #626873; }
+main .directory-cards > article > .product-image--empty {
+  width: 100%; height: 132px; display: grid; place-items: center; border-radius: 14px;
+  background: #f3f5f9; color: #626873; font-size: 12px; font-weight: 600; text-align: center; padding: 12px; box-sizing: border-box;
+}
+main .directory-more { display: flex; align-items: center; justify-content: center; margin: 22px 0 6px; }
+main .directory-more button {
+  border: 1px solid #d5dbe6; border-radius: 999px; background: #fff; color: #111318;
+  padding: 11px 22px; font: 600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif; cursor: pointer;
+}
+main .directory-more button:hover { border-color: #0862d0; color: #0862d0; background: #f3f5f9; }
+@media (max-width: 640px) {
+  main .directory-cards > article > .product-image--empty { height: 112px; }
 }

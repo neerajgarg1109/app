@@ -181,14 +181,25 @@ def fuel_card_comparison(origin):
 </section>'''
 
 
+GUIDE_LABELS = {
+    'cashback': 'cashback card guide',
+    'lifetime-free': 'lifetime-free card guide',
+    'travel': 'travel rewards guide',
+    'fuel': 'fuel card guide',
+    'rupay-upi': 'RuPay UPI card guide',
+    'beginner': 'first credit card guide',
+}
+
+
 def category_research(category_id, origin):
     topic = TOPICS.get(category_id)
     if not topic:
         return ''
     questions = ' '.join(q for q, _ in topic[2])
+    guide_label = GUIDE_LABELS.get(category_id, topic[1].lower() + ' guide')
     return (f'<section><h2>Compare the details that affect your choice</h2><p>{escape(questions)} '
             'Use the product links below to compare published fees and conditions, then read the guide for a practical decision framework.</p>'
-            f'<p><a href="{origin}/guides/{topic[0]}/">Read the {escape(topic[1].lower())} guide</a> · '
+            f'<p><a href="{origin}/guides/{topic[0]}/">Read our {escape(guide_label)}</a> · '
             f'<a href="{origin}/calculator/">Compare value using your own spending</a></p></section>')
 
 

@@ -184,16 +184,39 @@
       fee: element.dataset.fee ? Number(element.dataset.fee) : Infinity,
       name: element.querySelector('h2, a')?.textContent || '',
     }));
+    const limit = Number(directory.dataset.initialLimit || 0);
+    let expanded = !limit || items.length <= limit;
+    let moreWrap = null;
+    let moreBtn = null;
+    if (!expanded) {
+      moreWrap = document.createElement('div');
+      moreWrap.className = 'directory-more';
+      moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.textContent = 'Show all ' + items.length + ' ' + directory.dataset.directory;
+      moreBtn.addEventListener('click', () => { expanded = true; update(); });
+      moreWrap.append(moreBtn);
+      list.after(moreWrap);
+    }
     const update = () => {
       const tokens = words(input.value).split(' ').filter(Boolean);
+      const filtering = tokens.length > 0;
+      const cap = (expanded || filtering || Boolean(sort?.value)) ? Infinity : limit;
+      let matching = 0;
       let visible = 0;
       for (const {element, text} of items) {
-        element.hidden = !tokens.every(token => text.includes(token));
-        if (!element.hidden) visible++;
+        const match = tokens.every(token => text.includes(token));
+        if (match) matching++;
+        const show = match && matching <= cap;
+        element.hidden = !show;
+        if (show) visible++;
       }
-      count.textContent = visible + ' of ' + items.length + ' ' + directory.dataset.directory;
-      empty.hidden = visible !== 0;
+      count.textContent = visible < matching
+        ? 'Showing ' + visible + ' of ' + matching + ' ' + directory.dataset.directory
+        : visible + ' of ' + items.length + ' ' + directory.dataset.directory;
+      empty.hidden = matching !== 0;
       reset.disabled = !input.value && !sort?.value;
+      if (moreWrap) moreWrap.hidden = visible >= matching;
     };
     const reorder = () => {
       const ordered = [...items];

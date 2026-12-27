@@ -1,15 +1,29 @@
 """Presentation-only fee wording; spending thresholds and rewards are never taxed."""
+from datetime import date
 import re
+
+
+def human_date(value):
+    """Format ISO YYYY-MM-DD dates consistently as '25 Dec 2026'."""
+    text = str(value or "").strip()
+    if not text:
+        return "date unavailable"
+    try:
+        parsed = date.fromisoformat(text[:10])
+        return f"{parsed.day} {parsed.strftime('%b %Y')}"
+    except ValueError:
+        return text
 
 
 def explicit_fee_tax(text):
     text = str(text)
+    text = re.sub(r'\+\s*applicable\s+taxes\b', '+ 18% GST', text, flags=re.I)
     text = re.sub(r'(₹[\d,]+(?:\.\d+)?)\s*(?:before GST|pre-GST|\+\s*GST)', r'\1 + 18% GST', text, flags=re.I)
 
     def add_gst_when_fee_is_exclusive(match):
         suffix = text[match.end():]
         sentence = re.split(r'[.;]', suffix, maxsplit=1)[0]
-        if re.search(r'\b(?:including|inclusive of|incl\.?)\s+(?:18%\s*)?GST\b|\bGST[- ]?(?:inclusive|included)\b|\+\s*applicable\s+taxes\b', sentence, re.I):
+        if re.search(r'\b(?:including|inclusive of|incl\.?)\s+(?:18%\s*)?GST\b|\bGST[- ]?(?:inclusive|included)\b|\+\s*18%\s*GST\b', sentence, re.I):
             return match.group(1)
         return f'{match.group(1)} + 18% GST'
 

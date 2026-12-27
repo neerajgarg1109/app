@@ -151,8 +151,15 @@ class StaticCatalogTests(unittest.TestCase):
                     f"Route-only component was not emitted into a deferred chunk: {component}",
                 )
 
+    def is_comparison_alias(self, path):
+        relative = path.relative_to(BUILD).parent.as_posix()
+        route_url = f"{ORIGIN}/{relative}/"
+        return relative.startswith("compare/") and Document(path.read_text()).meta.get("canonical") != route_url
+
     def test_static_page_headers_use_shared_findmybest_brand_mark(self):
         for path in generated_pages():
+            if self.is_comparison_alias(path):
+                continue
             source = path.read_text()
             self.assertIn('class="public-brand"', source, f"Missing FindMyBest.cards wordmark: {path}")
             self.assertIn('class="public-brand-mark"', source, f"Missing brand icon: {path}")
@@ -627,7 +634,9 @@ class StaticCatalogTests(unittest.TestCase):
     def test_three_reviewed_comparisons_have_examples_and_primary_sources(self):
         from comparison_editorial import REVIEWS
         for slug in REVIEWS:
-            source = (BUILD / 'compare' / slug / 'index.html').read_text()
+            alias_source = (BUILD / 'compare' / slug / 'index.html').read_text()
+            canonical_slug = Document(alias_source).meta["canonical"].split("/compare/", 1)[1].strip("/")
+            source = (BUILD / 'compare' / canonical_slug / 'index.html').read_text()
             self.assertIn('Worked spending examples', source)
             self.assertIn('Sources for this comparison', source)
             self.assertIn('Comparison terms reviewed', source)
@@ -920,10 +929,14 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn(html.escape(item['label']), source)
             self.assertIn(f'href="{ORIGIN}{item["href"]}"', source)
         for path in self.pages + [BUILD / 'index.html']:
+            if path != BUILD / 'index.html' and self.is_comparison_alias(path):
+                continue
             text = path.read_text()
             self.assertIn('<meta name="cuelinks-verification" content="VERIFY-CL-XDN19F2J"', text, path)
             if path not in (
                 BUILD / "quiz" / "index.html",
+                BUILD / "calculator" / "index.html",
+                BUILD / "reward-calculator" / "index.html",
                 BUILD / "mcc-checker" / "index.html",
                 BUILD / "wallet-picker" / "index.html",
                 BUILD / "lounge-checker" / "index.html",
@@ -939,6 +952,8 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn(html.escape(footer['transparency']['body']), text, path)
             self.assertLess(text.index('Our Editorial &amp; Financial Transparency'), text.index('<footer'), path)
         for path in (BUILD / 'compare').glob('*/index.html'):
+            if self.is_comparison_alias(path):
+                continue
             text = path.read_text()
             if 'data-comparison-calculator' in text:
                 self.assertEqual(text.count('Estimated annual rewards (₹ equivalent)'), 2, path)
@@ -969,7 +984,7 @@ class StaticCatalogTests(unittest.TestCase):
         for label in ('Utility bills &amp; telecom','Insurance premiums','Fuel &amp; rent','Gold / jewellery','School / education'):
             row = next(r for r in re.findall(r'<tr>.*?</tr>', comparison, re.S) if label in r)
             self.assertNotIn('No cashback on utilities', row)
-            self.assertIn('Cashback excludes', row)
+            self.assertTrue('Cashback excludes' in row or 'Same restriction as' in row, row)
         ace = (BUILD / 'cards/axis-axis-bank-ace-credit-card/index.html').read_text()
         self.assertIn('subid=card_page_hero', ace)
         self.assertIn('/compare/', ace)
@@ -1037,6 +1052,11 @@ class StaticCatalogTests(unittest.TestCase):
         items = json.loads((ROOT / "frontend/src/data/mainNavigation.json").read_text())
         expected = {ORIGIN + ("/" if item["to"] == "/" else "/#" + item["to"]) if item.get("to") else ORIGIN + item["href"] for item in items}
         for path in self.pages:
+            relative = path.relative_to(BUILD).parent.as_posix()
+            route_url = f"{ORIGIN}/{relative}/"
+            if relative.startswith("compare/") and self.documents[path].meta.get("canonical") != route_url:
+                self.assertLess(path.stat().st_size, 6000, f"Comparison alias stub too large: {path}")
+                continue
             matches = re.findall(r'<nav[^>]*aria-label="Main navigation"[^>]*>(.*?)</nav>', path.read_text(), re.S)
             self.assertEqual(len(matches), 1, path)
             self.assertEqual(set(Document(matches[0]).links), expected, path)
@@ -1051,6 +1071,8 @@ class StaticCatalogTests(unittest.TestCase):
             issuer_slug = re.sub(r'[^a-z0-9]+', '-', card['issuer'].lower()).strip('-')
             self.assertTrue((BUILD / 'issuers' / issuer_slug / 'index.html').exists())
         for path in self.pages:
+            if self.is_comparison_alias(path):
+                continue
             source = path.read_text()
             self.assertIn('class="header-search" data-public-search', source, path)
             self.assertIn('class="header-search-field" role="search"', source, path)
@@ -1081,6 +1103,8 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertEqual(destination(ORIGIN, source_route), canonical_url, source_route)
         expected = {ORIGIN + "/", "mailto:hi@findmybest.cards"} | {destination(ORIGIN, link["url"]) for group in content["groups"] for link in group["links"]}
         for path in self.pages:
+            if self.is_comparison_alias(path):
+                continue
             source = path.read_text()
             footers = re.findall(r'<footer[^>]*aria-label="Site footer"[^>]*>(.*?)</footer>', source, re.S)
             self.assertEqual(len(footers), 1, path)
@@ -1210,7 +1234,7 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn("From 1 December 2026", source)
             self.assertIn("MCCs 5172, 5541, 5542 and 5983", source)
             self.assertIn("https://www.sbicard.com/en/most-important-terms-and-conditions.page", source)
-            self.assertIn("Checked 2026-12-16 against linked issuer or partner sources", source)
+            self.assertIn("Checked 16 Dec 2026 against linked issuer or partner sources", source)
             self.assertIn("Do not count travel spend at the BPCL fuel rate", source)
 
     def test_sbi_elite_page_uses_current_milestones_caps_and_lounge_limits(self):
@@ -1233,7 +1257,7 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertIn("https://www.sbicard.com/en/cardholder-agreement.page", source)
         self.assertIn("https://www.sbicard.com/en/most-important-terms-and-conditions.page", source)
         self.assertIn("https://www.sbicard.com/en/faq/complimentary-priority-pass-membership.page", source)
-        self.assertIn("Checked 2026-12-16 against linked issuer or partner sources", source)
+        self.assertIn("Checked 16 Dec 2026 against linked issuer or partner sources", source)
         self.assertNotIn("1% illustrative effective value", source)
 
     def test_every_card_has_financial_product_schema_without_invalid_review_markup(self):
@@ -1673,6 +1697,9 @@ class StaticCatalogTests(unittest.TestCase):
         pages = list((BUILD / "compare").glob("*/index.html"))
         self.assertGreaterEqual(len(pages), 50)
         for path in pages:
+            if self.is_comparison_alias(path):
+                self.assertLess(path.stat().st_size, 6000, path)
+                continue
             source = path.read_text()
             self.assertIn("Key decision", source)
             self.assertIn("Renewal fee + GST", source)
@@ -1726,7 +1753,7 @@ class StaticCatalogTests(unittest.TestCase):
 
     def test_restricted_hub_separates_discovery_from_eligibility(self):
         source = (BUILD / "restricted-cards" / "index.html").read_text().lower()
-        for phrase in ("invite-only", "restricted", "excluded from findmybest.cards’s general quiz", "does not guarantee approval", "issuing bank decides"):
+        for phrase in ("invite-only", "restricted", "excluded from the findmybest.cards general quiz", "does not guarantee approval", "issuing bank decides"):
             self.assertIn(phrase, source)
         self.assertIn(f'href="{ORIGIN}/guides/invite-only-credit-cards/"', source)
 
@@ -1834,7 +1861,25 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn('class="reading-wrap"', source)
             self.assertIn('aria-labelledby="related-title"', source)
             self.assertIn("min read", source)
-            self.assertIn("← Card closure guide" if path.parent.name.startswith("close-") else "← All guides", source)
+            expected_crumb = (
+                "← Card closure guide"
+                if path.parent.name.startswith("close-") and path.parent.name != "close-credit-card-india"
+                else "← All guides"
+            )
+            self.assertIn(expected_crumb, source, path)
+        closure_hub = (BUILD / "guides" / "close-credit-card-india" / "index.html").read_text()
+        self.assertNotIn("1 min read", closure_hub)
+        news_article = (BUILD / "guides" / "news" / "sbi-google-pay-flex-emi-dec-2026" / "index.html").read_text()
+        self.assertIn("← All news &amp; updates", news_article)
+        self.assertNotIn("<h2>What changed</h2>", news_article)
+        alerts_html = (BUILD / "alerts" / "index.html").read_text()
+        alerts_nav = re.search(r'<nav[^>]*aria-label="Main navigation".*?</nav>', alerts_html, re.S).group(0)
+        self.assertNotIn('aria-current="page"', alerts_nav)
+        card_html = (BUILD / "cards" / "sbi-cashback-sbi" / "index.html").read_text()
+        self.assertNotIn(".json", card_html.split('id="sources"')[-1].split("</section>")[0])
+        self.assertNotIn("FindMyBest.cards%20%E2%80%94%20FindMyBest.cards", card_html)
+        compare_hub = (BUILD / "compare" / "index.html").read_text()
+        self.assertNotIn("before GST", compare_hub)
 
     def test_best_card_guides_are_sourced_substantial_and_not_paid_rankings(self):
         pages = list((BUILD / "guides").glob("best-*/index.html"))
@@ -1877,12 +1922,58 @@ class StaticCatalogTests(unittest.TestCase):
 
     def test_every_public_page_has_social_sharing_for_its_canonical_url(self):
         for path, document in self.documents.items():
+            relative = path.relative_to(BUILD).parent.as_posix()
+            route_url = f"{ORIGIN}/{relative}/"
+            if relative.startswith("compare/") and document.meta.get("canonical") != route_url:
+                continue
             source = path.read_text()
             encoded = document.meta["canonical"].replace(":", "%3A").replace("/", "%2F")
             self.assertIn("https://wa.me/", source)
             self.assertIn("https://twitter.com/intent/tweet", source)
             self.assertIn("https://www.facebook.com/sharer/sharer.php", source)
             self.assertIn(encoded, source)
+
+    def test_batch_three_dedupe_and_compact_hubs(self):
+        infinia = (BUILD / "cards" / "hdfc-infinia-credit-card" / "index.html").read_text()
+        popular_block = re.search(r'<section class="discovery-links">(.*?)</section>', infinia, re.S).group(1)
+        similar_block = re.search(r'<h3>Similar cards to consider</h3><ul>(.*?)</ul>', infinia, re.S)
+        if similar_block:
+            popular_ids = set(re.findall(r'/cards/([^/]+)/', popular_block))
+            similar_ids = set(re.findall(r'/cards/([^/]+)/', similar_block.group(1)))
+            self.assertFalse(popular_ids & similar_ids, f"Overlapping peers on Infinia: {popular_ids & similar_ids}")
+        self.assertIn('class="card-breadcrumb"', infinia)
+        self.assertIn('class="card-checked"', infinia)
+        sbi_cb = (BUILD / "cards" / "sbi-cashback-sbi" / "index.html").read_text()
+        self.assertIn("Issuer source (", sbi_cb)
+        self.assertNotIn("/categories/insurance/", sbi_cb.split('id="sources"')[-1].split("discovery-links")[0])
+        hdfc_issuer = (BUILD / "issuers" / "hdfc-bank" / "index.html").read_text()
+        self.assertNotIn('placeholder="e.g. SBI Cashback"', hdfc_issuer)
+        self.assertIn("How to close a HDFC Bank card", hdfc_issuer)
+        utkarsh = (BUILD / "issuers" / "utkarsh-small-finance-bank" / "index.html").read_text()
+        self.assertNotIn("<table>", utkarsh)
+        restricted = (BUILD / "restricted-cards" / "index.html").read_text()
+        self.assertIn("<table>", restricted)
+        self.assertNotIn("FindMyBest.cards’s", restricted)
+        update_log = (BUILD / "updates" / "2026-12-25" / "index.html").read_text()
+        self.assertIn("<table>", update_log)
+        self.assertIn("25 Dec 2026", update_log)
+        catalog_html = (BUILD / "catalog" / "index.html").read_text()
+        self.assertIn('data-initial-limit="24"', catalog_html)
+        self.assertNotIn("FindMyBest.cards’s", catalog_html)
+        travel_html = (BUILD / "categories" / "travel" / "index.html").read_text()
+        self.assertNotIn("choosing rewards you can use on a trip guide", travel_html.lower())
+        close_hdfc = (BUILD / "guides" / "close-hdfc-bank-credit-card" / "index.html").read_text()
+        self.assertEqual(close_hdfc.count("Official HDFC Bank closure guidance"), 1)
+        close_hub = (BUILD / "guides" / "close-credit-card-india" / "index.html").read_text()
+        related_section = close_hub.split('id="related-title"')[-1]
+        self.assertNotIn("close-hdfc-bank-credit-card", related_section)
+
+        infinia_vs_magnus = (BUILD / "compare" / "hdfc-infinia-vs-axis-magnus" / "index.html").read_text()
+        self.assertNotIn("Application unsuccessful?", infinia_vs_magnus)
+        self.assertIn("cta--secondary", infinia_vs_magnus)
+        sbi_vs_mill = (BUILD / "compare" / "sbi-cashback-vs-hdfc-millennia" / "index.html").read_text()
+        self.assertIn("Same restriction as", sbi_vs_mill)
+        self.assertNotIn("<p></p>", sbi_vs_mill)
 
     def test_homepage_has_canonical_metadata_and_a_non_javascript_catalogue_path(self):
         source = (BUILD / "index.html").read_text()

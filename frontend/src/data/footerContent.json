@@ -47,8 +47,8 @@
           "url": "/lounge-checker/"
         },
         {
-          "label": "Which card should I use?",
-          "url": "/wallet-optimizer"
+          "label": "My Wallet Picker",
+          "url": "/wallet-picker/"
         },
         {
           "label": "Card change alerts",
@@ -60,7 +60,7 @@
       "title": "Help & research",
       "links": [
         {
-          "label": "Reviews and editorials",
+          "label": "Credit card guides",
           "url": "/guides/"
         },
         {
@@ -70,10 +70,6 @@
         {
           "label": "Close a card",
           "url": "/guides/close-credit-card-india/"
-        },
-        {
-          "label": "Credit card guides",
-          "url": "/guides/"
         }
       ]
     },
@@ -81,16 +77,8 @@
       "title": "About FindMyBest.cards",
       "links": [
         {
-          "label": "How recommendations work",
+          "label": "Methodology & how we make money",
           "url": "/methodology/"
-        },
-        {
-          "label": "How FindMyBest.cards makes money",
-          "url": "/methodology/"
-        },
-        {
-          "label": "Card catalogue",
-          "url": "/catalog/"
         }
       ]
     }

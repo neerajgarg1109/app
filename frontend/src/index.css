@@ -81,8 +81,9 @@ code {
   min-height: 100vh;
 }
 
+.embedded-tool body,
 .embedded-tool .ciq-shell {
-  background: #ffffff;
+  background: transparent;
 }
 
 .ciq-gradient-text {

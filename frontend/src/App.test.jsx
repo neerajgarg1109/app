@@ -8,6 +8,7 @@ jest.mock("react-router-dom", () => ({
   HashRouter: ({ children }) => <>{children}</>,
   Routes: ({ children }) => children.find((child) => child.props.path === "/"),
   Route: ({ element }) => element,
+  Navigate: ({ to }) => <a href={to} />,
   Link: ({ to, children, ...props }) => <a href={to} {...props}>{children}</a>,
 }));
 jest.mock("./productAnalytics", () => ({ recordProductEvent: jest.fn() }));

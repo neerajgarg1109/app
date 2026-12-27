@@ -115,13 +115,13 @@ export default function ValueCalculator() {
     {!embedded && <CustomerNav />}
     <main className="ciq-container ciq-container--reading">
       {!embedded && <section className="pt-4 text-center">
-        <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl text-white" style={{ background: "linear-gradient(140deg,#2a8cff,#0a3f91)" }}><Calculator className="h-6 w-6" /></span>
+        <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl text-white" style={{ background: "var(--ciq-teal-600)" }}><Calculator className="h-6 w-6" /></span>
         <div className="mt-4 text-xs font-bold uppercase tracking-wider" style={{ color: "var(--ciq-teal)" }}>No sign-up required</div>
         <h1 className="mt-2 font-display text-3xl font-extrabold">Credit card value calculator</h1>
         <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}>Compare estimated card rewards after annual fees using your monthly spending.</p>
       </section>}
 
-      <form onSubmit={submit} className="mt-7 rounded-3xl border bg-white p-5" style={{ borderColor: "var(--ciq-line)" }}>
+      <form onSubmit={submit} className={`${embedded ? "mt-1" : "mt-7"} rounded-3xl border bg-white p-5`} style={{ borderColor: "var(--ciq-line)" }}>
         {requestedCard && <p className="mb-3 text-sm">Check the renewal fee for <strong>{requestedCard.name}</strong> against your spending and compare other cards.</p>}
         {cardUnavailable && <p role="status" className="mb-3 text-sm">We couldn’t load that card. You can still compare annual value across the catalogue.</p>}
         <h2 className="font-display text-lg font-extrabold">Your monthly spending</h2>
@@ -160,7 +160,7 @@ export default function ValueCalculator() {
           <div className="mt-3 grid grid-cols-2 gap-2"><a target="_top" href={`${process.env.PUBLIC_URL}/cards/${encodeURIComponent(item.card.id)}/`} className="rounded-xl border py-2.5 text-center text-xs font-semibold" style={{ borderColor: "var(--ciq-line)" }}>See full details</a><a href={`/go/${encodeURIComponent(item.card.id)}/?subid=calculator_result_row&source=calculator`} rel="sponsored nofollow noopener" target="_blank" className="inline-flex items-center justify-center rounded-xl py-2.5 text-xs font-semibold text-white" style={{ background: "var(--ciq-teal-600)" }}>Apply Now →</a></div>
         </article>)}</div>
       </section>}
-      <p className="mb-8 mt-5 text-sm"><a target="_top" href={`${process.env.PUBLIC_URL}/lounge-checker/`}>Check lounge access and spend criteria</a></p>
+      {!embedded && <p className="mb-8 mt-5 text-sm"><a target="_top" href={`${process.env.PUBLIC_URL}/lounge-checker/`}>Check lounge access and spend criteria</a></p>}
     </main>
   </div>;
 }

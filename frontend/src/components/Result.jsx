@@ -198,38 +198,38 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
         const height = artwork.naturalHeight * scale;
         ctx.drawImage(artwork, 90 + (900 - width) / 2, 170 + (470 - height) / 2, width, height);
       } else {
-        ctx.fillStyle = "#55615c";
-        ctx.font = "600 44px Inter, sans-serif";
+        ctx.fillStyle = "#626873";
+        ctx.font = "600 44px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
         ctx.fillText(truncate(card.name, 36), 90, 380);
-        ctx.font = "400 30px Inter, sans-serif";
+        ctx.font = "400 30px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
         ctx.fillText("Official artwork unavailable", 90, 435);
       }
 
       // heading
-      ctx.fillStyle = "#0f1a17";
-      ctx.font = "800 54px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = "#111318";
+      ctx.font = "800 54px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
       ctx.fillText("My best card from FindMyBest.cards", 90, 740);
 
       // confidence pill
       ctx.fillStyle = "#0862d0";
       roundRect(ctx, 90, 770, 300, 70, 35); ctx.fill();
       ctx.fillStyle = "#ffffff";
-      ctx.font = "700 36px Inter, sans-serif";
+      ctx.font = "700 36px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
       ctx.fillText(`${best.confidence}% match`, 120, 816);
 
       // benefits
-      ctx.fillStyle = "#55615c";
-      ctx.font = "500 32px Inter, sans-serif";
+      ctx.fillStyle = "#626873";
+      ctx.font = "500 32px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
       (card.highlights || []).slice(0, 3).forEach((h, i) => {
         ctx.fillStyle = "#0862d0";
         ctx.fillText("\u2713", 92, 910 + i * 54);
-        ctx.fillStyle = "#334039";
+        ctx.fillStyle = "#2c323b";
         ctx.fillText(truncate(h, 46), 140, 910 + i * 54);
       });
 
       // footer
-      ctx.fillStyle = "#9aa39e";
-      ctx.font = "500 26px Inter, sans-serif";
+      ctx.fillStyle = "#626873";
+      ctx.font = "500 26px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
       ctx.fillText("Find your perfect credit card \u00b7 FindMyBest.cards", 90, 1030);
 
       const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
@@ -276,7 +276,11 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
         <div className="mx-auto inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold" style={{ background: "#e8f1fd", color: "var(--ciq-teal)" }}>
           <Sparkles className="h-3.5 w-3.5" /> Best suited to your needs
         </div>
-        <h1 className="mt-3 font-display text-3xl font-extrabold" style={{ color: "var(--ciq-ink)" }}>{card.name}</h1>
+        {embedded ? (
+          <h2 className="mt-3 font-display text-3xl font-extrabold" style={{ color: "var(--ciq-ink)" }}>{card.name}</h2>
+        ) : (
+          <h1 className="mt-3 font-display text-3xl font-extrabold" style={{ color: "var(--ciq-ink)" }}>{card.name}</h1>
+        )}
         <p className="mt-1 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>{card.tagline}</p>
         {typeof best.confidence === "number" && (
           <div className="mt-3 inline-flex items-center gap-2 rounded-full border px-3 py-1.5" style={{ borderColor: "var(--ciq-line)", background: "#fff" }}>
@@ -312,7 +316,7 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
         <RecommendationReasons reasons={best.reasons} tradeOffs={tradeOffs} />
 
         {best.valueEstimate && <div className="mt-3 overflow-hidden rounded-2xl border bg-white" style={{ borderColor: "var(--ciq-line)" }}>
-          <div className="p-4 text-white" style={{ background: "linear-gradient(140deg,#2a8cff,#0a3f91)" }}>
+          <div className="p-4 text-white" style={{ background: "var(--ciq-teal-600)" }}>
             <div className="text-xs font-semibold uppercase tracking-wide text-white/75">Estimated first-year value</div>
             <div className="mt-1 font-display text-3xl font-extrabold">Up to {formatRupees(best.valueEstimate.headlinePotential)}</div>
             <div className="mt-1 text-xs text-white/80">Includes estimated rewards and benefits with a clear rupee value. Caps, exclusions and usage conditions apply.</div>
@@ -477,11 +481,11 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
       <div className={embedded ? "mt-6 border-t pt-4" : "fixed inset-x-0 bottom-0 z-30 border-t bg-white/90 backdrop-blur"} style={{ borderColor: "var(--ciq-line)" }}>
         <div className="ciq-container py-3">
           {card.active !== false && card.applicationsOpen === null && (card.officialApplyUrl || card.applyUrl) ? (
-            <a href={card.officialApplyUrl || card.applyUrl} target="_blank" rel="noopener noreferrer" className="ciq-press inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-semibold text-white" style={{ background: "var(--ciq-teal-600)", boxShadow: "0 16px 30px -14px rgba(8,98,208,0.28)" }}>
+            <a href={card.officialApplyUrl || card.applyUrl} target="_blank" rel="noopener noreferrer" className="ciq-press inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-semibold text-white" style={{ background: "var(--ciq-teal-600)" }}>
               Check issuer availability <ExternalLink className="h-5 w-5" />
             </a>
           ) : (
-            <button onClick={() => { setHandoffState("idle"); setShowHandoff(true); }} disabled={applicationsUnavailable} className="ciq-press inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)", boxShadow: "0 16px 30px -14px rgba(8,98,208,0.28)" }}>
+            <button onClick={() => { setHandoffState("idle"); setShowHandoff(true); }} disabled={applicationsUnavailable} className="ciq-press inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>
               {card.applicationsOpen === null ? "Check issuer availability" : applicationsUnavailable ? "Applications unavailable" : `Apply on ${card.issuer}`} <ExternalLink className="h-5 w-5" />
             </button>
           )}
@@ -494,7 +498,7 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
       {showHandoff && <CardDialog label={`Continue to ${card.issuer}`} onClose={() => handoffState !== "working" && setShowHandoff(false)}><div className="max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-3xl bg-white p-5 sm:rounded-3xl"><div className="flex items-start justify-between"><div><h2 className="font-display text-xl font-extrabold">Continue to {card.issuer}</h2><p className="mt-1 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>You can apply anonymously, or request one reminder to review the card after 75 days.</p></div><button aria-label="Close application options" onClick={() => setShowHandoff(false)} disabled={handoffState === "working"} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border" style={{ borderColor: "var(--ciq-line)" }}><X className="h-4 w-4" /></button></div><button onClick={() => continueToIssuer(false)} disabled={handoffState === "working"} className="mt-5 w-full rounded-2xl border py-3 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>Continue without a reminder</button><div className="my-4 flex items-center gap-3 text-xs" style={{ color: "var(--ciq-ink-soft)" }}><span className="h-px flex-1" style={{ background: "var(--ciq-line)" }} />or<span className="h-px flex-1" style={{ background: "var(--ciq-line)" }} /></div><label className="block text-sm font-semibold">Email for a reminder<input type="email" autoComplete="email" value={reviewEmail} onChange={(e) => setReviewEmail(e.target.value)} placeholder="Email address" className="w-full rounded-2xl border mt-1 px-3.5 py-3 text-base" style={{ borderColor: "var(--ciq-line)" }} /></label><label className="mt-3 flex items-start gap-2 text-xs" style={{ color: "var(--ciq-ink-soft)" }}><input type="checkbox" className="mt-0.5" checked={reviewConsent} onChange={(e) => setReviewConsent(e.target.checked)} /><span>Email me one review reminder in 75 days. This does not subscribe me to marketing.</span></label>{handoffState === "error" && <p role="alert" className="mt-2 text-xs" style={{ color: "#b4433f" }}>We couldn’t schedule the reminder. Check the email or continue without one.</p>}<button onClick={() => continueToIssuer(true)} disabled={handoffState === "working" || !reviewConsent || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reviewEmail)} className="mt-4 w-full rounded-2xl py-3 font-semibold text-white disabled:opacity-50" style={{ background: "var(--ciq-teal-600)" }}>{handoffState === "working" ? "Continuing…" : "Set reminder and continue"}</button><p className="mt-3 text-center text-[10px]" style={{ color: "var(--ciq-ink-soft)" }}>The issuer decides approval. FindMyBest.cards never asks for card credentials.</p></div></CardDialog>}
       {showEmailForm && (
         <CardDialog label="Email my result" onClose={() => emailState !== "sending" && dismissContactPrompt()}>
-          <form onSubmit={handleEmail} noValidate className="max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl">
+          <form onSubmit={handleEmail} noValidate className="max-h-[92dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-3xl bg-white p-5 shadow-xl sm:rounded-3xl">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="font-display text-xl font-extrabold" style={{ color: "var(--ciq-ink)" }}>Want your result by email?</h2>

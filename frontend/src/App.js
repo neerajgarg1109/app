@@ -1,11 +1,11 @@
 import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import "./App.css";
-import { HashRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
 import Landing from "./components/Landing";
 import Quiz from "./components/Quiz";
 import CustomerFooter from "./components/CustomerFooter";
 import CustomerNav from "./components/CustomerNav";
-import Logo from "./components/Logo";
+import Logo from "./components/HeaderBrand";
 import { submitQuiz } from "./api";
 import { Loader2 } from "lucide-react";
 import { recordProductEvent } from "./productAnalytics";
@@ -19,7 +19,6 @@ const ValueCalculator = lazy(() => import("./components/ValueCalculator"));
 const IssuerHelp = lazy(() => import("./components/IssuerHelp"));
 const CardAlerts = lazy(() => import("./components/CardAlerts"));
 const CardAlertUnsubscribe = lazy(() => import("./components/CardAlertUnsubscribe"));
-const PurchaseOptimizer = lazy(() => import("./components/PurchaseOptimizer"));
 const RewardCalculator = lazy(() => import("./components/RewardCalculator"));
 const MccChecker = lazy(() => import("./components/MccChecker"));
 const WalletPicker = lazy(() => import("./components/WalletPicker"));
@@ -58,7 +57,7 @@ function Analyzing({ onHome, embedded = false }) {
         <div className="relative mx-auto grid h-24 w-24 place-items-center">
           <span className="absolute h-24 w-24 rounded-full ciq-ring" style={{ background: "rgba(8,98,208,0.18)" }} />
           <span className="absolute h-24 w-24 rounded-full ciq-ring" style={{ background: "rgba(8,98,208,0.12)", animationDelay: "0.5s" }} />
-          <span className="grid h-16 w-16 place-items-center rounded-full text-white" style={{ background: "linear-gradient(140deg,#2a8cff,#0a3f91)" }}>
+          <span className="grid h-16 w-16 place-items-center rounded-full text-white" style={{ background: "var(--ciq-teal-600)" }}>
             <Loader2 className="h-7 w-7 ciq-spin" />
           </span>
         </div>
@@ -297,7 +296,7 @@ function App() {
             <Route path="/help/issuers" element={<IssuerHelp />} />
             <Route path="/alerts" element={<CardAlerts />} />
             <Route path="/alerts/unsubscribe" element={<CardAlertUnsubscribe />} />
-            <Route path="/wallet-optimizer" element={<PurchaseOptimizer />} />
+            <Route path="/wallet-optimizer" element={<Navigate to="/wallet-picker" replace />} />
             <Route path="/reward-calculator" element={<RewardCalculator />} />
             <Route path="/mcc-checker" element={<MccChecker />} />
             <Route path="/wallet-picker" element={<WalletPicker />} />

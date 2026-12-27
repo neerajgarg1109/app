@@ -401,8 +401,11 @@ export default function Admin() {
         </div>
       </header>
 
-      <div className="ciq-container ciq-container--admin">
-        <div className="mb-3 flex justify-end"><span className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide" style={{ background: "#f3f5f9", color: "var(--ciq-ink-soft)" }}>{adminRole} access</span></div>
+      <main className="ciq-container ciq-container--admin">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h1 className="font-display text-2xl font-extrabold" style={{ color: "var(--ciq-ink)" }}>Admin dashboard</h1>
+          <span className="rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide" style={{ background: "#f3f5f9", color: "var(--ciq-ink-soft)" }}>{adminRole} access</span>
+        </div>
         <nav className="mb-6 grid grid-cols-3 gap-1 rounded-2xl border bg-white p-1.5 sm:grid-cols-9" style={{ borderColor: "var(--ciq-line)" }} aria-label="Admin sections">
           {[
             { key: "overview", label: "Overview", icon: LayoutDashboard },
@@ -712,7 +715,7 @@ export default function Admin() {
           ))}
         </div>
         </section>}
-      </div>
+      </main>
     </div>
   );
 }

@@ -2,7 +2,7 @@
 """Generate crawlable GitHub Pages entry documents for public catalog routes."""
 import html
 import csv
-from financial_copy import fee_copy, explicit_fee_tax
+from financial_copy import fee_copy, explicit_fee_tax, human_date
 import json
 import os
 import re
@@ -123,7 +123,8 @@ def reverse_comparison_slug(value):
 
 
 def social_links(title, canonical):
-    text = quote(f"{title} — FindMyBest.cards", safe="")
+    clean = title if "findmybest.cards" in title.lower() else f"{title} — FindMyBest.cards"
+    text = quote(clean, safe="")
     url = quote(canonical, safe="")
     return f'''<section class="share"><h2>Share this page</h2><p>Send these sourced details to someone comparing cards.</p><div class="share-links">
 <a href="https://wa.me/?text={text}%20{url}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -233,10 +234,10 @@ def category_match(card, definition):
     return card["id"] in category_card_ids()[definition["id"]]
 
 
-def card_artwork(card):
+def card_artwork(card, *, placeholder=False):
     image = card.get("imageUrl")
     if not image:
-        return ''
+        return '<div class="product-image--empty" aria-hidden="true">Artwork unavailable</div>' if placeholder else ''
     return f'<img class="product-image" src="{html.escape(image, quote=True)}" alt="{html.escape(card["name"], quote=True)} card" width="240" height="180" loading="lazy" decoding="async">'
 
 
@@ -250,13 +251,16 @@ def listing_action(card, source):
     return f'<span>{html.escape(label)}</span>'
 
 
-def card_links(cards, source, *, notes=None):
+def card_links(cards, source, *, notes=None, placeholder="e.g. SBI Cashback", show_issuer=True, initial_limit=0):
     notes = notes or {}
-    controls = directory_controls("Search by card or issuer", "e.g. SBI Cashback", sortable=True) if len(cards) >= 6 else ""
-    return f'<section id="card-list" data-directory="cards">{controls}<div class="grid directory-cards">' + "".join(
+    label = "Search by card or issuer" if show_issuer else "Search cards"
+    controls = directory_controls(label, placeholder, sortable=True) if len(cards) >= 6 else ""
+    limit_attr = f' data-initial-limit="{initial_limit}"' if initial_limit and len(cards) > initial_limit else ""
+    return f'<section id="card-list" data-directory="cards"{limit_attr}>{controls}<div class="grid directory-cards">' + "".join(
         f'<article class="card" data-fee="{card["annualFeeAmount"] if card.get("annualFeeAmount") is not None else ""}" '
-        f'data-search="{html.escape(card["name"] + " " + card["issuer"], quote=True)}">{card_artwork(card)}<h2><a href="{ORIGIN}/cards/{html.escape(card["id"])}/">{html.escape(card["name"])}</a></h2>'
-        f'<p class="muted">{html.escape(card["issuer"])}</p><p>{html.escape(notes.get(card["id"], card.get("rewardLine", "")))}</p>'
+        f'data-search="{html.escape(card["name"] + " " + card["issuer"], quote=True)}">{card_artwork(card, placeholder=True)}<h2><a href="{ORIGIN}/cards/{html.escape(card["id"])}/">{html.escape(card["name"])}</a></h2>'
+        + (f'<p class="muted">{html.escape(card["issuer"])}</p>' if show_issuer else '')
+        + f'<p>{html.escape(explicit_fee_tax(notes.get(card["id"], card.get("rewardLine", ""))))}</p>'
         f'<p><strong>Annual fee:</strong> {html.escape(fee_copy(card))}</p>'
         f'<p><a href="{ORIGIN}/cards/{html.escape(card["id"])}/">View details</a> '
         + listing_action(card, source) + '</p></article>'
@@ -276,8 +280,8 @@ def card_application_cta(card, placement):
         return f'<a class="cta" href="{ORIGIN}/go/{quote(card["id"])}/?subid={placement}&amp;source={quote(card["id"])}" rel="sponsored nofollow noopener" target="_blank">Apply for {name} →</a>'
     access = restricted_access(card)
     if access and access["accessType"] == "invite-only":
-        return f'<a href="{ORIGIN}/guides/invite-only-credit-cards/">How invitations work</a>'
-    return f'<a href="{ORIGIN}/issuers/{slug(card["issuer"])}/">See other cards from {html.escape(card["issuer"])}</a>'
+        return f'<a class="cta cta--secondary" href="{ORIGIN}/guides/invite-only-credit-cards/">How invitations work</a>'
+    return f'<a class="cta cta--secondary" href="{ORIGIN}/issuers/{slug(card["issuer"])}/">See other cards from {html.escape(card["issuer"])}</a>'
 
 
 def matching_comparisons(card):
@@ -308,11 +312,18 @@ def topic_cluster_links(*, card_limit=3, comparison_limit=3, include_guides=True
         ("Travel and lounge cards", {"travel", "lounge", "forex"}, "travel", "/categories/travel/"),
         ("Shopping and UPI cards", {"shopping", "online", "upi", "grocery"}, "shopping and UPI", "/categories/online-shopping/"),
     ]
+    priority_cards = {card_id for row in TOP_COMPARISONS for card_id in (row["cardA"], row["cardB"])}
     sections = []
     for label, tags, anchor, hub in clusters:
         matches = [card for card in CARDS if card.get("active", True)
                    and set(card.get("bestFor") or []).intersection(tags)]
-        matches.sort(key=lambda card: (not card.get("applicationsOpen", True), card["id"]))
+        matches.sort(key=lambda card: (
+            not card.get("applicationsOpen", True),
+            card["id"] not in priority_cards,
+            -len(card.get("sourceUrls") or []),
+            -len(card.get("highlights") or []),
+            card["id"],
+        ))
         links = "".join(
             f'<li><a href="{ORIGIN}/cards/{quote(card["id"])}/">{html.escape(card.get("shortName") or card["name"])}: fees, rewards and key conditions</a></li>'
             for card in matches[:card_limit]
@@ -324,7 +335,7 @@ def topic_cluster_links(*, card_limit=3, comparison_limit=3, include_guides=True
         if row["cardA"] in cards_by_id and row["cardB"] in cards_by_id
     )
     sections.append(f'<section><h3>Card-vs-card comparisons</h3><p><a href="{ORIGIN}/compare/">Browse the comparison hub by card pair</a></p><ul>{comparison_links}</ul></section>')
-    sections.append(f'<section><h3>Fees, rewards and merchant tools</h3><ul><li><a href="{ORIGIN}/calculator/">Estimate annual card value after renewal fees, before GST</a></li><li><a href="{ORIGIN}/reward-calculator/">Compare points, cashback and transfer values</a></li><li><a href="{ORIGIN}/mcc-checker/">Scan a UPI QR or look up an Indian merchant category code</a></li><li><a href="{ORIGIN}/wallet-picker/">Find the best card in your wallet for a purchase</a></li><li><a href="{ORIGIN}/lounge-checker/">Check lounge access and spend criteria by card</a></li></ul></section>')
+    sections.append(f'<section><h3>Fees, rewards and merchant tools</h3><ul><li><a href="{ORIGIN}/calculator/">Estimate annual card value after renewal fees and 18% GST</a></li><li><a href="{ORIGIN}/reward-calculator/">Compare points, cashback and transfer values</a></li><li><a href="{ORIGIN}/mcc-checker/">Scan a UPI QR or look up an Indian merchant category code</a></li><li><a href="{ORIGIN}/wallet-picker/">Find the best card in your wallet for a purchase</a></li><li><a href="{ORIGIN}/lounge-checker/">Check lounge access and spend criteria by card</a></li></ul></section>')
     if include_guides:
         sections.append(f'<section><h3>Issuer changes and research</h3><ul><li><a href="{ORIGIN}/guides/news/">Read verified card news and rule updates</a></li><li><a href="{ORIGIN}/methodology/">See how card facts and reward values are researched</a></li></ul></section>')
     return '<section class="topic-clusters" aria-label="Explore credit card topics"><h2>Explore card topics</h2><div class="grid">' + ''.join(sections) + '</div></section>'
@@ -335,14 +346,17 @@ def editorial_trust_links():
             f'<p><a href="{ORIGIN}/methodology/">Read our sourcing and value methodology</a> · <a href="mailto:hi@findmybest.cards">Send a correction to the editorial team</a></p></aside>')
 
 
-def card_context_links(card, peers):
+def card_context_links(card, peers, exclude_ids=()):
+    skip = set(exclude_ids) | {card["id"]}
+    distinct = [peer for peer in peers if peer["id"] not in skip]
     peer_html = "".join(
         f'<li><a href="{ORIGIN}/cards/{quote(peer["id"])}/">Consider {html.escape(peer.get("shortName") or peer["name"])} as an alternative</a></li>'
-        for peer in peers[:4] if peer["id"] != card["id"]
+        for peer in distinct[:4]
     )
+    similar_block = f'<h3>Similar cards to consider</h3><ul>{peer_html}</ul>' if peer_html else ''
     return f'''<section class="card-topic-links" aria-label="Related card research"><h2>Compare alternatives and estimate value</h2>
 <p><a href="{ORIGIN}/compare/">Explore maintained head-to-head comparisons for fees and rewards</a></p>
-<h3>Similar cards to consider</h3><ul>{peer_html}</ul>
+{similar_block}
 <p><a href="{ORIGIN}/calculator/?card={quote(card["id"])}">Estimate {html.escape(card.get("shortName") or card["name"])} value after fees</a> · <a href="{ORIGIN}/reward-calculator/">Compare points and transfer values</a></p>
 {editorial_trust_links()}</section>'''
 
@@ -699,37 +713,55 @@ for card in CARDS:
                    card_meta_description(card))
     description = compact_copy(explicit_fee_tax(description), 160)
     route = f'{ORIGIN}/compare/'
-    sources = "".join(f'<li><a href="{html.escape(url, quote=True)}">Issuer source {index + 1}: {html.escape(url.split("/")[2])}</a></li>' for index, url in enumerate(card.get("sourceUrls", [])))
+    human_sources = [url for url in card.get("sourceUrls", []) if not url.lower().split("?")[0].endswith(".json")]
+    sources = "".join(
+        f'<li><a href="{html.escape(url, quote=True)}">Issuer source ({"PDF" if ".pdf" in url.lower() else "official page"}): {html.escape(url.split("/")[2])}</a></li>'
+        for url in human_sources
+    )
     image_url = f'{ORIGIN}{card["imageUrl"]}' if card.get("imageUrl", "").startswith("/") else card.get("imageUrl")
     canonical = f'{ORIGIN}/cards/{card["id"]}/'
     actions = f'<div class="card-page-actions">{card_application_cta(card, "card_page_hero")} <a href="{ORIGIN}/calculator/?card={quote(card["id"])}">Calculate my ₹ value</a></div>'
     artwork, fee_box = product_facts(card, restricted_access(card), actions)
     jumps = ('<nav class="page-jumps" aria-label="On this card page"><a href="#fees-title">Fees</a>'
              '<a href="#rewards">Rewards</a><a href="#verdict">Verdict</a><a href="#sources">Sources</a></nav>')
-    body = f'''<div class="card-intro"><h1>{html.escape(name)}</h1>{artwork}</div>
+    checked_label = html.escape(human_date(card.get("verifiedOn")))
+    breadcrumb = f'<nav class="card-breadcrumb" aria-label="Breadcrumb"><a href="{ORIGIN}/catalog/">Credit cards</a> / <a href="{ORIGIN}/issuers/{slug(issuer)}/">{html.escape(issuer)}</a></nav>'
+    body = f'''{breadcrumb}<div class="card-intro"><h1>{html.escape(name)}</h1>{artwork}</div>
+<p class="card-checked">{html.escape(issuer)} · Checked {checked_label} against linked issuer or partner sources.</p>
 {jumps}{fee_box}
-<p class="muted">{html.escape(issuer)} · Checked {html.escape(card.get("verifiedOn", "date unavailable"))} against linked issuer or partner sources. Check the current source before applying.</p>
 <div id="rewards">{indian_spend_analysis(card)}</div>
 <div id="verdict">{editorial_analysis(card)}</div>
 <div id="sources"><h2>Issuer and partner sources</h2><ul>{sources}</ul></div>'''
     if public_card_application(card):
         body += f'<aside class="card-page-sticky" aria-label="Card application">{card_application_cta(card, "card_page_sticky")}</aside>'
-    related_categories = [category for category in CATEGORIES if category_match(card, category)
-                          and category_counts[category['id']] >= 3]
+    excl_blob = " ".join(card.get("exclusions") or []).lower()
+    related_categories = [
+        category for category in CATEGORIES
+        if category_match(card, category) and category_counts[category['id']] >= 3
+        and not (category['id'] == 'insurance' and re.search(r'no cashback.*insurance|exclud.*insurance|insurance.*not earn', excl_blob))
+    ]
     body += product_research(card, related_categories, ORIGIN, slug(issuer))
+    card_fee = card.get("annualFeeAmount") if card.get("annualFeeAmount") is not None else 0
+    card_tags = set(card.get("bestFor") or [])
+    def peer_rank(candidate):
+        cand_fee = candidate.get("annualFeeAmount") if candidate.get("annualFeeAmount") is not None else 0
+        diff = abs(cand_fee - card_fee)
+        tier_bucket = 0 if (card_fee == cand_fee or (card_fee >= 5000 and cand_fee >= 5000) or (0 < card_fee < 5000 and 0 < cand_fee < 5000 and diff <= 1500)) else (1 if diff <= 3000 else 2)
+        shared = len(card_tags.intersection(candidate.get("bestFor") or []))
+        return (not candidate.get("applicationsOpen", True), tier_bucket, -shared, diff, -len(candidate.get("sourceUrls") or []), candidate["id"])
     popular_in_category = [candidate for candidate in CARDS if candidate['id'] != card['id']
                            and related_categories and category_match(candidate, related_categories[0])]
-    if len(popular_in_category) < 8:
-        shared_interests = set(card.get('bestFor') or [])
+    if len(popular_in_category) < 12:
         popular_in_category.extend(candidate for candidate in CARDS
                                    if candidate['id'] != card['id'] and candidate not in popular_in_category
-                                   and shared_interests.intersection(candidate.get('bestFor') or []))
-    if len(popular_in_category) < 8:
+                                   and card_tags.intersection(candidate.get('bestFor') or []))
+    if len(popular_in_category) < 12:
         popular_in_category.extend(candidate for candidate in CARDS
                                    if candidate['id'] != card['id'] and candidate not in popular_in_category)
+    popular_in_category.sort(key=peer_rank)
     body += discovery_links(popular_in_category, comparisons=[], card_limit=8,
                             card_heading="Popular cards in this category")
-    body += card_context_links(card, popular_in_category)
+    body += card_context_links(card, popular_in_category, exclude_ids={p["id"] for p in popular_in_category[:8]})
     # Keep the editorial verdict visible in the page content. The card schema
     # uses FinancialProduct, which is not an eligible parent for Google's
     # Review rich result, so do not emit a nested Review node here.
@@ -756,29 +788,41 @@ for card in CARDS:
         if card.get("id") == "sbi-elite" else
         f"{concise_name} | FindMyBest.cards"
     )
-    write(Path("cards") / card["id"], page(card_title, description, canonical, route, body, image_url=image_url, structured_data=schema, head_extra='<style>.card-page-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:18px}.card-page-sticky{display:none}@media(max-width:640px){body{padding-bottom:110px}.card-page-sticky{display:block;position:fixed;bottom:0;left:0;right:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -3px 15px #0002}.card-page-sticky a{display:block;text-align:center}}</style>'))
+    write(Path("cards") / card["id"], page(card_title, description, canonical, route, body, image_url=image_url, structured_data=schema, head_extra='<style>.card-page-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:18px}.card-page-sticky{display:none}@media(max-width:640px){body{padding-bottom:110px}.card-page-sticky{display:block;position:fixed;bottom:0;left:0;right:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -3px 15px rgba(17,19,24,.1);border-top:1px solid #e5e8ef}.card-page-sticky a{display:block;text-align:center}}</style>'))
 
 issuers = sorted({card["issuer"] for card in CARDS})
+closure_issuers = {slug(item["issuer"]) for item in ISSUER_SUPPORT}
 for issuer in issuers:
     matches = [card for card in CARDS if card["issuer"] == issuer]
     count = len(matches)
     description = f"Compare {count} currently catalogued {issuer} credit cards, fees, rewards and sourced benefits on FindMyBest.cards."
     destination = f'{ORIGIN}/compare/'
     matches.sort(key=lambda card: (card.get("annualFeeAmount") is None, card.get("annualFeeAmount") or 0, card["name"]))
-    fee_rows = "".join(
-        f'<tr><th scope="row"><a href="{ORIGIN}/cards/{card["id"]}/">{html.escape(card["name"])}</a></th>'
-        f'<td>{html.escape(fee_copy(card, "joiningFee"))}</td><td>{html.escape(fee_copy(card))}</td>'
-        f'<td><a href="{html.escape(card["sourceUrls"][0], quote=True)}">{html.escape(card.get("verifiedOn") or "Issuer terms")}</a></td></tr>'
-        for card in matches if card.get("sourceUrls")
-    )
-    body = f'''<h1>{html.escape(issuer)} credit cards</h1>
-<p>We track {count} {"card" if count == 1 else "cards"} from {html.escape(issuer)}. Follow a review date to check the issuer’s terms for that exact variant.</p>
-<div class="page-jumps"><a href="#card-list">Jump to card details ↓</a></div>
-<div class="table-scroll"><table><caption>Membership costs in order of listed annual fee, before spend waivers</caption>
-<thead><tr><th scope="col">Card</th><th scope="col">Joining fee</th><th scope="col">Renewal terms</th><th scope="col">Source checked</th></tr></thead>
-<tbody>{fee_rows}</tbody></table></div>
-{card_links(matches, "issuers-" + slug(issuer))}'''
-    write(Path("issuers") / slug(issuer), page(f"{issuer} credit cards | FindMyBest.cards", description, f'{ORIGIN}/issuers/{slug(issuer)}/', destination, body))
+    issuer_slug = slug(issuer)
+    closure_link = (f' · <a href="{ORIGIN}/guides/close-{issuer_slug}-credit-card/">How to close a {html.escape(issuer)} card</a>'
+                    if issuer_slug in closure_issuers else '')
+    issuer_placeholder = f"e.g. {matches[0].get('shortName') or matches[0]['name']}" if matches else "Search cards"
+    summary_table = ""
+    jump_html = ""
+    if count >= 4:
+        fee_rows = "".join(
+            f'<tr><th scope="row"><a href="{ORIGIN}/cards/{card["id"]}/">{html.escape(card["name"])}</a></th>'
+            f'<td>{html.escape(fee_copy(card, "joiningFee"))}</td><td>{html.escape(fee_copy(card))}</td>'
+            f'<td><a href="{html.escape(card["sourceUrls"][0], quote=True)}">{html.escape(human_date(card.get("verifiedOn")) if card.get("verifiedOn") else "Issuer terms")}</a></td></tr>'
+            for card in matches if card.get("sourceUrls")
+        )
+        jump_html = '<div class="page-jumps"><a href="#card-list">Jump to card details ↓</a></div>'
+        summary_table = (
+            '<div class="table-scroll"><table><caption>Membership costs in order of listed annual fee, before spend waivers</caption>'
+            '<thead><tr><th scope="col">Card</th><th scope="col">Joining fee</th><th scope="col">Renewal terms</th><th scope="col">Source checked</th></tr></thead>'
+            f'<tbody>{fee_rows}</tbody></table></div>'
+        )
+    body = f'''<nav class="card-breadcrumb" aria-label="Breadcrumb"><a href="{ORIGIN}/catalog/">Credit cards</a> / {html.escape(issuer)}</nav>
+<h1>{html.escape(issuer)} credit cards</h1>
+<p>We track {count} {"card" if count == 1 else "cards"} from {html.escape(issuer)}. Follow a review date to check the issuer’s terms for that exact variant.{closure_link}</p>
+{jump_html}{summary_table}
+{card_links(matches, "issuers-" + issuer_slug, placeholder=issuer_placeholder, show_issuer=False, initial_limit=24)}'''
+    write(Path("issuers") / issuer_slug, page(f"{issuer} credit cards | FindMyBest.cards", description, f'{ORIGIN}/issuers/{issuer_slug}/', destination, body))
 
 published_categories = []
 for category in CATEGORIES:
@@ -790,7 +834,15 @@ for category in CATEGORIES:
                    if category["id"] == "premium" else category["description"])
     destination = f'{ORIGIN}/compare/'
     examples = premium_fee_examples(ORIGIN) if category["id"] == "premium" else ""
-    body = f'<h1>{html.escape(category_title(category))} in India</h1><p>{html.escape(description)}</p><div class="page-jumps"><a href="#card-list">See {len(matches)} matching cards ↓</a></div>{category_research(category["id"], ORIGIN)}{examples}<p class="muted">{len(matches)} matching cards · Details checked against issuer or official partner sources.</p>{card_links(matches, "categories-" + category["id"])}'
+    cat_placeholder = f"e.g. {matches[0].get('shortName') or matches[0]['name']}" if matches else "e.g. SBI Cashback"
+    latest_check = max((card.get("verifiedOn") or "" for card in matches), default="")
+    checked_meta = f' · Latest source check {html.escape(human_date(latest_check))}' if latest_check else ''
+    body = (f'<nav class="card-breadcrumb" aria-label="Breadcrumb"><a href="{ORIGIN}/catalog/">Credit cards</a> / {html.escape(category_title(category))}</nav>'
+            f'<h1>{html.escape(category_title(category))} in India</h1><p>{html.escape(description)}</p>'
+            f'<div class="page-jumps"><a href="#card-list">See {len(matches)} matching cards ↓</a></div>'
+            f'{category_research(category["id"], ORIGIN)}{examples}'
+            f'<p class="muted">Details checked against issuer or official partner sources{checked_meta}.</p>'
+            f'{card_links(matches, "categories-" + category["id"], placeholder=cat_placeholder, initial_limit=24)}')
     write(Path("categories") / category["id"], page(f'{category_title(category)} in India | FindMyBest.cards', description, f'{ORIGIN}/categories/{category["id"]}/', destination, body))
 
 comparison_links = []
@@ -842,14 +894,47 @@ for route_slug, left_id, right_id, custom in comparison_routes:
     extra = render_comparison(f'{left_id}-vs-{right_id}', left, right)
     review = review_for(left, right)
     display_custom = {**(primary or {}), 'note': review[1]['summary']} if review else primary
+    if route_slug != meta['slug']:
+        stub_description = compact_copy(meta['metaDescription'], 160)
+        stub_graph = [
+            {'@type': 'WebPage', '@id': canonical, 'url': canonical, 'name': meta['title'], 'description': stub_description, 'isPartOf': {'@id': ORIGIN + '/#website'}},
+            *[{'@type': 'FinancialProduct', '@id': f'{ORIGIN}/cards/{c["id"]}/#product', 'name': c['name'], 'brand': {'@type': 'Organization', 'name': c['issuer']}, 'feesAndCommissionsSpecification': fee_copy(c), 'url': f'{ORIGIN}/cards/{c["id"]}/'} for c in (left, right)],
+        ]
+        stub_schema = json.dumps({'@context': 'https://schema.org', '@graph': stub_graph}, ensure_ascii=False).replace('<', '\\u003c')
+        thumbs = ''.join(
+            f'<img src="{html.escape(c["imageUrl"], quote=True)}" alt="{html.escape(c["name"], quote=True)}" width="120" height="76" loading="eager" decoding="async">'
+            for c in (left, right) if c.get('imageUrl')
+        )
+        thumb_row = f'<div class="thumbs">{thumbs}</div>' if thumbs else ''
+        alias_html = (
+            f'<!doctype html><html lang="en-IN"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<meta name="robots" content="noindex, follow">'
+            f'{font_links()}'
+            f'<title>{html.escape(meta["title"])}</title>'
+            f'<meta name="description" content="{html.escape(stub_description, quote=True)}">'
+            f'<link rel="canonical" href="{html.escape(canonical, quote=True)}">'
+            f'<meta property="og:url" content="{html.escape(canonical, quote=True)}">'
+            f'<script type="application/ld+json">{stub_schema}</script>'
+            f'<style>body{{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f3f5f9;color:#111318;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}}'
+            f'main{{max-width:540px;width:100%;background:#fff;border:1px solid #e5e8ef;border-radius:24px;padding:32px;text-align:center}}'
+            f'.thumbs{{display:flex;justify-content:center;gap:14px;margin-bottom:20px}}.thumbs img{{width:120px;height:76px;object-fit:contain}}'
+            f'h1{{margin:0 0 10px;font-size:24px;line-height:1.2;letter-spacing:-.025em}}p{{margin:0 0 22px;color:#626873}}'
+            f'.cta{{display:inline-block;background:#0862d0;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600}}'
+            f'.back{{display:inline-block;margin-top:16px;color:#0862d0;font-size:14px;text-decoration:none}}</style></head>'
+            f'<body><main>{thumb_row}<h1>{html.escape(left["name"])} vs {html.escape(right["name"])}</h1>'
+            f'<p>This comparison lives at a single preferred address so fees and terms stay in one place.</p>'
+            f'<a class="cta" href="{html.escape(canonical, quote=True)}">Open the canonical comparison →</a>'
+            f'<br><a class="back" href="{ORIGIN}/compare/">← Browse all comparisons</a></main></body></html>'
+        )
+        write(Path('compare') / route_slug, alias_html)
+        continue
     body, schema = render_comparison_page(left, right, meta, CARDS, display_custom, extra,
                                           render_priority_comparison(left, right))
     head = f'<style>{comparison_styles}</style>'
     if 'data-comparison-calculator' in body:
         head += f'<script defer src="{ORIGIN}/comparison-calculator.js"></script>'
     write(Path('compare') / route_slug, page(meta['title'], meta['metaDescription'], canonical, destination, body, structured_data=schema, head_extra=head))
-    if route_slug != meta['slug']:
-        continue  # Preserve old URLs with full content and the preferred canonical; no duplicate sitemap entry.
     comparison_canonicals.append(canonical)
     comparison_posts.append({'slug':route_slug,'title':f'{left["name"]} vs {right["name"]}','description':comparison_excerpt(left, right),'priorityRank':next((i for i,row in enumerate(TOP_COMPARISONS) if row['slug']==route_slug),None),'url':canonical,'destination':destination,'body':body,'category':'Card comparisons','verifiedOn':max(left.get('verifiedOn') or '', right.get('verifiedOn') or '') or None,'artwork':[{'url':card['imageUrl'],'name':card['name']} for card in (left,right) if card.get('imageUrl')]})
     comparison_links.append(f'<li><a href="{canonical}">{html.escape(left["name"])} vs {html.escape(right["name"])}</a></li>')
@@ -858,8 +943,10 @@ priority_order = {row['slug']: i for i, row in enumerate(TOP_COMPARISONS)}
 comparison_posts.sort(key=lambda post: (0, priority_order[post['slug']]) if post['slug'] in priority_order else (1, post['slug']))
 comparison_links = [f'<li><a href="{post["url"]}">{html.escape(post["title"])}</a></li>' for post in comparison_posts]
 
+compare_latest = max((post.get('verifiedOn') or '' for post in comparison_posts), default='')
+compare_checked = f' · Latest source check {html.escape(human_date(compare_latest))}' if compare_latest else ''
 compare_description = f"Browse {len(comparison_canonicals)} maintained Indian credit card comparisons with fees, reward scenarios, exclusions and issuer sources."
-compare_body = f'<h1>Indian credit card comparisons</h1><p>{html.escape(compare_description)}</p><p class="muted">Priority matchups and maintained editorial pairings. Estimates do not guarantee approval or savings.</p><button hidden type="button" class="cta" data-compare-cards>Choose 2 or 3 cards to compare →</button><section class="pair-directory" data-directory="comparisons">{directory_controls("Search comparisons", "e.g. SBI Cashback or Millennia")}<ul>{"".join(comparison_links)}</ul></section>{topic_cluster_links(card_limit=3, comparison_limit=8)}{discovery_links(CARDS, comparisons=TOP_COMPARISONS[:8], card_limit=4)}{editorial_trust_links()}'
+compare_body = f'<h1>Indian credit card comparisons</h1><p>{html.escape(compare_description)}</p><p class="muted">Priority matchups and maintained editorial pairings{compare_checked}. Estimates do not guarantee approval or savings.</p><button hidden type="button" class="cta" data-compare-cards>Choose 2 or 3 cards to compare →</button><section class="pair-directory" data-directory="comparisons" data-initial-limit="24">{directory_controls("Search comparisons", "e.g. SBI Cashback or Millennia")}<ul>{"".join(comparison_links)}</ul></section>{topic_cluster_links(card_limit=3, comparison_limit=8)}{discovery_links(CARDS, comparisons=TOP_COMPARISONS[:8], card_limit=4)}{editorial_trust_links()}'
 write(Path('compare'), page('Compare Indian credit cards side by side | FindMyBest.cards',compare_description,f'{ORIGIN}/compare/',f'{ORIGIN}/compare/sbi-cashback-vs-hdfc-millennia/',compare_body))
 
 # Static-host bridge: the backend makes the authoritative destination decision and records placement.
@@ -870,21 +957,35 @@ for card in CARDS:
     go_canonical = f'{ORIGIN}/go/{card["id"]}/'
     go_title = f'Continue to {card["name"]} | FindMyBest.cards'
     go_description = f'Continue from FindMyBest.cards to the official {card["name"]} application page.'
-    write(Path('go') / card['id'], f'<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(go_title)}</title><meta name="description" content="{html.escape(go_description, quote=True)}"><link rel="canonical" href="{html.escape(go_canonical, quote=True)}"></head><body><h1>Continue to {html.escape(card["name"])}</h1><p>The issuer decides eligibility and approval. FindMyBest.cards may earn a commission through a partner link.</p><a href="{html.escape(endpoint,quote=True)}" rel="sponsored nofollow noopener">Continue to issuer</a><script>location.replace({script_target}+location.search)</script><noscript><p>Use the link above to continue. Placement tracking is unavailable without JavaScript.</p></noscript></body></html>')
+    issuer_label = html.escape(card.get('issuer') or 'the issuer')
+    card_back = f'{ORIGIN}/cards/{quote(card["id"])}/'
+    write(Path('go') / card['id'], f'<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(go_title)}</title><meta name="description" content="{html.escape(go_description, quote=True)}"><link rel="canonical" href="{html.escape(go_canonical, quote=True)}"><style>body{{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f3f5f9;color:#111318;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif}}main{{max-width:460px;width:100%;background:#fff;border:1px solid #e5e8ef;border-radius:24px;padding:32px;text-align:center}}h1{{margin:0 0 8px;font-size:22px;letter-spacing:-.02em}}p{{margin:0 0 20px;color:#626873;font-size:14px}}.cta{{display:inline-block;background:#0862d0;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600}}.back{{display:inline-block;margin-top:14px;color:#0862d0;font-size:14px;text-decoration:none}}</style></head><body><main><h1>Redirecting to {issuer_label}…</h1><p>Opening {html.escape(card["name"])}. The issuer decides eligibility and approval. FindMyBest.cards may earn a commission through a partner link.</p><a class="cta" href="{html.escape(endpoint,quote=True)}" rel="sponsored nofollow noopener">Continue to {issuer_label}</a><br><a class="back" href="{html.escape(card_back, quote=True)}">← Back to card details</a><script>location.replace({script_target}+location.search)</script><noscript><p>Use the button above to continue. Placement tracking is unavailable without JavaScript.</p></noscript></main></body></html>')
 
 # A verification history is useful and accurate; it must not be presented as a launch date.
 verification_dates = sorted({card.get("verifiedOn") for card in CARDS if card.get("verifiedOn")}, reverse=True)
 update_links = []
 for verified_on in verification_dates:
     matches = [card for card in CARDS if card.get("verifiedOn") == verified_on]
-    description = f"See {len(matches)} Indian credit card records whose issuer or official-partner details FindMyBest.cards checked on {verified_on}."
-    body = f'<h1>Card details checked on {html.escape(verified_on)}</h1><p>{html.escape(description)}</p><p class="muted">This is a verification date, not necessarily a product launch or benefit-change date.</p>{card_links(matches, "updates-" + verified_on)}'
-    write(Path("updates") / verified_on, page(f"Credit card catalogue checks: {verified_on} | FindMyBest.cards", description, f"{ORIGIN}/updates/{verified_on}/", f"{ORIGIN}/guides/news/", body))
+    date_label = human_date(verified_on)
+    description = f"See {len(matches)} Indian credit card records whose issuer or official-partner details FindMyBest.cards checked on {date_label}."
+    rows_html = "".join(
+        f'<tr><th scope="row"><a href="{ORIGIN}/cards/{quote(card["id"])}/">{html.escape(card["name"])}</a></th>'
+        f'<td>{html.escape(card["issuer"])}</td><td>{html.escape(fee_copy(card))}</td>'
+        f'<td>{listing_action(card, "updates-" + verified_on)}</td></tr>'
+        for card in matches
+    )
+    table_html = (
+        '<div class="table-scroll"><table><caption>Catalogue records checked on this date</caption>'
+        '<thead><tr><th scope="col">Card</th><th scope="col">Issuer</th><th scope="col">Annual fee</th><th scope="col">Status</th></tr></thead>'
+        f'<tbody>{rows_html}</tbody></table></div>'
+    )
+    body = f'<nav class="card-breadcrumb" aria-label="Breadcrumb"><a href="{ORIGIN}/updates/">Catalogue updates</a> / {html.escape(date_label)}</nav><h1>Card details checked on {html.escape(date_label)}</h1><p>{html.escape(description)}</p><p class="muted">This is a verification date, not necessarily a product launch or benefit-change date.</p>{table_html}'
+    write(Path("updates") / verified_on, page(f"Credit card catalogue checks: {date_label} | FindMyBest.cards", description, f"{ORIGIN}/updates/{verified_on}/", f"{ORIGIN}/guides/news/", body))
     examples = " · ".join(
         f'<a href="{ORIGIN}/cards/{quote(card["id"])}/">{html.escape(card.get("shortName") or card["name"])}</a>'
         for card in matches[:2]
     ) or "—"
-    update_links.append(f'<tr><th scope="row"><a href="{ORIGIN}/updates/{verified_on}/">{html.escape(verified_on)}</a></th><td>{len(matches)}</td><td>{examples}</td></tr>')
+    update_links.append(f'<tr><th scope="row"><a href="{ORIGIN}/updates/{verified_on}/">{html.escape(date_label)}</a></th><td>{len(matches)}</td><td>{examples}</td></tr>')
 updates_description = "Browse dated Indian credit-card source checks by review date, with direct links to card records and issuer terms."
 updates_body = f'''<h1>FindMyBest.cards catalogue source-check history</h1>
 <p>{html.escape(updates_description)}</p>
@@ -897,19 +998,21 @@ write(Path("updates"), page("Indian credit card catalogue updates | FindMyBest.c
 
 lounge_cards = [card for card in CARDS if has_current_lounge(card)]
 lounge_description = f"Explore {len(lounge_cards)} Indian credit cards whose sourced catalogue details mention airport lounge access or lounge benefits."
-lounge_body = f'<h1>Airport lounge credit cards in India</h1><p>{html.escape(lounge_description)}</p><p class="muted">Access rules can depend on airport, terminal, network, spend thresholds and quarterly limits. Confirm current eligibility in the linked issuer terms before travelling.</p>{card_links(lounge_cards, "lounges")}'
+lounge_body = f'<h1>Airport lounge credit cards in India</h1><p>{html.escape(lounge_description)}</p><p><a class="cta cta--secondary" href="{ORIGIN}/lounge-checker/">Check spend thresholds in Lounge Checker →</a></p><p class="muted">Access rules can depend on airport, terminal, network, spend thresholds and quarterly limits. Confirm current eligibility in the linked issuer terms before travelling.</p>{card_links(lounge_cards, "lounges", placeholder="e.g. HDFC Regalia Gold", initial_limit=24)}'
 write(Path("lounges"), page("Airport lounge credit cards in India | FindMyBest.cards", lounge_description, f"{ORIGIN}/lounges/", f"{ORIGIN}/categories/travel/", lounge_body))
 
 restricted_cards = [(card, access) for card in CARDS
                     if (access := restricted_access(card)) and access["accessType"] == "invite-only"]
-restricted_columns = "".join(
-    f'<article class="card"><p><strong>{html.escape(access["accessLabel"])}</strong></p><h2><a href="{ORIGIN}/cards/{html.escape(card["id"])}/">{html.escape(card["name"])}</a></h2>'
-    f'<p class="muted">{html.escape(card["issuer"])}</p><p>{html.escape(access["accessExplanation"])}</p></article>'
+restricted_rows = "".join(
+    f'<tr><th scope="row"><a href="{ORIGIN}/cards/{html.escape(card["id"])}/">{html.escape(card["name"])}</a></th>'
+    f'<td>{html.escape(card["issuer"])}</td><td>{html.escape(access["accessLabel"])}</td>'
+    f'<td>{html.escape(fee_copy(card))}</td><td>{html.escape(human_date(card.get("verifiedOn")))}</td></tr>'
     for card, access in restricted_cards
 )
 restricted_description = f"Research {len(restricted_cards)} invitation-only Indian credit cards with issuer-confirmed invitation requirements."
 restricted_body = f'''<h1>Invite-only credit cards in India</h1><p>{html.escape(restricted_description)}</p>
-<p class="muted">These cards are excluded from FindMyBest.cards’s general quiz because access cannot be assumed. An invitation, relationship or listed customer segment does not guarantee approval; the issuing bank decides eligibility.</p><div class="grid">{restricted_columns}</div>'''
+<p class="muted">These cards are excluded from the FindMyBest.cards general quiz because access cannot be assumed. An invitation, relationship or listed customer segment does not guarantee approval; the issuing bank decides eligibility.</p>
+<div class="table-scroll"><table><caption>Invitation-only cards tracked in the catalogue</caption><thead><tr><th scope="col">Card</th><th scope="col">Issuer</th><th scope="col">Access route</th><th scope="col">Annual fee</th><th scope="col">Checked</th></tr></thead><tbody>{restricted_rows}</tbody></table></div>'''
 write(Path("restricted-cards"), page("Invite-only credit cards in India | FindMyBest.cards", restricted_description, f"{ORIGIN}/restricted-cards/", f"{ORIGIN}/guides/invite-only-credit-cards/", restricted_body))
 
 guides = [
@@ -1006,7 +1109,7 @@ for guide_slug, guide_title, category_id, guidance in editorial_guides:
                    if category_id == "lifetime-free" else
                    "Compare BPCL SBI Card and Octane fuel caps, surcharge relief and renewal fees, with a worked rupee break-even example."
                    if category_id == "fuel" else
-                   f"FindMyBest.cards’s sourced shortlist of {len(shortlist)} {category_title(definition).lower()} in India, with fees, benefits and important trade-offs to verify.")
+                   f"Sourced FindMyBest.cards shortlist of {len(shortlist)} {category_title(definition).lower()} in India, with fees, benefits and important trade-offs to verify.")
     canonical = f"{ORIGIN}/guides/{guide_slug}/"
     destination = f"{ORIGIN}/categories/{category_id}/"
     is_cashback = category_id == "cashback"
@@ -1020,7 +1123,7 @@ for guide_slug, guide_title, category_id, guidance in editorial_guides:
 {lifetime_free_examples(ORIGIN) if category_id == "lifetime-free" else ""}
 {fuel_card_comparison(ORIGIN) if category_id == "fuel" else ""}
 <p class="muted">This is an editorial shortlist, not a personalised recommendation or approval ranking. Cards in the worked examples appear first. Other cards are ordered by the number of sources and details available, not from best to worst. No issuer can pay to improve its position.</p>
-{shortlist_heading}{shortlist_cards}<h2>Check before applying</h2><ul><li>Confirm the current fee, waiver threshold and applicable GST.</li><li>Check reward caps, excluded transactions and redemption value.</li><li>Open the card page to review dated issuer sources and FindMyBest.cards’s trade-offs.</li></ul>'''
+{shortlist_heading}{shortlist_cards}<h2>Check before applying</h2><ul><li>Confirm the current fee, waiver threshold and applicable GST.</li><li>Check reward caps, excluded transactions and redemption value.</li><li>Open the card page to review dated issuer sources and FindMyBest.cards trade-offs.</li></ul>'''
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": guide_title, "description": description, "url": canonical, "inLanguage": "en-IN"},
         {"@type": "ItemList", "name": guide_title, "itemListElement": [
@@ -1054,7 +1157,7 @@ for support in ISSUER_SUPPORT:
 <h3>Official contact channels</h3><ul>{phone}{email}<li><a href="{html.escape(support['supportUrl'], quote=True)}">Official customer support from {html.escape(issuer)}</a></li>{closure}</ul></section>
 <section aria-labelledby="issuer-closure-watchouts"><h2 id="issuer-closure-watchouts">Before and after you submit the request</h2><ul>{closure_watchouts}</ul></section>
 <h2>Preparation checklist</h2><ul><li>Check billed and unbilled balances, pending instalments and any linked loan before requesting closure.</li><li>Redeem rewards you intend to use and move recurring payments or auto-debits to another card.</li><li>Save recent statements, the request reference and the issuer’s final closure acknowledgement.</li></ul>
-<h2>Official sources and verification</h2><ul>{closure}{additional_sources}<li><a href="{html.escape(support['supportUrl'], quote=True)}">{html.escape(issuer)} support and current contact details</a></li></ul>
+<h2>Official sources and verification</h2><ul>{additional_sources}<li><a href="{html.escape(support['supportUrl'], quote=True)}">{html.escape(issuer)} support and current contact details</a></li></ul>
 <p class="muted">Details checked {html.escape(support['checkedOn'])}. Issuer terms control and can change. Confirm the route and any card-specific fees or reward effects with the issuer before relying on this guide.</p>
 <p class="muted">Blocking a card and closing its credit account are different actions. Never share a PIN, CVV or OTP with anyone contacting you.</p>'''
     guide_posts.append({"slug": guide_slug, "title": f"How to close {product_name}", "description": description, "url": canonical, "destination": f"{ORIGIN}/guides/close-credit-card-india/", "body": body, "category": "Card management"})
@@ -1069,12 +1172,15 @@ for news_post in news_posts:
 
 category_links = "".join(f'<li><a href="{ORIGIN}/categories/{category["id"]}/">{html.escape(category_title(category))}</a></li>' for category in published_categories)
 issuer_links = "".join(f'<li><a href="{ORIGIN}/issuers/{slug(issuer)}/">{html.escape(issuer)} credit cards</a></li>' for issuer in issuers)
-catalog_body = f'''<h1>Explore Indian credit cards</h1><p>Browse FindMyBest.cards’s sourced catalogue by use case or issuer. Each card page brings together fees, rewards, important limitations, source links and a transparent editorial view.</p>
+catalog_latest = max((card.get("verifiedOn") or "" for card in CARDS), default="")
+catalog_checked = f'<p class="muted">Latest source check {html.escape(human_date(catalog_latest))} · {len(CARDS)} Indian credit cards indexed.</p>' if catalog_latest else ''
+catalog_body = f'''<h1>Explore Indian credit cards</h1><p>Browse the sourced FindMyBest.cards catalogue by use case or issuer. Each card page brings together fees, rewards, important limitations, source links and a transparent editorial view.</p>
+{catalog_checked}
 <div class="browse-groups">
 <details id="categories"><summary>Browse by category</summary><ul class="directory-choices">{category_links}</ul></details>
 <details id="issuers"><summary>Browse by issuer</summary><ul class="directory-choices">{issuer_links}</ul></details>
 </div>
-<h2 class="all-cards-title">All cards</h2>{card_links(CARDS, "catalog")}
+<h2 class="all-cards-title">All cards</h2>{card_links(CARDS, "catalog", initial_limit=24)}
 <div class="page-jumps"><a href="#card-list">Back to search ↑</a></div>
 <p><a class="cta" href="{ORIGIN}/calculator/">Estimate annual card value</a></p>
 <p><a href="{ORIGIN}/compare/">Head-to-head comparisons</a> · <a href="{ORIGIN}/updates/">Catalogue updates</a> · <a href="{ORIGIN}/lounges/">Airport lounge cards</a> · <a href="{ORIGIN}/restricted-cards/">Restricted-access cards</a> · <a href="{ORIGIN}/guides/">Credit card guides</a></p>
@@ -1099,8 +1205,7 @@ def embedded_tool(route, title, initial_height):
     # layout changes as results, validation messages and issuer filters change.
     camera = ' allow="camera"' if route == 'mcc-checker' else ''
     return f'''<style>
-.tool-frame{{display:block;width:100%;height:{initial_height}px;border:0;border-radius:16px;background:white}}
-@media(max-width:600px){{.card:has(>.tool-frame){{padding:0;margin-inline:-12px}}}}
+.tool-frame{{display:block;width:100%;height:{initial_height}px;border:0;border-radius:0;background:transparent}}
 </style>
 <script>
 function fitToolFrame(frame){{
@@ -1109,10 +1214,11 @@ function fitToolFrame(frame){{
   if (!root) return;
   doc.documentElement.classList.add('embedded-tool');
   const resize = () => {{
-    const height = Math.ceil(root.getBoundingClientRect().height);
-    if (height > 0) frame.style.height = height + 'px';
+    const height = Math.ceil(Math.max(root.scrollHeight || 0, root.getBoundingClientRect().height || 0));
+    if (height > 0) frame.style.height = (height + 8) + 'px';
   }};
   resize();
+  [250, 800, 1600].forEach(ms => setTimeout(resize, ms));
   if (window.ResizeObserver) new ResizeObserver(resize).observe(root);
 }}
 </script>
@@ -1135,7 +1241,7 @@ calculator_body = f'''<h1>Credit card value calculator for India</h1>
 <h3>What to enter</h3><p>Use your approximate monthly online, dining, travel, fuel, utility, international and other spending, plus expected lounge visits and your fee preference. Do not increase spending just to reach a waiver or reward milestone.</p></section>
 <p class="muted">Reward caps, category exclusions and redemption terms are issuer-specific. Confirm them in the current card terms before applying. <a href="{ORIGIN}/methodology/">Read how FindMyBest.cards researches card value</a>.</p>
 <p><a href="{ORIGIN}/wallet-picker/">Pick a card from your wallet for one purchase</a> · <a href="{ORIGIN}/reward-calculator/">Compare points and transfer redemptions</a> · <a href="{ORIGIN}/lounge-checker/">Check lounge access spend criteria</a></p>'''
-write(Path("calculator"), page("Indian credit card value calculator | FindMyBest.cards", "Estimate and compare annual credit card rewards after fees using your monthly spending across common Indian purchase categories.", f"{ORIGIN}/calculator/", f"{ORIGIN}/calculator/", calculator_body))
+write(Path("calculator"), page("Indian credit card value calculator | FindMyBest.cards", "Estimate and compare annual credit card rewards after fees using your monthly spending across common Indian purchase categories.", f"{ORIGIN}/calculator/", f"{ORIGIN}/calculator/", calculator_body, include_affiliate=False))
 
 reward_calculator_body = f'''<h1>Reward &amp; transfer partner calculator</h1>
 <p>Compare estimated transaction rewards for cards you already hold, including illustrative airline and hotel transfer valuations.</p>
@@ -1151,7 +1257,7 @@ reward_calculator_body = f'''<h1>Reward &amp; transfer partner calculator</h1>
 <h3>Compare like with like</h3><p>Use the same purchase amount and category for each selected card. Treat airline or hotel transfer values as illustrative until you confirm the partner ratio, award availability and fees for your intended booking.</p></section>
 <p class="muted">No single point value applies to every card or redemption. Check the issuer’s current reward terms before spending. <a href="{ORIGIN}/methodology/">Read how FindMyBest.cards values rewards</a>.</p>
 <p><a href="{ORIGIN}/wallet-picker/">Compare cards saved in your wallet</a> · <a href="{ORIGIN}/calculator/">Estimate annual card value after fees</a> · <a href="{ORIGIN}/mcc-checker/">Check merchant categories and QR payloads</a></p>'''
-write(Path("reward-calculator"), page("Credit card rewards & transfer calculator | FindMyBest.cards", "Compare estimated points, cashback and airline or hotel transfer values for a transaction on cards you already hold.", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/reward-calculator/", reward_calculator_body))
+write(Path("reward-calculator"), page("Credit card rewards & transfer calculator | FindMyBest.cards", "Compare estimated points, cashback and airline or hotel transfer values for a transaction on cards you already hold.", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/reward-calculator/", reward_calculator_body, include_affiliate=False))
 
 mcc_checker_body = f'''<h1>Indian MCC &amp; QR Code Checker</h1>
 <p>Scan a static UPI or BharatQR code in your browser, paste its text payload, or search common Indian merchant category codes by number or keyword.</p>

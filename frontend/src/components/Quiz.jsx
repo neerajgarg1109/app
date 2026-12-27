@@ -88,9 +88,15 @@ export default function Quiz({ onComplete, onExit, error, embedded = false }) {
       </div>
 
       <main key={q.id} className="ciq-container flex-1 pt-5 ciq-fade-up">
-        <h1 ref={heading} tabIndex={-1} className="font-display text-[26px] leading-tight font-extrabold outline-none" style={{ color: "var(--ciq-ink)" }}>
-          <span className="sr-only">Question {step + 1} of {total}. </span>{q.title}
-        </h1>
+        {embedded ? (
+          <h2 ref={heading} tabIndex={-1} className="font-display text-[26px] leading-tight font-extrabold outline-none" style={{ color: "var(--ciq-ink)" }}>
+            <span className="sr-only">Question {step + 1} of {total}. </span>{q.title}
+          </h2>
+        ) : (
+          <h1 ref={heading} tabIndex={-1} className="font-display text-[26px] leading-tight font-extrabold outline-none" style={{ color: "var(--ciq-ink)" }}>
+            <span className="sr-only">Question {step + 1} of {total}. </span>{q.title}
+          </h1>
+        )}
         <p className="mt-2 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>{q.subtitle}</p>
         {error && step === (saved?.step ?? 0) && <div role="alert" className="mt-3 rounded-xl px-3 py-2 text-sm" style={{ background: "#fdecec", color: "#96332f" }}>
           {error}

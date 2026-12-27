@@ -49,7 +49,8 @@ def render_navigation(origin, canonical, journal=False):
         '/reward-calculator/' if path.startswith('/reward-calculator') else
         '/calculator/' if path.startswith('/calculator') else
         '/lounges/' if path.startswith('/lounges') else
-        '/catalog/' if path.startswith(('/cards', '/catalog', '/issuers', '/categories')) else '/'
+        '/catalog/' if path.startswith(('/cards', '/catalog', '/issuers', '/categories')) else
+        '/' if path == '/' else None
     )
     links = []
     for item in ITEMS:

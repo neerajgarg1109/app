@@ -180,11 +180,11 @@ export default function MccChecker() {
   const badge = current?.status === "dynamic" ? "Dynamic gateway QR" : current?.status === "missing-mcc" ? "MCC not encoded (0000 / missing)" : result?.record?.riskLabel || "MCC not in this reference list";
   const badgeStyle = result?.record?.risk === "standard" ? { background: "#e8f1fd", color: "#0862d0" } : { background: "#fff2df", color: "#85520a" };
 
-  return <div className="ciq-shell min-h-screen pb-12" onPaste={onPaste}>
+  return <div className={embedded ? "ciq-shell pb-4" : "ciq-shell min-h-screen pb-12"} onPaste={onPaste}>
     {!embedded && <header className="ciq-container ciq-container--wide flex items-center justify-between py-5"><Logo size="md" /><Link to="/" className="rounded-full border bg-white px-3 py-2 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)" }}><ArrowLeft className="mr-1 inline h-4 w-4" /> Home</Link></header>}
     {!embedded && <CustomerNav />}
     <main className="ciq-container max-w-4xl">
-      {!embedded && <section className="pt-5 text-center"><span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl text-white" style={{ background: "linear-gradient(140deg,#2a8cff,#0a3f91)" }}><QrCode className="h-6 w-6" /></span>
+      {!embedded && <section className="pt-5 text-center"><span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl text-white" style={{ background: "var(--ciq-teal-600)" }}><QrCode className="h-6 w-6" /></span>
         <p className="mt-4 text-xs font-bold uppercase tracking-wider" style={{ color: "var(--ciq-teal)" }}>On-device QR reader and merchant lookup</p>
         <h1 className="mt-2 font-display text-3xl font-extrabold">Indian MCC &amp; QR Code Checker</h1>
         <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}>Read a static UPI or BharatQR merchant category code, or look up a merchant category by code or keyword.</p>
@@ -192,11 +192,11 @@ export default function MccChecker() {
 
       {!embedded && <aside className="mt-6 flex gap-3 rounded-2xl border p-4" style={{ borderColor: "#e5e8ef", background: "#f3f5f9" }}><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" style={{ color: "#0862d0" }} /><p className="text-sm"><strong>100% Private:</strong> QR images and camera frames are decoded locally in your browser. Nothing is uploaded to any server.</p></aside>}
 
-      <section className="mt-5 grid gap-4 lg:grid-cols-2">
+      <section className={`${embedded ? "mt-1" : "mt-5"} grid gap-4 lg:grid-cols-2`}>
         <article className="rounded-3xl border bg-white p-5" style={{ borderColor: "var(--ciq-line)" }}>
           <h2 className="font-display text-lg font-extrabold">Scan or upload a QR image</h2>
           <p className="mt-1 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>Drop an image, choose a file, or paste a QR screenshot while this page is open.</p>
-          <label onDragOver={(event) => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={(event) => { event.preventDefault(); setDragging(false); acceptFile(event.dataTransfer.files?.[0]); }} className="mt-4 flex min-h-36 cursor-pointer focus-within:ring-2 flex-col items-center justify-center rounded-2xl border-2 border-dashed p-4 text-center" style={{ borderColor: dragging ? "var(--ciq-teal)" : "var(--ciq-line)", background: dragging ? "#f0fdfa" : "#fafaff" }}>
+          <label onDragOver={(event) => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={(event) => { event.preventDefault(); setDragging(false); acceptFile(event.dataTransfer.files?.[0]); }} className="mt-4 flex min-h-36 cursor-pointer focus-within:ring-2 flex-col items-center justify-center rounded-2xl border-2 border-dashed p-4 text-center" style={{ borderColor: dragging ? "var(--ciq-teal)" : "var(--ciq-line)", background: dragging ? "#e8f1fd" : "#f3f5f9" }}>
             <Upload className="h-6 w-6" style={{ color: "var(--ciq-teal)" }} /><span className="mt-2 text-sm font-semibold">Drag and drop or browse for an image</span><span className="mt-1 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>PNG, JPG, WebP · decoded on this device</span>
             <input aria-label="Upload QR image" className="sr-only" type="file" accept="image/png,image/jpeg,image/webp,image/*" onChange={(event) => { acceptFile(event.target.files?.[0]); event.target.value = ""; }} />
           </label>
@@ -213,7 +213,7 @@ export default function MccChecker() {
           <h2 className="font-display text-lg font-extrabold">Paste QR text or search MCC</h2>
           <form onSubmit={(event) => { event.preventDefault(); applyPayload(payloadText); }} className="mt-3">
             <label className="block text-xs font-semibold">Raw UPI URI or BharatQR payload<textarea aria-label="Paste raw QR text" value={payloadText} aria-invalid={!!textError} aria-describedby={textError ? "qr-text-error" : undefined} onChange={(event) => { setPayloadText(event.target.value); setResult(null); setTextError(""); }} rows="4" placeholder="upi://pay?pa=merchant@bank&pn=Merchant&mc=5411" className="mt-1 w-full rounded-xl border p-3 text-sm outline-none focus:ring-2" style={{ borderColor: "var(--ciq-line)" }} /></label>
-            {textError && <p role="alert" id="qr-text-error" className="mt-2 text-sm text-rose-800">{textError}</p>}
+            {textError && <p role="alert" id="qr-text-error" className="mt-2 text-sm" style={{ color: "#a63e38" }}>{textError}</p>}
             <button className="ciq-primary-gradient mt-2 w-full rounded-xl py-2.5 text-sm font-semibold text-white">Read QR text</button>
           </form>
           <form onSubmit={searchMcc} className="mt-5">
@@ -224,7 +224,7 @@ export default function MccChecker() {
           {(query.trim() || searchHint) && <p role="status" className="mt-2 text-sm">{searchHint || (matches.length
             ? `${matches.length} matching ${matches.length === 1 ? "category" : "categories"}`
             : "No category found. Try another keyword or a four-digit code.")}</p>}
-          <div id="mcc-matches" role="group" className="mt-3 max-h-48 space-y-1 overflow-y-auto" aria-label="MCC search results">{matches.map((item) => <button key={item.code} type="button" onClick={() => chooseCode(item.code)} className="flex min-h-11 w-full flex-wrap items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-sm hover:bg-slate-50"><span><strong>{item.code}</strong> · {item.name}</span><span className="shrink-0" style={{ color: "var(--ciq-ink-soft)" }}>{item.bucket}</span></button>)}</div>
+          <div id="mcc-matches" role="group" className="mt-3 max-h-48 space-y-1 overflow-y-auto" aria-label="MCC search results">{matches.map((item) => <button key={item.code} type="button" onClick={() => chooseCode(item.code)} className="flex min-h-11 w-full flex-wrap items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-sm hover:bg-[#f3f5f9]"><span><strong>{item.code}</strong> · {item.name}</span><span className="shrink-0" style={{ color: "var(--ciq-ink-soft)" }}>{item.bucket}</span></button>)}</div>
         </article>
       </section>
 
@@ -236,15 +236,15 @@ export default function MccChecker() {
           {current?.type === "upi" && <p className="mt-1 text-sm"><strong>Payee VPA:</strong> {current.payeeVpa || "Not encoded"}{current.amount && <> · <strong>Amount:</strong> ₹{current.amount}</>}{current.orgid && <> · <strong>Org ID:</strong> {current.orgid}</>}</p>}
           <p className="mt-3 text-xs leading-relaxed" style={{ color: "var(--ciq-ink-soft)" }}>A category match is not a promise of rewards. Each issuer and card applies its own reward rate, caps, MCC exclusions, network routing and fee rules. Confirm the specific card’s current MITC.</p>
           {result.record.risk !== "standard" && <p className="mt-2 text-sm"><strong>Watchout:</strong> This category is commonly excluded or can attract a surcharge / fee treatment. Check the issuer’s current terms and merchant checkout screen.</p>}
-          {recommendations.length > 0 && <div className="mt-4"><h3 className="font-display font-bold">Cards to review for this spend type</h3><ul className="mt-2 grid gap-2 sm:grid-cols-3">{recommendations.map((card) => {
+          {recommendations.length > 0 ? <div className="mt-4"><h3 className="font-display font-bold">Cards to review for this spend type</h3><ul className="mt-2 grid gap-2 sm:grid-cols-3">{recommendations.map((card) => {
             const watchouts = [...(card.exclusions || []), ...(card.highlights || [])].filter((line) => /mcc|exclu|fuel|rent|wallet|utilit|government|education|insurance|cap|surcharge|2026|2027/i.test(line)).slice(0, 2);
             return <li key={card.id} className="rounded-xl border p-3 text-sm" style={{ borderColor: "var(--ciq-line)" }}><a className="font-semibold" target="_top" href={`${BASE}/cards/${encodeURIComponent(card.id)}/`}>{card.name}</a><p className="mt-1 text-xs">{card.rewardLine}</p>{watchouts.length > 0 && <p className="mt-1 text-xs" style={{ color: "var(--ciq-ink-soft)" }}>Issuer watchouts: {watchouts.join("; ")}</p>}<p className="mt-2 text-xs"><a target="_top" href={`${BASE}/compare/`}>Compare cards</a> · <a target="_top" href={`${BASE}/calculator/`}>Estimate value</a></p></li>;
-          })}</ul></div>}
+          })}</ul></div> : <p className="mt-3 text-xs"><a target="_top" href={`${BASE}/compare/`}>Compare cards</a> · <a target="_top" href={`${BASE}/calculator/`}>Estimate value</a></p>}
         </>}
         {current?.amount && !(result.record && current?.type === "upi") && <p className="mt-2 text-sm"><strong>Encoded amount:</strong> ₹{current.amount}</p>}
       </section>}
 
-      <section className="mt-5 rounded-2xl border p-4 text-sm leading-relaxed" style={{ borderColor: "var(--ciq-line)", background: "rgba(255,255,255,.7)" }}><h2 className="font-display font-extrabold">Accuracy and card terms</h2><p className="mt-1">Static UPI and BharatQR payloads can encode the merchant’s registered MCC. Rare PSP routing or settlement differences may result in a different MCC reaching the card issuer. A displayed category is indicative; it cannot confirm final reward eligibility or surcharge. Category labels follow network MCC references such as the <a target="_top" href="https://usa.visa.com/content/dam/VCOM/download/merchants/visa-merchant-data-standards-manual.pdf">Visa Merchant Data Standards Manual</a>.</p><p className="mt-2"><a target="_top" href={`${PUBLIC_ORIGIN}/methodology/`}>How we research card terms</a> · <a target="_top" href={`${PUBLIC_ORIGIN}/calculator/`}>Estimate card value after fees</a> · <a target="_top" href={`${PUBLIC_ORIGIN}/reward-calculator/`}>Compare reward points and transfer values</a> · <a target="_top" href={`${PUBLIC_ORIGIN}/lounge-checker/`}>Check lounge spend eligibility</a> · <a target="_top" href={`${PUBLIC_ORIGIN}/compare/`}>Compare cards side by side</a></p></section>
+      {!embedded && <section className="mt-5 rounded-2xl border p-4 text-sm leading-relaxed" style={{ borderColor: "var(--ciq-line)", background: "rgba(255,255,255,.7)" }}><h2 className="font-display font-extrabold">Accuracy and card terms</h2><p className="mt-1">Static UPI and BharatQR payloads can encode the merchant’s registered MCC. Rare PSP routing or settlement differences may result in a different MCC reaching the card issuer. A displayed category is indicative; it cannot confirm final reward eligibility or surcharge. Category labels follow network MCC references such as the <a target="_top" href="https://usa.visa.com/content/dam/VCOM/download/merchants/visa-merchant-data-standards-manual.pdf">Visa Merchant Data Standards Manual</a>.</p><p className="mt-2"><a target="_top" href={`${PUBLIC_ORIGIN}/methodology/`}>How we research card terms</a> · <a target="_top" href={`${PUBLIC_ORIGIN}/calculator/`}>Estimate card value after fees</a> · <a target="_top" href={`${PUBLIC_ORIGIN}/reward-calculator/`}>Compare reward points and transfer values</a> · <a target="_top" href={`${PUBLIC_ORIGIN}/lounge-checker/`}>Check lounge spend eligibility</a> · <a target="_top" href={`${PUBLIC_ORIGIN}/compare/`}>Compare cards side by side</a></p></section>}
     </main>
   </div>;
 }

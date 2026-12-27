@@ -7,7 +7,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from html import escape
 from pathlib import Path
 from urllib.parse import quote, urlencode
-from financial_copy import fee_copy, explicit_fee_tax
+from financial_copy import fee_copy, explicit_fee_tax, human_date
 from priority_comparisons import CATEGORY_NOTES
 
 DATA = Path(__file__).with_name('data')
@@ -173,7 +173,7 @@ def cta(card, pair, placement, origin, label=None):
     from restricted_access import restricted_access
     access = restricted_access(card)
     if access and access["accessType"] == "invite-only":
-        return f'<a href="{origin}/cards/{quote(card["id"])}/">{escape(short_name(card))} invitation terms</a>'
+        return f'<a class="cta cta--secondary" href="{origin}/cards/{quote(card["id"])}/">How invitations work</a>'
     if not card.get('active', True) or not card.get('applicationsOpen', True):
         return '<p>Applications are not confirmed open for this card. Check the issuer.</p>'
     return f'<a class="cta" href="{escape(go_link(card,pair,placement,origin), quote=True)}" rel="sponsored nofollow noopener" target="_blank">{escape(label or "Apply for " + short_name(card))} →</a>'
@@ -188,19 +188,24 @@ def evidence(card):
     return ' '.join(str(v) for v in [card.get('rewardLine',''), *(card.get('highlights') or []), *(card.get('exclusions') or []), *(card.get('loungeBenefits') or []), card.get('forexMarkup',''), card.get('termsNote','')])
 
 
-def known_text(card, terms, fallback='Not verified in the maintained record. Check the linked issuer terms.'):
+UNVERIFIED_SENTINEL = 'Not verified in the maintained record. Check the linked issuer terms.'
+
+
+def known_text(card, terms, fallback=UNVERIFIED_SENTINEL):
     lines = [card.get('rewardLine',''), *(card.get('highlights') or []), *(card.get('exclusions') or []), *(card.get('loungeBenefits') or []), card.get('forexMarkup','')]
-    found = list(dict.fromkeys(line for line in lines if line and any(re.search(r'\b' + re.escape(t), line.lower()) for t in terms)))
+    found = list(dict.fromkeys(line.strip() for line in lines if line and str(line).strip() and any(re.search(r'\b' + re.escape(t), line.lower()) for t in terms)))
     if terms == ['utilit','telecom'] or terms in (['insurance'], ['fuel','rent'], ['gold purchases','jewellery','jewelry'], ['education','school']):
         exclusions = [line for line in found if re.search(r'no cashback|exclud|no reward|do not earn', line, re.I)]
         if exclusions:
             return max(exclusions, key=lambda line: (len(set(re.findall(r'[a-z]+', line.lower()))), len(line)))
-    return ' '.join(found) or fallback
+    # Drop shorter lines already contained verbatim inside a longer matched line.
+    deduped = [line for i, line in enumerate(found) if not any(i != j and line.casefold() in other.casefold() and (len(other) > len(line) or j < i) for j, other in enumerate(found))]
+    return ' '.join(deduped) or fallback
 
 
 def pdf_links(card):
     links = [("Issuer card terms document" if '.pdf' in url.lower() else "Official card page", url)
-             for url in card.get('sourceUrls', [])]
+             for url in card.get('sourceUrls', []) if not url.lower().split('?')[0].endswith('.json')]
     issuer_mitc = MITC.get(card['issuer'], {})
     if issuer_mitc.get('url'):
         source_label = "Issuer MITC (fees and general conditions)" if '.pdf' in issuer_mitc['url'].lower() else "Issuer MITC and terms index"
@@ -328,22 +333,35 @@ def spending_comparison(left, right, pair, origin):
 def render_comparison_page(left, right, meta, cards, custom=None, extra='', decision_extra=''):
     custom = custom or {}; pair = meta['slug']; origin = meta['canonicalUrl'].split('/compare/')[0]
     note = explicit_fee_tax(custom.get('note', 'Compare fees, caps and exclusions against your actual eligible spending. A higher headline rate is not a universal winner.'))
-    verdicts = custom.get('verdicts') or [
-        [(c.get('editorial') or {}).get('idealFor', ['Your spending matches its documented eligible categories.'])[0],
-         f'Its fee offer fits your budget: {fee_copy(c)}.',
-         f'Renewal waiver: {money(waiver(c)) + " eligible annual spend" if waiver(c) is not None else "not verified; do not assume a waiver"}.'] for c in (left,right)]
+    verdicts = custom.get('verdicts')
+    if not verdicts:
+        verdicts = []
+        for c in (left, right):
+            fee_line = fee_copy(c)
+            bullets = [
+                (c.get('editorial') or {}).get('idealFor', ['Your spending matches its documented eligible categories.'])[0],
+                f'Its fee offer fits your budget: {fee_line}.',
+            ]
+            if 'waiv' not in fee_line.lower():
+                waiver_amount = waiver(c)
+                bullets.append(
+                    f'Renewal waiver: {money(waiver_amount).removesuffix(".00")} eligible annual spend.'
+                    if waiver_amount is not None else 'Renewal waiver: not verified; do not assume a waiver.'
+                )
+            verdicts.append(bullets)
     boxes = ''
     for index, card in enumerate((left,right)):
         facts = ''.join(f'<li>{escape(explicit_fee_tax(line))}</li>' for line in verdicts[index])
         boxes += f'<article class="card">{artwork(card)}<h3>Pick {escape(short_name(card))} if:</h3><ul>{facts}</ul><h4>FindMyBest.cards view</h4><p>{escape(explicit_fee_tax((card.get("editorial") or {}).get("summary",card.get("rewardLine",""))))}</p>{cta(card,pair,"verdict_box_card_a" if index==0 else "verdict_box_card_b",origin)}</article>'
-    mitc_dates = ', '.join(f'{short_name(c)}: {MITC.get(c["issuer"], {}).get("linkCheckedOn") or "retrieval not confirmed"}' for c in (left,right))
-    dates = ', '.join(f'{short_name(c)}: {c.get("verifiedOn", "not verified")}' for c in (left,right))
+    mitc_dates = ', '.join(f'{short_name(c)}: {human_date(MITC.get(c["issuer"], {}).get("linkCheckedOn")) if MITC.get(c["issuer"], {}).get("linkCheckedOn") else "retrieval not confirmed"}' for c in (left,right))
+    dates = ', '.join(f'{short_name(c)}: {human_date(c.get("verifiedOn")) if c.get("verifiedOn") else "not verified"}' for c in (left,right))
     threshold = next((waiver(c) for c in (left, right) if waiver(c)), None)
     reward_text = ' '.join(str(c.get('rewardLine', '')) for c in (left, right)).lower()
     lead = ('Want cashback you can use without decoding points?' if 'cashback' in reward_text else 'Will these benefits earn back the fee you pay?')
     if threshold and not 'cashback' in reward_text:
         lead = f'Can your usual spending reach the {money(threshold).removesuffix(".00")} annual fee-waiver threshold?'
-    verdict = f'<section id="verdict" class="comparison-block"><h2>10-second FindMyBest.cards verdict</h2><p class="muted">Key decision</p><h3>{escape(lead)}</h3><p>{escape(note)}</p><div class="grid">{boxes}</div><p class="muted">Issuer MITC link checked: {escape(mitc_dates)} | No Sponsored Ranking. Issuer record checked: {escape(dates)}. Link checks confirm document availability, not a complete re-audit of every product rule.</p><p>FindMyBest.cards may earn a commission from a live partner application link. Compensation does not determine this comparison.</p></section>'
+    verdict_note_html = f'<p>{escape(note)}</p>' if note.strip() != meta['metaDescription'].strip() else ''
+    verdict = f'<section id="verdict" class="comparison-block"><h2>10-second FindMyBest.cards verdict</h2><p class="muted">Key decision</p><h3>{escape(lead)}</h3>{verdict_note_html}<div class="grid">{boxes}</div><p class="muted">No sponsored ranking · Issuer record checked: {escape(dates)} · MITC link checked: {escape(mitc_dates)}. Link checks confirm document availability, not a full clause re-audit.</p></section>'
 
     spending = spending_comparison(left, right, pair, origin)
 
@@ -360,15 +378,42 @@ def render_comparison_page(left, right, meta, cards, custom=None, extra='', deci
     for label,terms in [('UPI Scan & Pay',['upi','rupay']),('Utility bills & telecom',['utilit','telecom']),('Insurance premiums',['insurance']),('Government / NPS / tax payments',['government','nps','tax payments']),('Fuel & rent',['fuel','rent']),('Gold / jewellery',['gold purchases','jewellery','jewelry']),('School / education',['education','school'])]:
         rows.append((label,lambda c,terms=terms,label=label:
                      (CATEGORY_NOTES.get(c['id'], {}).get(label) if decision_extra else None) or known_text(c,terms)))
-    table=''.join('<tr><th scope="row">'+escape(label)+'</th>'+''.join('<td>'+escape(str(getter(c)))+'</td>' for c in (left,right))+'</tr>' for label,getter in rows)
-    table+='<tr><th scope="row">Official issuer sources and benefit terms</th>'+''.join('<td>'+pdf_links(c)+'</td>' for c in (left,right))+'</tr>'
+    table_rows = []
+    unverified_rows = []
+    seen_long = {left['id']: {}, right['id']: {}}
+    for label, getter in rows:
+        vals = [str(getter(c)).strip() for c in (left, right)]
+        if vals[0] == UNVERIFIED_SENTINEL and vals[1] == UNVERIFIED_SENTINEL:
+            unverified_rows.append(label)
+            continue
+        rendered = []
+        for c, val in zip((left, right), vals):
+            if val != UNVERIFIED_SENTINEL and len(val) > 70:
+                prior = seen_long[c['id']].get(val.casefold())
+                if prior:
+                    val = f'Same restriction as “{prior}” above.'
+                else:
+                    seen_long[c['id']][val.casefold()] = label
+            rendered.append('<td>' + escape(val) + '</td>')
+        table_rows.append('<tr><th scope="row">' + escape(label) + '</th>' + ''.join(rendered) + '</tr>')
+    table = ''.join(table_rows) + '<tr><th scope="row">Official issuer sources and benefit terms</th>' + ''.join('<td>' + pdf_links(c) + '</td>' for c in (left, right)) + '</tr>'
+    unverified_note = (f'<p class="muted"><strong>Not verified for either card</strong> (check the linked issuer terms): {escape(", ".join(unverified_rows))}.</p>' if unverified_rows else '')
     faq_items=[(f'Which is better in 2026: {short_name(left)} or {short_name(right)}?',note),(f'What is the annual fee and waiver spend for {short_name(left)} vs {short_name(right)}?',' '.join(f'{short_name(c)}: {fee_copy(c)}; renewal threshold {money(waiver(c)) if waiver(c) is not None else "not verified / not applicable"}.' for c in (left,right))),(f'Does {short_name(left)} or {short_name(right)} require minimum spend for airport lounge access?',' '.join(f'{short_name(c)}: {known_text(c,["lounge"])}' for c in (left,right))),(f'Which card gives higher cashback on UPI, utilities, and online shopping?','The answer depends on eligible merchants, payment app, caps and reward redemption. Use a modelled scenario only where both cards have verified inputs. Unknown categories are not treated as zero rewards.')]
     faqs=''.join(f'<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q,a in faq_items)
-    exclusions=f'<section id="terms" class="comparison-block"><h2>Hidden exclusions, MITC and devaluation</h2><p>Not verified means unknown, not eligible or excluded. The sourced wording below distinguishes reward exclusions from waiver and lounge rules.</p><div class="table-scroll" role="region" aria-label="Card fees and exclusions" tabindex="0"><table><caption>Fees, reward restrictions and access rules</caption><thead><tr><th scope="col">Condition</th><th scope="col">{escape(left["name"])}</th><th scope="col">{escape(right["name"])}</th></tr></thead><tbody>{table}</tbody></table></div>{extra}<h2>Frequently asked questions</h2>{faqs}<aside class="card"><h2>Editorial review</h2><p>Prepared by the FindMyBest.cards editorial team using the dated catalogue records and linked issuer documents. Last issuer-record verification: {escape(dates)}. A catalogue date is not a fresh MITC review date.</p><a href="{origin}/methodology/">Research and comparison methodology</a><p>APR is not verified for every product. Your personal annual interest rate can differ from a general schedule. Pay the full statement balance to avoid interest; this calculator does not model borrowing costs.</p></aside></section>'
-    alternatives=[c for c in cards if c['id'] in ['idfc-wow','au-ixigo-au-credit-card'] and c['id'] not in {left['id'],right['id']}]
-    if len(alternatives)<2:
-        alternatives += [c for c in cards if c['id'] in ['icici-amazon-pay-credit-card', 'csb-jupiter-edge-rupay'] and c['id'] not in {left['id'],right['id']} and c not in alternatives]
-    fallback='<section id="alternatives" class="comparison-block"><h2>Application unsuccessful? Explore FD-backed and no-annual-fee alternatives</h2><p><strong>Check the entry requirements before you apply.</strong> Compare the deposit commitment, fees and issuer eligibility.</p><p>A secured or no-annual-fee card may be worth checking. These are not guaranteed or statistically high-approval offers. KYC, deposit, income and issuer conditions still apply.</p><div class="grid">'+''.join(f'<article class="card">{artwork(c)}<h3>{escape(c["name"])}</h3><p>{escape(fee_copy(c))}</p><p>{escape(c.get("eligibilityNote") or c.get("availabilityNote") or "Subject to issuer approval.")}</p><p>{escape(known_text(c, ["fixed deposit", "fd-backed", "secured"], ""))}</p>{cta(c,pair,"fallback_footer_ltf",origin)}</article>' for c in alternatives[:2])+'</div></section>'
+    exclusions=f'<section id="terms" class="comparison-block"><h2>Hidden exclusions, MITC and devaluation</h2><p>Not verified means unknown, not eligible or excluded. The sourced wording below distinguishes reward exclusions from waiver and lounge rules.</p><div class="table-scroll" role="region" aria-label="Card fees and exclusions" tabindex="0"><table><caption>Fees, reward restrictions and access rules</caption><thead><tr><th scope="col">Condition</th><th scope="col">{escape(left["name"])}</th><th scope="col">{escape(right["name"])}</th></tr></thead><tbody>{table}</tbody></table></div>{unverified_note}{extra}<h2>Frequently asked questions</h2>{faqs}<p class="muted">Last issuer-record check: {escape(dates)}. APR varies by customer profile; pay the full statement balance to avoid interest. <a href="{origin}/methodology/">Research and comparison methodology</a>.</p></section>'
+    both_premium = all((c.get('annualFeeAmount') or 0) >= 5000 for c in (left, right))
+    if both_premium:
+        fallback = ''
+    else:
+        alternatives=[c for c in cards if c['id'] in ['idfc-wow','au-ixigo-au-credit-card'] and c['id'] not in {left['id'],right['id']}]
+        if len(alternatives)<2:
+            alternatives += [c for c in cards if c['id'] in ['icici-amazon-pay-credit-card', 'csb-jupiter-edge-rupay'] and c['id'] not in {left['id'],right['id']} and c not in alternatives]
+        alt_cards = []
+        for c in alternatives[:2]:
+            fd_note = known_text(c, ["fixed deposit", "fd-backed", "secured"], "")
+            fd_html = f'<p>{escape(fd_note)}</p>' if fd_note else ''
+            alt_cards.append(f'<article class="card">{artwork(c)}<h3>{escape(c["name"])}</h3><p>{escape(fee_copy(c))}</p><p>{escape(c.get("eligibilityNote") or c.get("availabilityNote") or "Subject to issuer approval.")}</p>{fd_html}{cta(c,pair,"fallback_footer_ltf",origin)}</article>')
+        fallback=f'<section id="alternatives" class="comparison-block"><h2>Application unsuccessful? Explore FD-backed and no-annual-fee alternatives</h2><p>Compare the deposit commitment, fees and eligibility. These are not guaranteed offers; KYC, income and issuer conditions still apply.</p><div class="grid">{"".join(alt_cards)}</div></section>'
     sticky=f'<div class="comparison-sticky">{cta(left,pair,"sticky_mobile_bar",origin,short_name(left))}{cta(right,pair,"sticky_mobile_bar",origin,short_name(right))}</div>'
     body=f'<nav aria-label="Breadcrumb"><a href="{origin}/">Home</a> / <a href="{origin}/compare/">Compare cards</a></nav><h1>{escape(meta["h1"])}</h1><nav class="page-jumps" aria-label="In this comparison"><a href="#verdict">Verdict</a><a href="#spending">Costs &amp; spending</a><a href="#terms">Exclusions</a><a href="#related-research-title">Related cards</a></nav><p>{escape(meta["metaDescription"])}</p>'+verdict+decision_extra+spending+exclusions+fallback+research_links+sticky
     graph=[{'@type':'Organization','@id':origin+'/#organization','name':'FindMyBest.cards','url':origin+'/','email':'hi@findmybest.cards','contactPoint':{'@type':'ContactPoint','contactType':'editorial feedback','email':'hi@findmybest.cards'}},{'@type':'WebSite','@id':origin+'/#website','name':'FindMyBest.cards','url':origin+'/'},{'@type':'WebPage','@id':meta['canonicalUrl'],'url':meta['canonicalUrl'],'name':meta['title'],'description':meta['metaDescription'],'isPartOf':{'@id':origin+'/#website'}},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':name,'item':url} for i,(name,url) in enumerate([('Home',origin+'/'),('Compare Cards',origin+'/compare/'),(short_name(left)+' vs '+short_name(right),meta['canonicalUrl'])],1)]},{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i,'name':c['name'],'url':f'{origin}/cards/{c["id"]}/'} for i,c in enumerate((left,right),1)]}]
