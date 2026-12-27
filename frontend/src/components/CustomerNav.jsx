@@ -7,6 +7,7 @@ const routes = {
   "/": "/",
   "/compare/": "/cards?mode=compare",
   "/catalog/": "/cards",
+  "/quiz/": "/quiz",
   "/calculator/": "/calculator",
   "/reward-calculator/": "/reward-calculator",
   "/mcc-checker/": "/mcc-checker",
@@ -82,10 +83,10 @@ export default function CustomerNav({ onHome } = {}) {
       }
     }}>
       <div className="main-navigation-links">
-        {NAV_ITEMS.slice(0, 3).map(link)}
+        {NAV_ITEMS.slice(0, 6).map(link)}
         <button type="button" ref={toggle} className="nav-toggle" aria-label="More tools and guides"
           aria-expanded={expanded} aria-controls="nav-tools" onClick={() => setExpanded(!expanded)}>More</button>
-        <div className="nav-more-links" id="nav-tools">{NAV_ITEMS.slice(3).map(link)}</div>
+        <div className="nav-more-links" id="nav-tools">{NAV_ITEMS.slice(6).map(link)}</div>
       </div>
     </nav>
   );

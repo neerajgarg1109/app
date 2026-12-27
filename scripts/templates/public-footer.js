@@ -9,7 +9,7 @@
     if (!value.startsWith('/') || value.startsWith('//')) throw new Error('Invalid footer destination');
     const base = new URL(origin).pathname.replace(/\/$/, '');
     const path = base && value.startsWith(base + '/') ? value.slice(base.length) : value;
-    const staticRoutes = {'/cards': '/catalog/', '/cards?mode=compare': '/compare/', '/calculator': '/calculator/', '/reward-calculator': '/reward-calculator/', '/reward-calculator/': '/reward-calculator/', '/mcc-checker': '/mcc-checker/', '/wallet-picker': '/wallet-picker/', '/wallet-optimizer': '/wallet-picker/', '/lounge-checker': '/lounge-checker/', '/lounge-checker/': '/lounge-checker/', '/alerts': '/alerts/', '/help/issuers': '/help/issuers/', '/updates': '/guides/new-credit-cards/', '/restricted-cards': '/guides/invite-only-credit-cards/'};
+    const staticRoutes = {'/quiz': '/quiz/', '/quiz/': '/quiz/', '/cards': '/catalog/', '/cards?mode=compare': '/compare/', '/calculator': '/calculator/', '/reward-calculator': '/reward-calculator/', '/reward-calculator/': '/reward-calculator/', '/mcc-checker': '/mcc-checker/', '/wallet-picker': '/wallet-picker/', '/wallet-optimizer': '/wallet-picker/', '/lounge-checker': '/lounge-checker/', '/lounge-checker/': '/lounge-checker/', '/alerts': '/alerts/', '/help/issuers': '/help/issuers/', '/updates': '/guides/new-credit-cards/', '/restricted-cards': '/guides/invite-only-credit-cards/'};
     if (staticRoutes[path]) return origin + staticRoutes[path];
     const spa = ['/alerts', '/help/issuers'].some(route => path === route || path.startsWith(route + '/'));
     return origin + (spa ? '/#' + path : path);

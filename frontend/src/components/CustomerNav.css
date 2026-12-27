@@ -111,7 +111,8 @@ header:has(> .header-search) > span.w-9 { display: none; }
     display: contents !important; position: static; padding: 0; border: 0; box-shadow: none;
   }
   .main-navigation[data-menu-ready].is-mobile-open .nav-toggle { display: none; }
-  .main-navigation[data-menu-ready].is-mobile-open .nav-home-link { display: inline-flex; }
+  .main-navigation[data-menu-ready].is-mobile-open .nav-home-link { display: inline-flex; grid-column: 1 / -1; }
+  .main-navigation[data-menu-ready].is-mobile-open a { min-width: 0; overflow-wrap: break-word; }
   .header-search-toggle {
     display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
     background: #fff; border: 1px solid #dad8ee; border-radius: 12px; cursor: pointer;

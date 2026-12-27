@@ -11,7 +11,7 @@ import { contactNameError, contactPhoneError, contactEmailError } from "../conta
 import { recordProductEvent } from "../productAnalytics";
 import { formatCustomerDate } from "../formatDate";
 
-export default function Result({ scored, resultId, ownerToken, answers, refining = false, onRefine, onSaveResult, onRestart, shared = false }) {
+export default function Result({ scored, resultId, ownerToken, answers, refining = false, onRefine, onSaveResult, onRestart, shared = false, embedded = false }) {
   const best = scored[0];
   const alternates = scored.slice(1, 3);
   const card = best.card;
@@ -252,14 +252,24 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
   };
 
   return (
-    <div className="ciq-shell pb-28">
-      <header className="ciq-container ciq-container--wide flex items-center justify-between py-5">
-        <Logo size="md" onClick={onRestart} />
-        <button onClick={onRestart} className="ciq-press flex items-center gap-1.5 rounded-full border bg-white px-3 py-1.5 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>
-          <RotateCcw className="h-3.5 w-3.5" /> {shared ? "Take quiz" : "Retake"}
-        </button>
-      </header>
-      <CustomerNav onHome={onRestart} />
+    <div className={`ciq-shell ${embedded ? "pb-6" : "pb-28"}`}>
+      {embedded ? (
+        <div className="ciq-container flex justify-end pt-4 pb-2">
+          <button onClick={onRestart} className="ciq-press flex items-center gap-1.5 rounded-full border bg-white px-3.5 py-1.5 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>
+            <RotateCcw className="h-3.5 w-3.5" /> {shared ? "Take quiz" : "Retake quiz"}
+          </button>
+        </div>
+      ) : (
+        <>
+          <header className="ciq-container ciq-container--wide flex items-center justify-between py-5">
+            <Logo size="md" onClick={onRestart} />
+            <button onClick={onRestart} className="ciq-press flex items-center gap-1.5 rounded-full border bg-white px-3 py-1.5 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}>
+              <RotateCcw className="h-3.5 w-3.5" /> {shared ? "Take quiz" : "Retake"}
+            </button>
+          </header>
+          <CustomerNav onHome={onRestart} />
+        </>
+      )}
 
       <main>
       <section className="ciq-container text-center ciq-fade-up">
@@ -464,7 +474,7 @@ export default function Result({ scored, resultId, ownerToken, answers, refining
       )}
       </main>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-white/90 backdrop-blur" style={{ borderColor: "var(--ciq-line)" }}>
+      <div className={embedded ? "mt-6 border-t pt-4" : "fixed inset-x-0 bottom-0 z-30 border-t bg-white/90 backdrop-blur"} style={{ borderColor: "var(--ciq-line)" }}>
         <div className="ciq-container py-3">
           {card.active !== false && card.applicationsOpen === null && (card.officialApplyUrl || card.applyUrl) ? (
             <a href={card.officialApplyUrl || card.applyUrl} target="_blank" rel="noopener noreferrer" className="ciq-press inline-flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-base font-semibold text-white" style={{ background: "var(--ciq-teal-600)", boxShadow: "0 16px 30px -14px rgba(8,98,208,0.28)" }}>

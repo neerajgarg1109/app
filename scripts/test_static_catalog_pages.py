@@ -105,7 +105,7 @@ class Document(HTMLParser):
 
 
 def generated_pages():
-    roots = [BUILD / "cards", BUILD / "issuers", BUILD / "categories", BUILD / "catalog", BUILD / "methodology", BUILD / "calculator", BUILD / "reward-calculator", BUILD / "mcc-checker", BUILD / "wallet-picker", BUILD / "lounge-checker", BUILD / "alerts", BUILD / "help", BUILD / "compare", BUILD / "updates", BUILD / "lounges", BUILD / "restricted-cards", BUILD / "guides"]
+    roots = [BUILD / "cards", BUILD / "issuers", BUILD / "categories", BUILD / "catalog", BUILD / "methodology", BUILD / "quiz", BUILD / "calculator", BUILD / "reward-calculator", BUILD / "mcc-checker", BUILD / "wallet-picker", BUILD / "lounge-checker", BUILD / "alerts", BUILD / "help", BUILD / "compare", BUILD / "updates", BUILD / "lounges", BUILD / "restricted-cards", BUILD / "guides"]
     return [path for root in roots for path in root.rglob("index.html")] + [root / "index.html" for root in roots if (root / "index.html").exists()]
 
 
@@ -920,6 +920,7 @@ class StaticCatalogTests(unittest.TestCase):
             text = path.read_text()
             self.assertIn('<meta name="cuelinks-verification" content="VERIFY-CL-XDN19F2J"', text, path)
             if path not in (
+                BUILD / "quiz" / "index.html",
                 BUILD / "mcc-checker" / "index.html",
                 BUILD / "wallet-picker" / "index.html",
                 BUILD / "lounge-checker" / "index.html",
@@ -1060,6 +1061,8 @@ class StaticCatalogTests(unittest.TestCase):
         from public_footer import destination
         canonical_footer_routes = {
             "/": ORIGIN + "/",
+            "/quiz": ORIGIN + "/quiz/",
+            "/quiz/": ORIGIN + "/quiz/",
             "/cards": ORIGIN + "/catalog/",
             "/cards?mode=compare": ORIGIN + "/compare/",
             "/calculator": ORIGIN + "/calculator/",
@@ -1430,7 +1433,7 @@ class StaticCatalogTests(unittest.TestCase):
 
     def test_indexable_pages_use_static_destinations_for_public_routes(self):
         sitemap_urls = [node.text or "" for node in ET.parse(BUILD / "sitemap.xml").getroot().findall("{*}url/{*}loc")]
-        allowed_client_only_routes = {"quiz"}
+        allowed_client_only_routes = set()
         found_hash_routes = set()
         for url in sitemap_urls:
             relative = unquote(urlparse(url).path).strip("/")

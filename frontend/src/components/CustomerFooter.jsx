@@ -50,6 +50,7 @@ function localSpaRoute(url) {
   if (process.env.NODE_ENV !== "development") return null;
   if (url === "/compare/") return "/cards?mode=compare";
   if (url === "/catalog/") return "/cards";
+  if (url === "/quiz/") return "/quiz";
   if (url === "/calculator/") return "/calculator";
   if (url === "/reward-calculator/") return "/reward-calculator";
   if (url === "/mcc-checker/") return "/mcc-checker";
@@ -72,5 +73,5 @@ function publicDestination(url) {
 }
 
 function footerRoute(url) {
-  return ({"/": "/", "/cards": "/catalog/", "/cards?mode=compare": "/compare/", "/calculator": "/calculator/", "/reward-calculator": "/reward-calculator/", "/mcc-checker": "/mcc-checker/", "/wallet-picker": "/wallet-picker/", "/wallet-optimizer": "/wallet-picker/", "/lounge-checker": "/lounge-checker/", "/alerts": "/alerts/", "/help/issuers": "/help/issuers/", "/updates": "/guides/new-credit-cards/", "/restricted-cards": "/guides/invite-only-credit-cards/"})[url] || url;
+  return ({"/": "/", "/quiz": "/quiz/", "/quiz/": "/quiz/", "/cards": "/catalog/", "/cards?mode=compare": "/compare/", "/calculator": "/calculator/", "/reward-calculator": "/reward-calculator/", "/mcc-checker": "/mcc-checker/", "/wallet-picker": "/wallet-picker/", "/wallet-optimizer": "/wallet-picker/", "/lounge-checker": "/lounge-checker/", "/alerts": "/alerts/", "/help/issuers": "/help/issuers/", "/updates": "/guides/new-credit-cards/", "/restricted-cards": "/guides/invite-only-credit-cards/"})[url] || url;
 }

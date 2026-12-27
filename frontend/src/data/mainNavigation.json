@@ -4,16 +4,24 @@
     "href": "/"
   },
   {
-    "label": "Compare Cards",
-    "href": "/compare/"
-  },
-  {
     "label": "Browse Cards",
     "href": "/catalog/"
   },
   {
-    "label": "₹ Value Calculator",
+    "label": "Compare",
+    "href": "/compare/"
+  },
+  {
+    "label": "Find My Card",
+    "href": "/quiz/"
+  },
+  {
+    "label": "Value Calculator",
     "href": "/calculator/"
+  },
+  {
+    "label": "Guides & News",
+    "href": "/guides/"
   },
   {
     "label": "Reward & Transfer Calculator",
@@ -34,9 +42,5 @@
   {
     "label": "Lounges & Forex",
     "href": "/lounges/"
-  },
-  {
-    "label": "Guides & News",
-    "href": "/guides/"
   }
 ]

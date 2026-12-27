@@ -9,12 +9,22 @@ test("shows distinct value and reward calculators in navigation", async () => {
  const container = document.createElement("div"); const root = createRoot(container);
  await act(async () => root.render(<CustomerNav />));
  const links = Array.from(container.querySelectorAll(".main-navigation-links a:not(.nav-search-trigger)"));
- expect(links.map(a => a.getAttribute("href"))).toEqual(["/", "/compare/", "/catalog/", "/calculator/", "/reward-calculator/", "/mcc-checker/", "/wallet-picker/", "/lounge-checker/", "/lounges/", "/guides/"]);
- expect(links[3].textContent).toContain("Value Calculator");
- expect(links[4].textContent).toBe("Reward & Transfer Calculator");
+ expect(links.map(a => a.getAttribute("href"))).toEqual(["/", "/catalog/", "/compare/", "/quiz/", "/calculator/", "/guides/", "/reward-calculator/", "/mcc-checker/", "/wallet-picker/", "/lounge-checker/", "/lounges/"]);
+ expect(container.querySelectorAll(".main-navigation-links > a")).toHaveLength(6);
+ expect(container.querySelectorAll("#nav-tools > a")).toHaveLength(5);
+ expect(links[4].textContent).toContain("Value Calculator");
+ expect(links[6].textContent).toBe("Reward & Transfer Calculator");
  expect(links[0].getAttribute("aria-current")).toBe("page");
  expect(container.textContent).not.toContain("Close a card");
  expect(container.textContent).not.toContain("Invite-only");
+ await act(async () => root.unmount());
+});
+
+test("marks the quiz navigation item active on its route", async () => {
+ window.location.hash = "#/quiz";
+ const container = document.createElement("div"); const root = createRoot(container);
+ await act(async () => root.render(<CustomerNav />));
+ expect(container.querySelector('a[href="/quiz/"]').getAttribute("aria-current")).toBe("page");
  await act(async () => root.unmount());
 });
 

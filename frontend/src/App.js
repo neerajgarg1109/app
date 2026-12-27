@@ -35,7 +35,13 @@ const ANALYZE_STEPS = [
   "Choosing your best card option",
 ];
 
-function Analyzing({ onHome }) {
+function isEmbeddedRoute() {
+  const hashQuery = window.location.hash.includes("?") ? window.location.hash.split("?")[1] : "";
+  const params = new URLSearchParams(hashQuery || window.location.search);
+  return params.get("embedded") === "1";
+}
+
+function Analyzing({ onHome, embedded = false }) {
   const [i, setI] = useState(0);
   const [waking, setWaking] = useState(false);
   useEffect(() => {
@@ -45,9 +51,9 @@ function Analyzing({ onHome }) {
   }, []);
   return (
     <div className="ciq-shell">
-      <header className="ciq-container ciq-container--wide py-5"><Logo size="md" onClick={onHome} /></header>
-      <CustomerNav onHome={onHome} />
-      <main className="grid min-h-[65vh] place-items-center">
+      {!embedded && <header className="ciq-container ciq-container--wide py-5"><Logo size="md" onClick={onHome} /></header>}
+      {!embedded && <CustomerNav onHome={onHome} />}
+      <main className={`grid place-items-center ${embedded ? "py-12" : "min-h-[65vh]"}`}>
       <div className="ciq-container text-center">
         <div className="relative mx-auto grid h-24 w-24 place-items-center">
           <span className="absolute h-24 w-24 rounded-full ciq-ring" style={{ background: "rgba(8,98,208,0.18)" }} />
@@ -81,6 +87,8 @@ function RouteLoading() {
 
 function QuizApp({ startAtQuiz = false }) {
   const requestSequence = useRef(0);
+  const embedded = startAtQuiz && isEmbeddedRoute();
+  const [quizKey, setQuizKey] = useState(0);
   const [screen, setScreen] = useState(startAtQuiz ? "quiz" : "landing"); // landing | quiz | analyzing | result
   const [answers, setAnswers] = useState(null);
   const [scored, setScored] = useState(null);
@@ -117,12 +125,31 @@ function QuizApp({ startAtQuiz = false }) {
 
   const startFresh = () => {
     clearProgress();
-    recordProductEvent("quiz_started");
+    const alreadyOnQuiz = window.location.hash.startsWith("#/quiz");
+    if (alreadyOnQuiz || embedded) {
+      recordProductEvent("quiz_started");
+    } else {
+      window.location.hash = "#/quiz";
+    }
+    setQuizKey((value) => value + 1);
+    setScreen("quiz");
+  };
+
+  const resumeQuiz = () => {
+    if (!embedded && !window.location.hash.startsWith("#/quiz")) {
+      window.location.hash = "#/quiz";
+    }
     setScreen("quiz");
   };
 
   const exitToLanding = () => {
     requestSequence.current += 1;
+    if (embedded) {
+      clearProgress();
+      setQuizKey((value) => value + 1);
+      setScreen("quiz");
+      return;
+    }
     // keep saved progress so the user can resume
     try { setSavedProgress(JSON.parse(localStorage.getItem("ciq_quiz_progress") || "null")); } catch (e) {}
     setScreen("landing");
@@ -163,6 +190,11 @@ function QuizApp({ startAtQuiz = false }) {
     setOwnerToken(null);
     setError(null);
     clearProgress();
+    if (embedded) {
+      setQuizKey((value) => value + 1);
+      setScreen("quiz");
+      return;
+    }
     setScreen("landing");
     if (window.location.hash.startsWith("#/quiz")) window.location.hash = "#/";
   };
@@ -201,18 +233,18 @@ function QuizApp({ startAtQuiz = false }) {
       {screen === "landing" && (
         <Landing
           onStart={startFresh}
-          onResume={() => setScreen("quiz")}
+          onResume={resumeQuiz}
           resumeStep={hasResume ? (savedProgress.step || 0) + 1 : null}
           savedResult={savedResult}
         />
       )}
-      {screen === "quiz" && <Quiz onComplete={handleQuizComplete} onExit={exitToLanding} error={error} />}
-      {screen === "analyzing" && <Analyzing onHome={exitToLanding} />}
+      {screen === "quiz" && <Quiz key={quizKey} onComplete={handleQuizComplete} onExit={exitToLanding} error={error} embedded={embedded} />}
+      {screen === "analyzing" && <Analyzing onHome={exitToLanding} embedded={embedded} />}
       {screen === "result" && scored && (
         <>
           {error && <p role="alert" className="ciq-container px-5 py-4 text-sm">{error}</p>}
           <Suspense fallback={<RouteLoading />}>
-            <Result scored={scored} resultId={resultId} ownerToken={ownerToken} answers={answers} refining={refining} onRefine={refineResult} onSaveResult={saveResult} onRestart={restart} />
+            <Result scored={scored} resultId={resultId} ownerToken={ownerToken} answers={answers} refining={refining} onRefine={refineResult} onSaveResult={saveResult} onRestart={restart} embedded={embedded} />
           </Suspense>
         </>
       )}

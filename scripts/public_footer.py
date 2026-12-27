@@ -13,7 +13,7 @@ CSS = (ROOT / 'frontend/src/components/CustomerFooter.css').read_text()
 def destination(origin, url):
     if url.startswith('https://'):
         return url
-    static = {'/cards': '/catalog/', '/cards?mode=compare': '/compare/', '/calculator': '/calculator/', '/reward-calculator': '/reward-calculator/', '/reward-calculator/': '/reward-calculator/', '/mcc-checker': '/mcc-checker/', '/wallet-picker': '/wallet-picker/', '/wallet-optimizer': '/wallet-picker/', '/lounge-checker': '/lounge-checker/', '/lounge-checker/': '/lounge-checker/', '/alerts': '/alerts/', '/help/issuers': '/help/issuers/', '/updates': '/guides/new-credit-cards/', '/restricted-cards': '/guides/invite-only-credit-cards/'}
+    static = {'/quiz': '/quiz/', '/quiz/': '/quiz/', '/cards': '/catalog/', '/cards?mode=compare': '/compare/', '/calculator': '/calculator/', '/reward-calculator': '/reward-calculator/', '/reward-calculator/': '/reward-calculator/', '/mcc-checker': '/mcc-checker/', '/wallet-picker': '/wallet-picker/', '/wallet-optimizer': '/wallet-picker/', '/lounge-checker': '/lounge-checker/', '/lounge-checker/': '/lounge-checker/', '/alerts': '/alerts/', '/help/issuers': '/help/issuers/', '/updates': '/guides/new-credit-cards/', '/restricted-cards': '/guides/invite-only-credit-cards/'}
     if url in static:
         return origin + static[url]
     spa = any(url.startswith(path) for path in ('/alerts', '/help/issuers'))

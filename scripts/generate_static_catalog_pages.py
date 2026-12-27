@@ -186,6 +186,7 @@ def clean_generated_routes():
     """Remove stale generated routes while preserving CRA assets such as card images."""
     shutil.rmtree(BUILD / "categories", ignore_errors=True)
     shutil.rmtree(BUILD / "issuers", ignore_errors=True)
+    shutil.rmtree(BUILD / "quiz", ignore_errors=True)
     shutil.rmtree(BUILD / "calculator", ignore_errors=True)
     shutil.rmtree(BUILD / "reward-calculator", ignore_errors=True)
     shutil.rmtree(BUILD / "mcc-checker", ignore_errors=True)
@@ -1211,10 +1212,32 @@ issuer_help_body = f'''<h1>Indian card issuer contacts and closure help</h1>
 <p><a href="{ORIGIN}/guides/close-credit-card-india/">Read the Indian credit card closure guide</a> · <a href="{ORIGIN}/methodology/">See how issuer details are checked</a></p>'''
 write(Path("help") / "issuers", page("Card Issuer Contacts & Closure Help | FindMyBest.cards", "Find official Indian credit card issuer contact channels, card closure links, verification dates and a searchable support tool.", f"{ORIGIN}/help/issuers/", f"{ORIGIN}/guides/close-credit-card-india/", issuer_help_body, include_affiliate=False))
 
+quiz_body = f'''<h1>Credit card finder quiz for India</h1>
+<p>Answer 6 quick questions to find the Indian credit cards best matched to how you spend. Free, no login required, and no sponsored rankings.</p>
+<p class="card"><strong>Private by default:</strong> Your answers match against issuer-sourced catalogue facts. Phone number and email are never required to view your recommendations.</p>
+<section class="card" aria-label="Credit card finder quiz">
+{embedded_tool("quiz", "FindMyBest.cards 6-question credit card finder quiz", 680)}
+</section>
+<section aria-labelledby="how-quiz-works"><h2 id="how-quiz-works">How the 6-question match works</h2>
+<p>Instead of ranking cards by commission, the finder narrows active, publicly available Indian credit cards using six straightforward inputs:</p>
+<div class="table-scroll"><table><caption>Criteria used by the FindMyBest.cards finder</caption><thead><tr><th scope="col">Step</th><th scope="col">Question focus</th><th scope="col">How it shapes your shortlist</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>Primary goal</td><td>Balances travel, shopping and dining, fuel and bills, or everyday cashback.</td></tr>
+<tr><th scope="row">2</th><td>Monthly spend band</td><td>Checks whether fees, caps and milestones make sense for your typical spend.</td></tr>
+<tr><th scope="row">3</th><td>Annual fee comfort</td><td>Prioritises lifetime-free cards when you prefer ₹0 fees, or paid cards when measurable value justifies them.</td></tr>
+<tr><th scope="row">4</th><td>Largest spend category</td><td>Weights earn rates in online shopping, dining and delivery, fuel and utilities, or flights and hotels.</td></tr>
+<tr><th scope="row">5</th><td>Must-have benefit</td><td>Breaks ties using airport lounge access, usable reward value, lower forex markup, or simple cashback.</td></tr>
+<tr><th scope="row">6</th><td>Application route</td><td>Separates regular credit cards from FD-backed secured options without claiming approval odds.</td></tr>
+</tbody></table></div>
+<p>Invite-only, paused, or segment-restricted cards are excluded from the general quiz so recommendations stay practical. The issuing bank alone decides final eligibility and approval.</p></section>
+<p class="muted">Match scores are editorial estimates based on your answers and our dated catalogue records—never paid placements. <a href="{ORIGIN}/methodology/">Read how FindMyBest.cards ranks cards</a>.</p>
+<p><a href="{ORIGIN}/catalog/">Browse all cards</a> · <a href="{ORIGIN}/compare/">Compare cards side by side</a> · <a href="{ORIGIN}/calculator/">Estimate annual card value</a> · <a href="{ORIGIN}/reward-calculator/">Compare reward points</a> · <a href="{ORIGIN}/lounge-checker/">Check lounge access rules</a></p>'''
+quiz_schema = {"@context": "https://schema.org", "@type": "WebApplication", "name": "FindMyBest.cards Credit Card Finder Quiz", "url": f"{ORIGIN}/quiz/", "description": "Interactive 6-question quiz to match Indian credit cards by spending habits, fee comfort, rewards, lounge access and application route. No login required.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript to run the interactive card finder quiz.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": {"@type": "Organization", "name": "FindMyBest.cards", "url": f"{ORIGIN}/", "email": "hi@findmybest.cards"}}
+write(Path("quiz"), page("Credit Card Finder Quiz for India | FindMyBest.cards", "Answer 6 quick questions to find the best Indian credit card for how you spend. Free, no login, no sponsored rankings, and issuer-sourced card terms.", f"{ORIGIN}/quiz/", f"{ORIGIN}/quiz/", quiz_body, structured_data=quiz_schema, include_affiliate=False))
+
 # Publish all maintained canonical research pages. The downloadable sample
 # below is deliberately independent of indexing and of how many articles exist.
 core_paths = (
-    "/", "/catalog/", "/methodology/", "/calculator/", "/reward-calculator/",
+    "/", "/quiz/", "/catalog/", "/methodology/", "/calculator/", "/reward-calculator/",
     "/mcc-checker/", "/wallet-picker/", "/lounge-checker/", "/compare/",
     "/updates/", "/lounges/", "/restricted-cards/", "/guides/", "/guides/news/",
 )

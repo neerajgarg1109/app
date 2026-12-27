@@ -28,7 +28,7 @@
       "links": [
         {
           "label": "Find my best card",
-          "url": "/"
+          "url": "/quiz/"
         },
         {
           "label": "Annual value calculator",

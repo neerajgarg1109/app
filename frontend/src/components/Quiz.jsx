@@ -4,7 +4,7 @@ import { ArrowLeft, Check } from "lucide-react";
 import Logo from "./HeaderBrand";
 import { QUIZ_QUESTIONS } from "../mock/mock";
 
-export default function Quiz({ onComplete, onExit, error }) {
+export default function Quiz({ onComplete, onExit, error, embedded = false }) {
   const [saved] = useState(() => {
     try {
       const progress = JSON.parse(localStorage.getItem("ciq_quiz_progress") || "null");
@@ -20,6 +20,13 @@ export default function Quiz({ onComplete, onExit, error }) {
   const total = QUIZ_QUESTIONS.length;
   const selected = answers[q.id];
   const progress = ((step + (selected ? 1 : 0)) / total) * 100;
+
+  useEffect(() => {
+    if (embedded) return undefined;
+    const previousTitle = document.title;
+    document.title = "Credit Card Finder Quiz | FindMyBest.cards";
+    return () => { document.title = previousTitle; };
+  }, [embedded]);
 
   useEffect(() => {
     try { localStorage.setItem("ciq_quiz_progress", JSON.stringify({ step, answers })); } catch (e) {}
@@ -53,15 +60,28 @@ export default function Quiz({ onComplete, onExit, error }) {
   };
 
   return (
-    <div className="ciq-shell flex min-h-screen flex-col pb-10">
-      <header className="ciq-container ciq-container--wide flex items-center justify-between py-5">
-        <button onClick={back} aria-label={step === 0 ? "Back to home" : "Previous question"} className="ciq-press grid h-11 w-11 place-items-center rounded-full border bg-white" style={{ borderColor: "var(--ciq-line)" }}>
-          <ArrowLeft className="h-4 w-4" style={{ color: "var(--ciq-ink)" }} />
-        </button>
-        <Logo size="md" onClick={onExit} />
-        <span className="text-sm font-semibold" style={{ color: "var(--ciq-ink-soft)" }}>{step + 1}/{total}</span>
-      </header>
-      <CustomerNav onHome={onExit} />
+    <div className={`ciq-shell flex flex-col ${embedded ? "pb-6" : "min-h-screen pb-10"}`}>
+      {embedded ? (
+        <div className="ciq-container flex items-center justify-between pt-4 pb-3">
+          {step > 0 ? (
+            <button onClick={back} aria-label="Previous question" className="ciq-press grid h-10 w-10 place-items-center rounded-full border bg-white" style={{ borderColor: "var(--ciq-line)" }}>
+              <ArrowLeft className="h-4 w-4" style={{ color: "var(--ciq-ink)" }} />
+            </button>
+          ) : <span className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--ciq-ink-soft)" }}>6 quick questions</span>}
+          <span className="text-sm font-semibold" style={{ color: "var(--ciq-ink-soft)" }}>{step + 1}/{total}</span>
+        </div>
+      ) : (
+        <>
+          <header className="ciq-container ciq-container--wide flex items-center justify-between py-5">
+            <button onClick={back} aria-label={step === 0 ? "Back to home" : "Previous question"} className="ciq-press grid h-11 w-11 place-items-center rounded-full border bg-white" style={{ borderColor: "var(--ciq-line)" }}>
+              <ArrowLeft className="h-4 w-4" style={{ color: "var(--ciq-ink)" }} />
+            </button>
+            <Logo size="md" onClick={onExit} />
+            <span className="text-sm font-semibold" style={{ color: "var(--ciq-ink-soft)" }}>{step + 1}/{total}</span>
+          </header>
+          <CustomerNav onHome={onExit} />
+        </>
+      )}
 
       <div className="ciq-container">
         <div className="ciq-track" role="progressbar" aria-label="Card finder progress" aria-valuemax={total} aria-valuenow={step + (selected ? 1 : 0)} aria-valuetext={`Question ${step + 1} of ${total}`}><div className="ciq-track-fill" style={{ width: `${progress}%` }} /></div>
