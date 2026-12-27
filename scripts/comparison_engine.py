@@ -116,6 +116,14 @@ def comparison_excerpt(left, right):
     return '. '.join(facts).rstrip('.') + '.'
 
 
+def _trim_words(value, limit):
+    text = re.sub(r'\s+', ' ', str(value or '')).strip()
+    if len(text) <= limit:
+        return text
+    clipped = text[:limit].rsplit(' ', 1)[0] if ' ' in text[:limit] else text[:limit]
+    return clipped.rstrip(' ,;:-+')
+
+
 def generateComparisonSeoMeta(cardA, cardB, customOverride=None, origin='https://findmybest.cards'):
     priority = next((p for p in TOP_COMPARISONS if {p['cardA'], p['cardB']} == {cardA['id'], cardB['id']}), {})
     custom = {**priority, **(customOverride or {})}
@@ -124,17 +132,31 @@ def generateComparisonSeoMeta(cardA, cardB, customOverride=None, origin='https:/
     suffix = "Fees, waiver rules and rewards"
     title = custom.get('title') or f'{a} vs {b}: {suffix}'
     if not custom.get('title') and len(title) > 60:
-        # Retain distinguishable product names before dropping the optional formula suffix.
-        title = f'{a} vs {b}'
-        if len(title) > 60:
-            a = a[:27].rstrip(); b = b[:27].rstrip(); title = f'{a} vs {b}'
+        shorter = f'{a} vs {b}: Fees & Rewards'
+        if len(shorter) <= 60:
+            title = shorter
+        else:
+            title = f'{a} vs {b}'
+            if len(title) > 60:
+                a_t = _trim_words(a, 27)
+                b_t = _trim_words(b, 27)
+                title = f'{a_t} vs {b_t}'
+                if len(title) > 60:
+                    title = f'{_trim_words(a, 25)} vs {_trim_words(b, 25)}'
     elif len(title) > 60:
         # Maintained custom titles can age past the snippet budget too. Keep the
         # matchup and intent while dropping its redundant fee formula.
         title = f'{a} vs {b}: fees & rewards'
         if len(title) > 60:
             title = f'{a} vs {b}'
-    return {'title': title, 'metaDescription': f'Compare {a} and {b}: joining and renewal costs, reward rules, spending thresholds and exclusions with issuer sources.', 'h1': custom.get('h1', f'{a} vs {b}: fees, rewards and conditions'), 'canonicalUrl': f'{origin.rstrip("/")}/compare/{slug}/', 'slug': slug}
+    desc = f'Compare {a} and {b}: joining and renewal fees, rewards, waiver spend and exclusions with issuer sources.'
+    if len(desc) > 160:
+        desc = f'Compare {a} and {b}: fees, rewards, waiver spend and exclusions.'
+    if len(desc) > 160:
+        desc = f'Compare {a} vs {b}: fees, rewards and exclusions.'
+    if len(desc) > 160:
+        desc = f'Compare {_trim_words(a, 46)} vs {_trim_words(b, 46)}: fees, rewards and exclusions.'
+    return {'title': title, 'metaDescription': desc, 'h1': custom.get('h1', f'{a} vs {b}: fees, rewards and conditions'), 'canonicalUrl': f'{origin.rstrip("/")}/compare/{slug}/', 'slug': slug}
 
 
 def valid_comparison_route(route_slug, card_a_id, card_b_id, cards_by_id):

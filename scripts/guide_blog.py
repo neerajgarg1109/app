@@ -22,14 +22,23 @@ def minutes(body):
     return max(1, math.ceil(len(re.sub('<[^>]+>', ' ', body).split()) / 200))
 
 
+_DANGLING = {'and', 'or', 'the', 'a', 'an', 'of', 'for', 'to', 'in', 'on', 'with', 'per', 'by', 'from', 'as', 'is', 'at', 'next', 'up', 'after', 'before', 'following', 'plus', 'this', 'that', 'into', 'its', 'their', 'your', 'all', 'both', 'under', 'above', 'over', 'between', 'when', 'if', 'not', 'no'}
+
+
 def concise_description(value, limit=160):
     text = re.sub(r'\s+', ' ', str(value or '')).strip()
     if len(text) <= limit:
         return text
-    clipped = text[:limit - 1]
-    if ' ' in clipped:
-        clipped = clipped.rsplit(' ', 1)[0]
-    return clipped.rstrip(' ,;:-') + '…'
+    window = text[:limit - 1]
+    for sep, min_ratio in (('. ', 0.45), ('; ', 0.5), (', ', 0.55)):
+        idx = window.rfind(sep)
+        if idx >= int(limit * min_ratio):
+            return window[:idx].rstrip(' ,;:-.') + '.'
+    clipped = window.rsplit(' ', 1)[0] if ' ' in window else window
+    words = clipped.split(' ')
+    while len(words) > 3 and words[-1].lower().strip('.,;:-') in _DANGLING:
+        words.pop()
+    return ' '.join(words).rstrip(' ,;:-–—+.') + '.'
 
 
 def cover(post):
@@ -163,8 +172,8 @@ def render_news_archive(origin, share):
         {'@type': 'ListItem', 'position': 2, 'name': 'Guides & News', 'item': f'{origin}/guides/'},
         {'@type': 'ListItem', 'position': 3, 'name': 'News & Updates', 'item': f'{origin}/guides/news/'},
     ]}
-    schema = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Credit card news and rule updates | FindMyBest.cards', 'description': 'Sourced Indian credit card announcements and issuer rule changes.', 'url': f'{origin}/guides/news/', 'hasPart': [{'@type': 'Article', 'headline': p['title'], 'description': p['description'], 'url': p['url']} for p in posts]}
-    return shell('Credit card news & rule updates | FindMyBest', 'Sourced Indian credit card announcements and issuer rule changes, with verified dates and links to official notices.', f'{origin}/guides/news/', content, origin, schema, extra_schema=news_crumb), posts
+    schema = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Credit card news & updates | FindMyBest.cards', 'description': 'Sourced Indian credit card announcements and issuer updates.', 'url': f'{origin}/guides/news/', 'hasPart': [{'@type': 'Article', 'headline': p['title'], 'description': p['description'], 'url': p['url']} for p in posts]}
+    return shell('Credit card news & updates | FindMyBest.cards', 'Sourced Indian credit card announcements and issuer updates, with verified dates and links to official notices.', f'{origin}/guides/news/', content, origin, schema, extra_schema=news_crumb), posts
 
 
 def render_index(posts, origin, share):
@@ -182,7 +191,7 @@ def render_index(posts, origin, share):
     categories = list(dict.fromkeys(post['category'] for post in ordered))
     filters = '<button type="button" data-filter="all" aria-pressed="true">All articles</button>' + ''.join(f'<button type="button" data-filter="{escape(cat)}" aria-pressed="false">{escape(cat)}</button>' for cat in categories)
     cards = ''.join(article_card(post) for post in ordered)
-    description = 'Guides, comparisons and rule updates for Indian credit cards. Check fees + 18% GST, reward caps and exclusions before you apply.'
+    description = 'Guides, comparisons and issuer updates for Indian credit cards. Check fees + 18% GST, reward caps and exclusions before you apply.'
     show_more = (
         f'<div class="library-actions" id="comparison-actions" hidden>'
         f'<button type="button" class="show-more-btn" id="show-all-comparisons">Show all {comparison_count} comparisons</button>'
@@ -203,7 +212,7 @@ def render_index(posts, origin, share):
         {'@type': 'ListItem', 'position': 2, 'name': 'Guides & News', 'item': f'{origin}/guides/'},
     ]}
     script = '<script>' + (TEMPLATES / 'guide-blog.js').read_text() + '</script>'
-    return shell('Credit Card Guides & News (2026) | FindMyBest', description, f'{origin}/guides/', content, origin, schema, script, extra_schema=guides_crumb)
+    return shell('Credit Card Guides & News (2026) | FindMyBest.cards', description, f'{origin}/guides/', content, origin, schema, script, extra_schema=guides_crumb)
 
 
 def render_article(post, posts, origin, share):
@@ -272,9 +281,13 @@ def render_article(post, posts, origin, share):
     crumb_items.append({'@type': 'ListItem', 'position': len(crumb_items) + 1, 'name': post['title'], 'item': post['url']})
     article_crumb = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': crumb_items}
     title_base = post['title']
-    if post['slug'].startswith('best-') and '2026' not in title_base and len(f'{title_base} (2026) | FindMyBest') <= 60:
+    if post['slug'].startswith('best-') and '2026' not in title_base and len(f'{title_base} (2026) | FindMyBest.cards') <= 60:
         title_base = f'{title_base} (2026)'
-    full_title = f'{title_base} | FindMyBest'
+    elif post['slug'].startswith('best-') and '2026' not in title_base and len(f'{title_base} (2026) | FindMyBest') <= 60:
+        title_base = f'{title_base} (2026)'
+    full_title = f'{title_base} | FindMyBest.cards'
+    if len(full_title) > 60:
+        full_title = f'{title_base} | FindMyBest'
     if len(full_title) > 60:
         full_title = title_base[:60].rstrip(' :|-—')
     return shell(full_title, post.get('standfirst', post['description']), post['url'], content, origin, schema, image_url=article_image, extra_schema=article_crumb)

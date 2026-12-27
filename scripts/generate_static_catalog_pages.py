@@ -85,19 +85,59 @@ def compact_copy(value, limit):
     return clipped.rstrip(" ,;:-") + "…"
 
 
+_DANGLING_WORDS = {
+    "and", "or", "the", "a", "an", "of", "for", "to", "in", "on", "with", "per",
+    "by", "from", "as", "is", "at", "next", "up", "after", "before", "following",
+    "plus", "this", "that", "into", "its", "their", "your", "all", "both", "under",
+    "above", "over", "between", "when", "if", "not", "no", "also", "then",
+}
+
+
+def clean_clause(value, limit):
+    """Trim copy at a sentence, clause, or word boundary with no ellipsis."""
+    text = re.sub(r"\s+", " ", str(value or "")).strip()
+    if len(text) <= limit:
+        return text.rstrip(" ,;:-.")
+    window = text[:limit]
+    for sep, min_ratio in ((". ", 0.4), ("; ", 0.45), (", ", 0.5)):
+        idx = window.rfind(sep)
+        if idx >= int(limit * min_ratio):
+            return window[:idx].rstrip(" ,;:-.")
+    clipped = window.rsplit(" ", 1)[0] if " " in window else window
+    words = clipped.split(" ")
+    while len(words) > 3 and words[-1].lower().strip(".,;:-") in _DANGLING_WORDS:
+        words.pop()
+    return " ".join(words).rstrip(" ,;:-–—+.")
+
+
+def fit_description(value, limit=160):
+    """Return a clean complete-ending meta description within limit without ellipsis."""
+    text = re.sub(r"\s+", " ", str(value or "")).strip()
+    if not text:
+        return ""
+    if len(text) <= limit:
+        return text
+    clause = clean_clause(text, limit - 1)
+    return clause if clause.endswith((".", "!", "?")) else clause + "."
+
+
 def card_meta_description(card):
     """Build a short, distinct search snippet from the card's own fee and earn fields."""
-    name = compact_copy(card.get("name", "Indian credit card"), 52)
+    name = str(card.get("name") or "Indian credit card").strip()
     annual_fee = str(card.get("annualFee") or "not listed")
     fee_base = annual_fee.split("(", 1)[0].strip()
-    fee = compact_copy(fee_base or annual_fee, 34)
+    fee = clean_clause(fee_base or annual_fee, 34)
     prefix = f"{name}: "
-    suffix = f". Annual fee {fee}. Check caps."
-    reward_budget = max(22, 158 - len(prefix) - len(suffix))
-    reward = compact_copy(card.get("rewardLine") or "see listed benefits", reward_budget)
-    desc = compact_copy(prefix + reward + suffix, 160)
+    suffix = f". Annual fee {fee}."
+    reward_budget = max(24, 158 - len(prefix) - len(suffix))
+    reward = clean_clause(card.get("rewardLine") or "see listed benefits", reward_budget)
+    desc = fit_description(prefix + reward + suffix, 160)
     if len(desc) < 105:
-        desc = compact_copy(desc + " Compare exclusions, waiver spend and issuer terms.", 160)
+        extra = " Compare exclusions, waiver spend and issuer terms."
+        if len(desc) + len(extra) <= 160:
+            desc += extra
+        elif len(desc) + len(" Check exclusions and caps.") <= 160:
+            desc += " Check exclusions and caps."
     return desc
 
 
@@ -157,7 +197,7 @@ def page(title, description, canonical, destination, body, image_url=None, struc
     }.get(destination, "Explore related cards")
     if destination == canonical:
         destination, next_label = f"{ORIGIN}/catalog/", "Browse all cards"
-    description = compact_copy(description, 160)
+    description = fit_description(description, 160)
     og_image = image_url or f"{ORIGIN}/og-default.png"
     if og_image.startswith("/"):
         og_image = ORIGIN + og_image
@@ -767,7 +807,7 @@ for card in CARDS:
                    "SBI Card ELITE review: 5X dining, grocery and department-store points (10,000/month cap), ₹4,999 + 18% GST, spend milestones and lounge-access terms."
                    if card.get("id") == "sbi-elite" else
                    card_meta_description(card))
-    description = compact_copy(explicit_fee_tax(description), 160)
+    description = fit_description(explicit_fee_tax(description), 160)
     route = f'{ORIGIN}/compare/'
     human_sources = [url for url in card.get("sourceUrls", []) if not url.lower().split("?")[0].endswith(".json")]
     sources = "".join(
@@ -840,11 +880,15 @@ for card in CARDS:
     ]}
     concise_name = re.sub(r"\s+Credit Card$", "", name, flags=re.I).strip()
     default_card_title = f"{concise_name} | FindMyBest.cards"
-    if len(default_card_title) < 32:
-        card_label = concise_name if "card" in concise_name.lower() else f"{concise_name} Card"
-        default_card_title = f"{card_label}: Fees & Rewards | FindMyBest.cards"
-        if len(default_card_title) > 60:
-            default_card_title = f"{card_label}: Fees & Rewards | FindMyBest"
+    if len(default_card_title) <= 45:
+        card_label = concise_name if "card" in concise_name.lower() or len(f"{concise_name} Card: Fees & Rewards | FindMyBest.cards") > 60 else f"{concise_name} Card"
+        candidate = f"{card_label}: Fees & Rewards | FindMyBest.cards"
+        if len(candidate) <= 60:
+            default_card_title = candidate
+        elif len(f"{concise_name}: Fees & Rewards | FindMyBest.cards") <= 60:
+            default_card_title = f"{concise_name}: Fees & Rewards | FindMyBest.cards"
+        elif len(f"{concise_name}: Fees & Terms | FindMyBest.cards") <= 60:
+            default_card_title = f"{concise_name}: Fees & Terms | FindMyBest.cards"
     elif len(default_card_title) > 60:
         default_card_title = f"{concise_name} | FindMyBest"
     card_title = (
@@ -962,7 +1006,16 @@ for category in CATEGORIES:
             f'{category_research(category["id"], ORIGIN)}{examples}'
             f'<p class="muted">Details checked against issuer or official partner sources{checked_meta}.</p>'
             f'{card_links(matches, "categories-" + category["id"], placeholder=cat_placeholder, initial_limit=24)}{cat_tools_line}')
-    write(Path("categories") / category["id"], page(cat_page_title, description, f'{ORIGIN}/categories/{category["id"]}/', destination, body))
+    cat_schema = None
+    if category["id"] == "domestic-lounge":
+        cat_schema = {"@context": "https://schema.org", "@graph": [
+            {"@type": "WebPage", "name": cat_page_title, "description": description, "url": f'{ORIGIN}/categories/{category["id"]}/', "inLanguage": "en-IN", "publisher": ORG_SCHEMA},
+            {"@type": "ItemList", "name": cat_h1, "numberOfItems": len(matches), "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": c["name"], "url": f'{ORIGIN}/cards/{c["id"]}/'}
+                for i, c in enumerate(matches[:30], 1)
+            ]},
+        ]}
+    write(Path("categories") / category["id"], page(cat_page_title, description, f'{ORIGIN}/categories/{category["id"]}/', destination, body, structured_data=cat_schema))
 
 comparison_links = []
 comparison_posts = []
@@ -1175,7 +1228,7 @@ lounge_filters = [
 ]
 lounge_description = f"Compare {len(lounge_cards)} Indian credit cards with domestic or international airport lounge access, visit caps and spend requirements."
 lounge_body = f'''<section class="tool-hero">
-<h1>Airport lounge credit cards</h1>
+<h1>Airport lounge credit cards in India</h1>
 <p class="tool-hero-sub">{len(lounge_cards)} Indian credit cards with domestic or international airport lounge access.</p>
 <div class="lounge-hero-actions">
 <a class="cta" href="{ORIGIN}/lounge-checker/">Check if your card qualifies →</a>
@@ -1183,7 +1236,15 @@ lounge_body = f'''<section class="tool-hero">
 <p class="tool-privacy-line">Access depends on airport, terminal, network, spend thresholds and quarterly limits — confirm issuer terms before travelling.</p>
 </section>
 {card_links(lounge_cards, "lounges", notes=lounge_notes_map, placeholder="e.g. HDFC Regalia Gold", initial_limit=24, tags=lounge_tags_map, badges=lounge_badges_map, filters=lounge_filters, compact=True)}'''
-write(Path("lounges"), page("All airport lounge cards in India: Directory | FindMyBest", lounge_description, f"{ORIGIN}/lounges/", f"{ORIGIN}/categories/travel/", lounge_body))
+lounge_title = "Airport Lounge Credit Cards in India | FindMyBest.cards"
+lounge_schema = {"@context": "https://schema.org", "@graph": [
+    {"@type": "WebPage", "name": lounge_title, "description": lounge_description, "url": f"{ORIGIN}/lounges/", "inLanguage": "en-IN", "publisher": ORG_SCHEMA},
+    {"@type": "ItemList", "name": "Airport lounge credit cards in India", "numberOfItems": len(lounge_cards), "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": c["name"], "url": f'{ORIGIN}/cards/{c["id"]}/'}
+        for i, c in enumerate(lounge_cards[:30], 1)
+    ]},
+]}
+write(Path("lounges"), page(lounge_title, lounge_description, f"{ORIGIN}/lounges/", f"{ORIGIN}/categories/travel/", lounge_body, structured_data=lounge_schema))
 
 restricted_cards = [(card, access) for card in CARDS
                     if (access := restricted_access(card)) and access["accessType"] == "invite-only"]
@@ -1717,12 +1778,12 @@ sitemap_lastmod = {
     f"{ORIGIN}/methodology/": "2026-12-20",
     f"{ORIGIN}/calculator/": cards_latest,
     f"{ORIGIN}/reward-calculator/": cards_latest,
-    f"{ORIGIN}/mcc-checker/": "2026-12-11",
+    f"{ORIGIN}/mcc-checker/": "2026-12-27",
     f"{ORIGIN}/wallet-picker/": cards_latest,
-    f"{ORIGIN}/lounge-checker/": lounge_latest,
+    f"{ORIGIN}/lounge-checker/": max(lounge_latest or "", "2026-12-27"),
     f"{ORIGIN}/compare/": compare_latest or None,
     f"{ORIGIN}/updates/": cards_latest,
-    f"{ORIGIN}/lounges/": lounge_latest,
+    f"{ORIGIN}/lounges/": max(lounge_latest or "", "2026-12-27"),
     f"{ORIGIN}/restricted-cards/": restricted_latest,
     f"{ORIGIN}/guides/": guides_latest,
     f"{ORIGIN}/guides/news/": news_latest,
@@ -1734,7 +1795,10 @@ for post in news_posts:
 for issuer in issuers:
     sitemap_lastmod[f"{ORIGIN}/issuers/{slug(issuer)}/"] = max((card.get("verifiedOn") or "" for card in CARDS if card["issuer"] == issuer), default="") or None
 for category in published_categories:
-    sitemap_lastmod[f"{ORIGIN}/categories/{category['id']}/"] = max((card.get("verifiedOn") or "" for card in CARDS if category_match(card, category)), default="") or None
+    cat_lm = max((card.get("verifiedOn") or "" for card in CARDS if category_match(card, category)), default="") or ""
+    if category["id"] == "domestic-lounge":
+        cat_lm = max(cat_lm, "2026-12-27")
+    sitemap_lastmod[f"{ORIGIN}/categories/{category['id']}/"] = cat_lm or None
 for card in CARDS:
     if card.get("active", True):
         sitemap_lastmod[f"{ORIGIN}/cards/{card['id']}/"] = card.get("verifiedOn")
@@ -1746,6 +1810,32 @@ def _sitemap_entry(url):
     return f"  <url><loc>{html.escape(url)}</loc>{lm_tag}</url>"
 (BUILD / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(_sitemap_entry(url) for url in sitemap_urls) + "\n</urlset>\n")
 (BUILD / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n")
+(BUILD / "llms.txt").write_text(
+    f"# FindMyBest.cards\n\n"
+    f"> Independent, source-linked Indian credit card research, fee-adjusted calculators, and on-device tools.\n\n"
+    f"All fees are stated alongside applicable 18% GST. Reward caps, exclusions, and eligibility terms link directly to official issuer pages and PDFs.\n\n"
+    f"## Key Directories\n"
+    f"- [All Credit Cards ({len(CARDS)} cards, {len(issuers)} issuers)]({ORIGIN}/catalog/)\n"
+    f"- [Head-to-Head Comparisons ({len(comparison_posts)} pairs)]({ORIGIN}/compare/)\n"
+    f"- [Airport Lounge Credit Cards ({len(lounge_cards)} cards)]({ORIGIN}/lounges/)\n"
+    f"- [Guides & Card News]({ORIGIN}/guides/)\n"
+    f"- [Invite-Only & Restricted Cards]({ORIGIN}/guides/invite-only-credit-cards/)\n\n"
+    f"## Tools (100% client-side / no login)\n"
+    f"- [Indian MCC & QR Code Checker]({ORIGIN}/mcc-checker/)\n"
+    f"- [Airport Lounge Eligibility Checker]({ORIGIN}/lounge-checker/)\n"
+    f"- [Card Value Calculator]({ORIGIN}/calculator/)\n"
+    f"- [Reward Points & Transfer Calculator]({ORIGIN}/reward-calculator/)\n"
+    f"- [My Wallet Card Picker]({ORIGIN}/wallet-picker/)\n"
+    f"- [Find My Best Card Quiz]({ORIGIN}/quiz/)\n\n"
+    f"## Open Data & Methodology\n"
+    f"- [Methodology & Disclosures]({ORIGIN}/methodology/)\n"
+    f"- [About FindMyBest.cards]({ORIGIN}/about/)\n"
+    f"- [Card Terms Dataset (CSV)]({ORIGIN}/card-terms-data.csv)\n"
+    f"- [Indian MCC Reference ({len(_mcc_all)} codes, JSON, CC BY 4.0)]({ORIGIN}/indian-mcc-codes.json)\n"
+    f"- [Sitemap]({ORIGIN}/sitemap.xml)\n\n"
+    f"## Contact\n"
+    f"- Editorial & corrections: hi@findmybest.cards\n"
+)
 homepage = BUILD / "index.html"
 home_source = homepage.read_text().replace("%REACT_APP_PUBLIC_APP_URL%", ORIGIN)
 home_source = re.sub(r'<noscript><h1>.*?</noscript>', '<noscript>Enable JavaScript for the personalised finder. The research links below work without it.</noscript>', home_source, count=1, flags=re.S)
