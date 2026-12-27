@@ -724,8 +724,8 @@ def indian_spend_analysis(card):
         calculator = f'{ORIGIN}/reward-calculator/?card={quote(card["id"])}'
     official_sources = (f'<ul class="research-links"><li><a href="https://www.sbicard.com/en/personal/credit-cards/sbi-card-elite.html">SBI Card ELITE official rewards, fee and milestone terms</a></li><li><a href="https://www.sbicard.com/en/cardholder-agreement.page">SBI Cardholder Agreement: 5X monthly cap and redemption fee</a></li><li><a href="https://www.sbicard.com/en/most-important-terms-and-conditions.page">SBI Card current MITC and fees</a></li><li><a href="https://www.sbicard.com/en/faq/complimentary-priority-pass-membership.page">SBI Card Priority Pass visit rules</a></li></ul>' if is_sbi_elite else
                        f'<ul class="research-links"><li><a href="https://www.sbicard.com/en/personal/credit-cards/{"bpcl-sbi-card-octane" if card.get("id") == "sbi-bpcl-octane" else "bpcl-sbi-card"}.html">SBI Card official BPCL rewards and fee terms</a></li><li><a href="https://www.sbicard.com/en/most-important-terms-and-conditions.page">SBI Card current MITC, including the December 2026 fuel-spend fee</a></li></ul>' if bpcl_profile else
-                       f'<ul class="research-links"><li><a href="https://www.hdfc.bank.in/credit-cards/infinia-credit-card">HDFC Bank INFINIA reward, fee and redemption details</a></li><li><a href="https://www.hdfc.bank.in/telugu/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/combined-mitc-02-sept-2026-swiggy.pdf">HDFC Bank MITC updated September 2026</a></li></ul>' if is_infinia else
-                       f'<ul class="research-links"><li><a href="https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card">HDFC Bank Diners Black Metal fees and milestone terms</a></li><li><a href="https://www.hdfc.bank.in/telugu/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/combined-mitc-02-sept-2026-swiggy.pdf">HDFC Bank MITC updated September 2026</a></li></ul>' if is_diners_black_metal else "")
+                       f'<ul class="research-links"><li><a href="https://www.hdfc.bank.in/credit-cards/infinia-credit-card">HDFC Bank INFINIA reward, fee and redemption details</a></li><li><a href="https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf">HDFC Bank personal MITC (English, PDF)</a></li></ul>' if is_infinia else
+                       f'<ul class="research-links"><li><a href="https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card">HDFC Bank Diners Black Metal fees and milestone terms</a></li><li><a href="https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf">HDFC Bank personal MITC (English, PDF)</a></li></ul>' if is_diners_black_metal else "")
     return f'''<section class="card-decision" aria-labelledby="card-decision-title"><h2 id="card-decision-title">Who should get it—and who should skip it?</h2>
 <div class="grid"><article class="card"><h3>Consider it if</h3><p>{html.escape(get_it)}</p></article><article class="card"><h3>Skip or compare if</h3><p>{html.escape(skip_it)}</p></article></div>
 <h3>Indian spend math: annual value after fees</h3><p>{scenario_intro}</p>
@@ -896,7 +896,7 @@ for card in CARDS:
         if card.get("id") == "hdfc-infinia-credit-card" else
         "HDFC Diners Club Black Metal Credit Card | FindMyBest.cards"
         if card.get("id") == "hdfc-diners-club-black-metal-edition-credit-card" else
-        "SBI Card ELITE Benefits, Fee & Lounge Access | FindMyBest.cards"
+        "SBI Card ELITE: Fees & Lounge Access | FindMyBest.cards"
         if card.get("id") == "sbi-elite" else
         default_card_title
     )
@@ -950,7 +950,13 @@ for issuer in issuers:
         f'{f"<div>{issuer_check_line}</div>" if issuer_check_line else ""}'
         '</dl></section>'
     )
-    issuer_tools = f'<p class="muted">Compare options side by side in the <a href="{ORIGIN}/compare/">card comparison hub</a>, check annual net value in the <a href="{ORIGIN}/calculator/">value calculator</a>, verify merchant codes in the <a href="{ORIGIN}/mcc-checker/">MCC &amp; QR checker</a>, or review official support channels on <a href="{ORIGIN}/help/issuers/">issuer contacts &amp; closure help</a>.</p>'
+    issuer_note = (
+        '<section class="card" aria-label="About American Express India cards"><h2>Choosing an American Express card in India</h2>'
+        '<p>American Express issues a compact, Membership Rewards–focused portfolio in India across three commonly compared tiers: SmartEarn (₹495 + 18% GST, waived at ₹40,000 annual spend) for online partner multipliers, Membership Rewards (₹4,500 + 18% GST, waived at ₹1.5 lakh) for monthly 4 × ₹1,500 bonus points, and Platinum Travel (₹5,000 + 18% GST) for annual spend milestones and domestic lounge visits.</p>'
+        '<p>Before relying on any Amex card as your sole everyday card, check merchant acceptance at offline stores you frequent, confirm category exclusions such as fuel, utilities and insurance, and review current transfer partner ratios against your travel goals.</p></section>'
+        if issuer_slug == "american-express-india" else ""
+    )
+    issuer_tools = f'{issuer_note}<p class="muted">Compare options side by side in the <a href="{ORIGIN}/compare/">card comparison hub</a>, check annual net value in the <a href="{ORIGIN}/calculator/">value calculator</a>, verify merchant codes in the <a href="{ORIGIN}/mcc-checker/">MCC &amp; QR checker</a>, or review official support channels on <a href="{ORIGIN}/help/issuers/">issuer contacts &amp; closure help</a>.</p>'
     body = f'''<nav class="card-breadcrumb" aria-label="Breadcrumb"><a href="{ORIGIN}/catalog/">Credit cards</a> / {html.escape(issuer)}</nav>
 <h1>{html.escape(issuer)} credit cards</h1>
 <p>We track {count} {"card" if count == 1 else "cards"} from {html.escape(issuer)}. Follow a review date to check the issuer’s terms for that exact variant.{closure_link}</p>
@@ -1071,6 +1077,10 @@ CLONE_CARD_IDS = frozenset({
     "bobcard-assam-rifles-the-sentinel-bobcard",
     "bobcard-ujjivan-sfb-elite-bobcard",
     "bobcard-nainital-bank-renaissance-bobcard",
+    # City Union Bank SRH team skins mirror CSK twins with identical fees, rewards & network
+    "city-union-bank-cub-srh-mastercard-world-credit-card",
+    "city-union-bank-cub-srh-mastercard-platinum-credit-card",
+    "city-union-bank-cub-srh-rupay-platinum-credit-card",
 })
 UNCONFIRMED_CARD_IDS = frozenset(
     card["id"]
@@ -1488,6 +1498,7 @@ catalog_body = f'''<h1>Explore Indian credit cards</h1><p>Browse the sourced Fin
 <div class="page-jumps"><a href="#card-list">Back to search ↑</a></div>
 <p><a class="cta" href="{ORIGIN}/calculator/">Estimate annual card value</a></p>
 <p><a href="{ORIGIN}/compare/">Head-to-head comparisons</a> · <a href="{ORIGIN}/updates/">Catalogue updates</a> · <a href="{ORIGIN}/lounges/">Airport lounge cards</a> · <a href="{ORIGIN}/restricted-cards/">Restricted-access cards</a> · <a href="{ORIGIN}/guides/">Credit card guides</a></p>
+<p class="muted">Specialty categories: <a href="{ORIGIN}/categories/co-branded/">Co-branded</a> · <a href="{ORIGIN}/categories/fintech/">Fintech</a> · <a href="{ORIGIN}/categories/insurance/">Insurance</a> · <a href="{ORIGIN}/categories/railway/">Railway</a> · <a href="{ORIGIN}/categories/rent/">Rent</a> · <a href="{ORIGIN}/categories/student/">Student</a></p>
 {topic_cluster_links(card_limit=4, comparison_limit=6)}
 {discovery_links(CARDS, comparisons=TOP_COMPARISONS[:8], card_limit=4)}
 '''
@@ -1503,6 +1514,7 @@ methodology_body = '''<h1>How FindMyBest.cards researches and ranks credit cards
 <h2>Corrections</h2><p>Benefits can change. Customers should verify the linked issuer terms before applying and can <a href="mailto:hi@findmybest.cards">email our editorial team</a> to report outdated information. Read more on our <a href="{ORIGIN}/about/">About page</a>, <a href="{ORIGIN}/privacy/">Privacy policy</a>, <a href="{ORIGIN}/terms/">Terms of use</a>, or follow updates on <a href="{SOCIAL_X_URL}" target="_blank" rel="noopener noreferrer me">X (@findMyBestCards)</a>.</p>
 <h2>Recent research &amp; corrections log</h2>
 <div class="table-scroll"><table><caption>Selected factual and methodology updates recorded in version control</caption><thead><tr><th scope="col">Date</th><th scope="col">Update</th></tr></thead><tbody>
+<tr><td><time datetime="2026-12-27">27 Dec 2026</time></td><td>Replaced the HDFC /telugu/ Swiggy MITC link on Infinia &amp; Diners Club Black Metal with HDFC’s canonical English personal MITC PDF, pruned 3 exact City Union Bank SRH affinity clones (noindex, follow), tightened homepage/ELITE/2026–2027 report titles to ≤ 60 chars, enriched the Amex India issuer hub, cross-linked 6 specialty categories, and converted 17 heavy card images to WebP.</td></tr>
 <tr><td><time datetime="2026-12-27">27 Dec 2026</time></td><td>Expanded indicative Indian MCC lookup to 106 apps/merchants and 10 everyday shop types with Hinglish aliases, and replaced templated verdicts on 40 top-searched card pages with card-specific fee, cap and trade-off takeaways.</td></tr>
 <tr><td><time datetime="2026-12-27">27 Dec 2026</time></td><td>Re-verified 9 more major-issuer records against official pages, KFS PDFs and press releases: AU Zenith+ (0% forex markup &amp; Taj Epicure Preferred at ₹12L effective 1 Dec 2026), AU Zenith (3.49% forex effective 1 Oct 2026), Axis Bank HORIZON, Axis Bank SELECT, IndianOil Axis Bank (₹5,000/mo fuel cap &amp; ₹3.5L fee waiver), IDFC FIRST Select &amp; Classic (0% forex markup), Kotak White, and Kotak White Reserve.</td></tr>
 <tr><td><time datetime="2026-12-27">27 Dec 2026</time></td><td>Re-verified SBI Card PRIME (quarterly lounge caps: max 2 domestic &amp; 2 international/qtr), AU Vetta (3.49% forex, 100 RP/txn utility cap, ₹50,000/qtr domestic lounge gate, 2 railway lounge visits/qtr), Amex SmartEarn, and Amex Membership Rewards against official issuer pages.</td></tr>

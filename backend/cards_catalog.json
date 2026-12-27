@@ -361,7 +361,7 @@
     "secured": false,
     "active": true,
     "termsNote": "Eligible transactions only; issuer exclusions, redemption charges and benefit conditions apply. Confirm terms on the issuer page before applying.",
-    "imageUrl": "/cards/sbi-simplysave-d259cd7f3b.png",
+    "imageUrl": "/cards/sbi-simplysave-d259cd7f3b.webp",
     "imageSourceUrl": "https://www.sbicard.com/static-resources/img/card-face/front/vertical/simply-save-card-face-min.png",
     "editorial": {
       "summary": "SimplySAVE SBI Card is a paid card focused on shopping rewards, dining rewards and reward points, charging ₹499 + 18% GST annually.",
@@ -2748,7 +2748,7 @@
     "active": true,
     "termsNote": "Eligible transactions only; issuer exclusions, redemption charges and benefit conditions apply. Confirm terms on the issuer page before applying.",
     "forexMarkupPercent": 0,
-    "imageUrl": "/cards/idfc-millennia-7700d89cf8.png",
+    "imageUrl": "/cards/idfc-millennia-7700d89cf8.webp",
     "imageSourceUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/first-cc-rewamp/first-millennia/Tripstacc-Hotel-image-card-001.png",
     "editorial": {
       "summary": "IDFC FIRST Millennia is a no-annual-fee option centred on shopping rewards, dining rewards and travel benefits.",
@@ -2904,7 +2904,7 @@
     "active": true,
     "termsNote": "Eligible transactions only; issuer exclusions, redemption charges and benefit conditions apply. Confirm terms on the issuer page before applying.",
     "forexMarkupPercent": 0,
-    "imageUrl": "/cards/idfc-wealth-519f4ecdbb.png",
+    "imageUrl": "/cards/idfc-wealth-519f4ecdbb.webp",
     "imageSourceUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/header-revamp/CC/Wealth-rhs.png",
     "editorial": {
       "summary": "IDFC FIRST Wealth is a lifetime-free primary card with category-tiered points, zero forex markup and quarterly domestic and international lounge visits.",
@@ -3360,7 +3360,7 @@
     "secured": false,
     "active": true,
     "termsNote": "Eligible transactions only; issuer exclusions, redemption charges and benefit conditions apply. Confirm terms on the issuer page before applying.",
-    "imageUrl": "/cards/idfc-metal-credit-card-gaj-3ddc11365c.png",
+    "imageUrl": "/cards/idfc-metal-credit-card-gaj-3ddc11365c.webp",
     "imageSourceUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/gaj-cc/Digital-UPI-Image-002.png",
     "editorial": {
       "summary": "IDFC FIRST Gaj is a premium card built around travel benefits, flights and reward points, with a ₹12,500 + 18% GST annual fee.",
@@ -3739,7 +3739,7 @@
     "secured": false,
     "active": true,
     "termsNote": "Eligible transactions only; issuer exclusions, redemption charges and benefit conditions apply. Confirm terms on the issuer page before applying.",
-    "imageUrl": "/cards/amex-membership-rewards-credit-card-07b77ca791.png",
+    "imageUrl": "/cards/amex-membership-rewards-credit-card-07b77ca791.webp",
     "imageSourceUrl": "https://icm.aexp-static.com/Internet/internationalcardshop/en_in/images/cards/Membership_Rewards_Card.png",
     "editorial": {
       "summary": "American Express Membership Rewards is a paid card focused on shopping rewards, dining rewards and reward points, charging ₹4,500 + 18% GST annually.",
@@ -5222,7 +5222,7 @@
     "id": "axis-scapia-axis-bank-credit-card",
     "name": "Scapia Axis Bank",
     "issuer": "Axis Bank",
-    "imageUrl": "/cards/scapia-axis-bank.jpg",
+    "imageUrl": "/cards/scapia-axis-bank.webp",
     "imageSourceUrl": "https://www.axis.bank.in/images/default-source/press--release/jpg/axis-bank-and-scapia-launch-03-09-2026.jpg",
     "homepagePlacement": {
       "active": true,
@@ -8647,7 +8647,7 @@
     "rewardCurrency": "KrisFlyer miles",
     "catalogBatch": "expansion-100-2026-10-09",
     "termsNote": "Eligible transactions only; merchant classification, issuer exclusions, reward caps, redemption charges and benefit conditions apply. Check the linked issuer terms before applying.",
-    "imageUrl": "/cards/sbi-krisflyer-sbi-card-apex-c83ea370b5.png",
+    "imageUrl": "/cards/sbi-krisflyer-sbi-card-apex-c83ea370b5.webp",
     "imageSourceUrl": "https://www.sbicard.com/static-resources/img/card/card-face-assets/for-website/front/vertical/krisflyer-apex-card-face-min.png",
     "editorial": {
       "summary": "KrisFlyer SBI Card Apex is a premium card built around travel benefits, flights and reward points, with a ₹9,999 + 18% GST annual fee.",
@@ -10837,7 +10837,7 @@
     "rewardCurrency": "IndianOil Fuel Points",
     "catalogBatch": "expansion-100-2026-10-09",
     "termsNote": "Eligible transactions only; merchant classification, issuer exclusions, reward caps, redemption charges and benefit conditions apply. Check the linked issuer terms before applying.",
-    "imageUrl": "/cards/rbl-indianoil-rbl-bank-bff9a3c3f1.png",
+    "imageUrl": "/cards/rbl-indianoil-rbl-bank-bff9a3c3f1.webp",
     "imageSourceUrl": "https://webassets.rbl.bank.in/2024-08/iocl-free-card-free-fuel.png",
     "editorial": {
       "summary": "IndianOil RBL Bank is a paid card focused on fuel savings and reward points, charging ₹500 + 18% GST annually.",
@@ -10914,7 +10914,7 @@
     "rewardCurrency": "IndianOil Fuel Points",
     "catalogBatch": "expansion-100-2026-10-09",
     "termsNote": "Eligible transactions only; merchant classification, issuer exclusions, reward caps, redemption charges and benefit conditions apply. Check the linked issuer terms before applying.",
-    "imageUrl": "/cards/rbl-indianoil-rbl-bank-xtra-a2adbfb7f2.png",
+    "imageUrl": "/cards/rbl-indianoil-rbl-bank-xtra-a2adbfb7f2.webp",
     "imageSourceUrl": "https://webassets.rbl.bank.in/2024-08/iocl-xtra-free-card-free-fuel.png",
     "editorial": {
       "summary": "IndianOil RBL Bank XTRA is a paid card focused on fuel savings and reward points, charging ₹1,500 + 18% GST annually.",
@@ -11218,7 +11218,7 @@
     "rewardCurrency": "Reward Points",
     "catalogBatch": "expansion-100-2026-10-09",
     "termsNote": "Eligible transactions only; merchant classification, issuer exclusions, reward caps, redemption charges and benefit conditions apply. Check the linked issuer terms before applying.",
-    "imageUrl": "/cards/rbl-platinum-maxima-plus-4bed30cf68.png",
+    "imageUrl": "/cards/rbl-platinum-maxima-plus-4bed30cf68.webp",
     "imageSourceUrl": "https://d34s92jlbrwuc5.cloudfront.net/s3fs-public/inline-images/Platinum-Maxima-Plus_Keybenefits1.png?VersionId=EEPQCzRiTW9O6fAKbREyrSIWh_J.zlAb",
     "editorial": {
       "summary": "RBL Bank Platinum Maxima Plus is a paid card focused on shopping rewards, dining rewards and travel benefits, charging ₹2,500 + 18% GST annually.",
@@ -12580,7 +12580,7 @@
     "rewardCurrency": "Reward Points",
     "catalogBatch": "expansion-100-2026-10-09",
     "termsNote": "Eligible transactions only; merchant classification, issuer exclusions, reward caps, redemption charges and benefit conditions apply. Check the linked issuer terms before applying.",
-    "imageUrl": "/cards/idfc-diamond-reserve-credit-card-cd1fd624d9.png",
+    "imageUrl": "/cards/idfc-diamond-reserve-credit-card-cd1fd624d9.webp",
     "imageSourceUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/diamond-reserve/dresbanmi-card.png",
     "editorial": {
       "summary": "IDFC FIRST Diamond Reserve is a paid card focused on travel benefits, international spending and airport lounge access, charging ₹3,000 + 18% GST annually.",
@@ -14261,7 +14261,7 @@
     "catalogBatch": "expansion-100-2026-10-09",
     "termsNote": "Eligible transactions only; merchant classification, issuer exclusions, reward caps, redemption charges and benefit conditions apply. Check the linked issuer terms before applying.",
     "eligibilityNote": "For eligible government-sector employees.",
-    "imageUrl": "/cards/indusind-samman-credit-card-2625b19ad1.jpg",
+    "imageUrl": "/cards/indusind-samman-credit-card-2625b19ad1.webp",
     "imageSourceUrl": "https://www.indusind.bank.in/content/dam/indusind-platform-images/productCategory/desktopImage/creditCard/Samman-card-img-397x257px.jpg",
     "editorial": {
       "summary": "IndusInd Bank Samman is a paid card focused on straightforward cashback and shopping rewards, charging ₹199 + 18% GST annually.",

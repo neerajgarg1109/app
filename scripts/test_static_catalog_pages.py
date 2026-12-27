@@ -1222,7 +1222,7 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertIn("10,000 points per month", source)
         self.assertIn("Rent, government transactions, wallet loads and EMI transactions do not earn points", source)
         self.assertIn("70% booking-value limit", source)
-        self.assertIn("https://www.hdfc.bank.in/telugu/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/combined-mitc-02-sept-2026-swiggy.pdf", source)
+        self.assertIn("https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf", source)
         self.assertNotIn("1% illustrative effective value", source)
 
     def test_diners_black_metal_page_explains_quarterly_milestones_vs_annual_waiver(self):
@@ -1255,7 +1255,7 @@ class StaticCatalogTests(unittest.TestCase):
     def test_sbi_elite_page_uses_current_milestones_caps_and_lounge_limits(self):
         source = (BUILD / "cards/sbi-elite/index.html").read_text()
         elite_document = Document(source)
-        self.assertEqual(elite_document.title, "SBI Card ELITE Benefits, Fee & Lounge Access | FindMyBest.cards")
+        self.assertEqual(elite_document.title, "SBI Card ELITE: Fees & Lounge Access | FindMyBest.cards")
         self.assertLessEqual(len(elite_document.title), 67)
         self.assertIn("5X dining, grocery and department-store points", elite_document.meta["description"])
         self.assertIn("lounge-access terms", elite_document.meta["description"])

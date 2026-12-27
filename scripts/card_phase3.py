@@ -7,9 +7,10 @@ from financial_copy import explicit_fee_tax, time_tag
 
 REPORT_SLUG = "india-credit-card-changes-2026-2027"
 REPORT_TITLE = "Indian credit card changes report: Nov 2026 – Jul 2027"
+REPORT_SEO_TITLE = "India Credit Card Changes (2026–2027)"
 REPORT_DESC = (
-    "Dated tracker of 12 verified Indian credit card fee hikes, devaluations, "
-    "reward shifts and launches across HDFC, Axis, ICICI, SBI and RBL with official sources."
+    "Dated tracker of 12 verified Indian credit card fee hikes, devaluations "
+    "and launches across HDFC, Axis, ICICI, SBI and RBL with official sources."
 )
 
 
@@ -272,6 +273,7 @@ def build_rule_change_report_post(news_items, cards, origin, slug_fn):
     return {
         "slug": REPORT_SLUG,
         "title": REPORT_TITLE,
+        "seoTitle": REPORT_SEO_TITLE,
         "description": REPORT_DESC,
         "standfirst": REPORT_DESC,
         "url": canonical,

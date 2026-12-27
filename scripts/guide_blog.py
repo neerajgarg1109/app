@@ -280,7 +280,7 @@ def render_article(post, posts, origin, share):
         crumb_items.append({'@type': 'ListItem', 'position': 3, 'name': 'News & Updates', 'item': f'{origin}/guides/news/'})
     crumb_items.append({'@type': 'ListItem', 'position': len(crumb_items) + 1, 'name': post['title'], 'item': post['url']})
     article_crumb = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': crumb_items}
-    title_base = post['title']
+    title_base = post.get('seoTitle') or post['title']
     if post['slug'].startswith('best-') and '2026' not in title_base and len(f'{title_base} (2026) | FindMyBest.cards') <= 60:
         title_base = f'{title_base} (2026)'
     elif post['slug'].startswith('best-') and '2026' not in title_base and len(f'{title_base} (2026) | FindMyBest') <= 60:
