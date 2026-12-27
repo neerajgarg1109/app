@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import CustomerNav from "./CustomerNav";
-import Logo from "./HeaderBrand";
+import SiteHeader from "./SiteHeader";
 import { LOUNGE_RULES_2026, LOUNGE_WINDOW_LABELS, SPEND_WINDOWS } from "../data/loungeRules2026";
 import { evaluateLoungeRule, LOUNGE_SPEND_STORAGE_KEY, readSavedLoungeSpends, readSavedWalletIds } from "../utils/loungeCheckerEngine";
 
@@ -92,8 +91,7 @@ export default function LoungeChecker() {
   const setSpend = (windowId, value) => setSpends((current) => ({ ...current, [windowId]: value === "" ? "" : Math.max(0, Math.min(100_000_000, Number(value) || 0)) }));
 
   return <div className={embedded ? "ciq-shell pb-4" : "ciq-shell min-h-screen"} data-testid="lounge-checker">
-    {!embedded && <header className="ciq-container ciq-container--wide py-5"><Logo size="md" /></header>}
-    {!embedded && <CustomerNav />}
+    {!embedded && <SiteHeader />}
     <main className={`ciq-container ciq-container--wide ${embedded ? "pb-2" : "pb-12"}`}>
       <section className={`mx-auto max-w-5xl rounded-3xl border bg-white p-5 sm:p-8 ${embedded ? "" : "shadow-sm"}`} style={{ borderColor: "var(--ciq-line)" }}>
         <div className="flex flex-wrap items-start justify-between gap-4">{!embedded && <div><p className="text-xs font-bold uppercase tracking-[.18em]" style={{ color: "var(--ciq-teal)" }}>Lounge planning tool · 2026</p><h1 className="mt-2 font-display text-3xl font-black sm:text-4xl" style={{ color: "var(--ciq-ink)" }}>Lounge access &amp; spend checker</h1><p className="mt-3 max-w-3xl text-sm leading-6" style={{ color: "var(--ciq-ink-soft)" }}>Check a card’s published lounge quota and any spend gate against the issuer-defined spend window. Rules absent from our verified dataset stay marked for issuer confirmation.</p></div>}<a target="_top" href={`${BASE}/wallet-picker/`} className="rounded-xl border px-4 py-2 text-sm font-bold" style={{ borderColor: "var(--ciq-line)" }}>Open My Wallet</a></div>

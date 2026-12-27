@@ -1,8 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, Download, Search, ShieldCheck, Wallet, Upload } from "lucide-react";
-import { Link } from "react-router-dom";
-import CustomerNav from "./CustomerNav";
-import Logo from "./HeaderBrand";
+import { Download, Search, ShieldCheck, Wallet, Upload } from "lucide-react";
+import SiteHeader from "./SiteHeader";
 import {
   evaluateWallet,
   exportWalletJson,
@@ -141,8 +139,7 @@ export default function WalletPicker() {
   const cardName = (id) => cards.find((card) => card.id === id)?.name || id;
 
   return <div className={embedded ? "ciq-shell pb-4" : "ciq-shell min-h-screen pb-12"}>
-    {!embedded && <header className="ciq-container ciq-container--wide flex items-center justify-between py-5"><Logo size="md" /><Link to="/" className="rounded-full border bg-white px-3 py-2 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)" }}><ArrowLeft className="mr-1 inline h-4 w-4" /> Home</Link></header>}
-    {!embedded && <CustomerNav />}
+    {!embedded && <SiteHeader />}
     <main className="ciq-container max-w-5xl">
       {!embedded && <section className="pt-5 text-center"><span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl text-white" style={{ background: "var(--ciq-teal-600)" }}><Wallet className="h-6 w-6" /></span><p className="mt-4 text-xs font-bold uppercase tracking-wider" style={{ color: "var(--ciq-teal)" }}>Your cards, your choice</p><h1 className="mt-2 font-display text-3xl font-extrabold">My Wallet: Best Card for This Spend</h1><p className="mx-auto mt-2 max-w-2xl text-sm" style={{ color: "var(--ciq-ink-soft)" }}>Choose cards you already hold, enter a purchase, and compare an illustrative reward estimate with fees, caps and issuer watchouts.</p></section>}
 

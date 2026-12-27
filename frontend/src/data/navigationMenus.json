@@ -1,0 +1,104 @@
+{
+  "cta": {
+    "label": "Find My Card",
+    "href": "/quiz/"
+  },
+  "topItems": [
+    {
+      "label": "Cards",
+      "href": "/catalog/",
+      "curtain": "cards"
+    },
+    {
+      "label": "Compare",
+      "href": "/compare/"
+    },
+    {
+      "label": "Tools",
+      "href": "/calculator/",
+      "curtain": "tools"
+    },
+    {
+      "label": "Lounges",
+      "href": "/lounges/"
+    },
+    {
+      "label": "Guides & News",
+      "href": "/guides/"
+    }
+  ],
+  "curtains": {
+    "cards": [
+      {
+        "heading": "Explore Cards",
+        "tier": "primary",
+        "links": [
+          { "label": "Browse All Cards", "href": "/catalog/" },
+          { "label": "Cashback", "href": "/categories/cashback/" },
+          { "label": "Travel", "href": "/categories/travel/" },
+          { "label": "Lifetime Free", "href": "/categories/lifetime-free/" },
+          { "label": "RuPay UPI", "href": "/categories/rupay-upi/" },
+          { "label": "Fuel", "href": "/categories/fuel/" }
+        ]
+      },
+      {
+        "heading": "Popular Issuers",
+        "tier": "secondary",
+        "links": [
+          { "label": "HDFC Bank", "href": "/issuers/hdfc-bank/" },
+          { "label": "Axis Bank", "href": "/issuers/axis-bank/" },
+          { "label": "SBI Card", "href": "/issuers/sbi-card/" },
+          { "label": "ICICI Bank", "href": "/issuers/icici-bank/" },
+          { "label": "American Express", "href": "/issuers/american-express-india/" },
+          { "label": "IDFC FIRST Bank", "href": "/issuers/idfc-first-bank/" },
+          { "label": "HSBC", "href": "/issuers/hsbc-india/" },
+          { "label": "IndusInd Bank", "href": "/issuers/indusind-bank/" },
+          { "label": "All 31 issuers →", "href": "/catalog/#issuers", "muted": true }
+        ]
+      },
+      {
+        "heading": "More Categories",
+        "tier": "secondary",
+        "links": [
+          { "label": "Online Shopping", "href": "/categories/online-shopping/" },
+          { "label": "Domestic Lounge", "href": "/categories/domestic-lounge/" },
+          { "label": "International Lounge", "href": "/categories/international-lounge/" },
+          { "label": "Rewards", "href": "/categories/rewards/" },
+          { "label": "Beginner & First Card", "href": "/categories/beginner/" },
+          { "label": "All categories →", "href": "/catalog/#categories", "muted": true }
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "heading": "Card Tools",
+        "tier": "primary",
+        "links": [
+          { "label": "Value Calculator", "href": "/calculator/" },
+          { "label": "Reward & Transfer Calculator", "href": "/reward-calculator/" },
+          { "label": "MCC & QR Checker", "href": "/mcc-checker/" },
+          { "label": "My Wallet Picker", "href": "/wallet-picker/" },
+          { "label": "Lounge Checker", "href": "/lounge-checker/" }
+        ]
+      },
+      {
+        "heading": "Quick Links",
+        "tier": "secondary",
+        "links": [
+          { "label": "Compare side by side", "href": "/compare/" },
+          { "label": "Airport Lounges", "href": "/lounges/" },
+          { "label": "Find My Card Quiz", "href": "/quiz/" },
+          { "label": "2026–2027 Rule Changes", "href": "/guides/india-credit-card-changes-2026-2027/" },
+          { "label": "Card Change Alerts", "href": "/alerts/" }
+        ]
+      }
+    ]
+  },
+  "searchQuickLinks": [
+    { "label": "Best cashback cards", "href": "/categories/cashback/" },
+    { "label": "Lifetime-free cards", "href": "/categories/lifetime-free/" },
+    { "label": "Airport lounge access", "href": "/lounges/" },
+    { "label": "Value calculator", "href": "/calculator/" },
+    { "label": "Find My Card quiz", "href": "/quiz/" }
+  ]
+}

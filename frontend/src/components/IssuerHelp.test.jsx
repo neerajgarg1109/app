@@ -22,8 +22,8 @@ test("shows only sourced issuer support and filters it", async () => {
     setter.call(input, "ICICI");
     input.dispatchEvent(new Event("input", { bubbles: true }));
   });
-  expect(container.textContent).toContain("ICICI Bank");
-  expect(container.textContent).not.toContain("SBI Card");
+  expect(container.querySelector("main").textContent).toContain("ICICI Bank");
+  expect(container.querySelector("main").textContent).not.toContain("SBI Card");
   await act(async () => root.unmount());
   container.remove();
 });

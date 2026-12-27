@@ -1,12 +1,11 @@
 import CreditCardVisual from "./CreditCardVisual";
-import CustomerNav from "./CustomerNav";
+import SiteHeader from "./SiteHeader";
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Calculator, Loader2, ShieldCheck } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Calculator, Loader2, ShieldCheck } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { calculateCardValue, getCard } from "../api";
 import { calculatorContext } from "../utils/calculatorContext";
 import { recordProductEvent } from "../productAnalytics";
-import Logo from "./HeaderBrand";
 
 const SPEND_FIELDS = [
   ["online", "Online shopping"],
@@ -108,11 +107,7 @@ export default function ValueCalculator() {
   };
 
   return <div className={`ciq-shell ${embedded ? "pb-4" : "min-h-screen pb-16"}`}>
-    {!embedded && <header className="ciq-container ciq-container--wide flex items-center justify-between py-5">
-      <Logo size="md" />
-      <Link to="/" className="ciq-press inline-flex items-center gap-1.5 rounded-full border bg-white px-3 py-2 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)" }}><ArrowLeft className="h-4 w-4" /> Home</Link>
-    </header>}
-    {!embedded && <CustomerNav />}
+    {!embedded && <SiteHeader />}
     <main className="ciq-container ciq-container--reading">
       {!embedded && <section className="pt-4 text-center">
         <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl text-white" style={{ background: "var(--ciq-teal-600)" }}><Calculator className="h-6 w-6" /></span>

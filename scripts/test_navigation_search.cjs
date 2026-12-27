@@ -66,9 +66,19 @@ async function checkPage(file) {
   input.value = 'no-such-card-xyz';
   input.dispatchEvent(new window.Event('input', { bubbles: true }));
   assert.match(panel.querySelector('[role="status"]').textContent, /No matches/);
+  const searchToggle = search.querySelector('.header-search-toggle');
   input.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   assert.equal(panel.hidden, true);
-  assert.equal(window.document.activeElement, input);
+  assert.equal(window.document.activeElement, searchToggle);
+  const cardsTrigger = nav.querySelector('[data-curtain-trigger="cards"]');
+  const cardsCurtain = nav.querySelector('#nav-curtain-cards');
+  assert.ok(cardsTrigger && cardsCurtain);
+  cardsTrigger.click();
+  assert.equal(cardsCurtain.hidden, false);
+  cardsTrigger.focus();
+  cardsTrigger.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  assert.equal(cardsCurtain.hidden, true);
+  assert.equal(window.document.activeElement, cardsTrigger);
   dom.window.close();
 }
 

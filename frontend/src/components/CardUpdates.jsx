@@ -1,10 +1,9 @@
-import CustomerNav from "./CustomerNav";
+import SiteHeader from "./SiteHeader";
 import React, { useEffect, useState } from "react";
-import { ArrowLeft, Bell, ExternalLink, Newspaper } from "lucide-react";
+import { Bell, ExternalLink, Newspaper } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getCardUpdates } from "../api";
 import { formatCustomerDate } from "../formatDate";
-import Logo from "./HeaderBrand";
 
 const LABELS = { launch: "New launch", "fee-change": "Fee change", "reward-change": "Reward change", devaluation: "Devaluation", "benefit-change": "Benefit change", discontinued: "Discontinued" };
 
@@ -14,8 +13,7 @@ export default function CardUpdates() {
   useEffect(() => { getCardUpdates().then((data) => setUpdates(data.updates || [])).catch(() => setError("We couldn’t load card updates.")); }, []);
 
   return <div className="ciq-shell min-h-screen pb-16">
-    <header className="ciq-container ciq-container--wide flex items-center justify-between py-5"><Logo size="md" /><Link to="/" className="rounded-full border bg-white px-3 py-2 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)" }}><ArrowLeft className="mr-1 inline h-4 w-4" /> Home</Link></header>
-      <CustomerNav />
+    <SiteHeader />
     <main className="ciq-container max-w-2xl">
       <section className="pt-4 text-center">
         <Newspaper className="mx-auto h-10 w-10" style={{ color: "var(--ciq-teal)" }} />

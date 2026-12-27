@@ -1,10 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowLeftRight, Search } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { ArrowLeftRight, Search } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { calculatorContext } from "../utils/calculatorContext";
 import { calculateCardRewards, getCards } from "../api";
-import CustomerNav from "./CustomerNav";
-import Logo from "./HeaderBrand";
+import SiteHeader from "./SiteHeader";
 
 const CATEGORIES = [
   ["dining", "Dining"], ["travel", "Travel"], ["shopping", "Shopping"],
@@ -98,8 +97,7 @@ export default function RewardCalculator() {
   }, [result]);
 
   return <div className={embedded ? "ciq-shell pb-4" : "ciq-shell min-h-screen pb-16"}>
-    {!embedded && <header className="ciq-container ciq-container--wide flex items-center justify-between py-5"><Logo size="md" /><Link to="/" className="rounded-full border bg-white px-3 py-2 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)" }}><ArrowLeft className="mr-1 inline h-4 w-4" /> Home</Link></header>}
-    {!embedded && <CustomerNav />}
+    {!embedded && <SiteHeader />}
     <main className="ciq-container max-w-3xl">
       {!embedded && <section className="pt-4 text-center"><ArrowLeftRight className="mx-auto h-10 w-10" style={{ color: "var(--ciq-teal)" }} /><h1 className="mt-3 font-display text-3xl font-extrabold">Reward &amp; transfer partner calculator</h1><p className="mt-2 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>Compare estimated rewards for cards you already hold.</p></section>}
       <form onSubmit={submit} className={`${embedded ? "mt-1" : "mt-6"} space-y-4 rounded-3xl border bg-white p-5`} style={{ borderColor: "var(--ciq-line)" }}>

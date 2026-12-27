@@ -76,7 +76,7 @@ describe("recommendation recovery", () => {
     submitQuiz.mockReturnValueOnce(new Promise((resolve) => { resolveRequest = resolve; }));
     await act(async () => { container.querySelector("button").click(); jest.advanceTimersByTime(450); });
     expect(container.textContent).toContain("Finding the best card");
-    await act(async () => container.querySelector('nav[aria-label="Main navigation"] a[href="/"]').click());
+    await act(async () => container.querySelector('header [aria-label="FindMyBest.cards home"]').click());
     expect(container.textContent).toContain("Start quiz");
     await act(async () => resolveRequest({ result_id: "late", scored: [{ card: { id: "late" } }] }));
     expect(container.textContent).toContain("Start quiz");

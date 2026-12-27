@@ -67,7 +67,7 @@ describe("Quiz journey", () => {
 
   test("back on the first question exits the quiz", async () => {
     const { onExit } = await renderQuiz();
-    const back = container.querySelector("header button");
+    const back = container.querySelector(".site-topbar-subbar button");
     await act(async () => back.dispatchEvent(new MouseEvent("click", { bubbles: true })));
     expect(onExit).toHaveBeenCalledTimes(1);
   });
@@ -75,7 +75,7 @@ describe("Quiz journey", () => {
   test("restores focus and the top of the question after automatic and back navigation", async () => {
     await renderQuiz();
     expect(document.activeElement).toBe(container.querySelector("h1"));
-    const back = container.querySelector("header button");
+    const back = container.querySelector(".site-topbar-subbar button");
     expect(back.getAttribute("aria-label")).toBe("Back to home");
     window.scrollTo.mockClear();
     await choose("Make travel better");
@@ -112,7 +112,7 @@ describe("Quiz journey", () => {
     await renderQuiz();
     expect(container.textContent).toContain("3/6");
     expect(container.textContent).toContain("What annual fee are you comfortable paying?");
-    const back = container.querySelector("header button");
+    const back = container.querySelector(".site-topbar-subbar button");
     await act(async () => back.dispatchEvent(new MouseEvent("click", { bubbles: true })));
     expect(container.textContent).toContain("2/6");
   });

@@ -7,11 +7,33 @@ from public_brand import render_brand
 
 ROOT = Path(__file__).resolve().parents[1]
 ITEMS = json.loads((ROOT / 'frontend/src/data/mainNavigation.json').read_text())
+MENUS = json.loads((ROOT / 'frontend/src/data/navigationMenus.json').read_text())
 STATIC_DESTINATIONS = {'/cards': '/catalog/', '/cards?mode=compare': '/compare/', '/calculator': '/calculator/', '/updates': '/guides/new-credit-cards/', '/restricted-cards': '/guides/invite-only-credit-cards/'}
 CSS = (ROOT / 'frontend/src/components/CustomerNav.css').read_text()
 
 SEARCH_ICON = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>'
-MENU_ICON = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>'
+MENU_ICON = '<svg class="icon-menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg><svg class="icon-close" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+
+
+def _abs(origin, href):
+    return origin + href if href.startswith('/') else href
+
+
+def _active_key(canonical):
+    path = urlparse(canonical).path
+    if path.startswith('/quiz'):
+        return '/quiz/'
+    if path.startswith('/compare'):
+        return '/compare/'
+    if path.startswith(('/calculator', '/reward-calculator', '/mcc-checker', '/wallet-picker', '/lounge-checker')):
+        return '/calculator/'
+    if path.startswith('/lounges'):
+        return '/lounges/'
+    if path.startswith(('/guides', '/updates', '/restricted-cards')):
+        return '/guides/'
+    if path.startswith(('/cards', '/catalog', '/issuers', '/categories')):
+        return '/catalog/'
+    return None
 
 
 def render_menu_toggle():
@@ -19,52 +41,105 @@ def render_menu_toggle():
 
 
 def render_search(origin):
-    origin = html.escape(origin, quote=True)
-    return f'''<div class="header-search" data-public-search data-card-search-index="{origin}/card-search-index.json">
-<button type="button" class="header-search-toggle" aria-label="Search cards and issuers" aria-expanded="false" aria-controls="header-search-field">{SEARCH_ICON}</button>
+    esc_origin = html.escape(origin, quote=True)
+    quick_links = ''.join(
+        f'<li><a href="{html.escape(_abs(origin, link["href"]), quote=True)}"><span aria-hidden="true">→</span> {html.escape(link["label"])}</a></li>'
+        for link in MENUS.get('searchQuickLinks', [])
+    )
+    return f'''<div class="header-search" data-public-search data-card-search-index="{esc_origin}/card-search-index.json">
+<button type="button" class="header-search-toggle" aria-label="Search cards and issuers" aria-expanded="false" aria-controls="nav-search-curtain">{SEARCH_ICON}</button>
+<div class="nav-curtain nav-search-curtain" id="nav-search-curtain" hidden>
+<div class="nav-curtain-inner nav-search-curtain-inner">
+<div class="nav-search-bar">
 <form id="header-search-field" class="header-search-field" role="search">{SEARCH_ICON}
 <input id="nav-card-query" type="search" aria-label="Search cards or issuers" placeholder="Search cards or issuers" autocomplete="off" aria-controls="nav-card-search" aria-expanded="false"></form>
+<button type="button" class="nav-curtain-close" data-search-close aria-label="Close search">×</button>
+</div>
 <div class="nav-search-panel" id="nav-card-search" hidden>
 <p class="nav-search-status" role="status">Enter a card or issuer name.</p>
 <div class="nav-search-results"></div>
 <button type="button" class="nav-search-retry" hidden>Retry search</button>
-<p class="nav-search-browse"><a href="{origin}/catalog/#card-list">Browse all cards</a> · <a href="{origin}/catalog/#issuers">Browse issuers</a></p>
+<div class="nav-search-quicklinks"><p class="nav-curtain-heading">Quick Links</p><ul>{quick_links}</ul></div>
+<p class="nav-search-browse"><a href="{esc_origin}/catalog/#card-list">Browse all cards</a> · <a href="{esc_origin}/catalog/#issuers">Browse issuers</a></p>
 </div>
-<a class="header-search-fallback" href="{origin}/catalog/">Browse cards</a></div>'''
+</div>
+</div>
+<a class="header-search-fallback" href="{esc_origin}/catalog/">Browse cards</a></div>'''
 
 
-def render_header(origin, action='', section=None):
-    return f'<header class="public-site-header">{render_brand(origin, section)}{render_search(origin)}{render_menu_toggle()}{action}</header>'
+def _render_curtain(origin, key):
+    columns = MENUS.get('curtains', {}).get(key, [])
+    if not columns:
+        return ''
+    col_html = []
+    for col in columns:
+        tier = col.get('tier', 'secondary')
+        items = ''.join(
+            f'<li><a href="{html.escape(_abs(origin, link["href"]), quote=True)}"'
+            + (' class="is-muted"' if link.get('muted') else '')
+            + f'>{html.escape(link["label"])}</a></li>'
+            for link in col['links']
+        )
+        col_html.append(
+            f'<div class="nav-curtain-col nav-curtain-col--{html.escape(tier, quote=True)}">'
+            f'<p class="nav-curtain-heading">{html.escape(col["heading"])}</p>'
+            f'<ul>{items}</ul></div>'
+        )
+    return f'<div class="nav-curtain" id="nav-curtain-{html.escape(key, quote=True)}" data-curtain-panel="{html.escape(key, quote=True)}" hidden><div class="nav-curtain-inner">{"".join(col_html)}</div></div>'
+
+
+def render_quiz_cta(origin):
+    cta = MENUS['cta']
+    return f'<a class="nav-quiz-cta" href="{html.escape(_abs(origin, cta["href"]), quote=True)}">{html.escape(cta["label"])}</a>'
 
 
 def render_navigation(origin, canonical, journal=False):
-    path = urlparse(canonical).path
-    active = (
-        '/quiz/' if path.startswith('/quiz') else
-        '/mcc-checker/' if path.startswith('/mcc-checker') else
-        '/wallet-picker/' if path.startswith('/wallet-picker') else
-        '/lounge-checker/' if path.startswith('/lounge-checker') else
-        '/guides/' if path.startswith(('/guides', '/updates', '/restricted-cards')) else
-        '/compare/' if path.startswith('/compare') else
-        '/reward-calculator/' if path.startswith('/reward-calculator') else
-        '/calculator/' if path.startswith('/calculator') else
-        '/lounges/' if path.startswith('/lounges') else
-        '/catalog/' if path.startswith(('/cards', '/catalog', '/issuers', '/categories')) else
-        '/' if path == '/' else None
+    del journal
+    active = _active_key(canonical)
+    parts = []
+    for item in MENUS['topItems']:
+        href = _abs(origin, item['href'])
+        current = ' aria-current="page"' if item['href'] == active else ''
+        curtain = item.get('curtain')
+        if curtain:
+            parts.append(
+                f'<div class="nav-item" data-nav-group="{html.escape(curtain, quote=True)}">'
+                f'<a href="{html.escape(href, quote=True)}" class="nav-top-link" data-curtain-trigger="{html.escape(curtain, quote=True)}" aria-expanded="false" aria-controls="nav-curtain-{html.escape(curtain, quote=True)}"{current}>'
+                f'{html.escape(item["label"])}<span class="nav-chevron" aria-hidden="true">›</span></a>'
+                f'{_render_curtain(origin, curtain)}</div>'
+            )
+        else:
+            parts.append(
+                f'<a href="{html.escape(href, quote=True)}" class="nav-top-link"{current}>{html.escape(item["label"])}</a>'
+            )
+    cta = MENUS['cta']
+    parts.append(
+        f'<a href="{html.escape(_abs(origin, cta["href"]), quote=True)}" class="nav-top-link nav-mobile-only-cta"'
+        + (' aria-current="page"' if cta['href'] == active else '')
+        + f'>{html.escape(cta["label"])}</a>'
     )
-    links = []
-    for item in ITEMS:
-        target = item.get('to') or item['href']
-        url = origin + ('/' if target == '/' else '/#' + target) if item.get('to') else origin + target
-        if target in STATIC_DESTINATIONS:
-            url = origin + STATIC_DESTINATIONS[target]
-        current = ' aria-current="page"' if target == active else ''
-        home_class = ' class="nav-home-link"' if target == '/' else ''
-        links.append(f'<a href="{html.escape(url, quote=True)}"{home_class}{current}>{html.escape(item["label"])}</a>')
-    modifier = ' journal-main-navigation' if journal else ''
-    return f'''<nav id="site-main-navigation" class="main-navigation{modifier}" aria-label="Main navigation" data-public-navigation><div class="main-navigation-links">
-{"".join(links)}
-</div></nav>'''
+    return (
+        '<nav id="site-main-navigation" class="main-navigation" aria-label="Main navigation" data-public-navigation>'
+        '<div class="nav-mobile-header">'
+        '<button type="button" class="nav-mobile-back" data-mobile-back hidden aria-label="Back to main menu">‹ Back</button>'
+        '<button type="button" class="nav-mobile-close" data-mobile-close aria-label="Close menu">×</button>'
+        '</div>'
+        f'<div class="main-navigation-links">{"".join(parts)}</div></nav>'
+    )
+
+
+def render_header(origin, action='', section=None):
+    del action
+    return f'<header class="public-site-header">{render_brand(origin, section)}{render_search(origin)}{render_quiz_cta(origin)}{render_menu_toggle()}</header>'
+
+
+def render_topbar(origin, canonical, section=None):
+    return (
+        '<div class="site-topbar" data-site-topbar>'
+        f'<header class="public-site-header">{render_brand(origin, section)}{render_search(origin)}{render_quiz_cta(origin)}{render_menu_toggle()}{render_navigation(origin, canonical)}</header>'
+        '</div>'
+        '<div class="nav-backdrop" data-nav-backdrop hidden></div>'
+    )
 
 
 def directory_controls(label, placeholder, sortable=False):

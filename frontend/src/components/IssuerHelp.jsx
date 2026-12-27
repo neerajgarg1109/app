@@ -1,16 +1,13 @@
-import CustomerNav from "./CustomerNav";
+import SiteHeader from "./SiteHeader";
 import React, { useMemo, useState } from "react";
-import { ArrowLeft, ExternalLink, PhoneCall, Search } from "lucide-react";
-import { Link } from "react-router-dom";
-import Logo from "./HeaderBrand";
+import { ExternalLink, PhoneCall, Search } from "lucide-react";
 import SUPPORT from "../data/issuerSupport.json";
 
 export default function IssuerHelp() {
   const embedded = new URLSearchParams(window.location.hash.split("?")[1] || "").get("embedded") === "1";
   const [query, setQuery] = useState("");
   const issuers = useMemo(() => SUPPORT.filter((item) => item.issuer.toLowerCase().includes(query.trim().toLowerCase())), [query]);
-  return <div className="ciq-shell min-h-screen pb-16">{!embedded && <header className="ciq-container ciq-container--wide flex items-center justify-between py-5"><Logo size="md" /><Link to="/" className="rounded-full border bg-white px-3 py-2 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)" }}><ArrowLeft className="mr-1 inline h-4 w-4" /> Home</Link></header>}
-      {!embedded && <CustomerNav />}
+  return <div className="ciq-shell min-h-screen pb-16">{!embedded && <SiteHeader />}
     <main className="ciq-container">{!embedded && <section className="pt-4 text-center"><span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl text-white" style={{ background: "var(--ciq-teal-600)" }}><PhoneCall className="h-6 w-6" /></span><h1 className="mt-4 font-display text-3xl font-extrabold">Close a credit card</h1><p className="mx-auto mt-2 max-w-lg text-sm" style={{ color: "var(--ciq-ink-soft)" }}>Find official support and card-closure channels. FindMyBest.cards never asks for your card number, PIN, CVV or OTP.</p><p className="mx-auto mt-2 max-w-lg text-sm" style={{ color: "var(--ciq-ink-soft)" }}>Found an outdated issuer contact or closure detail? <a href="mailto:hi@findmybest.cards" className="underline underline-offset-2">Email our editorial team</a>.</p></section>}
       <section className="mt-6 rounded-2xl border bg-white p-4" style={{ borderColor: "var(--ciq-line)" }}><h2 className="font-display text-lg font-extrabold">Card closure guides</h2><p className="mt-2 text-sm" style={{ color: "var(--ciq-ink-soft)" }}>Prepare for closure, find your issuer’s process and keep written confirmation.</p><a target="_top" href={`${process.env.PUBLIC_URL}/guides/close-credit-card-india/`} className="mt-3 inline-block text-sm font-bold" style={{ color: "var(--ciq-teal)" }}>How to close a credit card in India →</a></section>
       <label className="mt-6 flex items-center gap-2 rounded-2xl border bg-white px-4 py-3" style={{ borderColor: "var(--ciq-line)" }}><Search className="h-5 w-5" /><input type="search" aria-label="Search issuers" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search issuer" className="min-w-0 flex-1 outline-none" /></label>

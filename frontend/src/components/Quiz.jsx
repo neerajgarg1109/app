@@ -1,7 +1,6 @@
-import CustomerNav from "./CustomerNav";
+import SiteHeader from "./SiteHeader";
 import React, { useState, useEffect, useRef } from "react";
 import { ArrowLeft, Check } from "lucide-react";
-import Logo from "./HeaderBrand";
 import { QUIZ_QUESTIONS } from "../mock/mock";
 
 export default function Quiz({ onComplete, onExit, error, embedded = false }) {
@@ -71,16 +70,17 @@ export default function Quiz({ onComplete, onExit, error, embedded = false }) {
           <span className="text-sm font-semibold" style={{ color: "var(--ciq-ink-soft)" }}>{step + 1}/{total}</span>
         </div>
       ) : (
-        <>
-          <header className="ciq-container ciq-container--wide flex items-center justify-between py-5">
-            <button onClick={back} aria-label={step === 0 ? "Back to home" : "Previous question"} className="ciq-press grid h-11 w-11 place-items-center rounded-full border bg-white" style={{ borderColor: "var(--ciq-line)" }}>
-              <ArrowLeft className="h-4 w-4" style={{ color: "var(--ciq-ink)" }} />
-            </button>
-            <Logo size="md" onClick={onExit} />
-            <span className="text-sm font-semibold" style={{ color: "var(--ciq-ink-soft)" }}>{step + 1}/{total}</span>
-          </header>
-          <CustomerNav onHome={onExit} />
-        </>
+        <SiteHeader
+          onHome={onExit}
+          subbar={
+            <>
+              <button onClick={back} aria-label={step === 0 ? "Back to home" : "Previous question"} className="ciq-press grid h-9 w-9 place-items-center rounded-full border bg-white" style={{ borderColor: "var(--ciq-line)" }}>
+                <ArrowLeft className="h-4 w-4" style={{ color: "var(--ciq-ink)" }} />
+              </button>
+              <span className="text-sm font-semibold" style={{ color: "var(--ciq-ink-soft)" }}>{step + 1}/{total}</span>
+            </>
+          }
+        />
       )}
 
       <div className="ciq-container">

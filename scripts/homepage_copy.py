@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import quote
 from financial_copy import time_tag
 from public_footer import render_footer, CSS
-from public_navigation import render_navigation, render_header, CSS as NAV_CSS
+from public_navigation import render_topbar, CSS as NAV_CSS
 from public_brand import CSS as BRAND_CSS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,8 +86,7 @@ def render_homepage_copy(cards, origin, discovery_html=''):
     return (
         f'<style>{CSS}{BRAND_CSS}{NAV_CSS}{HOME_CSS}</style>'
         f'<div class="hm-shell">'
-        f'{render_header(origin)}'
-        f'{render_navigation(origin, origin + "/")}'
+        f'{render_topbar(origin, origin + "/")}'
         f'<main class="home-minimal">'
         f'<section class="hm-first">'
         f'<h1>{esc(COPY["headline"])}</h1>'

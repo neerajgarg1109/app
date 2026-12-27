@@ -1,10 +1,9 @@
 import CreditCardVisual from "./CreditCardVisual";
-import CustomerNav from "./CustomerNav";
+import SiteHeader from "./SiteHeader";
 import React, { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ExternalLink, LockKeyhole, Search } from "lucide-react";
+import { ExternalLink, LockKeyhole, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getRestrictedCards } from "../api";
-import Logo from "./HeaderBrand";
 
 const FILTERS = [
   ["invite-only", "Invitation only"], ["all", "All restricted access"],
@@ -28,8 +27,7 @@ export default function RestrictedCards() {
   }), [cards, filter, query]);
 
   return <div className="ciq-shell min-h-screen pb-20">
-    <header className="ciq-container ciq-container--wide flex items-center justify-between py-5"><Logo size="md" /><Link to="/" className="flex items-center gap-1 text-sm font-semibold" style={{ color: "var(--ciq-teal)" }}><ArrowLeft className="h-4 w-4" /> Home</Link></header>
-      <CustomerNav />
+    <SiteHeader />
     <main className="ciq-container ciq-container--wide">
       <section className="rounded-3xl p-6 text-white" style={{ background: "linear-gradient(140deg,#2a8cff,#0a3f91 55%,#04142f)" }}>
         <LockKeyhole className="h-8 w-8" /><h1 className="mt-4 font-display text-3xl font-extrabold">{filter === "invite-only" ? "Invite-only credit cards in India" : "Restricted-access credit cards in India"}</h1>

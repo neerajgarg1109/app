@@ -1,32 +1,177 @@
 // Enhance the static links in place. The full lists are available without JavaScript.
 (() => {
+  const topbar = document.querySelector('[data-site-topbar]');
+  const backdrop = document.querySelector('[data-nav-backdrop]');
   const nav = document.querySelector('.main-navigation[data-public-navigation]');
   const mobileMenu = document.querySelector('[data-public-menu]');
-  function closeMenu() {
-    nav?.classList.remove('is-mobile-open');
-    mobileMenu?.setAttribute('aria-expanded', 'false');
+  const mobileBack = nav?.querySelector('[data-mobile-back]');
+  const mobileClose = nav?.querySelector('[data-mobile-close]');
+  const searchRoot = document.querySelector('[data-public-search]');
+  const searchTrigger = searchRoot?.querySelector('.header-search-toggle');
+  const searchCurtain = searchRoot?.querySelector('#nav-search-curtain');
+  const searchClose = searchRoot?.querySelector('[data-search-close]');
+  const searchPanel = searchRoot?.querySelector('.nav-search-panel');
+  const quickLinks = searchRoot?.querySelector('.nav-search-quicklinks');
+  const isMobile = () => Boolean(window.matchMedia?.('(max-width: 919px)').matches);
+
+  let activeCurtain = null;
+  let curtainOpenedAt = 0;
+  let openTimer = null;
+  let closeTimer = null;
+
+  function clearTimers() {
+    clearTimeout(openTimer);
+    clearTimeout(closeTimer);
+    openTimer = null;
+    closeTimer = null;
   }
+
+  function syncTopbarState() {
+    const searchOpen = Boolean(searchCurtain && !searchCurtain.hidden);
+    const anyCurtain = Boolean(activeCurtain || searchOpen);
+    topbar?.classList.toggle('has-open-curtain', anyCurtain);
+    if (backdrop) backdrop.hidden = !anyCurtain;
+  }
+
+  function closeCurtains() {
+    clearTimers();
+    if (!nav) return;
+    nav.querySelectorAll('[data-curtain-trigger]').forEach(trigger => {
+      trigger.classList.remove('is-open');
+      trigger.setAttribute('aria-expanded', 'false');
+    });
+    nav.querySelectorAll('[data-curtain-panel]').forEach(panel => {
+      if (!nav.classList.contains('is-mobile-open')) panel.hidden = true;
+    });
+    activeCurtain = null;
+    syncTopbarState();
+  }
+
+  function openCurtain(key, viaHover = false) {
+    if (!nav || isMobile()) return;
+    clearTimers();
+    closeSearch();
+    activeCurtain = key;
+    curtainOpenedAt = viaHover ? Date.now() : 0;
+    nav.querySelectorAll('[data-curtain-trigger]').forEach(trigger => {
+      const match = trigger.dataset.curtainTrigger === key;
+      trigger.classList.toggle('is-open', match);
+      trigger.setAttribute('aria-expanded', String(match));
+    });
+    nav.querySelectorAll('[data-curtain-panel]').forEach(panel => {
+      panel.hidden = panel.dataset.curtainPanel !== key;
+    });
+    syncTopbarState();
+  }
+
+  function resetMobileView() {
+    if (!nav) return;
+    delete nav.dataset.mobileView;
+    if (mobileBack) mobileBack.hidden = true;
+    nav.querySelectorAll('[data-curtain-panel]').forEach(panel => { panel.hidden = true; });
+  }
+
+  function closeMenu() {
+    if (!nav) return;
+    nav.classList.remove('is-mobile-open');
+    document.body.classList.remove('nav-scroll-lock');
+    mobileMenu?.setAttribute('aria-expanded', 'false');
+    resetMobileView();
+    closeCurtains();
+  }
+
+  function openMobileGroup(key) {
+    if (!nav) return;
+    nav.dataset.mobileView = key;
+    if (mobileBack) mobileBack.hidden = false;
+    nav.querySelectorAll('[data-curtain-panel]').forEach(panel => {
+      panel.hidden = panel.dataset.curtainPanel !== key;
+    });
+    nav.scrollTop = 0;
+  }
+
+  let closeSearch = () => {};
+
   if (nav && mobileMenu) {
     nav.dataset.menuReady = 'true';
     mobileMenu.hidden = false;
     mobileMenu.addEventListener('click', () => {
+      closeSearch();
       const open = nav.classList.toggle('is-mobile-open');
+      document.body.classList.toggle('nav-scroll-lock', open);
       mobileMenu.setAttribute('aria-expanded', String(open));
+      if (!open) resetMobileView();
+      else closeCurtains();
     });
-    nav.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
-    nav.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && nav.classList.contains('is-mobile-open')) {
-        closeMenu(); mobileMenu.focus();
+    mobileClose?.addEventListener('click', () => {
+      closeMenu();
+      mobileMenu.focus();
+    });
+    mobileBack?.addEventListener('click', () => resetMobileView());
+
+    nav.querySelectorAll('[data-nav-group]').forEach(group => {
+      const key = group.dataset.navGroup;
+      const trigger = group.querySelector('[data-curtain-trigger]');
+      group.addEventListener('mouseenter', () => {
+        if (isMobile()) return;
+        clearTimeout(closeTimer);
+        openTimer = setTimeout(() => openCurtain(key, true), 70);
+      });
+      group.addEventListener('mouseleave', () => {
+        if (isMobile()) return;
+        clearTimeout(openTimer);
+        closeTimer = setTimeout(closeCurtains, 140);
+      });
+      trigger?.addEventListener('click', event => {
+        event.preventDefault();
+        if (nav.classList.contains('is-mobile-open')) {
+          openMobileGroup(key);
+          return;
+        }
+        if (activeCurtain === key) {
+          if (curtainOpenedAt && Date.now() - curtainOpenedAt < 450) {
+            curtainOpenedAt = 0;
+            return;
+          }
+          closeCurtains();
+        } else {
+          openCurtain(key, false);
+        }
+      });
+    });
+
+    nav.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (link && !link.hasAttribute('data-curtain-trigger')) closeMenu();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      if (nav.classList.contains('is-mobile-open')) {
+        event.preventDefault();
+        closeMenu();
+        mobileMenu.focus();
+      } else if (activeCurtain) {
+        event.preventDefault();
+        const trigger = nav.querySelector(`[data-curtain-trigger="${activeCurtain}"]`);
+        closeCurtains();
+        if (nav.contains(document.activeElement)) trigger?.focus();
       }
     });
     document.addEventListener('click', event => {
-      if (!event.composedPath().includes(nav) && !event.composedPath().includes(mobileMenu)) closeMenu();
+      if (topbar && !event.composedPath().includes(topbar) && !event.composedPath().includes(mobileMenu)) {
+        closeCurtains();
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (!isMobile() && nav.classList.contains('is-mobile-open')) closeMenu();
     });
   }
 
-  const searchRoot = document.querySelector('[data-public-search]');
-  const searchTrigger = searchRoot?.querySelector('.header-search-toggle');
-  const searchPanel = searchRoot?.querySelector('.nav-search-panel');
+  backdrop?.addEventListener('click', () => {
+    closeCurtains();
+    closeSearch();
+  });
+
   const search = window.CardNavigationSearch;
   if (searchTrigger && searchPanel && search) {
     const input = searchRoot.querySelector('input');
@@ -38,20 +183,26 @@
     let cardLimit = 6;
     let issuerLimit = 4;
     searchRoot.dataset.searchReady = 'true';
-    function closeSearch() {
+
+    closeSearch = () => {
+      if (searchCurtain) searchCurtain.hidden = true;
       searchPanel.hidden = true;
       searchRoot.classList.remove('is-open');
       searchTrigger.setAttribute('aria-expanded', 'false');
       input.setAttribute('aria-expanded', 'false');
-    }
+      syncTopbarState();
+    };
     function openSearch() {
       closeMenu();
+      closeCurtains();
+      if (searchCurtain) searchCurtain.hidden = false;
       searchPanel.hidden = false;
       searchRoot.classList.add('is-open');
       searchTrigger.setAttribute('aria-expanded', 'true');
       input.setAttribute('aria-expanded', 'true');
       loadSearch();
       updateSearch();
+      syncTopbarState();
     }
     function addGroup(title, items, total, url, detail, expand) {
       if (!items.length) return;
@@ -90,11 +241,13 @@
     }
     function updateSearch() {
       results.replaceChildren();
+      const hasQuery = Boolean(input.value.trim());
+      if (quickLinks) quickLinks.hidden = hasQuery;
       if (!cards && !pending && !retry.hidden) {
         status.textContent = 'Card search is unavailable. Retry or use the browse links below.';
         return;
       }
-      if (!input.value.trim()) { status.textContent = 'Enter a card or issuer name.'; return; }
+      if (!hasQuery) { status.textContent = 'Enter a card or issuer name.'; return; }
       if (!cards) { status.textContent = pending ? 'Loading card search…' : 'Card search is unavailable. Use the browse links below.'; return; }
       const found = search.searchCatalog(cards, input.value, cardLimit, issuerLimit);
       status.textContent = found.cardCount || found.issuerCount
@@ -116,9 +269,14 @@
       }).catch(() => { retry.hidden = false; }).finally(() => { pending = null; updateSearch(); });
     }
     searchTrigger.addEventListener('click', () => {
-      if (!searchPanel.hidden) { closeSearch(); return; }
+      if (searchCurtain && !searchCurtain.hidden) { closeSearch(); searchTrigger.focus(); return; }
+      if (!searchPanel.hidden && !searchCurtain) { closeSearch(); return; }
       openSearch();
       input.focus();
+    });
+    searchClose?.addEventListener('click', () => {
+      closeSearch();
+      searchTrigger.focus();
     });
     input.addEventListener('focus', openSearch);
     input.addEventListener('input', () => {
@@ -140,14 +298,15 @@
     searchRoot.addEventListener('keydown', event => {
       if (event.key === 'Escape' && !searchPanel.hidden) {
         event.preventDefault();
-        if (window.matchMedia?.('(max-width: 700px)').matches) searchTrigger.focus();
-        else input.focus();
         closeSearch();
+        searchTrigger.focus();
       }
     });
     const outside = event => { if (!event.composedPath().includes(searchRoot)) closeSearch(); };
     document.addEventListener('click', outside);
-    document.addEventListener('focusin', outside);
+    document.addEventListener('focusin', event => {
+      if (searchCurtain && !searchCurtain.hidden && !event.composedPath().includes(searchRoot)) closeSearch();
+    });
   }
 
   const compare = document.querySelector('[data-compare-cards]');

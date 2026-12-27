@@ -8,7 +8,7 @@ from datetime import date
 from pathlib import Path
 from public_fonts import font_links
 from public_brand import CSS as BRAND_CSS
-from public_navigation import CSS as MAIN_NAV_CSS, directory_controls, render_header, render_navigation
+from public_navigation import CSS as MAIN_NAV_CSS, directory_controls, render_topbar
 from public_footer import CSS as FOOTER_CSS, render_footer
 
 TEMPLATES = Path(__file__).with_name('templates')
@@ -73,7 +73,7 @@ def shell(title, description, canonical, content, origin, schema, script='', ima
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{escape(canonical)}"><meta property="og:type" content="{og_type}"><meta property="og:site_name" content="FindMyBest.cards"><meta property="og:image" content="{escape(og_image)}">{dims}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{escape(og_image)}">
 <script type="application/ld+json">{schema_json}</script>{extra_schema_tag}<style>{styles}</style><link rel="stylesheet" href="{origin}/public-ui.css"><script defer src="{origin}/card-navigation-search.js"></script><script defer src="{origin}/public-ui.js"></script></head><body>
 <a class="skip-link" href="#main">Skip to content</a>
-{render_header(origin, f'<button class="nav-action" type="button" onclick="history.length &gt; 1 ? history.back() : location.href=&quot;{origin}/&quot;">← Back</button>')}{render_navigation(origin, canonical)}
+{render_topbar(origin, canonical)}
 <main id="main" tabindex="-1">{content}</main>
 {render_footer(origin)}{script}<script type="text/javascript">var cId = '334577';(function(d, t){{var s = document.createElement('script');s.type = 'text/javascript';s.async = true;s.src = (document.location.protocol == 'https:' ? 'https://cdn0.cuelinks.com/js/' : 'http://cdn0.cuelinks.com/js/') + 'cuelinksv2.js';document.getElementsByTagName('body')[0].appendChild(s);}}());</script></body></html>'''
 
@@ -190,7 +190,7 @@ def render_index(posts, origin, share):
         f'</div>'
         if comparison_count > 6 else ''
     )
-    content = f'''<section class="journal-hero wrap"><h1>Credit card guides &amp; news</h1><p class="hero-description">{description}</p></section>
+    content = f'''<section class="journal-hero wrap"><nav class="card-breadcrumb" aria-label="Breadcrumb"><a href="{origin}/">Home</a> / Guides &amp; News</nav><h1>Credit card guides &amp; news</h1><p class="hero-description">{description}</p></section>
 <div class="wrap journal-content">
 {news_section(origin)}
 <section id="all-guides" class="article-library" aria-labelledby="library-title"><div class="guide-controls"><div class="library-heading"><div><h2 id="library-title">All articles &amp; guides</h2><p id="result-count" class="result-count" role="status" aria-live="polite">{len(posts)} articles to explore</p></div><label class="search-label"><span>Search guides</span><input type="search" id="guide-search" placeholder="Search a topic or issuer…" aria-label="Search guides"></label></div>
@@ -243,7 +243,7 @@ def render_article(post, posts, origin, share):
     checked_date = format_checked_date(post.get('verifiedOn'))
     checked_iso = str(post.get('verifiedOn') or '')[:10]
     checked_html = f'<span>·</span><span>Checked <time datetime="{escape(checked_iso)}">{escape(checked_date)}</time></span>' if checked_date else ''
-    content = f'''<div class="reading-wrap"><a class="breadcrumb" href="{back_url}">{back_label}</a><article class="article-card"><header class="article-header"><p class="eyebrow">{escape(post['category'])}</p><h1>{escape(post['title'])}</h1><p class="standfirst">{escape(explicit_fee_tax(post.get('standfirst', post['description'])))}</p><p class="guide-action-label">{escape(action_label)}</p><div class="byline"><span>By <a href="{origin}/about/"><strong>FindMyBest.cards editorial</strong></a></span><span>·</span><span>{minutes(body)} min read</span>{checked_html}</div></header><div class="prose">{body}</div>
+    content = f'''<div class="reading-wrap"><nav class="card-breadcrumb" aria-label="Breadcrumb"><a href="{origin}/">Home</a> <span aria-hidden="true">/</span> <a href="{back_url}">{back_label}</a></nav><article class="article-card"><header class="article-header"><p class="eyebrow">{escape(post['category'])}</p><h1>{escape(post['title'])}</h1><p class="standfirst">{escape(explicit_fee_tax(post.get('standfirst', post['description'])))}</p><p class="guide-action-label">{escape(action_label)}</p><div class="byline"><span>By <a href="{origin}/about/"><strong>FindMyBest.cards editorial</strong></a></span><span>·</span><span>{minutes(body)} min read</span>{checked_html}</div></header><div class="prose">{body}</div>
 <div class="article-next"><p>Ready to put this into practice?</p><a class="nav-cta" href="{escape(post['destination'])}">{next_label} <span aria-hidden="true">→</span></a></div></article><div class="index-share">{share}</div></div>
 <section class="wrap related-posts" aria-labelledby="related-title"><h2 id="related-title">More guides to read</h2><div class="article-grid">{related_cards}</div></section>'''
     first_art = (post.get('artwork') or [{}])[0].get('url')

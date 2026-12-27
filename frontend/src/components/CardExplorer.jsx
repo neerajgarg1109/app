@@ -1,14 +1,13 @@
 import CreditCardVisual from "./CreditCardVisual";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Check, GitCompare, Loader2, Search, X } from "lucide-react";
+import { Check, GitCompare, Loader2, Search, X } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { getCard, getCards, trackApplyClick } from "../api";
 import { recordProductEvent } from "../productAnalytics";
-import Logo from "./HeaderBrand";
+import SiteHeader from "./SiteHeader";
 import CardDetails from "./CardDetails";
 import CARD_CATEGORIES from "../data/cardCategories.json";
 import { matchesCategory } from "../utils/categoryMatch";
-import CustomerNav from "./CustomerNav";
 import ComparisonWorkspace, { CardShare, matchesSearch } from "./ComparisonWorkspace";
 
 const PAGE_SIZE = 24;
@@ -162,11 +161,7 @@ export default function CardExplorer() {
 
   return (
     <div className={comparisonMode || !compareCards.length ? "ciq-shell min-h-screen pb-8" : "ciq-shell min-h-screen pb-40"}>
-      <header className="ciq-container ciq-container--wide flex flex-wrap items-center justify-between gap-2 py-4">
-        <Logo size="md" onClick={() => navigate("/")} />
-        <Link to="/" className="ciq-press inline-flex items-center gap-1.5 rounded-full border bg-white px-3 py-2 text-sm font-semibold" style={{ borderColor: "var(--ciq-line)", color: "var(--ciq-ink)" }}><ArrowLeft className="h-4 w-4" /> Home</Link>
-      </header>
-      <CustomerNav />
+      <SiteHeader onHome={() => navigate("/")} />
 
       <main className="ciq-container ciq-container--wide">
         {comparisonMode ? <ComparisonWorkspace resultsFirst={initialFilters.view === "results"} cards={cards} selected={compareCards} loading={loading} error={error} onRetry={retryCatalogue} ownedCardId={ownedCardId} onToggle={toggleCompare} onOwned={setOwnedCardId} /> : <>

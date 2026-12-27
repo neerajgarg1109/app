@@ -1051,16 +1051,24 @@ class StaticCatalogTests(unittest.TestCase):
 
     def test_every_generated_page_has_the_complete_shared_main_menu(self):
         items = json.loads((ROOT / "frontend/src/data/mainNavigation.json").read_text())
-        expected = {ORIGIN + ("/" if item["to"] == "/" else "/#" + item["to"]) if item.get("to") else ORIGIN + item["href"] for item in items}
+        expected = {
+            ORIGIN + ("/" if item["to"] == "/" else "/#" + item["to"]) if item.get("to") else ORIGIN + item["href"]
+            for item in items if (item.get("to") or item.get("href")) != "/"
+        }
         for path in self.pages:
             relative = path.relative_to(BUILD).parent.as_posix()
             route_url = f"{ORIGIN}/{relative}/"
             if relative.startswith("compare/") and self.documents[path].meta.get("canonical") != route_url:
                 self.assertLess(path.stat().st_size, 6000, f"Comparison alias stub too large: {path}")
                 continue
-            matches = re.findall(r'<nav[^>]*aria-label="Main navigation"[^>]*>(.*?)</nav>', path.read_text(), re.S)
+            source = path.read_text()
+            matches = re.findall(r'<nav[^>]*aria-label="Main navigation"[^>]*>(.*?)</nav>', source, re.S)
             self.assertEqual(len(matches), 1, path)
-            self.assertEqual(set(Document(matches[0]).links), expected, path)
+            nav_links = set(Document(matches[0]).links)
+            self.assertTrue(expected.issubset(nav_links), f"{path}: missing {sorted(expected - nav_links)}")
+            header = re.search(r'<header[^>]*>(.*?)</header>', source, re.S)
+            self.assertIsNotNone(header, path)
+            self.assertIn(ORIGIN + "/", Document(header.group(1)).links, path)
 
     def test_navigation_search_index_links_to_existing_canonical_pages(self):
         index = json.loads((BUILD / 'card-search-index.json').read_text())
@@ -1778,7 +1786,6 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertGreater(len(pages), 1)
         for path in pages:
             source = path.read_text()
-            self.assertIn("← Back", source, path)
             self.assertIn(">Home</a>", source, path)
             self.assertIn(f'href="{ORIGIN}/"', source, path)
 

@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
-import Logo from "./HeaderBrand";
+import SiteHeader from "./SiteHeader";
 import { getResult } from "../api";
-import CustomerNav from "./CustomerNav";
 import HOME_COPY from "../data/homeCopy.json";
 import CARD_NEWS from "../data/cardNews.json";
 import { formatCustomerDate } from "../formatDate";
@@ -33,10 +32,7 @@ export default function Landing({ onStart, onResume, resumeStep, savedResult }) 
 
   return (
     <div className="hm-shell">
-      <header className="ciq-container ciq-container--wide py-3 sm:py-5">
-        <Logo size="md" />
-      </header>
-      <CustomerNav />
+      <SiteHeader />
 
       <main className="home-minimal">
         <section className="hm-first">
