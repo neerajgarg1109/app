@@ -7,8 +7,8 @@ from financial_copy import explicit_fee_tax
 from datetime import date
 from pathlib import Path
 from public_fonts import font_links
-from public_brand import CSS as BRAND_CSS, render_brand
-from public_navigation import CSS as MAIN_NAV_CSS, directory_controls, render_navigation, render_search, render_menu_toggle
+from public_brand import CSS as BRAND_CSS
+from public_navigation import CSS as MAIN_NAV_CSS, directory_controls, render_header, render_navigation
 from public_footer import CSS as FOOTER_CSS, render_footer
 
 TEMPLATES = Path(__file__).with_name('templates')
@@ -32,20 +32,12 @@ def concise_description(value, limit=160):
     return clipped.rstrip(' ,;:-') + '…'
 
 
-def theme(post):
-    for key in ('cashback', 'travel', 'fuel', 'rupay', 'first', 'lifetime', 'close', 'invite'):
-        if key in post['slug']:
-            return key
-    return 'updates'
-
-
 def cover(post):
     artwork = post.get('artwork', [])
-    if artwork:
-        images = ''.join(f'<img src="{escape(item["url"])}" alt="{escape(item["name"])} card" width="240" height="152" loading="lazy" decoding="async">' for item in artwork)
-        return f'<div class="cover cover--artwork">{images}</div>'
-    labels = {'cashback': 'Everyday rewards', 'travel': 'Miles & moments', 'fuel': 'Everyday journeys', 'rupay': 'Pay your way', 'first': 'A fresh start', 'lifetime': 'Less fee. More value.', 'close': 'A clean slate', 'invite': 'Beyond the invitation', 'updates': 'What’s changing'}
-    return f'<div class="cover cover--{theme(post)}" aria-hidden="true"><span class="cover-kicker">THE FINDMYBEST.CARDS JOURNAL</span><div class="cover-orbit"></div><div class="cover-card cover-card--back"></div><div class="cover-card cover-card--front"><span class="cover-chip"></span><span>{labels[theme(post)]}</span><i>FindMyBest.cards</i></div></div>'
+    if not artwork:
+        return ''
+    images = ''.join(f'<img src="{escape(item["url"])}" alt="{escape(item["name"])} card" width="240" height="152" loading="lazy" decoding="async">' for item in artwork)
+    return f'<div class="cover cover--artwork">{images}</div>'
 
 
 def shell(title, description, canonical, content, origin, schema, script='', image_url=None, extra_schema=None):
@@ -81,8 +73,7 @@ def shell(title, description, canonical, content, origin, schema, script='', ima
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{escape(canonical)}"><meta property="og:type" content="{og_type}"><meta property="og:site_name" content="FindMyBest.cards"><meta property="og:image" content="{escape(og_image)}">{dims}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{escape(og_image)}">
 <script type="application/ld+json">{schema_json}</script>{extra_schema_tag}<style>{styles}</style><link rel="stylesheet" href="{origin}/public-ui.css"><script defer src="{origin}/card-navigation-search.js"></script><script defer src="{origin}/public-ui.js"></script></head><body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header wrap">{render_brand(origin, 'Journal')}{render_search(origin)}{render_menu_toggle()}
-<button type="button" class="back-link" onclick="history.length &gt; 1 ? history.back() : location.href='{origin}/'">← Back</button></header>{render_navigation(origin, canonical, journal=True)}
+{render_header(origin, f'<button class="nav-action" type="button" onclick="history.length &gt; 1 ? history.back() : location.href=&quot;{origin}/&quot;">← Back</button>')}{render_navigation(origin, canonical)}
 <main id="main" tabindex="-1">{content}</main>
 {render_footer(origin)}{script}<script type="text/javascript">var cId = '334577';(function(d, t){{var s = document.createElement('script');s.type = 'text/javascript';s.async = true;s.src = (document.location.protocol == 'https:' ? 'https://cdn0.cuelinks.com/js/' : 'http://cdn0.cuelinks.com/js/') + 'cuelinksv2.js';document.getElementsByTagName('body')[0].appendChild(s);}}());</script></body></html>'''
 
@@ -105,7 +96,7 @@ def article_card(post, featured=False):
     checked_label = format_checked_date(post.get('verifiedOn'))
     checked_html = f'<time datetime="{escape(str(post["verifiedOn"])[:10])}">Checked {checked_label}</time>' if checked_label else ''
     return f'''<article class="{'featured-post' if featured else 'post-card'}" {data}>
-<a class="cover-link" href="{url}" aria-label="Read {title}">{cover(post)}</a>
+{f'<a class="cover-link" href="{url}" aria-label="Read {title}">{cover(post)}</a>' if cover(post) else ''}
 <div class="post-card-content">{badge}<div class="article-meta"><span>{'Editor’s pick · ' if featured else ''}{category}</span><span>{minutes(post['body'])} min read</span>{checked_html}</div>
 <h{'2' if featured else '3'}><a href="{url}">{title}</a></h{'2' if featured else '3'}><p>{escape(post['description'])}</p>
 <a class="read-link" href="{url}">{read_label} <span aria-hidden="true">↗</span></a></div></article>'''
@@ -127,12 +118,11 @@ def news_section(origin):
         checked = date.fromisoformat(item['verifiedOn'])
         label = checked.strftime('%d %B %Y').lstrip('0')
         canonical = f"{origin}/guides/news/{escape(item['id'])}/"
-        post = {'slug': item['id']}
-        cards.append(f'''<article class="post-card news-card"><a class="cover-link" href="{canonical}" aria-label="Read update: {escape(item['headline'])}">{cover(post)}</a>
+        cards.append(f'''<article class="post-card news-card">
 <div class="post-card-content"><div class="article-meta"><span>{escape(item['statusLabel'])}</span><time datetime="{checked.isoformat()}">Verified {label}</time></div><h3><a href="{canonical}">{escape(item['headline'])}</a></h3><p>{escape(item['summary'])}</p><p class="news-caveat">{escape(item['availabilityNote'])}</p><a class="read-link" href="{canonical}">Read the update <span aria-hidden="true">→</span></a></div></article>''')
     if not cards:
         return ''
-    return f'''<section class="top-news" aria-labelledby="news-title"><div class="news-heading"><div><p class="eyebrow">THE LATEST FROM ISSUERS</p><h2 id="news-title">News <span>&amp; rule updates</span></h2><p>Fee, benefit and rewards changes with links to official sources.</p></div><a class="read-link" href="{origin}/guides/news/">View all updates <span aria-hidden="true">→</span></a></div><div class="article-grid">{''.join(cards)}</div><p class="news-disclosure">Dates show when FindMyBest.cards checked the source. Issuer terms control; check the notice for your specific card. <span>Editorial corrections: <a href="mailto:hi@findmybest.cards">hi@findmybest.cards</a>.</span></p></section>'''
+    return f'''<section class="top-news" aria-labelledby="news-title"><div class="news-heading"><div><h2 id="news-title">Latest issuer update</h2><p>Fee, benefit and rewards changes with links to official sources.</p></div><a class="read-link" href="{origin}/guides/news/">View all updates <span aria-hidden="true">›</span></a></div><div class="article-grid">{''.join(cards)}</div><p class="news-disclosure">Dates show when FindMyBest.cards checked the source. Issuer terms control; check the notice for your specific card. <span>Editorial corrections: <a href="mailto:hi@findmybest.cards">hi@findmybest.cards</a>.</span></p></section>'''
 
 
 def render_news_archive(origin, share):
@@ -167,7 +157,7 @@ def render_news_archive(origin, share):
                            'publisher': {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'email': 'hi@findmybest.cards'}}}
         posts.append(post)
         cards.append(f'''<article class="post-card news-card"><div class="post-card-content"><div class="article-meta"><span>{escape(item['statusLabel'])}</span><time datetime="{checked.isoformat()}">Verified {label}</time></div><h2><a href="{canonical}">{escape(title)}</a></h2><p>{escape(description)}</p><a class="read-link" href="{canonical}">Read the update <span aria-hidden="true">→</span></a></div></article>''')
-    content = f'''<section class="journal-hero wrap"><p class="eyebrow">THE FINDMYBEST.CARDS JOURNAL</p><h1>Credit card news <span>&amp; rule updates</span></h1><p class="hero-description">Sourced card launches, upcoming changes and issuer notices, with checked dates and links to the original terms. <a href="{origin}/guides/india-credit-card-changes-2026-2027/">Read the consolidated Nov 2026 – Jul 2027 report &amp; dataset →</a></p></section><div class="wrap journal-content"><section class="article-library" data-directory="updates">{directory_controls("Search news and rule updates", "e.g. lounge access")}<div class="article-grid">{''.join(cards)}</div><p class="news-disclosure">Issuer terms remain authoritative. Dates show when FindMyBest.cards checked a source, not necessarily its effective date. Editorial corrections: <a href="mailto:hi@findmybest.cards">hi@findmybest.cards</a>.</p><section class="topic-clusters" aria-label="Explore credit card topics"><h2>Explore credit card topics</h2><ul><li><a href="{origin}/categories/cashback/">Compare cashback cards by rewards and annual fees</a></li><li><a href="{origin}/categories/travel/">Explore travel cards and lounge benefits</a></li><li><a href="{origin}/categories/online-shopping/">Browse online shopping and co-branded cards</a></li><li><a href="{origin}/compare/">Compare cards side by side</a></li><li><a href="{origin}/calculator/">Estimate annual value after fees and GST</a></li><li><a href="{origin}/reward-calculator/">Compare reward points and transfer values</a></li><li><a href="{origin}/mcc-checker/">Scan a UPI QR or search Indian merchant category codes</a></li><li><a href="{origin}/wallet-picker/">Pick the best card in your wallet for a purchase</a></li><li><a href="{origin}/lounge-checker/">Check lounge access and spend criteria by card</a></li></ul></section><aside class="editorial-trust"><p>We separate the issuer’s effective date from our verification date. Reward and fee comparisons use the documented issuer terms and include applicable 18% GST in fee examples.</p><p><a href="{origin}/about/">About FindMyBest.cards</a> · <a href="{origin}/methodology/">Read our research and reward-value methodology</a> · <a href="mailto:hi@findmybest.cards">Send an editorial correction</a></p></aside></section><div class="index-share">{share}</div></div>'''
+    content = f'''<section class="journal-hero wrap"><nav class="card-breadcrumb" aria-label="Breadcrumb"><a href="{origin}/">Home</a> / <a href="{origin}/guides/">Guides &amp; News</a> / News &amp; updates</nav><h1>Credit card news &amp; rule updates</h1><p class="hero-description">Sourced card launches, upcoming changes and issuer notices, with checked dates and links to the original terms. <a href="{origin}/guides/india-credit-card-changes-2026-2027/">Read the consolidated Nov 2026 – Jul 2027 report &amp; dataset →</a></p></section><div class="wrap journal-content"><section class="article-library" data-directory="updates">{directory_controls("Search news and rule updates", "e.g. lounge access")}<div class="article-grid">{''.join(cards)}</div><p class="news-disclosure">Issuer terms remain authoritative. Dates show when FindMyBest.cards checked a source, not necessarily its effective date. Editorial corrections: <a href="mailto:hi@findmybest.cards">hi@findmybest.cards</a>.</p><section class="topic-clusters" aria-label="Explore credit card topics"><h2>Explore credit card topics</h2><ul><li><a href="{origin}/categories/cashback/">Compare cashback cards by rewards and annual fees</a></li><li><a href="{origin}/categories/travel/">Explore travel cards and lounge benefits</a></li><li><a href="{origin}/categories/online-shopping/">Browse online shopping and co-branded cards</a></li><li><a href="{origin}/compare/">Compare cards side by side</a></li><li><a href="{origin}/calculator/">Estimate annual value after fees and GST</a></li><li><a href="{origin}/reward-calculator/">Compare reward points and transfer values</a></li><li><a href="{origin}/mcc-checker/">Scan a UPI QR or search Indian merchant category codes</a></li><li><a href="{origin}/wallet-picker/">Pick the best card in your wallet for a purchase</a></li><li><a href="{origin}/lounge-checker/">Check lounge access and spend criteria by card</a></li></ul></section><aside class="editorial-trust"><p>We separate the issuer’s effective date from our verification date. Reward and fee comparisons use the documented issuer terms and include applicable 18% GST in fee examples.</p><p><a href="{origin}/about/">About FindMyBest.cards</a> · <a href="{origin}/methodology/">Read our research and reward-value methodology</a> · <a href="mailto:hi@findmybest.cards">Send an editorial correction</a></p></aside></section><div class="index-share">{share}</div></div>'''
     news_crumb = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{origin}/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'Guides & News', 'item': f'{origin}/guides/'},
@@ -200,13 +190,13 @@ def render_index(posts, origin, share):
         f'</div>'
         if comparison_count > 6 else ''
     )
-    content = f'''<section class="journal-hero wrap"><p class="eyebrow">THE FINDMYBEST.CARDS JOURNAL</p><h1>Credit card guides <span>&amp; news</span></h1><p class="hero-description">{description}</p></section>
+    content = f'''<section class="journal-hero wrap"><h1>Credit card guides &amp; news</h1><p class="hero-description">{description}</p></section>
 <div class="wrap journal-content">
 {news_section(origin)}
-<section id="all-guides" class="article-library" aria-labelledby="library-title"><div class="library-heading"><div><p class="eyebrow">THE FULL FINDMYBEST.CARDS LIBRARY</p><h2 id="library-title">All articles &amp; guides</h2></div><label class="search-label"><span>Search guides</span><input type="search" id="guide-search" placeholder="Search a topic or issuer…" aria-label="Search guides"></label></div>
-<div class="topic-filters" role="group" aria-label="Filter guides by topic">{filters}</div><p id="result-count" class="result-count" role="status" aria-live="polite">{len(posts)} articles to explore</p>
+<section id="all-guides" class="article-library" aria-labelledby="library-title"><div class="guide-controls"><div class="library-heading"><div><h2 id="library-title">All articles &amp; guides</h2><p id="result-count" class="result-count" role="status" aria-live="polite">{len(posts)} articles to explore</p></div><label class="search-label"><span>Search guides</span><input type="search" id="guide-search" placeholder="Search a topic or issuer…" aria-label="Search guides"></label></div>
+<div class="topic-filters" role="group" aria-label="Filter guides by topic">{filters}</div></div>
 <div class="article-grid">{cards}</div>{show_more}<div id="no-results" class="empty-state" hidden><h3>No guides found</h3><p>Try another topic or issuer.</p><button type="button" id="reset-search">Show all guides</button></div></section>
-<section class="editorial-note"><p class="eyebrow">A LITTLE CLARITY GOES A LONG WAY</p><h2>Useful advice, with the fine print.</h2><p>Our guides connect you to maintained card details and official issuer sources. Shortlists are editorial starting points, not approval promises or paid rankings.</p><a class="read-link" href="{origin}/methodology/">How we research cards <span aria-hidden="true">↗</span></a></section><div class="index-share">{share}</div></div>'''
+<section class="editorial-note"><h2>Useful advice, with the fine print.</h2><p>Our guides connect you to maintained card details and official issuer sources. Shortlists are editorial starting points, not approval promises or paid rankings.</p><a class="read-link" href="{origin}/methodology/">How we research cards <span aria-hidden="true">›</span></a></section><div class="index-share">{share}</div></div>'''
     schema = {'@context': 'https://schema.org', '@type': 'Blog', 'name': 'FindMyBest.cards Journal', 'description': description, 'url': f'{origin}/guides/', 'blogPost': [{'@type': 'BlogPosting', 'headline': p['title'], 'url': p['url'], 'description': p['description']} for p in guide_only]}
     guides_crumb = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{origin}/'},
@@ -253,9 +243,9 @@ def render_article(post, posts, origin, share):
     checked_date = format_checked_date(post.get('verifiedOn'))
     checked_iso = str(post.get('verifiedOn') or '')[:10]
     checked_html = f'<span>·</span><span>Checked <time datetime="{escape(checked_iso)}">{escape(checked_date)}</time></span>' if checked_date else ''
-    content = f'''<article class="reading-wrap"><a class="breadcrumb" href="{back_url}">{back_label}</a><header class="article-header"><p class="eyebrow">{escape(post['category'])}</p><h1>{escape(post['title'])}</h1><p class="standfirst">{escape(explicit_fee_tax(post.get('standfirst', post['description'])))}</p><p class="guide-action-label">{escape(action_label)}</p><div class="byline"><span>By <a href="{origin}/about/"><strong>FindMyBest.cards editorial</strong></a></span><span>·</span><span>{minutes(body)} min read</span>{checked_html}</div></header><div class="prose">{body}</div>
-<div class="article-next"><p>Ready to put this into practice?</p><a class="nav-cta" href="{escape(post['destination'])}">{next_label} <span aria-hidden="true">↗</span></a></div>{share}</article>
-<section class="wrap related-posts" aria-labelledby="related-title"><p class="eyebrow">KEEP EXPLORING</p><h2 id="related-title">A few more good reads</h2><div class="article-grid">{related_cards}</div></section>'''
+    content = f'''<div class="reading-wrap"><a class="breadcrumb" href="{back_url}">{back_label}</a><article class="article-card"><header class="article-header"><p class="eyebrow">{escape(post['category'])}</p><h1>{escape(post['title'])}</h1><p class="standfirst">{escape(explicit_fee_tax(post.get('standfirst', post['description'])))}</p><p class="guide-action-label">{escape(action_label)}</p><div class="byline"><span>By <a href="{origin}/about/"><strong>FindMyBest.cards editorial</strong></a></span><span>·</span><span>{minutes(body)} min read</span>{checked_html}</div></header><div class="prose">{body}</div>
+<div class="article-next"><p>Ready to put this into practice?</p><a class="nav-cta" href="{escape(post['destination'])}">{next_label} <span aria-hidden="true">→</span></a></div></article><div class="index-share">{share}</div></div>
+<section class="wrap related-posts" aria-labelledby="related-title"><h2 id="related-title">More guides to read</h2><div class="article-grid">{related_cards}</div></section>'''
     first_art = (post.get('artwork') or [{}])[0].get('url')
     article_image = (origin + first_art if first_art.startswith('/') else first_art) if first_art else f'{origin}/og-default.png'
     schema = post.get('schema') or {'@context': 'https://schema.org', '@type': 'Article', 'headline': post['title'], 'description': post['description'], 'url': post['url'], 'inLanguage': 'en-IN', 'author': {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/about/', 'email': 'hi@findmybest.cards', 'sameAs': ['https://x.com/findMyBestCards']}}
