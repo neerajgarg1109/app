@@ -55,11 +55,10 @@ body.nav-scroll-lock { overflow: hidden; }
   gap: 8px;
   letter-spacing: -0.03em;
 }
-.public-site-header .public-brand-mark { width: 28px; height: 28px; flex: 0 0 28px; border-radius: 10px; }
-.public-site-header .public-brand-mark > span { top: 6px; left: 5px; width: 11px; height: 9px; border-radius: 3px; }
+.public-site-header .public-brand-mark { width: 28px; height: 28px; flex: 0 0 28px; }
+.public-site-header .public-brand-mark svg,
+.public-site-header .public-brand-mark-svg { width: 28px; height: 28px; }
 .public-site-header .ciq-press > span:last-child { font-size: 18px; }
-.public-site-header .ciq-press > span.w-9,
-.public-site-header > span.w-9 { width: 28px; height: 28px; border-radius: 10px; }
 
 .main-navigation {
   order: 2;
@@ -368,8 +367,9 @@ body.nav-scroll-lock { overflow: hidden; }
 @media (max-width: 919px) {
   .public-site-header { height: 48px; gap: 8px; padding-inline: 16px; }
   .public-site-header .public-brand { font-size: 17px; }
-  .public-site-header .public-brand-mark { width: 26px; height: 26px; flex-basis: 26px; border-radius: 9px; }
-  .public-site-header .public-brand-mark > span { top: 5px; left: 5px; width: 10px; height: 8px; }
+  .public-site-header .public-brand-mark { width: 26px; height: 26px; flex-basis: 26px; }
+  .public-site-header .public-brand-mark svg,
+  .public-site-header .public-brand-mark-svg { width: 26px; height: 26px; }
   .public-site-header .header-search { margin-inline-start: auto; }
   .nav-quiz-cta { display: none; }
 

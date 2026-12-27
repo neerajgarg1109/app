@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import CONTENT from "../data/footerContent.json";
 import "./CustomerFooter.css";
@@ -7,6 +7,7 @@ import { getSiteContent } from "../api";
 
 export default function CustomerFooter() {
   const { pathname, search } = useLocation();
+  const markGradId = `fmb-ftr-${useId().replace(/:/g, "")}`;
   const [groups, setGroups] = useState(CONTENT.groups);
   useEffect(() => {
     if (pathname.startsWith("/admin") || new URLSearchParams(search).get("embedded") === "1") return undefined;
@@ -26,7 +27,7 @@ export default function CustomerFooter() {
       <div className="customer-footer-inner">
         <div className="customer-footer-grid">
           <div className="customer-footer-about">
-            <a href={publicDestination("/")} className="customer-footer-brand" aria-label="FindMyBest.cards home"><span className="customer-footer-mark" aria-hidden="true"><span /></span><span>FindMyBest<span className="customer-footer-iq">.cards</span></span></a>
+            <a href={publicDestination("/")} className="customer-footer-brand" aria-label="FindMyBest.cards home"><span className="customer-footer-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="32" height="32"><defs><linearGradient id={markGradId} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#0a74f0" /><stop offset="1" stopColor="#064fa8" /></linearGradient></defs><rect width="64" height="64" rx="18" fill={`url(#${markGradId})`} /><rect x="15" y="16" width="32" height="22" rx="5" fill="#fff" fillOpacity="0.34" transform="rotate(-7 31 27)" /><rect x="15" y="24" width="34" height="24" rx="5.5" fill="#fff" /><rect x="21" y="30" width="9" height="6.5" rx="2" fill="#0862d0" /><rect x="21" y="40" width="16" height="2.6" rx="1.3" fill="#0862d0" fillOpacity="0.28" /></svg></span><span>FindMyBest<span className="customer-footer-iq">.cards</span></span></a>
             <p>{CONTENT.description}</p>
           </div>
           {groups.map((group, index) => (

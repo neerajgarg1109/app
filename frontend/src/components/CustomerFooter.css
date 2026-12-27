@@ -7,10 +7,10 @@
 .customer-footer a{color:#626873;text-decoration:none;font-size:14px;overflow-wrap:anywhere}
 .customer-footer a:hover{text-decoration:underline;color:#0862d0}
 .customer-footer a:focus-visible{outline:3px solid #0862d0;outline-offset:4px}
-.customer-footer .customer-footer-brand{display:inline-flex;align-items:center;gap:8px;color:#111318;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;font-weight:800;font-size:20px;line-height:1.2;letter-spacing:-.5px;text-decoration:none}
-.customer-footer .customer-footer-iq{color:#0862d0}
-.customer-footer .customer-footer-mark{position:relative;display:block;width:32px;height:32px;flex-shrink:0;border-radius:12px;background:linear-gradient(140deg,#6d5dfc,#4638cc 58%,#12b8aa)}
-.customer-footer .customer-footer-mark>span{position:absolute;width:13.44px;height:9.6px;top:7.04px;left:6.4px;border-radius:6px;background:linear-gradient(120deg,#ffd166,#ff8f70);box-shadow:inset 0 0 0 1px #ffffff66}
+.customer-footer .customer-footer-brand{display:inline-flex;align-items:center;gap:8px;color:#111318;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;font-weight:700;font-size:20px;line-height:1.2;letter-spacing:-.5px;text-decoration:none}
+.customer-footer .customer-footer-iq{color:#0862d0;font-weight:600}
+.customer-footer .customer-footer-mark{display:block;width:32px;height:32px;flex-shrink:0}
+.customer-footer .customer-footer-mark svg{display:block;width:100%;height:100%}
 .customer-footer h2{margin:0;color:#111318;font:700 12px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.6px}
 .customer-footer ul{display:block;margin:12px 0 0;padding:0;list-style:none}
 .customer-footer li{display:block;margin:0;padding:0;line-height:1.65}

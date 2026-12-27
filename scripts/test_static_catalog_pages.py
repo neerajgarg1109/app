@@ -167,7 +167,8 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertIn("FindMyBest", homepage)
         react_logo = (ROOT / "frontend/src/components/Logo.jsx").read_text()
         self.assertIn("FindMyBest", react_logo)
-        self.assertIn("#6d5dfc", react_logo)
+        self.assertIn("#0a74f0", react_logo)
+        self.assertIn("#064fa8", (ROOT / "frontend/public/favicon.svg").read_text())
 
     def test_generated_public_html_has_no_retired_brand_in_visible_copy_or_schema(self):
         html_files = list(BUILD.rglob("*.html"))
