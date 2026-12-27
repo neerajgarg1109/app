@@ -23,7 +23,10 @@ test("renders the minimal homepage mockup while keeping the original header and 
   const hero = container.querySelector("main section");
   expect(hero.querySelector("h1").textContent).toBe("Stop letting the wrong credit card cost you rewards.");
   expect(hero.textContent).toContain("The right card for how you spend. No sponsored rankings.");
-  expect(hero.textContent).toContain("Yours, not sponsored.");
+  expect(hero.textContent).toContain("Free tools, no login required");
+  expect(hero.textContent).toContain("MCC & QR Checker");
+  expect(hero.textContent).toContain("Lounge Checker");
+  expect(hero.textContent).not.toContain("Yours, not sponsored.");
 
   await act(async () => hero.querySelector("button").click());
   expect(onStart).toHaveBeenCalledTimes(1);
@@ -32,6 +35,12 @@ test("renders the minimal homepage mockup while keeping the original header and 
   const hrefs = Array.from(container.querySelectorAll("main a[href]")).map((link) => link.getAttribute("href"));
   expect(hrefs).toEqual([
     "/catalog/",
+    "/mcc-checker/",
+    "/lounge-checker/",
+    "/wallet-picker/",
+    "/calculator/",
+    "/reward-calculator/",
+    "/alerts/",
     "/guides/best-cashback-credit-cards-india/",
     "/categories/travel/",
     "/categories/online-shopping/",

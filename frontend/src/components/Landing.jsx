@@ -56,9 +56,16 @@ export default function Landing({ onStart, onResume, resumeStep, savedResult }) 
             </a>
           </div>
 
-          <div className="hm-card" aria-hidden="true">
-            <i />
-            <span>{HOME_COPY.cardLabel}</span>
+          <div className="hm-tools" aria-label={HOME_COPY.toolsHeading}>
+            <p className="hm-tools-label">{HOME_COPY.toolsHeading}</p>
+            <div className="hm-tools-grid">
+              {HOME_COPY.tools.map((item) => (
+                <a key={item.href} className="hm-tool" href={`${publicUrl}${item.href}`}>
+                  <b>{item.title}</b>
+                  <span>{item.text}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
 

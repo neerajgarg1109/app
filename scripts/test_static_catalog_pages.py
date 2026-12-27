@@ -898,7 +898,10 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertIn(html.escape(copy['subheadline']), source)
         self.assertIn(html.escape(copy['primaryCta']), source)
         self.assertIn(html.escape(copy['secondaryCta']), source)
-        self.assertIn(html.escape(copy['cardLabel']), source)
+        self.assertIn(html.escape(copy['toolsHeading']), source)
+        for item in copy['tools']:
+            self.assertIn(html.escape(item['title']), source)
+            self.assertIn(f'href="{ORIGIN}{item["href"]}"', source)
         self.assertIn(html.escape(copy['categoriesHeading']), source)
         for item in copy['categories']:
             self.assertIn(html.escape(item['title']), source)

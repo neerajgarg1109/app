@@ -5,7 +5,39 @@
   "primaryCtaHref": "/quiz/",
   "secondaryCta": "Browse all cards",
   "secondaryCtaHref": "/catalog/",
-  "cardLabel": "Yours, not sponsored.",
+  "toolsHeading": "Free tools, no login required",
+  "tools": [
+    {
+      "title": "MCC & QR Checker",
+      "text": "Spot wallet-load, rent, and fuel exclusions before you pay.",
+      "href": "/mcc-checker/"
+    },
+    {
+      "title": "Lounge Checker",
+      "text": "Check lounge quotas and spend gates by issuer window.",
+      "href": "/lounge-checker/"
+    },
+    {
+      "title": "My Wallet Picker",
+      "text": "Pick the best card from your wallet for any purchase.",
+      "href": "/wallet-picker/"
+    },
+    {
+      "title": "Value Calculator",
+      "text": "Estimate net annual rewards after joining and renewal fees.",
+      "href": "/calculator/"
+    },
+    {
+      "title": "Reward & Transfer Calculator",
+      "text": "Compare points value across airline and hotel partners.",
+      "href": "/reward-calculator/"
+    },
+    {
+      "title": "Card Change Alerts",
+      "text": "Track fee hikes, reward caps, and card devaluations.",
+      "href": "/alerts/"
+    }
+  ],
   "categoriesHeading": "What matters to you?",
   "categoriesMoreLabel": "Show more categories",
   "categoriesMoreHref": "/catalog/#categories",

@@ -22,6 +22,13 @@ def render_homepage_copy(cards, origin, discovery_html=''):
         f'</a>'
         for item in COPY['categories']
     )
+    tools = ''.join(
+        f'<a class="hm-tool" href="{origin}{esc(item["href"])}">'
+        f'<b>{esc(item["title"])}</b>'
+        f'<span>{esc(item["text"])}</span>'
+        f'</a>'
+        for item in COPY['tools']
+    )
     comparisons = ''.join(
         f'<a href="{origin}{esc(item["href"])}">{esc(item["label"])}</a>'
         for item in COPY['comparisons']
@@ -43,7 +50,10 @@ def render_homepage_copy(cards, origin, discovery_html=''):
         f'<a class="hm-pill" href="{origin}{esc(COPY["primaryCtaHref"])}">{esc(COPY["primaryCta"])}</a>'
         f'<a href="{origin}{esc(COPY["secondaryCtaHref"])}">{esc(COPY["secondaryCta"])} ›</a>'
         f'</div>'
-        f'<div class="hm-card" aria-hidden="true"><i></i><span>{esc(COPY["cardLabel"])}</span></div>'
+        f'<div class="hm-tools" aria-label="{esc(COPY["toolsHeading"])}">'
+        f'<p class="hm-tools-label">{esc(COPY["toolsHeading"])}</p>'
+        f'<div class="hm-tools-grid">{tools}</div>'
+        f'</div>'
         f'</section>'
         f'<section class="hm-soft" aria-labelledby="home-categories-title">'
         f'<h2 id="home-categories-title">{esc(COPY["categoriesHeading"])}</h2>'

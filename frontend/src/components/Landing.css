@@ -131,31 +131,89 @@
   transform: scale(0.98);
 }
 
-.home-minimal .hm-card {
-  position: relative;
-  width: min(440px, 90%);
-  aspect-ratio: 1.586;
-  margin: 64px auto 0;
-  border-radius: 22px;
-  padding: 32px;
-  background: linear-gradient(140deg, #2a8cff, #0a3f91 45%, #04142f);
-  box-shadow: 0 60px 80px -40px #0a3f9199;
+.home-minimal .hm-tools {
+  max-width: 980px;
+  margin: 48px auto 0;
 }
 
-.home-minimal .hm-card i {
-  display: block;
-  width: 52px;
-  height: 39px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #f6e3ad, #b8944c);
+.home-minimal .hm-tools-label {
+  margin: 0 0 16px;
+  color: var(--hm-mute);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: center;
 }
 
-.home-minimal .hm-card span {
-  position: absolute;
-  left: 32px;
-  bottom: 26px;
-  color: #fff;
-  letter-spacing: 0.04em;
+.home-minimal .hm-tools-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .home-minimal .hm-tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (min-width: 960px) {
+  .home-minimal .hm-tools-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.home-minimal .hm-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 22px;
+  border-radius: 20px;
+  border: 1px solid #e5e8ef;
+  background: var(--hm-soft);
+  color: var(--hm-ink);
+  text-decoration: none;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.home-minimal .hm-tool:hover {
+  transform: translateY(-1px);
+  background: var(--hm-bg);
+  border-color: #c5d6f0;
+  box-shadow: 0 14px 28px -24px rgba(17, 19, 24, 0.32);
+  text-decoration: none;
+}
+
+.home-minimal .hm-tool b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 1.02rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--hm-ink);
+}
+
+.home-minimal .hm-tool b::after {
+  content: "›";
+  color: var(--hm-blue);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1;
+  flex: none;
+}
+
+.home-minimal .hm-tool:hover b {
+  color: var(--hm-blue);
+}
+
+.home-minimal .hm-tool span {
+  color: var(--hm-mute);
+  font-size: 0.9rem;
+  line-height: 1.42;
 }
 
 .home-minimal .hm-soft {
@@ -261,14 +319,12 @@
     padding-top: 40px;
   }
 
-  .home-minimal .hm-card {
-    margin-top: 44px;
-    padding: 24px;
+  .home-minimal .hm-tools {
+    margin-top: 36px;
   }
 
-  .home-minimal .hm-card span {
-    left: 24px;
-    bottom: 20px;
+  .home-minimal .hm-tool {
+    padding: 18px 20px;
   }
 
   .home-minimal .hm-tile {
