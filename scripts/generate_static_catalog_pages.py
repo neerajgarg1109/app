@@ -94,7 +94,10 @@ def card_meta_description(card):
     suffix = f". Annual fee {fee}. Check caps."
     reward_budget = max(22, 158 - len(prefix) - len(suffix))
     reward = compact_copy(card.get("rewardLine") or "see listed benefits", reward_budget)
-    return compact_copy(prefix + reward + suffix, 160)
+    desc = compact_copy(prefix + reward + suffix, 160)
+    if len(desc) < 105:
+        desc = compact_copy(desc + " Compare exclusions, waiver spend and issuer terms.", 160)
+    return desc
 
 
 def card_editorial_summary(card):
@@ -854,13 +857,43 @@ for issuer in issuers:
             '<thead><tr><th scope="col">Card</th><th scope="col">Joining fee</th><th scope="col">Renewal terms</th><th scope="col">Source checked</th></tr></thead>'
             f'<tbody>{fee_rows}</tbody></table></div>'
         )
+    open_count = sum(1 for card in matches if card.get("active", True) and card.get("applicationsOpen", True) and not restricted_access(card))
+    known_fees = sorted(card["annualFeeAmount"] for card in matches if card.get("annualFeeAmount") is not None)
+    if not known_fees:
+        fee_range = "Check issuer terms"
+    elif known_fees[0] == known_fees[-1]:
+        fee_range = "₹0 (no annual fee)" if known_fees[0] == 0 else f"₹{known_fees[0]:,} + 18% GST"
+    else:
+        low = "₹0" if known_fees[0] == 0 else f"₹{known_fees[0]:,}"
+        fee_range = f"{low} – ₹{known_fees[-1]:,} + 18% GST"
+    issuer_cats = [cat for cat in CATEGORIES if category_counts[cat["id"]] >= 3 and any(category_match(card, cat) for card in matches)][:5]
+    issuer_cat_links = " · ".join(f'<a href="{ORIGIN}/categories/{cat["id"]}/">{html.escape(cat["label"])}</a>' for cat in issuer_cats)
+    issuer_cat_line = f'<p>Categories covered: {issuer_cat_links}.</p>' if issuer_cat_links else ''
+    issuer_latest = max((card.get("verifiedOn") or "" for card in matches), default="")
+    issuer_check_line = f'<dt>Latest source check</dt><dd>{time_tag(issuer_latest)}</dd>' if issuer_latest else ''
+    issuer_snapshot = (
+        '<section class="card" aria-label="Issuer summary"><dl class="card-facts">'
+        f'<div><dt>Cards tracked</dt><dd>{count} ({open_count} open for general applications)</dd></div>'
+        f'<div><dt>Annual fee range</dt><dd>{html.escape(fee_range)}</dd></div>'
+        f'{f"<div>{issuer_check_line}</div>" if issuer_check_line else ""}'
+        '</dl></section>'
+    )
+    issuer_tools = f'<p class="muted">Compare options side by side in the <a href="{ORIGIN}/compare/">card comparison hub</a>, check annual net value in the <a href="{ORIGIN}/calculator/">value calculator</a>, verify merchant codes in the <a href="{ORIGIN}/mcc-checker/">MCC &amp; QR checker</a>, or review official support channels on <a href="{ORIGIN}/help/issuers/">issuer contacts &amp; closure help</a>.</p>'
     body = f'''<nav class="card-breadcrumb" aria-label="Breadcrumb"><a href="{ORIGIN}/catalog/">Credit cards</a> / {html.escape(issuer)}</nav>
 <h1>{html.escape(issuer)} credit cards</h1>
 <p>We track {count} {"card" if count == 1 else "cards"} from {html.escape(issuer)}. Follow a review date to check the issuer’s terms for that exact variant.{closure_link}</p>
-{jump_html}{summary_table}
-{card_links(matches, "issuers-" + issuer_slug, placeholder=issuer_placeholder, show_issuer=False, initial_limit=24)}'''
+{issuer_snapshot}{issuer_cat_line}{jump_html}{summary_table}
+{card_links(matches, "issuers-" + issuer_slug, placeholder=issuer_placeholder, show_issuer=False, initial_limit=24)}{issuer_tools}'''
     write(Path("issuers") / issuer_slug, page(f"{issuer} credit cards | FindMyBest.cards", description, f'{ORIGIN}/issuers/{issuer_slug}/', destination, body))
 
+GUIDE_FOR_CATEGORY = {
+    "cashback": ("best-cashback-credit-cards-india", "Best cashback credit cards in India (2026)"),
+    "lifetime-free": ("best-lifetime-free-credit-cards-india", "Best lifetime-free credit cards in India (2026)"),
+    "travel": ("best-travel-credit-cards-india", "Best travel credit cards in India (2026)"),
+    "fuel": ("best-fuel-credit-cards-india", "Best fuel credit cards in India (2026)"),
+    "rupay-upi": ("best-rupay-upi-credit-cards-india", "Best RuPay credit cards for UPI in India (2026)"),
+    "beginner": ("best-first-credit-cards-india", "Best first credit cards in India (2026)"),
+}
 published_categories = []
 for category in CATEGORIES:
     matches = [card for card in CARDS if category_match(card, category)]
@@ -874,15 +907,30 @@ for category in CATEGORIES:
     cat_placeholder = f"e.g. {matches[0].get('shortName') or matches[0]['name']}" if matches else "e.g. SBI Cashback"
     latest_check = max((card.get("verifiedOn") or "" for card in matches), default="")
     checked_meta = f' · Latest source check {time_tag(latest_check)}' if latest_check else ''
+    intent_callout = ""
+    if category["id"] in GUIDE_FOR_CATEGORY:
+        g_slug, g_label = GUIDE_FOR_CATEGORY[category["id"]]
+        intent_callout = f'<p>Looking for a curated shortlist and worked rupee math first? Read <a href="{ORIGIN}/guides/{g_slug}/">{html.escape(g_label)}</a>.</p>'
+        cat_h1 = f'All {category_title(category)} in India'
+        cat_page_title = f'All {category_title(category)} in India: List | FindMyBest'
+        if len(cat_page_title) > 60:
+            cat_page_title = f'All {category_title(category)} in India | FindMyBest'
+    elif category["id"] == "domestic-lounge":
+        intent_callout = f'<p>Comparing international lounge access too? Browse <a href="{ORIGIN}/lounges/">all airport lounge credit cards</a>, or verify your spend window in the <a href="{ORIGIN}/lounge-checker/">lounge access checker</a>.</p>'
+        cat_h1 = "Domestic airport lounge cards & spend thresholds"
+        cat_page_title = "Domestic lounge cards & spend rules | FindMyBest.cards"
+    else:
+        cat_h1 = f'{category_title(category)} in India'
+        cat_page_title = f'{category_title(category)} in India | FindMyBest.cards'
+        if len(cat_page_title) > 60:
+            cat_page_title = f'{category_title(category)} in India | FindMyBest'
+    cat_tools_line = f'<p class="muted">Spot excluded merchant categories with the <a href="{ORIGIN}/mcc-checker/">MCC &amp; QR checker</a>, compare lounge spend windows in the <a href="{ORIGIN}/lounge-checker/">lounge checker</a>, or track recent issuer revisions on <a href="{ORIGIN}/guides/news/">card news &amp; rule updates</a>.</p>'
     body = (f'<nav class="card-breadcrumb" aria-label="Breadcrumb"><a href="{ORIGIN}/catalog/">Credit cards</a> / {html.escape(category_title(category))}</nav>'
-            f'<h1>{html.escape(category_title(category))} in India</h1><p>{html.escape(description)}</p>'
+            f'<h1>{html.escape(cat_h1)}</h1><p>{html.escape(description)}</p>{intent_callout}'
             f'<div class="page-jumps"><a href="#card-list">See {len(matches)} matching cards ↓</a></div>'
             f'{category_research(category["id"], ORIGIN)}{examples}'
             f'<p class="muted">Details checked against issuer or official partner sources{checked_meta}.</p>'
-            f'{card_links(matches, "categories-" + category["id"], placeholder=cat_placeholder, initial_limit=24)}')
-    cat_page_title = f'{category_title(category)} in India | FindMyBest.cards'
-    if len(cat_page_title) > 60:
-        cat_page_title = f'{category_title(category)} in India | FindMyBest'
+            f'{card_links(matches, "categories-" + category["id"], placeholder=cat_placeholder, initial_limit=24)}{cat_tools_line}')
     write(Path("categories") / category["id"], page(cat_page_title, description, f'{ORIGIN}/categories/{category["id"]}/', destination, body))
 
 comparison_links = []
@@ -1037,9 +1085,9 @@ updates_body = f'''<h1>FindMyBest.cards catalogue source-check history</h1>
 write(Path("updates"), page("Indian credit card catalogue updates | FindMyBest.cards", updates_description, f"{ORIGIN}/updates/", f"{ORIGIN}/guides/news/", updates_body))
 
 lounge_cards = [card for card in CARDS if has_current_lounge(card)]
-lounge_description = f"Explore {len(lounge_cards)} Indian credit cards whose sourced catalogue details mention airport lounge access or lounge benefits."
-lounge_body = f'<h1>Airport lounge credit cards in India</h1><p>{html.escape(lounge_description)}</p><p><a class="cta cta--secondary" href="{ORIGIN}/lounge-checker/">Check spend thresholds in Lounge Checker →</a></p><p class="muted">Access rules can depend on airport, terminal, network, spend thresholds and quarterly limits. Confirm current eligibility in the linked issuer terms before travelling.</p>{card_links(lounge_cards, "lounges", placeholder="e.g. HDFC Regalia Gold", initial_limit=24)}'
-write(Path("lounges"), page("Airport lounge credit cards in India | FindMyBest.cards", lounge_description, f"{ORIGIN}/lounges/", f"{ORIGIN}/categories/travel/", lounge_body))
+lounge_description = f"Complete directory of {len(lounge_cards)} Indian credit cards mentioning domestic or international airport lounge access, with visit caps and spend rules."
+lounge_body = f'<h1>All airport lounge credit cards (domestic &amp; international)</h1><p>{html.escape(lounge_description)}</p><p>Need domestic-only spend rules? See <a href="{ORIGIN}/categories/domestic-lounge/">domestic airport lounge cards &amp; spend thresholds</a>.</p><p><a class="cta cta--secondary" href="{ORIGIN}/lounge-checker/">Check spend thresholds in Lounge Checker →</a></p><p class="muted">Access rules can depend on airport, terminal, network, spend thresholds and quarterly limits. Confirm current eligibility in the linked issuer terms before travelling.</p>{card_links(lounge_cards, "lounges", placeholder="e.g. HDFC Regalia Gold", initial_limit=24)}'
+write(Path("lounges"), page("All airport lounge cards in India: Directory | FindMyBest", lounge_description, f"{ORIGIN}/lounges/", f"{ORIGIN}/categories/travel/", lounge_body))
 
 restricted_cards = [(card, access) for card in CARDS
                     if (access := restricted_access(card)) and access["accessType"] == "invite-only"]
@@ -1049,15 +1097,16 @@ restricted_rows = "".join(
     f'<td>{html.escape(fee_copy(card))}</td><td>{time_tag(card.get("verifiedOn"))}</td></tr>'
     for card, access in restricted_cards
 )
-restricted_description = f"Research {len(restricted_cards)} invitation-only Indian credit cards with issuer-confirmed invitation requirements."
-restricted_body = f'''<h1>Invite-only credit cards in India</h1><p>{html.escape(restricted_description)}</p>
+restricted_description = f"Directory of {len(restricted_cards)} invitation-only Indian credit cards with issuer-confirmed access rules, annual fees plus 18% GST and checked dates."
+restricted_body = f'''<h1>Invite-only credit card directory (India)</h1><p>{html.escape(restricted_description)}</p>
+<p>Not sure how invitation, relationship and partner routes differ? Read <a href="{ORIGIN}/guides/invite-only-credit-cards/">how invite-only credit cards work in India</a>.</p>
 <p class="muted">These cards are excluded from the FindMyBest.cards general quiz because access cannot be assumed. An invitation, relationship or listed customer segment does not guarantee approval; the issuing bank decides eligibility.</p>
 <div class="table-scroll"><table><caption>Invitation-only cards tracked in the catalogue</caption><thead><tr><th scope="col">Card</th><th scope="col">Issuer</th><th scope="col">Access route</th><th scope="col">Annual fee</th><th scope="col">Checked</th></tr></thead><tbody>{restricted_rows}</tbody></table></div>'''
-write(Path("restricted-cards"), page("Invite-only credit cards in India | FindMyBest.cards", restricted_description, f"{ORIGIN}/restricted-cards/", f"{ORIGIN}/guides/invite-only-credit-cards/", restricted_body))
+write(Path("restricted-cards"), page("Invite-only card directory in India | FindMyBest.cards", restricted_description, f"{ORIGIN}/restricted-cards/", f"{ORIGIN}/guides/invite-only-credit-cards/", restricted_body))
 
 guides = [
     ("new-credit-cards", "New credit cards and benefit changes in India", "Track Indian card announcements and issuer changes, with availability status, checked dates and links to original notices.", f"{ORIGIN}/guides/news/", "Use the issuer’s live application page for availability and the original notice for exact terms and effective dates."),
-    ("invite-only-credit-cards", "Invite-only credit cards in India", "Learn how invitation-only, relationship-based and partner-channel access differs, and what to verify before pursuing a card offer.", f"{ORIGIN}/restricted-cards/", "Ask the issuer to confirm the access route, product variant, fees and eligibility before relying on an invitation or partner offer."),
+    ("invite-only-credit-cards", "How invite-only credit cards work in India", "Learn how invitation-only, relationship-based and partner-channel access differs, and what to verify before pursuing a card offer.", f"{ORIGIN}/restricted-cards/", "Ask the issuer to confirm the access route, product variant, fees and eligibility before relying on an invitation or partner offer."),
     ("close-credit-card-india", "How to close a credit card in India", "Learn the RBI closure timeline, delay penalty, steps to make a written request and how to escalate if your issuer does not close the account.", f"{ORIGIN}/guides/", "Pay or transfer outstanding balances, redeem rewards that may expire, use the issuer’s official closure channel and retain the closure acknowledgement. Never share an OTP, PIN or CVV with a caller."),
 ]
 guide_posts = []
@@ -1156,7 +1205,9 @@ for guide_slug, guide_title, category_id, guidance in editorial_guides:
     opening = cashback_spending_examples(ORIGIN) if is_cashback else f'<h2>How to choose</h2><p>{html.escape(guidance)}</p>'
     shortlist_heading = "<h2>What to check for each shortlisted card</h2>" if is_cashback else ""
     shortlist_cards = card_links(shortlist, guide_slug, notes=CASHBACK_CHECKS if is_cashback else None)
+    full_cat_count = sum(1 for card in CARDS if category_match(card, definition))
     body = f'''<h1>{html.escape(guide_title)}</h1><p>{html.escape(description)}</p>
+<p>Want to filter every tracked card in this category? <a href="{destination}">Browse all {full_cat_count} {html.escape(category_title(definition).lower())} →</a></p>
 {opening}
 {choosing_section(category_id)}
 {cashback_card_comparison(ORIGIN) if is_cashback else ""}
@@ -1319,12 +1370,36 @@ reward_calculator_body = f'''<h1>Reward &amp; transfer partner calculator</h1>
 reward_calculator_schema = {"@context": "https://schema.org", "@type": "WebApplication", "name": "FindMyBest.cards Reward & Transfer Calculator", "url": f"{ORIGIN}/reward-calculator/", "description": "Compare estimated points, cashback and airline or hotel transfer values for a transaction on cards you already hold.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript to run the interactive reward and transfer calculator.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": ORG_SCHEMA}
 write(Path("reward-calculator"), page("Credit card rewards & transfer calculator | FindMyBest.cards", "Compare estimated points, cashback and airline or hotel transfer values for a transaction on cards you already hold.", f"{ORIGIN}/reward-calculator/", f"{ORIGIN}/reward-calculator/", reward_calculator_body, structured_data=reward_calculator_schema, include_affiliate=False))
 
+TOP_INDIAN_MCC_CODES = [
+    "5411", "5499", "5462", "5812", "5814", "5813", "5541", "5542", "5172", "5983",
+    "4900", "4814", "4816", "4899", "6300", "5960", "6513", "9311", "9399", "9222",
+    "6540", "6011", "6012", "6051", "6211", "5944", "8211", "8220", "8299", "4111",
+    "4112", "4121", "4131", "4784", "4511", "4722", "7011", "5311", "5732", "5912",
+]
+_node_bin = os.environ.get("CARDIQ_NODE_BIN") or shutil.which("node")
+_mcc_uri = (ROOT / "frontend/src/data/indianMccCodes.js").as_uri()
+_mcc_dump = subprocess.run(
+    [_node_bin, "--input-type=module", "-e", f"import {{ INDIAN_MCC_CODES }} from '{_mcc_uri}'; console.log(JSON.stringify(INDIAN_MCC_CODES));"],
+    text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True, cwd=ROOT,
+)
+_mcc_by_code = {item["code"]: item for item in json.loads(_mcc_dump.stdout)}
+_top_mcc_rows = "".join(
+    f'<tr><th scope="row"><code>{html.escape(_mcc_by_code[code]["code"])}</code></th>'
+    f'<td>{html.escape(_mcc_by_code[code]["name"])}</td>'
+    f'<td>{html.escape(_mcc_by_code[code]["bucket"])}</td>'
+    f'<td>{html.escape(_mcc_by_code[code]["riskLabel"])}</td></tr>'
+    for code in TOP_INDIAN_MCC_CODES if code in _mcc_by_code
+)
 mcc_checker_body = f'''<h1>Indian MCC &amp; QR Code Checker</h1>
 <p>Scan a static UPI or BharatQR code in your browser, paste its text payload, or search common Indian merchant category codes by number or keyword.</p>
 <p class="card"><strong>100% Private:</strong> QR images and live camera frames are decoded locally in your browser. Nothing is uploaded to any server. Camera access is optional; image upload, drag-and-drop, paste and manual lookup remain available.</p>
 <section class="card" aria-label="MCC and QR code checker">{embedded_tool("mcc-checker", "On-device Indian MCC and QR Code Checker", 1050)}</section>
 <h2>How to read the result</h2><p>UPI payloads may include a merchant category (mc), payee name (pn), VPA (pa), amount (am) and organisation ID (orgid). BharatQR / EMVCo TLV payloads can include MCC tag 52, merchant name tag 59 and city tag 60. Some personal or aggregator QRs omit MCC, and dynamic gateway URLs do not encode the final checkout category.</p>
 <p>Static UPI and BharatQR codes may encode the merchant’s registered MCC. Rare PSP routing differences can change the category presented at settlement. MCC labels follow network references such as the <a href="https://usa.visa.com/content/dam/VCOM/download/merchants/visa-merchant-data-standards-manual.pdf">Visa Merchant Data Standards Manual</a>. The result is indicative; card-specific caps, exclusions, surcharges and issuer terms determine final reward eligibility.</p>
+<section aria-labelledby="top-mcc-heading"><h2 id="top-mcc-heading">Top 40 Indian credit card MCC codes</h2>
+<p>Quick reference for the merchant category codes that most often trigger cashback exclusions, reward caps or issuer surcharges in India (fuel, utilities, rent, wallet loads, insurance, education, jewellery and government tax).</p>
+<div class="table-scroll"><table><caption>40 frequently checked Indian MCC codes and typical card treatment</caption><thead><tr><th scope="col">MCC</th><th scope="col">Merchant category</th><th scope="col">Bucket</th><th scope="col">Typical reward / fee status</th></tr></thead><tbody>{_top_mcc_rows}</tbody></table></div>
+<p class="muted">*Standard reward eligible means the category is not broadly excluded across most Indian cards; issuer-specific caps, merchant routing and exclusions still apply. Confirm in your card’s MITC before high-value spends.</p></section>
 <p><a href="{ORIGIN}/calculator/">Estimate annual card value after fees</a> · <a href="{ORIGIN}/reward-calculator/">Compare points and transfer values</a> · <a href="{ORIGIN}/wallet-picker/">Pick the best card in your wallet for a purchase</a> · <a href="{ORIGIN}/lounge-checker/">Check lounge access and spend criteria</a> · <a href="{ORIGIN}/compare/">Compare Indian credit cards</a> · <a href="{ORIGIN}/methodology/">Read our card research methodology</a></p>'''
 mcc_schema = {"@context": "https://schema.org", "@type": "WebApplication", "name": "FindMyBest.cards Indian MCC & QR Code Checker", "url": f"{ORIGIN}/mcc-checker/", "description": "Scan UPI and BharatQR codes privately in your browser, or search common Indian merchant category codes by code, merchant or spend category.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript for client-side QR decoding and MCC lookup.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": ORG_SCHEMA}
 write(Path("mcc-checker"), page("MCC Checker & QR Lookup | FindMyBest.cards", "Scan UPI and BharatQR codes privately in your browser, or search common Indian merchant category codes by code, merchant or spend category.", f"{ORIGIN}/mcc-checker/", f"{ORIGIN}/mcc-checker/", mcc_checker_body, structured_data=mcc_schema, include_affiliate=False))

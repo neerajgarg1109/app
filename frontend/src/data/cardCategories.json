@@ -10,7 +10,7 @@
   {
     "id": "rewards",
     "label": "Rewards",
-    "description": "Compare reward-point cards by earn rate, redemption currency, fees and important exclusions.",
+    "description": "Compare Indian reward-point credit cards by earn rate, redemption value, annual fee plus 18% GST, transfer partners and key exclusions.",
     "keywords": [
       "reward point",
       "rewards",
@@ -26,7 +26,7 @@
   {
     "id": "low-fee",
     "label": "Low annual fee",
-    "description": "Compare accessible cards charging no more than ₹500 annually before taxes and fee waivers.",
+    "description": "Compare accessible Indian credit cards charging ₹500 or less annually plus 18% GST before spend-based fee waivers and joining terms.",
     "annualFeeMax": 500
   },
   {
@@ -57,7 +57,7 @@
   {
     "id": "domestic-lounge",
     "label": "Domestic lounge",
-    "description": "Compare cards with domestic airport lounge access, including visit limits and spending conditions.",
+    "description": "Compare Indian credit cards with domestic airport lounge access, including quarterly visit limits, spend thresholds and settlement windows.",
     "keywords": [
       "domestic lounge",
       "airport lounge"
@@ -113,7 +113,7 @@
   {
     "id": "fuel",
     "label": "Fuel",
-    "description": "Compare fuel cards by accelerated rewards, surcharge waivers, eligible outlets and monthly caps.",
+    "description": "Compare Indian fuel credit cards by accelerated petrol rewards, surcharge waivers, eligible outlets, monthly caps and renewal-fee math.",
     "keywords": [
       "fuel",
       "petrol",
@@ -137,7 +137,7 @@
   {
     "id": "dining",
     "label": "Dining and food delivery",
-    "description": "Compare cards rewarding restaurants, dining memberships and food-delivery purchases.",
+    "description": "Compare Indian credit cards rewarding restaurants, dining memberships and food-delivery apps, including monthly caps, annual fees and exclusions.",
     "keywords": [
       "dining",
       "restaurant",
@@ -150,7 +150,7 @@
   {
     "id": "grocery",
     "label": "Grocery & Supermarket Credit Cards",
-    "description": "Compare cards offering accelerated rewards or cashback on supermarket and grocery purchases.",
+    "description": "Compare Indian credit cards offering accelerated cashback or points on supermarkets and grocery apps, with monthly caps and exclusions.",
     "keywords": [
       "grocery",
       "groceries",
@@ -171,7 +171,7 @@
   {
     "id": "entertainment",
     "label": "Movies and entertainment",
-    "description": "Compare cards providing movie offers, entertainment rewards and ticket-booking benefits.",
+    "description": "Compare Indian credit cards with movie offers, BookMyShow or PVR INOX discounts, entertainment rewards, monthly caps and annual fees.",
     "keywords": [
       "movie",
       "entertainment",
@@ -183,7 +183,7 @@
   {
     "id": "health-wellness",
     "label": "Health and wellness",
-    "description": "Compare cards offering pharmacy, healthcare, fitness or wellness-related rewards and privileges.",
+    "description": "Compare Indian credit cards offering pharmacy, healthcare, fitness and wellness rewards, alongside caps, exclusions and annual fees.",
     "keywords": [
       "health",
       "pharmacy",
@@ -250,13 +250,13 @@
   {
     "id": "fintech",
     "label": "Fintech & App-Based Credit Cards",
-    "description": "Compare app-led and fintech-partnered cards while clearly identifying the regulated issuing bank.",
+    "description": "Compare app-led and fintech-partnered Indian credit cards by fees, rewards and caps while clearly identifying the regulated issuing bank.",
     "fintech": true
   },
   {
     "id": "railway",
     "label": "Railway travel",
-    "description": "Compare cards offering railway booking rewards, IRCTC benefits or railway lounge access.",
+    "description": "Compare Indian credit cards offering IRCTC railway booking rewards, transaction-fee waivers, railway lounge visits and renewal-fee terms.",
     "keywords": [
       "railway",
       "irctc",
@@ -266,7 +266,7 @@
   {
     "id": "insurance",
     "label": "Insurance Payment Credit Cards",
-    "description": "Compare cards whose published terms address insurance spending, rewards or exclusions.",
+    "description": "Compare Indian credit cards whose published terms cover insurance-premium payments, reward caps, exclusions and applicable GST charges.",
     "keywords": [
       "insurance"
     ]
