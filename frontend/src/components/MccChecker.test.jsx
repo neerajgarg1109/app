@@ -33,8 +33,10 @@ async function submit(field, value) {
 
 test("keyboard lookup gives a choice for broad keywords and opens an exact result for a single match", async () => {
   expect(container.querySelector("header, nav, h1")).toBeNull();
+  expect(container.querySelector("#mcc-tab-scan").getAttribute("aria-selected")).toBe("true");
+  await act(async () => container.querySelector("#mcc-tab-search").click());
   const search = container.querySelector('[aria-label="Search MCC codes"]');
-  expect(search.labels[0].textContent).toMatch(/four-digit MCC/);
+  expect(search.labels[0].textContent).toMatch(/four-digit MCC/i);
   await submit(search, "grocery");
   expect(container.querySelector('[role="status"]').textContent).toMatch(/Choose a matching/);
   expect(document.activeElement).toBe(container.querySelector("#mcc-matches button"));
@@ -47,6 +49,7 @@ test("keyboard lookup gives a choice for broad keywords and opens an exact resul
 });
 
 test("annotates missing or invalid payloads, then clears the error when QR text is valid", async () => {
+  await act(async () => container.querySelector("#mcc-tab-paste").click());
   const field = container.querySelector("textarea");
   await submit(field, "");
   expect(document.getElementById(field.getAttribute("aria-describedby")).textContent).toMatch(/Paste QR text/);

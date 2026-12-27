@@ -439,6 +439,65 @@
     document.fonts?.ready.then(adaptTables);
   }
 
+  document.querySelectorAll('[data-mcc-directory]').forEach(section => {
+    const chips = section.querySelector('.mcc-filter-chips');
+    const rows = [...section.querySelectorAll('.mcc-ref-table tbody tr')];
+    const showMore = section.querySelector('[data-mcc-show-more]');
+    const countEl = section.querySelector('[data-mcc-count]');
+    if (!chips || !rows.length) return;
+    const PREVIEW_LIMIT = 12;
+    let activeFilter = 'all';
+    let expanded = false;
+    chips.hidden = false;
+
+    const matchesFilter = row => {
+      if (activeFilter === 'all') return true;
+      const risk = row.dataset.mccRisk || '';
+      const bucket = (row.dataset.mccBucket || '').toLowerCase();
+      if (activeFilter === 'watchout') return risk !== 'standard';
+      if (activeFilter === 'fuel') return bucket === 'fuel';
+      if (activeFilter === 'utilities') return bucket === 'utilities' || bucket === 'telecom';
+      if (activeFilter === 'rent') return bucket === 'rent';
+      if (activeFilter === 'grocery-dining') return bucket === 'grocery' || bucket === 'dining';
+      if (activeFilter === 'edu-tax') return bucket === 'education' || bucket === 'government' || bucket === 'insurance';
+      return true;
+    };
+
+    const render = () => {
+      const cap = (expanded || activeFilter !== 'all') ? Infinity : PREVIEW_LIMIT;
+      let matching = 0;
+      let shown = 0;
+      for (const row of rows) {
+        const hit = matchesFilter(row);
+        if (hit) matching++;
+        const show = hit && matching <= cap;
+        row.hidden = !show;
+        if (show) shown++;
+      }
+      chips.querySelectorAll('button').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.mccFilter === activeFilter));
+      });
+      if (countEl) {
+        countEl.textContent = shown < matching
+          ? `Showing ${shown} of ${matching} codes`
+          : `${matching} ${matching === 1 ? 'code' : 'codes'}`;
+      }
+      if (showMore) {
+        showMore.hidden = activeFilter !== 'all' || expanded || matching <= PREVIEW_LIMIT;
+        showMore.textContent = `Show all ${rows.length} codes`;
+      }
+    };
+
+    chips.addEventListener('click', event => {
+      const btn = event.target.closest('button[data-mcc-filter]');
+      if (!btn) return;
+      activeFilter = btn.dataset.mccFilter;
+      render();
+    });
+    showMore?.addEventListener('click', () => { expanded = true; render(); });
+    render();
+  });
+
   document.querySelectorAll('[data-copy-link]').forEach(button => {
     button.addEventListener('click', async () => {
       const field = button.nextElementSibling;

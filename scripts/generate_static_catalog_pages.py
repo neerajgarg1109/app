@@ -128,11 +128,11 @@ def reverse_comparison_slug(value):
     return f"{parts[1]}-vs-{parts[0]}" if len(parts) == 2 else None
 
 
-def social_links(title, canonical):
+def social_links(title, canonical, share_note="Send these sourced details to someone comparing cards."):
     clean = title if "findmybest.cards" in title.lower() else f"{title} — FindMyBest.cards"
     text = quote(clean, safe="")
     url = quote(canonical, safe="")
-    return f'''<section class="share"><h2>Share this page</h2><p>Send these sourced details to someone comparing cards.</p><div class="share-links">
+    return f'''<section class="share"><h2>Share this page</h2><p>{html.escape(share_note)}</p><div class="share-links">
 <a href="https://wa.me/?text={text}%20{url}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
 <a href="https://twitter.com/intent/tweet?text={text}&amp;url={url}" target="_blank" rel="noopener noreferrer">X</a>
 <a href="https://www.facebook.com/sharer/sharer.php?u={url}" target="_blank" rel="noopener noreferrer">Facebook</a>
@@ -141,7 +141,7 @@ def social_links(title, canonical):
 </div></section>'''
 
 
-def page(title, description, canonical, destination, body, image_url=None, structured_data=None, head_extra="", include_affiliate=True):
+def page(title, description, canonical, destination, body, image_url=None, structured_data=None, head_extra="", include_affiliate=True, share_note="Send these sourced details to someone comparing cards."):
     next_label = {
         f"{ORIGIN}/compare/": "Browse card comparisons",
         f"{ORIGIN}/catalog/": "Browse all cards",
@@ -205,7 +205,7 @@ def page(title, description, canonical, destination, body, image_url=None, struc
 <meta property="og:title" content="{html.escape(title, quote=True)}"><meta property="og:description" content="{html.escape(description, quote=True)}"><meta property="og:url" content="{html.escape(canonical, quote=True)}"><meta property="og:type" content="website"><meta property="og:site_name" content="FindMyBest.cards">{image_meta}<script type="application/ld+json">{schema_markup}</script>
 <style>body{{margin:0;background:#f3f5f9;color:#111318;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}}main,footer{{max-width:980px;margin:auto;padding:24px}}a{{color:#0862d0}}.nav-action{{border:1px solid #d5dbe6;border-radius:999px;background:#fff;color:#111318;padding:8px 14px;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}}.nav-action:hover{{border-color:#0862d0;color:#0862d0}}h1{{font-size:clamp(2rem,4.5vw,3rem);line-height:1.08;letter-spacing:-.035em;font-weight:700;color:#111318}}h2{{letter-spacing:-.025em;color:#111318}}.cta{{display:inline-block;background:#0862d0;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;transition:filter .16s ease}}.cta:hover{{filter:brightness(.93);text-decoration:none}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}}.card,.share{{background:#fff;border:1px solid #e5e8ef;border-radius:24px;padding:24px;box-shadow:0 2px 12px -6px rgba(17,19,24,.06)}}.share{{margin-top:28px}}.share-links{{display:flex;flex-wrap:wrap;gap:8px}}.share-links a,.share-links button{{border:1px solid #d5dbe6;border-radius:999px;background:#fff;color:#0862d0;padding:9px 16px;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}}.share-links a:hover,.share-links button:hover{{border-color:#0862d0;background:#f3f5f9;text-decoration:none}}.muted{{color:#626873}}li{{margin:7px 0}}@media(max-width:600px){{h1{{font-size:2rem}}.card,.share{{padding:18px;border-radius:20px}}}}{BRAND_CSS}{MAIN_NAV_CSS}{SEO_CSS}{FOOTER_CSS}</style>
 {render_public_assets(ORIGIN)}</head>
-<body><a class="skip-link" href="#main">Skip to content</a>{render_topbar(ORIGIN, canonical)}<main id="main" tabindex="-1">{body}{social_links(title, canonical)}<p><a class="cta" href="{html.escape(destination, quote=True)}">{next_label}</a></p><p class="page-jumps"><a href="#main">Back to top ↑</a></p></main>{render_footer(ORIGIN)}{affiliate_script}</body></html>'''
+<body><a class="skip-link" href="#main">Skip to content</a>{render_topbar(ORIGIN, canonical)}<main id="main" tabindex="-1">{body}{social_links(title, canonical, share_note)}<p><a class="cta" href="{html.escape(destination, quote=True)}">{next_label}</a></p><p class="page-jumps"><a href="#main">Back to top ↑</a></p></main>{render_footer(ORIGIN)}{affiliate_script}</body></html>'''
 
 
 def write(relative, contents):
@@ -1403,26 +1403,42 @@ _mcc_all = json.loads(_mcc_dump.stdout)
 }, ensure_ascii=False, indent=2) + "\n")
 _mcc_by_code = {item["code"]: item for item in _mcc_all}
 _top_mcc_rows = "".join(
-    f'<tr><th scope="row"><code>{html.escape(_mcc_by_code[code]["code"])}</code></th>'
-    f'<td>{html.escape(_mcc_by_code[code]["name"])}</td>'
-    f'<td>{html.escape(_mcc_by_code[code]["bucket"])}</td>'
-    f'<td>{html.escape(_mcc_by_code[code]["riskLabel"])}</td></tr>'
+    f'<tr data-mcc-risk="{html.escape(_mcc_by_code[code]["risk"], quote=True)}" data-mcc-bucket="{html.escape(_mcc_by_code[code]["bucket"], quote=True)}">'
+    f'<th scope="row"><code>{html.escape(_mcc_by_code[code]["code"])}</code></th>'
+    f'<td class="mcc-name-cell">{html.escape(_mcc_by_code[code]["name"])}</td>'
+    f'<td class="mcc-bucket-cell">{html.escape(_mcc_by_code[code]["bucket"])}</td>'
+    f'<td class="mcc-status-cell"><span class="mcc-pill mcc-pill--{"standard" if _mcc_by_code[code]["risk"] == "standard" else "watchout"}">{html.escape(_mcc_by_code[code]["riskLabel"])}</span></td></tr>'
     for code in TOP_INDIAN_MCC_CODES if code in _mcc_by_code
 )
-mcc_checker_body = f'''<h1>Indian MCC &amp; QR Code Checker</h1>
-<p>Scan a static UPI or BharatQR code in your browser, paste its text payload, or search common Indian merchant category codes by number or keyword.</p>
-<p class="card"><strong>100% Private:</strong> QR images and live camera frames are decoded locally in your browser. Nothing is uploaded to any server. Camera access is optional; image upload, drag-and-drop, paste and manual lookup remain available.</p>
-<section class="card" aria-label="MCC and QR code checker">{embedded_tool("mcc-checker", "On-device Indian MCC and QR Code Checker", 1050)}</section>
-<h2>How to read the result</h2><p>UPI payloads may include a merchant category (mc), payee name (pn), VPA (pa), amount (am) and organisation ID (orgid). BharatQR / EMVCo TLV payloads can include MCC tag 52, merchant name tag 59 and city tag 60. Some personal or aggregator QRs omit MCC, and dynamic gateway URLs do not encode the final checkout category.</p>
-<p>Static UPI and BharatQR codes may encode the merchant’s registered MCC. Rare PSP routing differences can change the category presented at settlement. MCC labels follow network references such as the <a href="https://usa.visa.com/content/dam/VCOM/download/merchants/visa-merchant-data-standards-manual.pdf">Visa Merchant Data Standards Manual</a>. The result is indicative; card-specific caps, exclusions, surcharges and issuer terms determine final reward eligibility.</p>
-<section aria-labelledby="top-mcc-heading"><h2 id="top-mcc-heading">Top 40 Indian credit card MCC codes</h2>
-<p>Quick reference for the merchant category codes that most often trigger cashback exclusions, reward caps or issuer surcharges in India (fuel, utilities, rent, wallet loads, insurance, education, jewellery and government tax).</p>
-<div class="table-scroll"><table><caption>40 frequently checked Indian MCC codes and typical card treatment</caption><thead><tr><th scope="col">MCC</th><th scope="col">Merchant category</th><th scope="col">Bucket</th><th scope="col">Typical reward / fee status</th></tr></thead><tbody>{_top_mcc_rows}</tbody></table></div>
-<p class="muted">*Standard reward eligible means the category is not broadly excluded across most Indian cards; issuer-specific caps, merchant routing and exclusions still apply. Confirm in your card’s MITC before high-value spends.</p>
-<p><a href="{ORIGIN}/indian-mcc-codes.json">Download open JSON dataset ({len(_mcc_all)} Indian MCC codes)</a> — free to cite or reuse with attribution to FindMyBest.cards.</p></section>
-<p><a href="{ORIGIN}/calculator/">Estimate annual card value after fees</a> · <a href="{ORIGIN}/reward-calculator/">Compare points and transfer values</a> · <a href="{ORIGIN}/wallet-picker/">Pick the best card in your wallet for a purchase</a> · <a href="{ORIGIN}/lounge-checker/">Check lounge access and spend criteria</a> · <a href="{ORIGIN}/compare/">Compare Indian credit cards</a> · <a href="{ORIGIN}/methodology/">Read our card research methodology</a></p>'''
+mcc_checker_body = f'''<section class="tool-hero">
+<h1>Indian MCC &amp; QR Code Checker</h1>
+<p class="tool-hero-sub">Scan a static UPI or BharatQR code, or look up any merchant category code.</p>
+<p class="tool-privacy-line">100% on-device · Nothing is uploaded to any server</p>
+</section>
+<section class="card" aria-label="MCC and QR code checker">{embedded_tool("mcc-checker", "On-device Indian MCC and QR Code Checker", 380)}</section>
+<section class="mcc-ref-card" aria-labelledby="top-mcc-heading" data-mcc-directory>
+<div class="mcc-ref-head"><h2 id="top-mcc-heading">Top 40 Indian credit card MCC codes</h2><p class="mcc-ref-count" data-mcc-count>40 codes</p></div>
+<p class="mcc-ref-intro">Frequently checked codes that trigger exclusions, reward caps or issuer surcharges in India.</p>
+<div class="mcc-filter-chips" role="group" aria-label="Filter MCC codes" hidden>
+<button type="button" data-mcc-filter="all" aria-pressed="true">All</button>
+<button type="button" data-mcc-filter="watchout" aria-pressed="false">Watchouts</button>
+<button type="button" data-mcc-filter="fuel" aria-pressed="false">Fuel</button>
+<button type="button" data-mcc-filter="utilities" aria-pressed="false">Utilities</button>
+<button type="button" data-mcc-filter="rent" aria-pressed="false">Rent</button>
+<button type="button" data-mcc-filter="grocery-dining" aria-pressed="false">Grocery &amp; Dining</button>
+<button type="button" data-mcc-filter="edu-tax" aria-pressed="false">Education &amp; Tax</button>
+</div>
+<div class="mcc-table-wrap"><table class="mcc-ref-table"><caption class="sr-only">40 frequently checked Indian MCC codes and typical card treatment</caption><thead><tr><th scope="col">MCC</th><th scope="col">Merchant category</th><th scope="col">Bucket</th><th scope="col">Typical status</th></tr></thead><tbody>{_top_mcc_rows}</tbody></table></div>
+<div class="mcc-ref-actions"><button type="button" class="mcc-show-more" data-mcc-show-more hidden>Show all 40 codes</button><a class="mcc-dataset-link" href="{ORIGIN}/indian-mcc-codes.json">Download open JSON dataset ({len(_mcc_all)} codes) ›</a></div>
+<p class="mcc-footnote">*Standard reward eligible means not broadly excluded across most Indian cards; issuer-specific caps, routing and exclusions still apply. Confirm in your card’s MITC.</p>
+</section>
+<details class="mcc-disclosure"><summary>How to read UPI &amp; BharatQR results</summary><div class="mcc-disclosure-body"><ul>
+<li><strong>UPI tags:</strong> Payloads may encode merchant category (<code>mc</code>), payee name (<code>pn</code>), VPA (<code>pa</code>), amount (<code>am</code>) and org ID (<code>orgid</code>).</li>
+<li><strong>BharatQR / EMVCo tags:</strong> Tag <code>52</code> carries MCC, tag <code>59</code> merchant name, and tag <code>60</code> city. Dynamic gateway QRs do not encode the final checkout MCC.</li>
+<li><strong>Indicative only:</strong> Settlement routing can occasionally differ from the QR label. References follow the <a href="https://usa.visa.com/content/dam/VCOM/download/merchants/visa-merchant-data-standards-manual.pdf">Visa Merchant Data Standards Manual</a>.</li>
+</ul></div></details>'''
 mcc_schema = {"@context": "https://schema.org", "@type": "WebApplication", "name": "FindMyBest.cards Indian MCC & QR Code Checker", "url": f"{ORIGIN}/mcc-checker/", "description": "Scan UPI and BharatQR codes privately in your browser, or search common Indian merchant category codes by code, merchant or spend category.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript for client-side QR decoding and MCC lookup.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": ORG_SCHEMA}
-write(Path("mcc-checker"), page("MCC Checker & QR Lookup | FindMyBest.cards", "Scan UPI and BharatQR codes privately in your browser, or search common Indian merchant category codes by code, merchant or spend category.", f"{ORIGIN}/mcc-checker/", f"{ORIGIN}/mcc-checker/", mcc_checker_body, structured_data=mcc_schema, include_affiliate=False))
+write(Path("mcc-checker"), page("MCC Checker & QR Lookup | FindMyBest.cards", "Scan UPI and BharatQR codes privately in your browser, or search common Indian merchant category codes by code, merchant or spend category.", f"{ORIGIN}/mcc-checker/", f"{ORIGIN}/mcc-checker/", mcc_checker_body, structured_data=mcc_schema, include_affiliate=False, share_note="Share this MCC & QR checker with someone checking card rewards or exclusions."))
 
 wallet_picker_body = f'''<h1>My Wallet: Best Card for This Spend</h1>
 <p>Choose cards you already hold, enter a purchase amount and category, and compare illustrative rewards alongside annual fees, reward caps and issuer watchouts. No login or account is needed.</p>
