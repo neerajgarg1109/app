@@ -77,8 +77,16 @@
       "title": "About FindMyBest.cards",
       "links": [
         {
+          "label": "About us",
+          "url": "/about/"
+        },
+        {
           "label": "Methodology & how we make money",
           "url": "/methodology/"
+        },
+        {
+          "label": "Follow on X (@findMyBestCards)",
+          "url": "https://x.com/findMyBestCards"
         }
       ]
     }

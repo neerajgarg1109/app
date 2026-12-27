@@ -1,5 +1,6 @@
 """Presentation-only fee wording; spending thresholds and rewards are never taxed."""
 from datetime import date
+from html import escape
 import re
 
 
@@ -13,6 +14,18 @@ def human_date(value):
         return f"{parsed.day} {parsed.strftime('%b %Y')}"
     except ValueError:
         return text
+
+
+def time_tag(value):
+    """Wrap ISO YYYY-MM-DD dates in semantic <time datetime='...'> markup."""
+    text = str(value or "").strip()
+    if not text:
+        return "date unavailable"
+    try:
+        iso = date.fromisoformat(text[:10]).isoformat()
+        return f'<time datetime="{iso}">{escape(human_date(iso))}</time>'
+    except ValueError:
+        return escape(text)
 
 
 def explicit_fee_tax(text):

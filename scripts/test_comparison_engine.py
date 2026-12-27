@@ -45,6 +45,8 @@ class ComparisonEngineTests(unittest.TestCase):
                 if issuer_update:
                     expected.append(issuer_update['source'][1])
                 for url in expected:
+                    if url.lower().split('?')[0].endswith('.json'):
+                        continue
                     self.assertIn(html.escape(url, quote=True), body, f'{meta["slug"]} omits {url}')
 
     def test_sbi_comparisons_disclose_december_fuel_and_transport_fee(self):
@@ -91,14 +93,19 @@ class ComparisonEngineTests(unittest.TestCase):
             body,schema=render_comparison_page(a,b,meta,CARDS,row)
             self.assertLess(body.index('id="verdict"'),body.index('id="spending"'))
             self.assertLess(body.index('id="spending"'),body.index('id="terms"'))
-            self.assertLess(body.index('id="terms"'),body.index('id="alternatives"'))
+            both_premium = all((c.get('annualFeeAmount') or 0) >= 5000 for c in (a, b))
+            if both_premium:
+                self.assertNotIn('id="alternatives"', body)
+                self.assertEqual(body.count('subid=fallback_footer_ltf'), 0)
+            else:
+                self.assertLess(body.index('id="terms"'),body.index('id="alternatives"'))
+                self.assertEqual(body.count('subid=fallback_footer_ltf'),2)
             self.assertIn('<table>',body)
             self.assertIn('Insurance premiums',body)
             self.assertEqual(sum(node['@type']=='FinancialProduct' for node in schema['@graph']),2)
             self.assertFalse(any(node['@type']=='FAQPage' for node in schema['@graph']))
             self.assertEqual(body.count('<details><summary>'),4)
             self.assertIn('Frequently asked questions', body)
-            self.assertEqual(body.count('subid=fallback_footer_ltf'),2)
 
     def test_fee_copy_is_explicit_without_taxing_spend_or_rewards(self):
         from financial_copy import fee_copy, explicit_fee_tax

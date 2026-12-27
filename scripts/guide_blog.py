@@ -48,10 +48,10 @@ def cover(post):
     return f'<div class="cover cover--{theme(post)}" aria-hidden="true"><span class="cover-kicker">THE FINDMYBEST.CARDS JOURNAL</span><div class="cover-orbit"></div><div class="cover-card cover-card--back"></div><div class="cover-card cover-card--front"><span class="cover-chip"></span><span>{labels[theme(post)]}</span><i>FindMyBest.cards</i></div></div>'
 
 
-def shell(title, description, canonical, content, origin, schema, script=''):
+def shell(title, description, canonical, content, origin, schema, script='', image_url=None, extra_schema=None):
     description = concise_description(description)
     styles = (TEMPLATES / 'guide-blog.css').read_text() + BRAND_CSS + MAIN_NAV_CSS + FOOTER_CSS
-    publisher = {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'email': 'hi@findmybest.cards', 'contactPoint': {'@type': 'ContactPoint', 'contactType': 'editorial feedback', 'email': 'hi@findmybest.cards'}}
+    publisher = {'@type': 'Organization', '@id': f'{origin}/#organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'email': 'hi@findmybest.cards', 'sameAs': ['https://x.com/findMyBestCards'], 'contactPoint': {'@type': 'ContactPoint', 'contactType': 'editorial feedback', 'email': 'hi@findmybest.cards'}}
     if '@graph' in schema:
         if not any(node.get('@type') == 'Organization' and node.get('name') == 'FindMyBest.cards' for node in schema['@graph']):
             schema['@graph'].append(publisher)
@@ -65,15 +65,21 @@ def shell(title, description, canonical, content, origin, schema, script=''):
         if set(node_types).intersection({'WebPage', 'CollectionPage', 'Article', 'BlogPosting', 'NewsArticle'}):
             node['description'] = description
     schema_json = json.dumps(schema, ensure_ascii=False).replace('<', '\\u003c')
+    extra_schema_tag = f'<script type="application/ld+json">{json.dumps(extra_schema, ensure_ascii=False).replace("<", "\\u003c")}</script>' if extra_schema else ''
     nodes = schema.get('@graph', [schema])
     og_type = 'article' if any(node.get('@type') in ('Article', 'BlogPosting', 'NewsArticle') for node in nodes) else 'website'
+    og_image = image_url or f'{origin}/og-default.png'
+    if og_image.startswith('/'):
+        og_image = origin + og_image
+    dims = '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if og_image.endswith('/og-default.png') else ''
     return f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="mitgo-verification" content="afed6872-2cee-4593-b36a-278c25c18a21" />
     <meta name="cuelinks-verification" content="VERIFY-CL-XDN19F2J">
 <link rel="icon" href="{origin}/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="{origin}/favicon.svg"><link rel="icon" type="image/png" sizes="48x48" href="{origin}/favicon-48.png"><link rel="apple-touch-icon" sizes="180x180" href="{origin}/apple-touch-icon.png">
 {font_links()}<title>{escape(title)}</title><meta name="description" content="{escape(description)}"><link rel="canonical" href="{escape(canonical)}">
-<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{escape(canonical)}"><meta property="og:type" content="{og_type}"><meta property="og:site_name" content="FindMyBest.cards"><meta name="twitter:card" content="summary">
-<script type="application/ld+json">{schema_json}</script><style>{styles}</style><link rel="stylesheet" href="{origin}/public-ui.css"><script defer src="{origin}/card-navigation-search.js"></script><script defer src="{origin}/public-ui.js"></script></head><body>
+<link rel="alternate" hreflang="en-IN" href="{escape(canonical)}"><link rel="alternate" hreflang="x-default" href="{escape(canonical)}">
+<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}"><meta property="og:url" content="{escape(canonical)}"><meta property="og:type" content="{og_type}"><meta property="og:site_name" content="FindMyBest.cards"><meta property="og:image" content="{escape(og_image)}">{dims}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{escape(og_image)}">
+<script type="application/ld+json">{schema_json}</script>{extra_schema_tag}<style>{styles}</style><link rel="stylesheet" href="{origin}/public-ui.css"><script defer src="{origin}/card-navigation-search.js"></script><script defer src="{origin}/public-ui.js"></script></head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header wrap">{render_brand(origin, 'Journal')}{render_search(origin)}{render_menu_toggle()}
 <button type="button" class="back-link" onclick="history.length &gt; 1 ? history.back() : location.href='{origin}/'">← Back</button></header>{render_navigation(origin, canonical, journal=True)}
@@ -148,20 +154,27 @@ def render_news_archive(origin, share):
 <p class="muted">{escape(item['availabilityNote'])}</p>
 {detail_sections}
 <h2>Issuer source</h2><ul>{source_links}</ul>
-<p class="muted">Checked {label}. Issuer terms control; verify the notice for your card.</p>
-<aside class="editorial-trust"><p>We separate the issuer’s effective date from our verification date. Reward and fee comparisons use the documented issuer terms and include applicable 18% GST in fee examples.</p><p><a href="{origin}/methodology/">Read our research and reward-value methodology</a> · <a href="mailto:hi@findmybest.cards">Send an editorial correction</a></p></aside>'''
+<p class="muted">Checked <time datetime="{checked.isoformat()}">{label}</time>. Issuer terms control; verify the notice for your card.</p>
+<aside class="editorial-trust"><p>We separate the issuer’s effective date from our verification date. Reward and fee comparisons use the documented issuer terms and include applicable 18% GST in fee examples.</p><p><a href="{origin}/about/">About FindMyBest.cards</a> · <a href="{origin}/methodology/">Read our research and reward-value methodology</a> · <a href="mailto:hi@findmybest.cards">Send an editorial correction</a></p></aside>'''
         post = {'slug': slug, 'title': title, 'description': description, 'url': canonical,
                 'destination': item['sourceUrl'], 'body': body, 'category': 'Card updates',
-                'standfirst': description,
+                'standfirst': description, 'verifiedOn': checked.isoformat(),
                 'schema': {'@context': 'https://schema.org', '@type': 'Article', 'headline': title,
-                           'description': description, 'url': canonical, 'dateModified': checked.isoformat(),
+                           'description': description, 'url': canonical,
+                           'datePublished': checked.isoformat(), 'dateModified': checked.isoformat(),
+                           'image': f'{origin}/og-default.png',
                            'author': {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/methodology/', 'email': 'hi@findmybest.cards'},
                            'publisher': {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'email': 'hi@findmybest.cards'}}}
         posts.append(post)
         cards.append(f'''<article class="post-card news-card"><div class="post-card-content"><div class="article-meta"><span>{escape(item['statusLabel'])}</span><time datetime="{checked.isoformat()}">Verified {label}</time></div><h2><a href="{canonical}">{escape(title)}</a></h2><p>{escape(description)}</p><a class="read-link" href="{canonical}">Read the update <span aria-hidden="true">→</span></a></div></article>''')
-    content = f'''<section class="journal-hero wrap"><p class="eyebrow">THE FINDMYBEST.CARDS JOURNAL</p><h1>Credit card news <span>&amp; rule updates</span></h1><p class="hero-description">Sourced card launches, upcoming changes and issuer notices, with checked dates and links to the original terms.</p></section><div class="wrap journal-content"><section class="article-library" data-directory="updates">{directory_controls("Search news and rule updates", "e.g. lounge access")}<div class="article-grid">{''.join(cards)}</div><p class="news-disclosure">Issuer terms remain authoritative. Dates show when FindMyBest.cards checked a source, not necessarily its effective date. Editorial corrections: <a href="mailto:hi@findmybest.cards">hi@findmybest.cards</a>.</p><section class="topic-clusters" aria-label="Explore credit card topics"><h2>Explore credit card topics</h2><ul><li><a href="{origin}/categories/cashback/">Compare cashback cards by rewards and annual fees</a></li><li><a href="{origin}/categories/travel/">Explore travel cards and lounge benefits</a></li><li><a href="{origin}/categories/online-shopping/">Browse online shopping and co-branded cards</a></li><li><a href="{origin}/compare/">Compare cards side by side</a></li><li><a href="{origin}/calculator/">Estimate annual value after fees and GST</a></li><li><a href="{origin}/reward-calculator/">Compare reward points and transfer values</a></li><li><a href="{origin}/mcc-checker/">Scan a UPI QR or search Indian merchant category codes</a></li><li><a href="{origin}/wallet-picker/">Pick the best card in your wallet for a purchase</a></li><li><a href="{origin}/lounge-checker/">Check lounge access and spend criteria by card</a></li></ul></section><aside class="editorial-trust"><p>We separate the issuer’s effective date from our verification date. Reward and fee comparisons use the documented issuer terms and include applicable 18% GST in fee examples.</p><p><a href="{origin}/methodology/">Read our research and reward-value methodology</a> · <a href="mailto:hi@findmybest.cards">Send an editorial correction</a></p></aside></section><div class="index-share">{share}</div></div>'''
+    content = f'''<section class="journal-hero wrap"><p class="eyebrow">THE FINDMYBEST.CARDS JOURNAL</p><h1>Credit card news <span>&amp; rule updates</span></h1><p class="hero-description">Sourced card launches, upcoming changes and issuer notices, with checked dates and links to the original terms.</p></section><div class="wrap journal-content"><section class="article-library" data-directory="updates">{directory_controls("Search news and rule updates", "e.g. lounge access")}<div class="article-grid">{''.join(cards)}</div><p class="news-disclosure">Issuer terms remain authoritative. Dates show when FindMyBest.cards checked a source, not necessarily its effective date. Editorial corrections: <a href="mailto:hi@findmybest.cards">hi@findmybest.cards</a>.</p><section class="topic-clusters" aria-label="Explore credit card topics"><h2>Explore credit card topics</h2><ul><li><a href="{origin}/categories/cashback/">Compare cashback cards by rewards and annual fees</a></li><li><a href="{origin}/categories/travel/">Explore travel cards and lounge benefits</a></li><li><a href="{origin}/categories/online-shopping/">Browse online shopping and co-branded cards</a></li><li><a href="{origin}/compare/">Compare cards side by side</a></li><li><a href="{origin}/calculator/">Estimate annual value after fees and GST</a></li><li><a href="{origin}/reward-calculator/">Compare reward points and transfer values</a></li><li><a href="{origin}/mcc-checker/">Scan a UPI QR or search Indian merchant category codes</a></li><li><a href="{origin}/wallet-picker/">Pick the best card in your wallet for a purchase</a></li><li><a href="{origin}/lounge-checker/">Check lounge access and spend criteria by card</a></li></ul></section><aside class="editorial-trust"><p>We separate the issuer’s effective date from our verification date. Reward and fee comparisons use the documented issuer terms and include applicable 18% GST in fee examples.</p><p><a href="{origin}/about/">About FindMyBest.cards</a> · <a href="{origin}/methodology/">Read our research and reward-value methodology</a> · <a href="mailto:hi@findmybest.cards">Send an editorial correction</a></p></aside></section><div class="index-share">{share}</div></div>'''
+    news_crumb = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{origin}/'},
+        {'@type': 'ListItem', 'position': 2, 'name': 'Guides & News', 'item': f'{origin}/guides/'},
+        {'@type': 'ListItem', 'position': 3, 'name': 'News & Updates', 'item': f'{origin}/guides/news/'},
+    ]}
     schema = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'Credit card news and rule updates | FindMyBest.cards', 'description': 'Sourced Indian credit card announcements and issuer rule changes.', 'url': f'{origin}/guides/news/', 'hasPart': [{'@type': 'Article', 'headline': p['title'], 'description': p['description'], 'url': p['url']} for p in posts]}
-    return shell('Credit card news & rule updates | FindMyBest.cards', 'Sourced Indian credit card announcements and issuer rule changes, with verified dates and links to official notices.', f'{origin}/guides/news/', content, origin, schema), posts
+    return shell('Credit card news & rule updates | FindMyBest', 'Sourced Indian credit card announcements and issuer rule changes, with verified dates and links to official notices.', f'{origin}/guides/news/', content, origin, schema, extra_schema=news_crumb), posts
 
 
 def render_index(posts, origin, share):
@@ -195,8 +208,12 @@ def render_index(posts, origin, share):
 <div class="article-grid">{cards}</div>{show_more}<div id="no-results" class="empty-state" hidden><h3>No guides found</h3><p>Try another topic or issuer.</p><button type="button" id="reset-search">Show all guides</button></div></section>
 <section class="editorial-note"><p class="eyebrow">A LITTLE CLARITY GOES A LONG WAY</p><h2>Useful advice, with the fine print.</h2><p>Our guides connect you to maintained card details and official issuer sources. Shortlists are editorial starting points, not approval promises or paid rankings.</p><a class="read-link" href="{origin}/methodology/">How we research cards <span aria-hidden="true">↗</span></a></section><div class="index-share">{share}</div></div>'''
     schema = {'@context': 'https://schema.org', '@type': 'Blog', 'name': 'FindMyBest.cards Journal', 'description': description, 'url': f'{origin}/guides/', 'blogPost': [{'@type': 'BlogPosting', 'headline': p['title'], 'url': p['url'], 'description': p['description']} for p in guide_only]}
+    guides_crumb = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{origin}/'},
+        {'@type': 'ListItem', 'position': 2, 'name': 'Guides & News', 'item': f'{origin}/guides/'},
+    ]}
     script = '<script>' + (TEMPLATES / 'guide-blog.js').read_text() + '</script>'
-    return shell('Credit Card Guides & Comparisons in India | FindMyBest.cards', description, f'{origin}/guides/', content, origin, schema, script)
+    return shell('Credit Card Guides & News (2026) | FindMyBest', description, f'{origin}/guides/', content, origin, schema, script, extra_schema=guides_crumb)
 
 
 def render_article(post, posts, origin, share):
@@ -233,18 +250,41 @@ def render_article(post, posts, origin, share):
     related.sort(key=lambda p: p['category'] != post['category'])
     related_cards = ''.join(article_card(p) for p in related[:3])
     action_label = 'Compare fees. Check exclusions. Choose for your usual spending.' if not closing else 'Check your balance. Follow the issuer’s closure process.'
-    checked_html = f'<span>·</span><span>Checked {escape(format_checked_date(post["verifiedOn"]))}</span>' if format_checked_date(post.get('verifiedOn')) else ''
-    content = f'''<article class="reading-wrap"><a class="breadcrumb" href="{back_url}">{back_label}</a><header class="article-header"><p class="eyebrow">{escape(post['category'])}</p><h1>{escape(post['title'])}</h1><p class="standfirst">{escape(explicit_fee_tax(post.get('standfirst', post['description'])))}</p><p class="guide-action-label">{escape(action_label)}</p><div class="byline"><span>By <a href="{origin}/methodology/"><strong>FindMyBest.cards editorial</strong></a></span><span>·</span><span>{minutes(body)} min read</span>{checked_html}</div></header><div class="prose">{body}</div>
+    checked_date = format_checked_date(post.get('verifiedOn'))
+    checked_iso = str(post.get('verifiedOn') or '')[:10]
+    checked_html = f'<span>·</span><span>Checked <time datetime="{escape(checked_iso)}">{escape(checked_date)}</time></span>' if checked_date else ''
+    content = f'''<article class="reading-wrap"><a class="breadcrumb" href="{back_url}">{back_label}</a><header class="article-header"><p class="eyebrow">{escape(post['category'])}</p><h1>{escape(post['title'])}</h1><p class="standfirst">{escape(explicit_fee_tax(post.get('standfirst', post['description'])))}</p><p class="guide-action-label">{escape(action_label)}</p><div class="byline"><span>By <a href="{origin}/about/"><strong>FindMyBest.cards editorial</strong></a></span><span>·</span><span>{minutes(body)} min read</span>{checked_html}</div></header><div class="prose">{body}</div>
 <div class="article-next"><p>Ready to put this into practice?</p><a class="nav-cta" href="{escape(post['destination'])}">{next_label} <span aria-hidden="true">↗</span></a></div>{share}</article>
 <section class="wrap related-posts" aria-labelledby="related-title"><p class="eyebrow">KEEP EXPLORING</p><h2 id="related-title">A few more good reads</h2><div class="article-grid">{related_cards}</div></section>'''
-    schema = post.get('schema') or {'@context': 'https://schema.org', '@type': 'Article', 'headline': post['title'], 'description': post['description'], 'url': post['url'], 'inLanguage': 'en-IN', 'author': {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'email': 'hi@findmybest.cards'}}
+    first_art = (post.get('artwork') or [{}])[0].get('url')
+    article_image = (origin + first_art if first_art.startswith('/') else first_art) if first_art else f'{origin}/og-default.png'
+    schema = post.get('schema') or {'@context': 'https://schema.org', '@type': 'Article', 'headline': post['title'], 'description': post['description'], 'url': post['url'], 'inLanguage': 'en-IN', 'author': {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/about/', 'email': 'hi@findmybest.cards', 'sameAs': ['https://x.com/findMyBestCards']}}
     nodes = schema.get('@graph', [schema])
     for node in nodes:
         if node.get('@type') in ('Article', 'BlogPosting', 'NewsArticle'):
-            node.setdefault('author', {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/methodology/'})
+            node.setdefault('author', {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/about/', 'sameAs': ['https://x.com/findMyBestCards']})
             node['author']['url'] = f'{origin}/methodology/'
-            node.setdefault('publisher', {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'email': 'hi@findmybest.cards'})
+            node.setdefault('publisher', {'@type': 'Organization', '@id': f'{origin}/#organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'email': 'hi@findmybest.cards', 'sameAs': ['https://x.com/findMyBestCards']})
             node.setdefault('mainEntityOfPage', {'@type': 'WebPage', '@id': post['url']})
             node.setdefault('inLanguage', 'en-IN')
-    title_suffix = ' | FindMyBest.cards' if post.get('category') == 'Card updates' else ' | FindMyBest.cards Guides'
-    return shell(post['title'] + title_suffix, post.get('standfirst', post['description']), post['url'], content, origin, schema)
+            node.setdefault('image', article_image)
+            if re.fullmatch(r'\d{4}-\d{2}-\d{2}', checked_iso):
+                node.setdefault('dateModified', checked_iso)
+                node.setdefault('datePublished', str(post.get('publishedOn') or checked_iso)[:10])
+    crumb_items = [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{origin}/'},
+        {'@type': 'ListItem', 'position': 2, 'name': 'Guides & News', 'item': f'{origin}/guides/'},
+    ]
+    if closing and post['slug'] != 'close-credit-card-india':
+        crumb_items.append({'@type': 'ListItem', 'position': 3, 'name': 'Close a credit card', 'item': f'{origin}/guides/close-credit-card-india/'})
+    elif post.get('category') == 'Card updates' and post['slug'] != 'new-credit-cards':
+        crumb_items.append({'@type': 'ListItem', 'position': 3, 'name': 'News & Updates', 'item': f'{origin}/guides/news/'})
+    crumb_items.append({'@type': 'ListItem', 'position': len(crumb_items) + 1, 'name': post['title'], 'item': post['url']})
+    article_crumb = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': crumb_items}
+    title_base = post['title']
+    if post['slug'].startswith('best-') and '2026' not in title_base and len(f'{title_base} (2026) | FindMyBest') <= 60:
+        title_base = f'{title_base} (2026)'
+    full_title = f'{title_base} | FindMyBest'
+    if len(full_title) > 60:
+        full_title = title_base[:60].rstrip(' :|-—')
+    return shell(full_title, post.get('standfirst', post['description']), post['url'], content, origin, schema, image_url=article_image, extra_schema=article_crumb)

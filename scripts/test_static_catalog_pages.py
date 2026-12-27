@@ -105,7 +105,7 @@ class Document(HTMLParser):
 
 
 def generated_pages():
-    roots = [BUILD / "cards", BUILD / "issuers", BUILD / "categories", BUILD / "catalog", BUILD / "methodology", BUILD / "quiz", BUILD / "calculator", BUILD / "reward-calculator", BUILD / "mcc-checker", BUILD / "wallet-picker", BUILD / "lounge-checker", BUILD / "alerts", BUILD / "help", BUILD / "compare", BUILD / "updates", BUILD / "lounges", BUILD / "restricted-cards", BUILD / "guides"]
+    roots = [BUILD / "about", BUILD / "cards", BUILD / "issuers", BUILD / "categories", BUILD / "catalog", BUILD / "methodology", BUILD / "quiz", BUILD / "calculator", BUILD / "reward-calculator", BUILD / "mcc-checker", BUILD / "wallet-picker", BUILD / "lounge-checker", BUILD / "alerts", BUILD / "help", BUILD / "compare", BUILD / "updates", BUILD / "lounges", BUILD / "restricted-cards", BUILD / "guides"]
     return [path for root in roots for path in root.rglob("index.html")] + [root / "index.html" for root in roots if (root / "index.html").exists()]
 
 
@@ -934,6 +934,7 @@ class StaticCatalogTests(unittest.TestCase):
             text = path.read_text()
             self.assertIn('<meta name="cuelinks-verification" content="VERIFY-CL-XDN19F2J"', text, path)
             if path not in (
+                BUILD / "about" / "index.html",
                 BUILD / "quiz" / "index.html",
                 BUILD / "calculator" / "index.html",
                 BUILD / "reward-calculator" / "index.html",
@@ -1234,7 +1235,7 @@ class StaticCatalogTests(unittest.TestCase):
             self.assertIn("From 1 December 2026", source)
             self.assertIn("MCCs 5172, 5541, 5542 and 5983", source)
             self.assertIn("https://www.sbicard.com/en/most-important-terms-and-conditions.page", source)
-            self.assertIn("Checked 16 Dec 2026 against linked issuer or partner sources", source)
+            self.assertIn('Checked <time datetime="2026-12-16">16 Dec 2026</time> against linked issuer or partner sources', source)
             self.assertIn("Do not count travel spend at the BPCL fuel rate", source)
 
     def test_sbi_elite_page_uses_current_milestones_caps_and_lounge_limits(self):
@@ -1257,7 +1258,7 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertIn("https://www.sbicard.com/en/cardholder-agreement.page", source)
         self.assertIn("https://www.sbicard.com/en/most-important-terms-and-conditions.page", source)
         self.assertIn("https://www.sbicard.com/en/faq/complimentary-priority-pass-membership.page", source)
-        self.assertIn("Checked 16 Dec 2026 against linked issuer or partner sources", source)
+        self.assertIn('Checked <time datetime="2026-12-16">16 Dec 2026</time> against linked issuer or partner sources', source)
         self.assertNotIn("1% illustrative effective value", source)
 
     def test_every_card_has_financial_product_schema_without_invalid_review_markup(self):

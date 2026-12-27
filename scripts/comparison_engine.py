@@ -7,7 +7,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from html import escape
 from pathlib import Path
 from urllib.parse import quote, urlencode
-from financial_copy import fee_copy, explicit_fee_tax, human_date
+from financial_copy import fee_copy, explicit_fee_tax, time_tag
 from priority_comparisons import CATEGORY_NOTES
 
 DATA = Path(__file__).with_name('data')
@@ -123,16 +123,16 @@ def generateComparisonSeoMeta(cardA, cardB, customOverride=None, origin='https:/
     slug = custom.get('slug', f'{cardA["id"]}-vs-{cardB["id"]}')
     suffix = "Fees, waiver rules and rewards"
     title = custom.get('title') or f'{a} vs {b}: {suffix}'
-    if not custom.get('title') and len(title) >= 65:
+    if not custom.get('title') and len(title) > 60:
         # Retain distinguishable product names before dropping the optional formula suffix.
         title = f'{a} vs {b}'
-        if len(title) >= 65:
+        if len(title) > 60:
             a = a[:27].rstrip(); b = b[:27].rstrip(); title = f'{a} vs {b}'
-    elif len(title) > 67:
+    elif len(title) > 60:
         # Maintained custom titles can age past the snippet budget too. Keep the
         # matchup and intent while dropping its redundant fee formula.
         title = f'{a} vs {b}: fees & rewards'
-        if len(title) > 67:
+        if len(title) > 60:
             title = f'{a} vs {b}'
     return {'title': title, 'metaDescription': f'Compare {a} and {b}: joining and renewal costs, reward rules, spending thresholds and exclusions with issuer sources.', 'h1': custom.get('h1', f'{a} vs {b}: fees, rewards and conditions'), 'canonicalUrl': f'{origin.rstrip("/")}/compare/{slug}/', 'slug': slug}
 
@@ -353,15 +353,15 @@ def render_comparison_page(left, right, meta, cards, custom=None, extra='', deci
     for index, card in enumerate((left,right)):
         facts = ''.join(f'<li>{escape(explicit_fee_tax(line))}</li>' for line in verdicts[index])
         boxes += f'<article class="card">{artwork(card)}<h3>Pick {escape(short_name(card))} if:</h3><ul>{facts}</ul><h4>FindMyBest.cards view</h4><p>{escape(explicit_fee_tax((card.get("editorial") or {}).get("summary",card.get("rewardLine",""))))}</p>{cta(card,pair,"verdict_box_card_a" if index==0 else "verdict_box_card_b",origin)}</article>'
-    mitc_dates = ', '.join(f'{short_name(c)}: {human_date(MITC.get(c["issuer"], {}).get("linkCheckedOn")) if MITC.get(c["issuer"], {}).get("linkCheckedOn") else "retrieval not confirmed"}' for c in (left,right))
-    dates = ', '.join(f'{short_name(c)}: {human_date(c.get("verifiedOn")) if c.get("verifiedOn") else "not verified"}' for c in (left,right))
+    mitc_dates = ', '.join(f'{escape(short_name(c))}: {time_tag(MITC.get(c["issuer"], {}).get("linkCheckedOn")) if MITC.get(c["issuer"], {}).get("linkCheckedOn") else "retrieval not confirmed"}' for c in (left,right))
+    dates = ', '.join(f'{escape(short_name(c))}: {time_tag(c.get("verifiedOn")) if c.get("verifiedOn") else "not verified"}' for c in (left,right))
     threshold = next((waiver(c) for c in (left, right) if waiver(c)), None)
     reward_text = ' '.join(str(c.get('rewardLine', '')) for c in (left, right)).lower()
     lead = ('Want cashback you can use without decoding points?' if 'cashback' in reward_text else 'Will these benefits earn back the fee you pay?')
     if threshold and not 'cashback' in reward_text:
         lead = f'Can your usual spending reach the {money(threshold).removesuffix(".00")} annual fee-waiver threshold?'
     verdict_note_html = f'<p>{escape(note)}</p>' if note.strip() != meta['metaDescription'].strip() else ''
-    verdict = f'<section id="verdict" class="comparison-block"><h2>10-second FindMyBest.cards verdict</h2><p class="muted">Key decision</p><h3>{escape(lead)}</h3>{verdict_note_html}<div class="grid">{boxes}</div><p class="muted">No sponsored ranking · Issuer record checked: {escape(dates)} · MITC link checked: {escape(mitc_dates)}. Link checks confirm document availability, not a full clause re-audit.</p></section>'
+    verdict = f'<section id="verdict" class="comparison-block"><h2>10-second FindMyBest.cards verdict</h2><p class="muted">Key decision</p><h3>{escape(lead)}</h3>{verdict_note_html}<div class="grid">{boxes}</div><p class="muted">No sponsored ranking · Issuer record checked: {dates} · MITC link checked: {mitc_dates}. Link checks confirm document availability, not a full clause re-audit.</p></section>'
 
     spending = spending_comparison(left, right, pair, origin)
 
@@ -400,7 +400,7 @@ def render_comparison_page(left, right, meta, cards, custom=None, extra='', deci
     unverified_note = (f'<p class="muted"><strong>Not verified for either card</strong> (check the linked issuer terms): {escape(", ".join(unverified_rows))}.</p>' if unverified_rows else '')
     faq_items=[(f'Which is better in 2026: {short_name(left)} or {short_name(right)}?',note),(f'What is the annual fee and waiver spend for {short_name(left)} vs {short_name(right)}?',' '.join(f'{short_name(c)}: {fee_copy(c)}; renewal threshold {money(waiver(c)) if waiver(c) is not None else "not verified / not applicable"}.' for c in (left,right))),(f'Does {short_name(left)} or {short_name(right)} require minimum spend for airport lounge access?',' '.join(f'{short_name(c)}: {known_text(c,["lounge"])}' for c in (left,right))),(f'Which card gives higher cashback on UPI, utilities, and online shopping?','The answer depends on eligible merchants, payment app, caps and reward redemption. Use a modelled scenario only where both cards have verified inputs. Unknown categories are not treated as zero rewards.')]
     faqs=''.join(f'<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q,a in faq_items)
-    exclusions=f'<section id="terms" class="comparison-block"><h2>Hidden exclusions, MITC and devaluation</h2><p>Not verified means unknown, not eligible or excluded. The sourced wording below distinguishes reward exclusions from waiver and lounge rules.</p><div class="table-scroll" role="region" aria-label="Card fees and exclusions" tabindex="0"><table><caption>Fees, reward restrictions and access rules</caption><thead><tr><th scope="col">Condition</th><th scope="col">{escape(left["name"])}</th><th scope="col">{escape(right["name"])}</th></tr></thead><tbody>{table}</tbody></table></div>{unverified_note}{extra}<h2>Frequently asked questions</h2>{faqs}<p class="muted">Last issuer-record check: {escape(dates)}. APR varies by customer profile; pay the full statement balance to avoid interest. <a href="{origin}/methodology/">Research and comparison methodology</a>.</p></section>'
+    exclusions=f'<section id="terms" class="comparison-block"><h2>Hidden exclusions, MITC and devaluation</h2><p>Not verified means unknown, not eligible or excluded. The sourced wording below distinguishes reward exclusions from waiver and lounge rules.</p><div class="table-scroll" role="region" aria-label="Card fees and exclusions" tabindex="0"><table><caption>Fees, reward restrictions and access rules</caption><thead><tr><th scope="col">Condition</th><th scope="col">{escape(left["name"])}</th><th scope="col">{escape(right["name"])}</th></tr></thead><tbody>{table}</tbody></table></div>{unverified_note}{extra}<h2>Frequently asked questions</h2>{faqs}<p class="muted">Last issuer-record check: {dates}. APR varies by customer profile; pay the full statement balance to avoid interest. <a href="{origin}/methodology/">Research and comparison methodology</a>.</p></section>'
     both_premium = all((c.get('annualFeeAmount') or 0) >= 5000 for c in (left, right))
     if both_premium:
         fallback = ''
@@ -416,7 +416,7 @@ def render_comparison_page(left, right, meta, cards, custom=None, extra='', deci
         fallback=f'<section id="alternatives" class="comparison-block"><h2>Application unsuccessful? Explore FD-backed and no-annual-fee alternatives</h2><p>Compare the deposit commitment, fees and eligibility. These are not guaranteed offers; KYC, income and issuer conditions still apply.</p><div class="grid">{"".join(alt_cards)}</div></section>'
     sticky=f'<div class="comparison-sticky">{cta(left,pair,"sticky_mobile_bar",origin,short_name(left))}{cta(right,pair,"sticky_mobile_bar",origin,short_name(right))}</div>'
     body=f'<nav aria-label="Breadcrumb"><a href="{origin}/">Home</a> / <a href="{origin}/compare/">Compare cards</a></nav><h1>{escape(meta["h1"])}</h1><nav class="page-jumps" aria-label="In this comparison"><a href="#verdict">Verdict</a><a href="#spending">Costs &amp; spending</a><a href="#terms">Exclusions</a><a href="#related-research-title">Related cards</a></nav><p>{escape(meta["metaDescription"])}</p>'+verdict+decision_extra+spending+exclusions+fallback+research_links+sticky
-    graph=[{'@type':'Organization','@id':origin+'/#organization','name':'FindMyBest.cards','url':origin+'/','email':'hi@findmybest.cards','contactPoint':{'@type':'ContactPoint','contactType':'editorial feedback','email':'hi@findmybest.cards'}},{'@type':'WebSite','@id':origin+'/#website','name':'FindMyBest.cards','url':origin+'/'},{'@type':'WebPage','@id':meta['canonicalUrl'],'url':meta['canonicalUrl'],'name':meta['title'],'description':meta['metaDescription'],'isPartOf':{'@id':origin+'/#website'}},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':name,'item':url} for i,(name,url) in enumerate([('Home',origin+'/'),('Compare Cards',origin+'/compare/'),(short_name(left)+' vs '+short_name(right),meta['canonicalUrl'])],1)]},{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i,'name':c['name'],'url':f'{origin}/cards/{c["id"]}/'} for i,c in enumerate((left,right),1)]}]
+    graph=[{'@type':'Organization','@id':origin+'/#organization','name':'FindMyBest.cards','url':origin+'/','email':'hi@findmybest.cards','sameAs':['https://x.com/findMyBestCards'],'contactPoint':{'@type':'ContactPoint','contactType':'editorial feedback','email':'hi@findmybest.cards'}},{'@type':'WebSite','@id':origin+'/#website','name':'FindMyBest.cards','url':origin+'/'},{'@type':'WebPage','@id':meta['canonicalUrl'],'url':meta['canonicalUrl'],'name':meta['title'],'description':meta['metaDescription'],'isPartOf':{'@id':origin+'/#website'}},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':name,'item':url} for i,(name,url) in enumerate([('Home',origin+'/'),('Compare Cards',origin+'/compare/'),(short_name(left)+' vs '+short_name(right),meta['canonicalUrl'])],1)]},{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i,'name':c['name'],'url':f'{origin}/cards/{c["id"]}/'} for i,c in enumerate((left,right),1)]}]
     for c in (left,right):
         node={'@type':'FinancialProduct','@id':f'{origin}/cards/{c["id"]}/#product','name':c['name'],'brand':{'@type':'Organization','name':c['issuer']},'feesAndCommissionsSpecification':fee_copy(c),'url':f'{origin}/cards/{c["id"]}/'}
         apr = c.get('annualPercentageRate', 45 if c['id'] == 'icici-amazon-pay-credit-card' else None)

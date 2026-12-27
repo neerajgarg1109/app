@@ -65,6 +65,8 @@ jobs:
           python3 ../scripts/test_comparison_engine.py
           node ../scripts/test_comparison_calculator.cjs
           python3 ../scripts/test_audit_seo.py
+      - name: Strip source maps before publishing to GitHub Pages
+        run: rm -f build/static/js/*.map build/static/css/*.map
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/build
