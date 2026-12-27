@@ -1500,8 +1500,18 @@ methodology_body = '''<h1>How FindMyBest.cards researches and ranks credit cards
 <h2>Sources and updates</h2><p>Fees, rewards, caps, exclusions and availability are documented from issuing-bank pages, key-fact statements, terms, and official co-brand partner pages. Every card shows its source links and the date its details were checked. Issuer terms remain authoritative.</p>
 <h2>Editorial analysis</h2><p>FindMyBest.cards maintains a structured editorial assessment for every card: our take, who it suits, key strengths, trade-offs, verdict and useful alternatives. Editors review this layer when material card facts change. It does not use customer contact information, represent approval odds or replace financial advice.</p>
 <h2>Recommendations and revenue</h2><p>Quiz matches use customer-selected priorities and catalogue attributes. Issuers cannot pay to increase a match score. Application approval, credit limits and final product terms are decided by the issuing bank.</p>
-<h2>Corrections</h2><p>Benefits can change. Customers should verify the linked issuer terms before applying and can <a href="mailto:hi@findmybest.cards">email our editorial team</a> to report outdated information. Read more on our <a href="{ORIGIN}/about/">About page</a> or follow updates on <a href="{SOCIAL_X_URL}" target="_blank" rel="noopener noreferrer me">X (@findMyBestCards)</a>.</p>
-<p class="muted">Methodology reviewed <time datetime="2026-12-20">20 December 2026</time>.</p>'''
+<h2>Corrections</h2><p>Benefits can change. Customers should verify the linked issuer terms before applying and can <a href="mailto:hi@findmybest.cards">email our editorial team</a> to report outdated information. Read more on our <a href="{ORIGIN}/about/">About page</a>, <a href="{ORIGIN}/privacy/">Privacy policy</a>, <a href="{ORIGIN}/terms/">Terms of use</a>, or follow updates on <a href="{SOCIAL_X_URL}" target="_blank" rel="noopener noreferrer me">X (@findMyBestCards)</a>.</p>
+<h2>Recent research &amp; corrections log</h2>
+<div class="table-scroll"><table><caption>Selected factual and methodology updates recorded in version control</caption><thead><tr><th scope="col">Date</th><th scope="col">Update</th></tr></thead><tbody>
+<tr><td><time datetime="2026-12-27">27 Dec 2026</time></td><td>Re-verified SBI Card PRIME (quarterly lounge caps: max 2 domestic &amp; 2 international/qtr), AU Vetta (3.49% forex, 100 RP/txn utility cap, ₹50,000/qtr domestic lounge gate, 2 railway lounge visits/qtr), Amex SmartEarn, and Amex Membership Rewards against official issuer pages.</td></tr>
+<tr><td><time datetime="2026-12-27">27 Dec 2026</time></td><td>Added indicative Indian brand/shop-type MCC tables, Top-25 lounge spend matrix, above-the-fold rupee verdicts on modeled comparisons, <code>/privacy/</code>, <code>/terms/</code>, and pruned duplicate bank-partner clones &amp; unconfirmed stubs from search indexing (<code>noindex, follow</code>).</td></tr>
+<tr><td><time datetime="2026-12-27">27 Dec 2026</time></td><td>Replaced technical “cliff-fee” watchout labels with plain-English surcharge/limit wording and imported 19 verified official card faces.</td></tr>
+<tr><td><time datetime="2026-12-25">25 Dec 2026</time></td><td>Added verified issuer-coverage card batch and withheld unconfirmed reward estimates instead of inferring rates.</td></tr>
+<tr><td><time datetime="2026-12-20">20 Dec 2026</time></td><td>Refreshed 44 flagship card records, published the Nov 2026 – Jul 2027 Indian rule-change report, and updated AU Zenith+ zero-forex notice (10 Dec 2026 announcement).</td></tr>
+<tr><td><time datetime="2026-12-16">16 Dec 2026</time></td><td>Re-verified HDFC Infinia Metal, HDFC Diners Club Black Metal, SBI Card ELITE, SBI BPCL, and SBI BPCL Octane against issuer MITCs and Dec 2026 fuel/transport fee notices.</td></tr>
+<tr><td><time datetime="2026-12-12">12 Dec 2026</time></td><td>Updated 21 records including Axis Bank MAGNUS lounge/reward rules ahead of the 1 Jan 2027 revision, HDFC Tata Neu Infinity/Plus, and HDFC Regalia Gold.</td></tr>
+</tbody></table></div>
+<p class="muted">Methodology reviewed <time datetime="2026-12-27">27 December 2026</time>.</p>'''
 methodology_body = methodology_body.replace("{ORIGIN}", ORIGIN).replace("{SOCIAL_X_URL}", SOCIAL_X_URL)
 write(Path("methodology"), page("FindMyBest.cards editorial methodology and disclosures", "Learn how FindMyBest.cards sources card facts, generates editorial analysis, ranks recommendations and separates issuer revenue from match scores.", f"{ORIGIN}/methodology/", f"{ORIGIN}/catalog/", methodology_body))
 
@@ -1746,7 +1756,7 @@ TOP_25_LOUNGE_MATRIX = [
     ("sbi-tata-neu-infinity-sbi-card", "Tata Neu Infinity SBI", "8 / year (2 / quarter)", "4 / year (1 / qtr, PP)", "₹75,000 / prev. calendar quarter"),
     ("sbi-tata-neu-plus-sbi-card", "Tata Neu Plus SBI", "4 / year (1 / quarter)", "None", "₹50,000 / prev. calendar quarter"),
     ("sbi-elite", "SBI Card ELITE", "Up to 8 / year (2 / qtr)", "Up to 6 / year (PP)", "Check issuer terms"),
-    ("sbi-prime", "SBI Card PRIME", "Up to 8 / year (qtrly limits)", "Up to 4 / year (PP)", "Check issuer terms"),
+    ("sbi-prime", "SBI Card PRIME", "Up to 8 / year (max 2 / qtr)", "Up to 4 / year (max 2 / qtr, PP)", "Check issuer terms"),
     ("sbi-indigo-sbi-card-elite", "IndiGo SBI Card ELITE", "Yearly & quarterly limits", "Check issuer terms", "₹1,00,000 / prev. quarter"),
     ("sbi-indigo-sbi-card", "IndiGo SBI Card", "Yearly & quarterly limits", "Check issuer terms", "₹50,000 / prev. quarter"),
     ("icici-emeralde-private-metal-credit-card", "ICICI Emeralde Private Metal", "Check issuer terms", "Unlimited (primary holder)", "Check issuer terms"),
@@ -1763,7 +1773,7 @@ TOP_25_LOUNGE_MATRIX = [
 _top_lounge_rows = "".join(
     f'<tr><th scope="row"><a href="{ORIGIN}/cards/{cid}/">{html.escape(label)}</a></th>'
     f'<td>{html.escape(dom)}</td><td>{html.escape(intl)}</td><td>{html.escape(spend)}</td>'
-    f'<td>{time_tag(cards_by_id[cid].get("verifiedOn")) if cards_by_id.get(cid, {}).get("verifiedOn") else "—"}</td></tr>'
+    f'<td style="white-space:nowrap">{time_tag(cards_by_id[cid].get("verifiedOn")) if cards_by_id.get(cid, {}).get("verifiedOn") else "—"}</td></tr>'
     for cid, label, dom, intl, spend in TOP_25_LOUNGE_MATRIX
     if cid in cards_by_id
 )
@@ -1946,7 +1956,7 @@ sitemap_lastmod = {
     f"{ORIGIN}/about/": "2026-12-27",
     f"{ORIGIN}/privacy/": "2026-12-27",
     f"{ORIGIN}/terms/": "2026-12-27",
-    f"{ORIGIN}/methodology/": "2026-12-20",
+    f"{ORIGIN}/methodology/": "2026-12-27",
     f"{ORIGIN}/calculator/": cards_latest,
     f"{ORIGIN}/reward-calculator/": cards_latest,
     f"{ORIGIN}/mcc-checker/": "2026-12-27",

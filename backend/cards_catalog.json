@@ -184,9 +184,9 @@
     "joiningFeeAmount": 2999,
     "rewardLine": "10 points per ₹100 on eligible dining, groceries and departmental stores",
     "highlights": [
-      "2 points per ₹100 on other eligible retail purchases, excluding fuel.",
-      "Up to 8 domestic and 4 overseas lounge visits per year, with quarterly limits.",
-      "Renewal fee waiver at ₹3 lakh eligible annual spend."
+      "2 points per ₹100 on other eligible retail purchases, excluding fuel; 4 points = ₹1 bill redemption.",
+      "Up to 8 domestic (max 2 per quarter) and 4 overseas Priority Pass lounge visits per year (max 2 per quarter).",
+      "Renewal fee waiver at ₹3 lakh eligible annual spend; welcome e-Gift voucher worth ₹3,000."
     ],
     "bestFor": [
       "shopping",
@@ -205,7 +205,7 @@
       "https://www.sbicard.com/en/personal/credit-cards/sbi-card-prime.html",
       "https://www.sbicard.com/json/templatedata/product/card/data/en/personal/sbi-card-prime.json"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-27",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -3720,7 +3720,7 @@
     "sourceUrls": [
       "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-27",
     "applicationsOpen": false,
     "availabilityNote": "Issuer currently pauses new applications in India.",
     "secured": false,
@@ -3796,7 +3796,7 @@
     "sourceUrls": [
       "https://www.americanexpress.com/in/credit-cards/smart-earn-credit-card/"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-27",
     "applicationsOpen": false,
     "availabilityNote": "Issuer currently pauses new applications in India.",
     "secured": false,
@@ -6609,9 +6609,9 @@
     "joiningFeeAmount": 2999,
     "rewardLine": "4 reward points per ₹100 on eligible groceries and departmental stores",
     "highlights": [
-      "2 points per ₹100 on other eligible retail categories; 1 point per ₹100 on insurance, utilities and telecom.",
-      "1 domestic lounge visit per quarter is conditional on ₹50,000 qualifying calendar-quarter spend; 1 international lounge visit per quarter under Priority Pass terms.",
-      "First-year fee waiver requires ₹40,000 retail spend within 90 days."
+      "2 points per ₹100 on other eligible retail categories; 1 point per ₹100 on insurance, utilities and telecom (capped at 100 points per transaction on utility/telecom).",
+      "1 domestic airport lounge visit per quarter requires ₹50,000 calendar-quarter spend (effective 10 Apr 2026); 4 international Priority Pass visits/year (1 per quarter, India usage chargeable) and 2 railway lounge visits/quarter.",
+      "First-year fee waiver requires ₹40,000 retail spend within 90 days; renewal waived at ₹1.5 lakh annual spend; 3.49% forex markup."
     ],
     "bestFor": [
       "shopping",
@@ -6629,7 +6629,7 @@
       "https://www.au.bank.in/personal-banking/credit-cards/vetta-credit-card",
       "https://www.au.bank.in/pdf/credit-card/Schedule-of-Charges-CC.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-27",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -6670,7 +6670,8 @@
       ]
     },
     "imageUrl": "/cards/au-vetta-credit-card-2fdc0db56c.webp",
-    "imageSourceUrl": "https://aemassets.au.bank.in/is/image/aubank/Vetta?fmt=webp"
+    "imageSourceUrl": "https://aemassets.au.bank.in/is/image/aubank/Vetta?fmt=webp",
+    "forexMarkup": "3.49%"
   },
   {
     "id": "au-zenith-credit-card",
