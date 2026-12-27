@@ -19,6 +19,7 @@ from public_brand import CSS as BRAND_CSS, render_brand
 from homepage_copy import render_homepage_copy
 from comparison_engine import money, TOP_COMPARISONS, generateComparisonSeoMeta, render_comparison_page, comparison_excerpt, valid_comparison_route
 from comparison_editorial import render_comparison
+from card_phase3 import build_card_economics_section, build_rule_change_report_post
 from priority_comparisons import review_for, render_priority_comparison
 from guide_blog import render_index as render_blog_index, render_article as render_blog_article, render_news_archive, news_items
 from public_navigation import CSS as MAIN_NAV_CSS, directory_controls, render_navigation, render_header
@@ -421,11 +422,15 @@ def editorial_analysis(card):
             for item in stored.get("alternatives", [])
         )
         alternatives_section = matching_comparisons(card) + (f'<h3>Other cards to consider</h3><ul>{alternatives}</ul>' if alternatives else '')
+        strength_items = list(dict.fromkeys(stored.get("strengths", [])))
+        strength_set = {s.strip().casefold() for s in strength_items}
+        raw_tradeoffs = list(dict.fromkeys(stored.get("tradeoffs", [])))
+        tradeoff_items = [t for t in raw_tradeoffs if t.strip().casefold() not in strength_set] or raw_tradeoffs
         return (
             f'<section><h2>FindMyBest.cards editorial view</h2><h3>Our take</h3><p>{html.escape(explicit_fee_tax(summary))}</p>'
             f'<div class="grid"><div class="card"><h3>Who it suits</h3><ul>{list_html(stored.get("idealFor", []))}</ul></div>'
-            f'<div class="card"><h3>Key strengths</h3><ul>{list_html(stored.get("strengths", []))}</ul></div></div>'
-            f'<h3>Trade-offs to understand</h3><ul>{list_html(stored.get("tradeoffs", []))}</ul>'
+            f'<div class="card"><h3>Key strengths</h3><ul>{list_html(strength_items)}</ul></div></div>'
+            f'<h3>Trade-offs to understand</h3><ul>{list_html(tradeoff_items)}</ul>'
             f'<h3>FindMyBest.cards verdict</h3><p>{html.escape(explicit_fee_tax(card_verdict(card)))}</p><p>{card_application_cta(card, "card_page_verdict")}</p>{alternatives_section}'
             '<p class="muted">This FindMyBest.cards editorial assessment is maintained separately from issuer facts and commercial links. FindMyBest.cards may earn a commission from some applications. Verify current terms before applying.</p></section>'
         )
@@ -758,9 +763,13 @@ for card in CARDS:
              '<a href="#rewards">Rewards</a><a href="#verdict">Verdict</a><a href="#sources">Sources</a></nav>')
     checked_label = time_tag(card.get("verifiedOn"))
     breadcrumb = f'<nav class="card-breadcrumb" aria-label="Breadcrumb"><a href="{ORIGIN}/catalog/">Credit cards</a> / <a href="{ORIGIN}/issuers/{slug(issuer)}/">{html.escape(issuer)}</a></nav>'
+    economics_box = build_card_economics_section(
+        card, CARDS, ORIGIN, card_comparisons[card["id"]],
+        lambda c: card_economics_profile(c).get("feeWaiverThreshold"), slug,
+    )
     body = f'''{breadcrumb}<div class="card-intro"><h1>{html.escape(name)}</h1>{artwork}</div>
 <p class="card-checked">{html.escape(issuer)} · Checked {checked_label} against linked issuer or partner sources.</p>
-{jumps}{fee_box}
+{jumps}{fee_box}{economics_box}
 <div id="rewards">{indian_spend_analysis(card)}</div>
 <div id="verdict">{editorial_analysis(card)}</div>
 <div id="sources"><h2>Issuer and partner sources</h2><ul>{sources}</ul></div>'''
@@ -1253,6 +1262,7 @@ for support in ISSUER_SUPPORT:
 <p class="muted">Blocking a card and closing its credit account are different actions. Never share a PIN, CVV or OTP with anyone contacting you.</p>'''
     guide_posts.append({"slug": guide_slug, "title": f"How to close {product_name}", "description": description, "url": canonical, "destination": f"{ORIGIN}/guides/close-credit-card-india/", "body": body, "category": "Card management", "verifiedOn": support.get("checkedOn") or None})
 
+guide_posts.append(build_rule_change_report_post(news_items(), CARDS, ORIGIN, slug))
 for post in guide_posts:
     write(Path("guides") / post["slug"], render_blog_article(post, guide_posts, ORIGIN, social_links(post["title"], post["url"])))
 write(Path("guides"), render_blog_index(guide_posts + comparison_posts, ORIGIN, social_links("FindMyBest.cards Journal", f"{ORIGIN}/guides/")))
@@ -1382,7 +1392,17 @@ _mcc_dump = subprocess.run(
     [_node_bin, "--input-type=module", "-e", f"import {{ INDIAN_MCC_CODES }} from '{_mcc_uri}'; console.log(JSON.stringify(INDIAN_MCC_CODES));"],
     text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True, cwd=ROOT,
 )
-_mcc_by_code = {item["code"]: item for item in json.loads(_mcc_dump.stdout)}
+_mcc_all = json.loads(_mcc_dump.stdout)
+(BUILD / "indian-mcc-codes.json").write_text(json.dumps({
+    "name": "FindMyBest.cards Indian Credit Card & UPI MCC Reference",
+    "updatedOn": "2026-12-11",
+    "attributionUrl": f"{ORIGIN}/mcc-checker/",
+    "license": "CC BY 4.0 (attribution to FindMyBest.cards)",
+    "disclaimer": "Indicative merchant category codes following ISO 18245 / Visa Merchant Data Standards Manual references. Reward eligibility, caps and surcharges depend on issuer terms and settlement routing.",
+    "count": len(_mcc_all),
+    "codes": _mcc_all,
+}, ensure_ascii=False, indent=2) + "\n")
+_mcc_by_code = {item["code"]: item for item in _mcc_all}
 _top_mcc_rows = "".join(
     f'<tr><th scope="row"><code>{html.escape(_mcc_by_code[code]["code"])}</code></th>'
     f'<td>{html.escape(_mcc_by_code[code]["name"])}</td>'
@@ -1399,7 +1419,8 @@ mcc_checker_body = f'''<h1>Indian MCC &amp; QR Code Checker</h1>
 <section aria-labelledby="top-mcc-heading"><h2 id="top-mcc-heading">Top 40 Indian credit card MCC codes</h2>
 <p>Quick reference for the merchant category codes that most often trigger cashback exclusions, reward caps or issuer surcharges in India (fuel, utilities, rent, wallet loads, insurance, education, jewellery and government tax).</p>
 <div class="table-scroll"><table><caption>40 frequently checked Indian MCC codes and typical card treatment</caption><thead><tr><th scope="col">MCC</th><th scope="col">Merchant category</th><th scope="col">Bucket</th><th scope="col">Typical reward / fee status</th></tr></thead><tbody>{_top_mcc_rows}</tbody></table></div>
-<p class="muted">*Standard reward eligible means the category is not broadly excluded across most Indian cards; issuer-specific caps, merchant routing and exclusions still apply. Confirm in your card’s MITC before high-value spends.</p></section>
+<p class="muted">*Standard reward eligible means the category is not broadly excluded across most Indian cards; issuer-specific caps, merchant routing and exclusions still apply. Confirm in your card’s MITC before high-value spends.</p>
+<p><a href="{ORIGIN}/indian-mcc-codes.json">Download open JSON dataset ({len(_mcc_all)} Indian MCC codes)</a> — free to cite or reuse with attribution to FindMyBest.cards.</p></section>
 <p><a href="{ORIGIN}/calculator/">Estimate annual card value after fees</a> · <a href="{ORIGIN}/reward-calculator/">Compare points and transfer values</a> · <a href="{ORIGIN}/wallet-picker/">Pick the best card in your wallet for a purchase</a> · <a href="{ORIGIN}/lounge-checker/">Check lounge access and spend criteria</a> · <a href="{ORIGIN}/compare/">Compare Indian credit cards</a> · <a href="{ORIGIN}/methodology/">Read our card research methodology</a></p>'''
 mcc_schema = {"@context": "https://schema.org", "@type": "WebApplication", "name": "FindMyBest.cards Indian MCC & QR Code Checker", "url": f"{ORIGIN}/mcc-checker/", "description": "Scan UPI and BharatQR codes privately in your browser, or search common Indian merchant category codes by code, merchant or spend category.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript for client-side QR decoding and MCC lookup.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": ORG_SCHEMA}
 write(Path("mcc-checker"), page("MCC Checker & QR Lookup | FindMyBest.cards", "Scan UPI and BharatQR codes privately in your browser, or search common Indian merchant category codes by code, merchant or spend category.", f"{ORIGIN}/mcc-checker/", f"{ORIGIN}/mcc-checker/", mcc_checker_body, structured_data=mcc_schema, include_affiliate=False))

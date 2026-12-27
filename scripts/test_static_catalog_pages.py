@@ -1648,8 +1648,9 @@ class StaticCatalogTests(unittest.TestCase):
                         target = BUILD / urlparse(link).path.strip('/') / 'index.html'
                         self.assertTrue(target.is_file(), link)
                         self.assertIn('content="noindex, nofollow"', target.read_text())
-                    elif urlparse(link).path == "/card-terms-data.csv":
-                        self.assertTrue((BUILD / "card-terms-data.csv").is_file(), link)
+                    elif urlparse(link).path in ("/card-terms-data.csv", "/indian-mcc-codes.json"):
+                        target_name = urlparse(link).path.lstrip("/")
+                        self.assertTrue((BUILD / target_name).is_file(), link)
                     else:
                         self.assertIn(link.split("?", 1)[0], generated, f"Broken generated link in {path}: {link}")
 

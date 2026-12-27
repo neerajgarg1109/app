@@ -50,12 +50,21 @@ test("renders the minimal homepage mockup while keeping the original header and 
     "/compare/hdfc-infinia-vs-axis-magnus/",
     "/compare/amazon-pay-icici-vs-flipkart-axis/",
     "/compare/",
+    "/guides/news/hdfc-pixel-times-launch-dec-2026/",
+    "/guides/news/icici-1838-reserve-announcement/",
+    "/guides/news/axis-atlas-magnus-terms-revised-2027/",
+    "/guides/news/axis-vistara-spending-discontinued-dec-2026/",
+    "/guides/news/",
+    "/guides/india-credit-card-changes-2026-2027/",
     "/methodology/",
     "/guides/news/",
   ]);
 
   expect(container.textContent).toContain("What matters to you?");
   expect(container.textContent).toContain("Side by side. No guesswork.");
+  expect(container.textContent).toContain("Latest launches & rule updates.");
+  expect(container.textContent).toContain("New launches");
+  expect(container.textContent).toContain("News & rule updates");
   expect(container.textContent).toContain("Numbers you can check.");
   expect(container.textContent).toContain("Commissions don’t affect rankings.");
   expect(container.textContent).not.toContain("What would you like to do?");

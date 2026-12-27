@@ -3,11 +3,22 @@ import Logo from "./HeaderBrand";
 import { getResult } from "../api";
 import CustomerNav from "./CustomerNav";
 import HOME_COPY from "../data/homeCopy.json";
+import CARD_NEWS from "../data/cardNews.json";
+import { formatCustomerDate } from "../formatDate";
 import "./Landing.css";
+
+function recentNewsByStatus(statuses, limit = 2) {
+  return CARD_NEWS
+    .filter((item) => item.active && statuses.includes(item.status))
+    .sort((a, b) => (b.verifiedOn || "").localeCompare(a.verifiedOn || ""))
+    .slice(0, limit);
+}
 
 export default function Landing({ onStart, onResume, resumeStep, savedResult }) {
   const [savedCardName, setSavedCardName] = useState(null);
   const publicUrl = process.env.PUBLIC_URL || "";
+  const launches = recentNewsByStatus(["announcement"], 2);
+  const ruleUpdates = recentNewsByStatus(["effective", "upcoming"], 2);
 
   useEffect(() => {
     let active = true;
@@ -103,7 +114,53 @@ export default function Landing({ onStart, onResume, resumeStep, savedResult }) 
           </div>
         </section>
 
-        <section className="hm-soft" aria-labelledby="home-methodology-title">
+        {(launches.length > 0 || ruleUpdates.length > 0) && (
+          <section className="hm-soft" aria-labelledby="home-news-title">
+            <h2 id="home-news-title">Latest launches &amp; rule updates.</h2>
+            <div className="hm-news-grid">
+              {launches.length > 0 && (
+                <div className="hm-news-panel" aria-labelledby="home-launches-title">
+                  <h3 id="home-launches-title">New launches</h3>
+                  <p className="hm-news-sub">Recently announced Indian cards.</p>
+                  <ul className="hm-news-list">
+                    {launches.map((item) => (
+                      <li key={item.id} className="hm-news-item">
+                        <a href={`${publicUrl}/guides/news/${encodeURIComponent(item.id)}/`}>{item.headline || item.cardName}</a>
+                        <div className="hm-news-meta">
+                          <span>{item.statusLabel}</span>
+                          {item.verifiedOn && <span>Checked <time dateTime={item.verifiedOn}>{formatCustomerDate(item.verifiedOn)}</time></span>}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {ruleUpdates.length > 0 && (
+                <div className="hm-news-panel" aria-labelledby="home-updates-title">
+                  <h3 id="home-updates-title">News &amp; rule updates</h3>
+                  <p className="hm-news-sub">Fee hikes, reward shifts and devaluations.</p>
+                  <ul className="hm-news-list">
+                    {ruleUpdates.map((item) => (
+                      <li key={item.id} className="hm-news-item">
+                        <a href={`${publicUrl}/guides/news/${encodeURIComponent(item.id)}/`}>{item.headline || item.cardName}</a>
+                        <div className="hm-news-meta">
+                          <span>{item.statusLabel}</span>
+                          {item.verifiedOn && <span>Checked <time dateTime={item.verifiedOn}>{formatCustomerDate(item.verifiedOn)}</time></span>}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+            <div className="hm-cta">
+              <a href={`${publicUrl}/guides/news/`}>See all news &amp; updates ›</a>
+              <a href={`${publicUrl}/guides/india-credit-card-changes-2026-2027/`}>2026–2027 changes report ›</a>
+            </div>
+          </section>
+        )}
+
+        <section aria-labelledby="home-methodology-title">
           <h2 id="home-methodology-title">{HOME_COPY.methodologyHeading}</h2>
           <p className="hm-sub">{HOME_COPY.methodologyText}</p>
           <div className="hm-cta">
