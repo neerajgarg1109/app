@@ -19,18 +19,29 @@ export default function NavigationSearch() {
   const toggleBtn = useRef(null);
   const panel = useRef(null);
   const focusResult = useRef(null);
+  const focusFrame = useRef(null);
 
   const showSearch = () => {
     setOpen(true);
     document.dispatchEvent(new Event("header-search-open"));
   };
 
+  useEffect(() => () => {
+    if (focusFrame.current !== null) cancelAnimationFrame(focusFrame.current);
+  }, []);
+
   useEffect(() => {
     document.dispatchEvent(new CustomEvent("header-search-state", { detail: open }));
   }, [open]);
 
   useEffect(() => {
-    const closeAll = () => setOpen(false);
+    const closeAll = () => {
+      if (focusFrame.current !== null) {
+        cancelAnimationFrame(focusFrame.current);
+        focusFrame.current = null;
+      }
+      setOpen(false);
+    };
     document.addEventListener("nav-backdrop-click", closeAll);
     document.addEventListener("header-curtain-open", closeAll);
     return () => {
@@ -42,7 +53,13 @@ export default function NavigationSearch() {
   useEffect(() => {
     if (!open) return undefined;
     const outside = event => {
-      if (!event.composedPath().includes(root.current)) setOpen(false);
+      if (!event.composedPath().includes(root.current)) {
+        if (focusFrame.current !== null) {
+          cancelAnimationFrame(focusFrame.current);
+          focusFrame.current = null;
+        }
+        setOpen(false);
+      }
     };
     document.addEventListener("click", outside);
     document.addEventListener("focusin", outside);
@@ -92,6 +109,10 @@ export default function NavigationSearch() {
         ? `Showing ${found.cards.length} of ${found.cardCount} cards and ${found.issuers.length} of ${found.issuerCount} issuers.`
         : "No matches. Try a shorter card or issuer name.";
   const close = () => {
+    if (focusFrame.current !== null) {
+      cancelAnimationFrame(focusFrame.current);
+      focusFrame.current = null;
+    }
     setOpen(false);
     toggleBtn.current?.focus();
   };
@@ -102,7 +123,14 @@ export default function NavigationSearch() {
     <button type="button" className="header-search-toggle" ref={toggleBtn} aria-label="Search cards and issuers"
       aria-expanded={open} aria-controls="nav-search-curtain" onClick={() => {
         if (open) close();
-        else { showSearch(); requestAnimationFrame(() => input.current?.focus()); }
+        else {
+          showSearch();
+          if (focusFrame.current !== null) cancelAnimationFrame(focusFrame.current);
+          focusFrame.current = requestAnimationFrame(() => {
+            focusFrame.current = null;
+            input.current?.focus();
+          });
+        }
       }}>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
     </button>
