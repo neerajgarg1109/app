@@ -126,8 +126,8 @@ const rows = [
 const riskLabels = {
   standard: "Standard reward eligible*",
   excluded: "Commonly excluded from cashback / points",
-  surcharge: "Surcharge / cliff-fee watchout",
-  watchout: "Surcharge / cliff-fee watchout",
+  surcharge: "Extra fee or surcharge may apply",
+  watchout: "Extra fee or reward limit may apply",
 };
 
 export const INDIAN_MCC_CODES = rows.map(([code, name, bucket, risk, keywords]) => ({
