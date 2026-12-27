@@ -50,6 +50,7 @@ MODEL_SOURCES = {
     ],
     'au-zenith-plus-credit-card': [
         ('AU announcement: Zenith+ zero forex markup (10 Dec 2026)', 'https://www.au.bank.in/about-us/media-centre'),
+        ('AU press release: Zenith+ zero forex markup effective 1 Dec 2026 (PDF)', 'https://www.au.bank.in/pdfs/press-release/2026/Press-Release-AU-Small-Finance-Bank-Enhances-Travel-Benefits-for-Credit-Cardholders-Introduces-Zero-Forex-Markup-on-Zenith+-Metal-Card-and-Year-End-Booking-Offers.pdf'),
     ],
 }
 ISSUER_RULE_UPDATES = {

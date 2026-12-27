@@ -1138,15 +1138,15 @@
       "#9d174d"
     ],
     "accent": "#fbbf24",
-    "annualFee": "₹500 + 18% GST",
+    "annualFee": "₹500 + 18% GST (waived on ₹3.5 lakh eligible annual spend)",
     "annualFeeAmount": 500,
     "joiningFee": "₹500 + 18% GST",
     "joiningFeeAmount": 500,
     "rewardLine": "20 EDGE points per ₹100 on eligible IndianOil fuel purchases",
     "highlights": [
-      "Fuel reward value is 4%; only eligible ₹400–₹4,000 settlements qualify and monthly spend caps apply.",
-      "5 points per ₹100 on eligible online purchases, on up to ₹5,000 eligible monthly spend.",
-      "Fuel surcharge waiver has separate transaction and monthly limits."
+      "20 EDGE points per ₹100 on eligible IndianOil fuel up to ₹5,000 per calendar month (capped at 1,000 points/month); welcome 100% value back up to 1,250 EDGE points on first fuel txn within 30 days (up to ₹250).",
+      "5 EDGE points per ₹100 on eligible online transactions up to ₹5,000 per calendar month (capped at 250 points/month).",
+      "1% fuel surcharge waiver on eligible ₹400–₹4,000 IndianOil transactions (max ₹50/cycle, MCC 5541/5542/5983; GST non-refundable); ₹500 annual fee waived on ₹3.5 lakh eligible annual spend."
     ],
     "bestFor": [
       "fuel",
@@ -1160,9 +1160,11 @@
     "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
     "applyUrl": "https://www.axis.bank.in/cards/credit-card/indianoil-axis-bank-credit-card",
     "sourceUrls": [
-      "https://www.axis.bank.in/cards/credit-card/indianoil-axis-bank-credit-card"
+      "https://www.axis.bank.in/cards/credit-card/indianoil-axis-bank-credit-card",
+      "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-iocl-credit-card.pdf?sfvrsn=9ab59582_5",
+      "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/sosc-credit-cards.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-27",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -1180,9 +1182,9 @@
         "Fuel surcharge waiver has separate transaction and monthly limits."
       ],
       "tradeoffs": [
-        "Fuel reward value is 4%; only eligible ₹400–₹4,000 settlements qualify and monthly spend caps apply.",
-        "5 points per ₹100 on eligible online purchases, on up to ₹5,000 eligible monthly spend.",
-        "Fuel surcharge waiver has separate transaction and monthly limits."
+        "Accelerated IndianOil fuel rewards cap at ₹5,000 spend (1,000 EDGE points) per calendar month, and the 1% fuel surcharge waiver caps at ₹50/cycle on ₹400–₹4,000 transactions.",
+        "Online shopping accelerated rate (5 points/₹100) caps at ₹5,000 eligible spend (250 points) per calendar month.",
+        "Annual fee waiver requires ₹3.5 lakh eligible spend in the preceding card anniversary year."
       ],
       "verdict": "It deserves a place on the shortlist when your normal spending makes 20 EDGE points per ₹100 on eligible IndianOil fuel purchases valuable enough to clear the fee. Factor in this condition: Fuel reward value is 4%; only eligible ₹400–₹4,000 settlements qualify and monthly spend caps apply.",
       "alternatives": [
@@ -1218,9 +1220,9 @@
     "joiningFeeAmount": 3000,
     "rewardLine": "10 EDGE points per ₹200 on eligible purchases",
     "highlights": [
-      "2X points on eligible retail shopping, up to ₹20,000 category spend per month.",
-      "2 domestic lounge visits per quarter require ₹50,000 spend in the preceding 3 months.",
-      "Priority Pass renewal and complimentary visits have separate spend and programme conditions."
+      "2X points on eligible retail shopping, up to ₹20,000 category spend per month; welcome 10,000 EDGE points on first transaction within 30 days (not for LTF/Burgundy) and 5,000 milestone points at ₹3 lakh annual spend.",
+      "2 domestic lounge visits per quarter require ₹50,000 settled spend in the preceding 3 calendar months (effective 1 May 2024); up to 12 international visits via Priority Pass (renewal on ₹3 lakh annual spend).",
+      "Standard joining and annual fee of ₹3,000 + 18% GST (nil for Burgundy); 1% surcharge applies on wallet loads ≥ ₹10,000/cycle, utilities ≥ ₹25,000/cycle, fuel ≥ ₹50,000/cycle, and third-party education payments."
     ],
     "bestFor": [
       "shopping",
@@ -1235,9 +1237,11 @@
     "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
     "applyUrl": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
     "sourceUrls": [
-      "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card"
+      "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
+      "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf",
+      "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/sosc-credit-cards.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-27",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -1258,8 +1262,8 @@
       ],
       "tradeoffs": [
         "2X points on eligible retail shopping, up to ₹20,000 category spend per month.",
-        "2 domestic lounge visits per quarter require ₹50,000 spend in the preceding 3 months.",
-        "Priority Pass renewal and complimentary visits have separate spend and programme conditions."
+        "Priority Pass renewal and complimentary domestic lounge visits carry ₹3 lakh annual and ₹50,000 previous-3-month spend conditions respectively.",
+        "1% surcharge applies on wallet loads (≥ ₹10,000/cycle), utilities (≥ ₹25,000/cycle), fuel (≥ ₹50,000/cycle), and third-party education payments."
       ],
       "verdict": "It deserves a place on the shortlist when your normal spending makes 10 EDGE points per ₹200 on eligible purchases valuable enough to clear the fee. Factor in this condition: 2X points on eligible retail shopping, up to ₹20,000 category spend per month.",
       "alternatives": [
@@ -1274,7 +1278,10 @@
           "reason": "A lower-fee way to compare similar strengths in shopping rewards and reward points."
         }
       ]
-    }
+    },
+    "loungeBenefits": [
+      "2 domestic lounge visits per quarter (requires ₹50,000 settled spend in the previous 3 calendar months, w.e.f. 1 May 2024) and up to 12 international Priority Pass visits (renewal on ₹3 lakh annual spend)."
+    ]
   },
   {
     "id": "axis-axis-bank-my-zone-credit-card",
@@ -1521,9 +1528,9 @@
     "joiningFeeAmount": 3000,
     "rewardLine": "5 EDGE Miles per ₹100 on eligible direct airlines and Travel EDGE",
     "highlights": [
-      "2 EDGE Miles per ₹100 on other eligible purchases.",
-      "Domestic and international lounge benefits have network-specific limits and conditions.",
-      "Fee concessions for qualifying Burgundy customers depend on account-opening date and bank terms."
+      "2 EDGE Miles per ₹100 on other eligible purchases; 5,000 welcome EDGE Miles on first transaction of ₹1,000+ and 1,500 renewal EDGE Miles.",
+      "2 international lounge visits per calendar quarter; 8 domestic visits per calendar quarter on Visa or 6 on Mastercard, subject to network terms.",
+      "1% fuel surcharge waiver on ₹400–₹5,000 transactions (max ₹400 per statement month); joining and annual fees are nil for qualifying Burgundy Savings Accounts opened on or after 1 July 2026."
     ],
     "bestFor": [
       "travel",
@@ -1538,9 +1545,10 @@
     "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
     "applyUrl": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card",
     "sourceUrls": [
-      "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card"
+      "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card",
+      "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/sosc-credit-cards.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-27",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -1554,12 +1562,12 @@
         "People whose normal usage can recover the annual fee through relevant benefits."
       ],
       "strengths": [
-        "5 EDGE Miles per ₹100 on eligible direct airlines and Travel EDGE.",
-        "Domestic and international lounge benefits have network-specific limits and conditions."
+        "5 EDGE Miles per ₹100 on eligible direct airlines and Travel EDGE, plus 5,000 welcome and 1,500 renewal EDGE Miles.",
+        "2 international lounge visits per calendar quarter alongside 8 domestic (Visa) or 6 domestic (Mastercard) visits per calendar quarter."
       ],
       "tradeoffs": [
         "2 EDGE Miles per ₹100 on other eligible purchases.",
-        "Domestic and international lounge benefits have network-specific limits and conditions.",
+        "Domestic lounge quotas differ by network (8/qtr Visa vs 6/qtr Mastercard), and Burgundy fee waivers depend on account-opening date.",
         "The ₹3,000 + 18% GST annual fee needs to be justified by benefits you will actually use."
       ],
       "verdict": "It deserves a place on the shortlist when your normal spending makes 5 EDGE Miles per ₹100 on eligible direct airlines and Travel EDGE valuable enough to clear the fee. Factor in this condition: 2 EDGE Miles per ₹100 on other eligible purchases.",
@@ -1577,7 +1585,10 @@
       ]
     },
     "imageUrl": "/cards/axis-axis-horizon-credit-card-ecde672807.webp",
-    "imageSourceUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/horizon.webp?sfvrsn=8943841e_1"
+    "imageSourceUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/horizon.webp?sfvrsn=8943841e_1",
+    "loungeBenefits": [
+      "2 international lounge visits per calendar quarter and 8 domestic visits per calendar quarter on Visa (6 on Mastercard), subject to issuer and network conditions."
+    ]
   },
   {
     "id": "axis-rewards-credit-card",
@@ -2804,9 +2815,10 @@
     "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
     "applyUrl": "https://www.idfcfirst.bank.in/credit-card/select",
     "sourceUrls": [
-      "https://www.idfcfirst.bank.in/credit-card/select"
+      "https://www.idfcfirst.bank.in/credit-card/select",
+      "https://www.idfcfirst.bank.in/finfirst-blogs/credit-card/zero-forex-on-every-idfc-first-bank-credit-card"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-27",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -2843,7 +2855,8 @@
           "reason": "A higher-fee option to compare for broader benefits around reward points and airport lounge access."
         }
       ]
-    }
+    },
+    "forexMarkup": "0% issuer forex markup; network conversion rates and DCC remain separate"
   },
   {
     "id": "idfc-wealth",
@@ -6691,9 +6704,9 @@
     "rewardLine": "5 points per ₹100 on eligible dining, overseas, grocery and departmental-store purchases",
     "highlights": [
       "3 points per ₹100 on other eligible categories; 1 on eligible insurance, utilities and telecom.",
-      "Up to 2 domestic and 2 international lounge visits per quarter; domestic qualification and Priority Pass terms apply.",
+      "Up to 2 domestic and 2 international lounge visits per quarter (8 international/year, Priority Pass on request); domestic qualification and Priority Pass terms apply.",
       "1,000 milestone points at ₹50,000 eligible spend per statement cycle.",
-      "3.49% foreign-currency markup; first-year membership waiver at ₹1.25 lakh retail spend in 90 days."
+      "3.49% foreign-currency markup (revised from 1.99% effective 1 October 2026); first-year membership waiver at ₹1.25 lakh retail spend in 90 days."
     ],
     "bestFor": [
       "shopping",
@@ -6712,7 +6725,7 @@
       "https://www.au.bank.in/personal-banking/credit-cards/zenith-credit-card",
       "https://www.au.bank.in/pdf/credit-card/Schedule-of-Charges-CC.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-27",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -6732,7 +6745,7 @@
       "strengths": [
         "5 points per ₹100 on eligible dining, overseas, grocery and departmental-store purchases.",
         "Up to 2 domestic and 2 international lounge visits per quarter; domestic qualification and Priority Pass terms apply.",
-        "3.49% foreign-currency markup; first-year membership waiver at ₹1.25 lakh retail spend in 90 days."
+        "3.49% foreign-currency markup (revised from 1.99% effective 1 October 2026); first-year membership waiver at ₹1.25 lakh retail spend in 90 days."
       ],
       "tradeoffs": [
         "3 points per ₹100 on other eligible categories; 1 on eligible insurance, utilities and telecom.",
@@ -6754,7 +6767,11 @@
       ]
     },
     "imageUrl": "/cards/au-zenith-credit-card-87a6d55925.webp",
-    "imageSourceUrl": "https://aemassets.au.bank.in/is/image/aubank/zenith?fmt=webp"
+    "imageSourceUrl": "https://aemassets.au.bank.in/is/image/aubank/zenith?fmt=webp",
+    "forexMarkup": "3.49% + applicable taxes (revised from 1.99% effective 1 October 2026)",
+    "loungeBenefits": [
+      "Up to 2 domestic visits per quarter and 8 international visits per year (2 per quarter via request-based Priority Pass), subject to issuer terms."
+    ]
   },
   {
     "id": "au-zenith-plus-credit-card",
@@ -6773,9 +6790,10 @@
     "joiningFeeAmount": 4999,
     "rewardLine": "2 points per ₹100 on eligible travel, dining and foreign-currency purchases",
     "highlights": [
-      "1 point per ₹100 on other eligible spending; 1 point = ₹1 redemption value. Certain special categories have point caps.",
-      "Up to 16 domestic and 16 international lounge visits annually, maximum 4 of each per quarter, subject to access conditions.",
-      "AU announced zero forex markup on Zenith+ Metal on 10 December 2026. The announcement does not state an effective date in the linked notice; confirm current applicability and exclusions with AU before an overseas transaction. Monthly milestone offers require qualifying retail spending."
+      "1 point per ₹100 on other eligible spending; 1 point = ₹1 redemption value. Utility & telecom, insurance, education & government, and rent each cap at 1,000 points.",
+      "Up to 16 domestic and 16 international lounge visits annually (max 4 of each per quarter, Priority Pass), plus 4 airport Meet & Assist visits per year (1 per quarter); issuer access conditions apply.",
+      "Effective 1 December 2026, zero (0%) forex markup applies on international transactions and the ₹12 lakh annual retail-spend milestone upgrades to complimentary Taj Epicure Preferred Membership (1 complimentary stay).",
+      "Welcome ₹5,000 voucher or 5,000 points on activation; 1,000 bonus points at ₹75,000 retail spend per statement cycle; 1% fuel surcharge waiver capped at ₹1,000 per cycle."
     ],
     "bestFor": [
       "travel",
@@ -6792,9 +6810,12 @@
     "applyUrl": "https://www.au.bank.in/premium-banking/credit-cards/zenith-plus-credit-card",
     "sourceUrls": [
       "https://www.au.bank.in/premium-banking/credit-cards/zenith-plus-credit-card",
-      "https://www.au.bank.in/pdf/credit-card/Schedule-of-Charges-CC.pdf"
+      "https://www.au.bank.in/pdf/credit-card/Schedule-of-Charges-CC.pdf",
+      "https://www.au.bank.in/pdfs/press-release/2026/Press-Release-AU-Small-Finance-Bank-Enhances-Travel-Benefits-for-Credit-Cardholders-Introduces-Zero-Forex-Markup-on-Zenith+-Metal-Card-and-Year-End-Booking-Offers.pdf",
+      "https://www.au.bank.in/blogs/zenith-plus-credit-card-zero-forex-markup-taj-epicure-preferred",
+      "https://www.au.bank.in/pdf/zenith-plus-credit-card/epicure-membership-taj-for-zenith-plus.pdf"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-27",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -6815,9 +6836,9 @@
         "Up to 16 domestic and 16 international lounge visits annually, maximum 4 of each per quarter, subject to access conditions."
       ],
       "tradeoffs": [
-        "1 point per ₹100 on other eligible spending; 1 point = ₹1 redemption value. Certain special categories have point caps.",
-        "Up to 16 domestic and 16 international lounge visits annually, maximum 4 of each per quarter, subject to access conditions.",
-        "AU announced zero forex markup on Zenith+ Metal on 10 December 2026. The announcement does not state an effective date in the linked notice; confirm current applicability and exclusions with AU before an overseas transaction. Monthly milestone offers require qualifying retail spending."
+        "1 point per ₹100 on other eligible spending; 1 point = ₹1 redemption value. Utility & telecom, insurance, education & government, and rent each cap at 1,000 points.",
+        "Effective 1 December 2026, zero (0%) forex markup applies on international transactions; confirm merchant exclusions and network conversion rates with AU before an overseas transaction.",
+        "Monthly milestone bonus (1,000 points) requires ₹75,000 retail spend per statement cycle, and Taj Epicure Preferred Membership requires ₹12 lakh annual retail spend."
       ],
       "verdict": "It deserves a place on the shortlist when your normal spending makes 2 points per ₹100 on eligible travel, dining and foreign-currency purchases valuable enough to clear the fee. Factor in this condition: 1 point per ₹100 on other eligible spending; 1 point = ₹1 redemption value. Certain special categories have point caps.",
       "alternatives": [
@@ -6834,7 +6855,12 @@
       ]
     },
     "imageUrl": "/cards/au-zenith-plus-credit-card-c9a18ee9b4.webp",
-    "imageSourceUrl": "https://aemassets.au.bank.in/is/image/aubank/zenith_plus?fmt=webp"
+    "imageSourceUrl": "https://aemassets.au.bank.in/is/image/aubank/zenith_plus?fmt=webp",
+    "forexMarkupPercent": 0,
+    "forexMarkup": "0% forex markup effective 1 December 2026 (international transactions)",
+    "loungeBenefits": [
+      "Up to 16 domestic and 16 international lounge visits annually (max 4 of each per quarter, Priority Pass), plus 4 airport Meet & Assist visits per year (1 per quarter), subject to issuer access conditions."
+    ]
   },
   {
     "id": "au-instapay",
@@ -12370,9 +12396,9 @@
     "joiningFeeAmount": 0,
     "rewardLine": "10 points per ₹200 on eligible dining, travel, international and birthday purchases; 3 on other eligible categories",
     "highlights": [
-      "1 point = ₹0.25; points are valid for 24 months under the current programme.",
+      "1 point = ₹0.25; points are valid for 24 months under the current programme. Welcome voucher worth ₹500 on ₹5,000+ spend within 30 days (excludes fuel, EMI and cash withdrawals).",
       "1 point per ₹200 on insurance, utilities, railways and FASTag.",
-      "0% foreign-currency markup; reward redemption costs ₹99 + 18% GST."
+      "0% foreign-currency markup (network conversion rates and DCC remain separate); reward redemption costs ₹99 + 18% GST."
     ],
     "bestFor": [
       "travel",
@@ -12387,9 +12413,10 @@
     "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
     "applyUrl": "https://www.idfcfirst.bank.in/credit-card/classic",
     "sourceUrls": [
-      "https://www.idfcfirst.bank.in/credit-card/classic"
+      "https://www.idfcfirst.bank.in/credit-card/classic",
+      "https://www.idfcfirst.bank.in/finfirst-blogs/credit-card/zero-forex-on-every-idfc-first-bank-credit-card"
     ],
-    "verifiedOn": "2026-10-09",
+    "verifiedOn": "2026-12-27",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -12427,7 +12454,9 @@
           "reason": "A similarly priced alternative for comparing reward points and travel benefits."
         }
       ]
-    }
+    },
+    "forexMarkupPercent": 0,
+    "forexMarkup": "0% issuer forex markup; network conversion rates and DCC remain separate"
   },
   {
     "id": "idfc-FIRSTPrivateCreditCard",
@@ -19686,9 +19715,9 @@
     "joiningFeeAmount": 12500,
     "rewardLine": "White Pass milestone value, unlimited global lounge access and premium travel and lifestyle privileges",
     "highlights": [
-      "Unlimited global lounge access for primary and add-on cardholders, subject to programme terms.",
-      "2% foreign-currency markup and two complimentary golf rounds each month at selected courses.",
-      "Issuer value illustrations assume very high annual spending; actual value depends on benefit use."
+      "Unlimited global lounge access at 1,000+ airports for primary and add-on cardholders ($35 guest/excess visit fee; check issuer terms).",
+      "White Pass milestone value up to ₹2.5 lakh annually, Club Marriott membership, and 2% foreign-currency & DCC markup (plus applicable GST); fuel surcharge waiver 1% on ₹400–₹7,500 (max ₹4,500/calendar year).",
+      "Customers can hold only one active White or White Reserve card; issuer value illustrations assume very high annual spending."
     ],
     "bestFor": [
       "premium",
@@ -19704,9 +19733,11 @@
     "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
     "applyUrl": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card.html",
     "sourceUrls": [
-      "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card.html"
+      "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card.html",
+      "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card/fees-and-charges.html",
+      "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/key-fact-statement-kfs-white-reserve.pdf"
     ],
-    "verifiedOn": "2026-10-17",
+    "verifiedOn": "2026-12-27",
     "applicationsOpen": true,
     "availabilityNote": "Subject to Kotak Mahindra Bank availability, eligibility and approval.",
     "secured": false,
@@ -19838,9 +19869,9 @@
     "joiningFeeAmount": 3000,
     "rewardLine": "White Pass milestone rewards with domestic and international airport-lounge access",
     "highlights": [
-      "Eight domestic lounge visits annually, limited to two per quarter, plus four international visits under issuer conditions.",
-      "Introductory welcome voucher worth ₹1,500 on ₹30,000 spend within 60 days.",
-      "Kotak's value illustration assumes ₹1 lakh monthly spend; actual value depends on milestone and lounge use."
+      "8 domestic lounge visits annually (2 per quarter) plus 4 international visits via Priority Pass ($99 membership; $35 guest/excess visit fee; Kotak notes lounge program changes w.e.f. 1 April 2026).",
+      "Introductory welcome reward point value of ₹1,500 on ₹30,000 spend within 60 days from card set-up.",
+      "White Pass milestone reward value up to ₹27,000 per year at ₹12 lakh annual spends; customers can hold only one active White or White Reserve card."
     ],
     "bestFor": [
       "premium",
@@ -19855,9 +19886,11 @@
     "ratingBasis": "Neutral FindMyBest.cards editorial baseline, not a customer or issuer rating.",
     "applyUrl": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card.html",
     "sourceUrls": [
-      "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card.html"
+      "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card.html",
+      "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card/lounge-program.html",
+      "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card/fees-and-charges.html"
     ],
-    "verifiedOn": "2026-10-17",
+    "verifiedOn": "2026-12-27",
     "applicationsOpen": true,
     "availabilityNote": "Subject to Kotak Mahindra Bank availability, eligibility and approval.",
     "secured": false,

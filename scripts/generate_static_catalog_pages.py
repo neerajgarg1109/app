@@ -1503,6 +1503,7 @@ methodology_body = '''<h1>How FindMyBest.cards researches and ranks credit cards
 <h2>Corrections</h2><p>Benefits can change. Customers should verify the linked issuer terms before applying and can <a href="mailto:hi@findmybest.cards">email our editorial team</a> to report outdated information. Read more on our <a href="{ORIGIN}/about/">About page</a>, <a href="{ORIGIN}/privacy/">Privacy policy</a>, <a href="{ORIGIN}/terms/">Terms of use</a>, or follow updates on <a href="{SOCIAL_X_URL}" target="_blank" rel="noopener noreferrer me">X (@findMyBestCards)</a>.</p>
 <h2>Recent research &amp; corrections log</h2>
 <div class="table-scroll"><table><caption>Selected factual and methodology updates recorded in version control</caption><thead><tr><th scope="col">Date</th><th scope="col">Update</th></tr></thead><tbody>
+<tr><td><time datetime="2026-12-27">27 Dec 2026</time></td><td>Re-verified 9 more major-issuer records against official pages, KFS PDFs and press releases: AU Zenith+ (0% forex markup &amp; Taj Epicure Preferred at ₹12L effective 1 Dec 2026), AU Zenith (3.49% forex effective 1 Oct 2026), Axis Bank HORIZON, Axis Bank SELECT, IndianOil Axis Bank (₹5,000/mo fuel cap &amp; ₹3.5L fee waiver), IDFC FIRST Select &amp; Classic (0% forex markup), Kotak White, and Kotak White Reserve.</td></tr>
 <tr><td><time datetime="2026-12-27">27 Dec 2026</time></td><td>Re-verified SBI Card PRIME (quarterly lounge caps: max 2 domestic &amp; 2 international/qtr), AU Vetta (3.49% forex, 100 RP/txn utility cap, ₹50,000/qtr domestic lounge gate, 2 railway lounge visits/qtr), Amex SmartEarn, and Amex Membership Rewards against official issuer pages.</td></tr>
 <tr><td><time datetime="2026-12-27">27 Dec 2026</time></td><td>Added indicative Indian brand/shop-type MCC tables, Top-25 lounge spend matrix, above-the-fold rupee verdicts on modeled comparisons, <code>/privacy/</code>, <code>/terms/</code>, and pruned duplicate bank-partner clones &amp; unconfirmed stubs from search indexing (<code>noindex, follow</code>).</td></tr>
 <tr><td><time datetime="2026-12-27">27 Dec 2026</time></td><td>Replaced technical “cliff-fee” watchout labels with plain-English surcharge/limit wording and imported 19 verified official card faces.</td></tr>
@@ -1747,8 +1748,8 @@ TOP_25_LOUNGE_MATRIX = [
     ("hdfc-infinia-credit-card", "HDFC Infinia Metal", "Unlimited (card swipe)", "Unlimited Priority Pass", "Check issuer terms"),
     ("axis-axis-bank-magnus-credit-card", "Axis Bank MAGNUS", "Unlimited (programme limits)", "Unlimited PP (+4 guests/yr)", "₹50,000 / prev. 3 calendar months (new-card waiver)"),
     ("axis-axis-bank-atlas-credit-card", "Axis Bank ATLAS", "Tier-based (Silver–Platinum)", "Check issuer terms", "No domestic spend test listed"),
-    ("axis-axis-horizon-credit-card", "Axis Bank HORIZON", "6/qtr (MC) · 8/qtr (Visa)", "Check issuer terms", "No domestic spend test listed"),
-    ("axis-axis-bank-select-credit-card", "Axis Bank SELECT", "2 / quarter", "Priority Pass (separate rules)", "₹50,000 / prev. 3 months"),
+    ("axis-axis-horizon-credit-card", "Axis Bank HORIZON", "6/qtr (MC) · 8/qtr (Visa)", "2 / calendar quarter", "No domestic spend test listed"),
+    ("axis-axis-bank-select-credit-card", "Axis Bank SELECT", "2 / quarter", "Up to 12 / year (PP; ₹3L renewal)", "₹50,000 / prev. 3 calendar months"),
     ("axis-axis-bank-ace-credit-card", "Axis Bank ACE", "4 / calendar year", "Check issuer terms", "₹50,000 / prev. 3 calendar months (new-card waiver)"),
     ("axis-scapia-axis-bank-credit-card", "Scapia Axis Bank", "Included (check quota)", "Check issuer terms", "₹20,000 / month"),
     ("hdfc-tata-neu-infinity", "Tata Neu Infinity HDFC", "8 / year", "4 / year", "₹50,000 / calendar quarter"),

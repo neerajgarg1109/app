@@ -64,10 +64,11 @@ class ComparisonEngineTests(unittest.TestCase):
         other = BY_ID['sbi-elite']
         row = {'slug': f'{au["id"]}-vs-{other["id"]}'}
         body, _ = render_comparison_page(au, other, generateComparisonSeoMeta(au, other, row), CARDS)
-        self.assertIn('zero forex markup on Zenith+ Metal on 10 December 2026', body)
-        self.assertIn('effective date in the linked notice', body)
+        self.assertIn('Effective 1 December 2026, zero (0%) forex markup', body)
         self.assertNotIn('0.99% foreign-currency markup', body)
+        self.assertNotIn('does not state an effective date', body)
         self.assertIn('https://www.au.bank.in/about-us/media-centre', body)
+        self.assertIn('Press-Release-AU-Small-Finance-Bank-Enhances-Travel-Benefits', body)
 
     def test_magnus_comparison_qualifies_upcoming_reward_and_fee_changes(self):
         row = next(row for row in TOP_COMPARISONS if row['slug'] == 'hdfc-infinia-vs-axis-magnus')
