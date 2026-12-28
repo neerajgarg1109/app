@@ -37,7 +37,7 @@ ISSUER_SUPPORT = json.loads((ROOT / "frontend" / "src" / "data" / "issuerSupport
 DEFAULT_ORIGIN = json.loads((ROOT / "frontend" / "package.json").read_text())["homepage"]
 ORIGIN = os.environ.get("CARDIQ_PUBLIC_ORIGIN", DEFAULT_ORIGIN).rstrip("/")
 SOCIAL_X_URL = "https://x.com/findMyBestCards"
-ORG_SCHEMA = {"@type": "Organization", "@id": f"{ORIGIN}/#organization", "name": "FindMyBest.cards", "url": f"{ORIGIN}/", "email": "hi@findmybest.cards", "description": "Independent Indian credit card research built from around two decades of hands-on credit card experience, linked issuer MITCs and transparent fee math.", "sameAs": [SOCIAL_X_URL], "contactPoint": {"@type": "ContactPoint", "contactType": "editorial feedback", "email": "hi@findmybest.cards"}}
+ORG_SCHEMA = {"@type": "Organization", "@id": f"{ORIGIN}/#organization", "name": "FindMyBest.cards", "url": f"{ORIGIN}/", "logo": {"@type": "ImageObject", "url": f"{ORIGIN}/apple-touch-icon.png", "width": 180, "height": 180}, "email": "hi@findmybest.cards", "description": "Independent Indian credit card research built from around two decades of hands-on credit card experience, linked issuer MITCs and transparent fee math.", "sameAs": [SOCIAL_X_URL], "contactPoint": {"@type": "ContactPoint", "contactType": "editorial feedback", "email": "hi@findmybest.cards"}}
 
 
 def load_cards():
@@ -1444,10 +1444,12 @@ for guide_slug, guide_title, category_id, guidance in editorial_guides:
             for index, card in enumerate(shortlist, 1)
         ]},
     ]}
-    if is_cashback:
-        schema["@graph"][0]["dateModified"] = "2026-12-22"
     guide_verified_on = max(([card.get("verifiedOn") or "" for card in shortlist] + (["2026-12-22"] if is_cashback else [])), default="") or None
-    guide_posts.append({"slug": guide_slug, "title": guide_title, "description": guidance, "standfirst": description, "url": canonical, "destination": destination, "body": body, "category": "Choosing a card", "verifiedOn": guide_verified_on, "schema": schema, "artwork": [{"url": card["imageUrl"], "name": card["name"]} for card in shortlist if card.get("imageUrl")][:2]})
+    guide_published_on = "2026-12-22" if is_cashback else guide_verified_on
+    if is_cashback and guide_verified_on:
+        schema["@graph"][0]["dateModified"] = max("2026-12-22", guide_verified_on)
+        schema["@graph"][0]["datePublished"] = "2026-12-22"
+    guide_posts.append({"slug": guide_slug, "title": guide_title, "description": guidance, "standfirst": description, "url": canonical, "destination": destination, "body": body, "category": "Choosing a card", "publishedOn": guide_published_on, "verifiedOn": guide_verified_on, "schema": schema, "artwork": [{"url": card["imageUrl"], "name": card["name"]} for card in shortlist if card.get("imageUrl")][:2]})
 
 # Only publish issuer-specific closure pages where an official channel has been reviewed.
 for support in ISSUER_SUPPORT:

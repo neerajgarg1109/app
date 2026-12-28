@@ -52,7 +52,7 @@ def cover(post):
 def shell(title, description, canonical, content, origin, schema, script='', image_url=None, extra_schema=None):
     description = concise_description(description)
     styles = (TEMPLATES / 'guide-blog.css').read_text() + BRAND_CSS + MAIN_NAV_CSS + FOOTER_CSS
-    publisher = {'@type': 'Organization', '@id': f'{origin}/#organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'email': 'hi@findmybest.cards', 'sameAs': ['https://x.com/findMyBestCards'], 'contactPoint': {'@type': 'ContactPoint', 'contactType': 'editorial feedback', 'email': 'hi@findmybest.cards'}}
+    publisher = {'@type': 'Organization', '@id': f'{origin}/#organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'logo': {'@type': 'ImageObject', 'url': f'{origin}/apple-touch-icon.png', 'width': 180, 'height': 180}, 'email': 'hi@findmybest.cards', 'sameAs': ['https://x.com/findMyBestCards'], 'contactPoint': {'@type': 'ContactPoint', 'contactType': 'editorial feedback', 'email': 'hi@findmybest.cards'}}
     if '@graph' in schema:
         if not any(node.get('@type') == 'Organization' and node.get('name') == 'FindMyBest.cards' for node in schema['@graph']):
             schema['@graph'].append(publisher)
@@ -263,13 +263,15 @@ def render_article(post, posts, origin, share):
         if node.get('@type') in ('Article', 'BlogPosting', 'NewsArticle'):
             node.setdefault('author', {'@type': 'Organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/about/', 'sameAs': ['https://x.com/findMyBestCards']})
             node['author']['url'] = f'{origin}/methodology/'
-            node.setdefault('publisher', {'@type': 'Organization', '@id': f'{origin}/#organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'email': 'hi@findmybest.cards', 'sameAs': ['https://x.com/findMyBestCards']})
+            node.setdefault('publisher', {'@type': 'Organization', '@id': f'{origin}/#organization', 'name': 'FindMyBest.cards', 'url': f'{origin}/', 'logo': {'@type': 'ImageObject', 'url': f'{origin}/apple-touch-icon.png', 'width': 180, 'height': 180}, 'email': 'hi@findmybest.cards', 'sameAs': ['https://x.com/findMyBestCards']})
             node.setdefault('mainEntityOfPage', {'@type': 'WebPage', '@id': post['url']})
             node.setdefault('inLanguage', 'en-IN')
             node.setdefault('image', article_image)
             if re.fullmatch(r'\d{4}-\d{2}-\d{2}', checked_iso):
                 node.setdefault('dateModified', checked_iso)
                 node.setdefault('datePublished', str(post.get('publishedOn') or checked_iso)[:10])
+                if node.get('datePublished') and node.get('dateModified') and node['dateModified'] < node['datePublished']:
+                    node['dateModified'] = node['datePublished']
     crumb_items = [
         {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{origin}/'},
         {'@type': 'ListItem', 'position': 2, 'name': 'Guides & News', 'item': f'{origin}/guides/'},

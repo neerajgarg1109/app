@@ -1387,6 +1387,10 @@ class StaticCatalogTests(unittest.TestCase):
         for path in html_files:
             document = Document(path.read_text())
             relative = path.relative_to(BUILD)
+            if relative.as_posix() == "404.html":
+                self.assertEqual(document.robots, ["noindex, follow"], "404.html")
+                self.assertEqual(document.canonicals, [], "404.html should not declare a canonical")
+                continue
             route_path = "/" if relative.as_posix() == "index.html" else f"/{relative.parent.as_posix()}/"
             route_url = f"{ORIGIN}{route_path}"
 

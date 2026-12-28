@@ -261,7 +261,7 @@ def build_rule_change_report_post(news_items, cards, origin, slug_fn):
                 "description": REPORT_DESC,
                 "url": canonical,
                 "license": "https://creativecommons.org/licenses/by/4.0/",
-                "creator": {"@type": "Organization", "name": "FindMyBest.cards", "url": f"{origin}/"},
+                "creator": {"@type": "Organization", "name": "FindMyBest.cards", "url": f"{origin}/", "logo": {"@type": "ImageObject", "url": f"{origin}/apple-touch-icon.png", "width": 180, "height": 180}},
                 "temporalCoverage": "2026-11/2027-07",
                 "distribution": [
                     {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{origin}/card-terms-data.csv"},
