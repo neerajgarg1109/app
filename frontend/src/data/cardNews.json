@@ -1,5 +1,51 @@
 [
   {
+    "id": "bobcard-changes-jan-2027",
+    "cardName": "BOBCARD Credit Cards (Eterna, HPCL Energie, Premier, Select & others)",
+    "issuer": "BOBCARD",
+    "headline": "BOBCARD 5 Jan 2027 Fee & Reward Changes",
+    "summary": "From 5 Jan 2027, BOBCARD introduces a ₹99 + 18% GST cashback redemption fee, rounds reward points down to ₹100 (₹150 on HPCL Energie), adds a 1%–3.5% + GST DCC fee, stops points on EMI conversions, doubles minimum cashback redemption to 2,000 points, and raises Eterna's 20,000-point milestone to ₹8 lakh/year.",
+    "status": "upcoming",
+    "statusLabel": "Effective 5 Jan 2027",
+    "availabilityNote": "Applies to eligible BOBCARD credit cards from 5 January 2027 per the official revision notice; card-specific exemptions apply (Cashback, Etihad Guest, One Card, UNI and Scapia vary by rule).",
+    "details": [
+      {
+        "heading": "1. Reward points rounded down (not up)",
+        "body": "For most BOBCARD cards (excluding HPCL Energie, Cashback, Etihad Guest, Etihad Premium, One Card, UNI and Scapia), spend above a multiple of ₹100 is rounded down (e.g., ₹2,750 earns points on ₹2,700). On HPCL Energie, calculation flips from rounding up to the next ₹150 to rounding down to the lower ₹150 (e.g., ₹1,860 earns on ₹1,800). Accelerated hotel and flight bookings through the rewards portal follow the same rule."
+      },
+      {
+        "heading": "2. Cashback redemption fee (₹99 + 18% GST) & higher minimum",
+        "body": "Redeeming Reward Points as statement cashback moves from Nil to ₹99 + 18% GST (₹116.82) per request on all cards except Cashback, Etihad Guest, One Card, UNI and Scapia. Separately, the minimum balance for cashback redemption doubles from 1,000 to 2,000 Reward Points (except Easy, Easy FD, Select, Select FD, Cashback, Etihad, UNI and Scapia). Redeem small balances before 5 Jan 2027 if you want to avoid the fee."
+      },
+      {
+        "heading": "3. Dynamic Currency Conversion (DCC) fee of 1%–3.5% + GST",
+        "body": "Applies to INR payments made abroad or with foreign-registered merchants billing in India: 1% + GST on Etihad Guest; 2% + GST on Eterna, Eterna FD, Tiara and Varunah Premium; 2.5% + GST on Varunah Plus; 3% + GST on Sentinel, Yoddha, Rakshamah and Vikram; and 3.5% + GST on Premier, Cashback, Select, Easy, Prime, Corporate, Empower Business, Micro, ICAI Exclusive, ICSI Diamond, CMA One, Renaissance, Pragati, Varunah, IRCTC, HPCL Energie, Snapdeal and Ujjivan."
+      },
+      {
+        "heading": "4. No reward points on EMI conversions",
+        "body": "Across all BOBCARD credit cards, transactions converted to EMI will no longer earn Reward Points. If points were already posted before conversion, BOBCARD will reverse them."
+      },
+      {
+        "heading": "5. Eterna & Eterna FD anniversary milestone raised 60%",
+        "body": "The annual spend needed in an anniversary year (12 months from onboarding month) to unlock 20,000 bonus Reward Points rises from ₹5,00,000 to ₹8,00,000 on both Eterna and Eterna FD."
+      },
+      {
+        "heading": "6. Card replacement fees raised",
+        "body": "Primary and add-on card replacement fees rise from ₹100 to ₹250 per card on most BOBCARD cards (excluding Etihad Guest Premium, Uni and Scapia). On Etihad Guest Premium, the replacement fee jumps from ₹100 to ₹2,500 per card."
+      }
+    ],
+    "sourceUrl": "https://media.bobcard.co.in/media/nkgjmmtc/bobcard_revision_product_features_benefits_charges-effective-050127.pdf",
+    "sourceLabel": "BOBCARD revision notice (effective 5 Jan 2027, PDF)",
+    "officialSources": [
+      {
+        "label": "BOBCARD Revision to Product Features, Benefits and Charges (PDF)",
+        "url": "https://media.bobcard.co.in/media/nkgjmmtc/bobcard_revision_product_features_benefits_charges-effective-050127.pdf"
+      }
+    ],
+    "verifiedOn": "2026-12-28",
+    "active": true
+  },
+  {
     "id": "hdfc-pixel-times-launch-dec-2026",
     "cardName": "HDFC Bank PIXEL Times Credit Card",
     "issuer": "HDFC Bank",
