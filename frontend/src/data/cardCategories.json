@@ -2,7 +2,7 @@
   {
     "id": "cashback",
     "label": "Cashback",
-    "description": "Compare cards that return eligible spending as direct cashback, including caps, exclusions and annual fees.",
+    "description": "Compare Indian cashback credit cards—reward rates, monthly caps, exclusions, annual fees with 18% GST and waiver thresholds.",
     "keywords": [
       "cashback"
     ]
@@ -32,7 +32,7 @@
   {
     "id": "premium",
     "label": "Premium",
-    "description": "Compare premium cards with higher fees, travel privileges, milestone benefits and enhanced rewards.",
+    "description": "Compare premium Indian credit cards—annual fees with 18% GST, lounge quotas, travel milestones, reward values and official issuer terms.",
     "annualFeeMin": 3000
   },
   {
@@ -66,7 +66,7 @@
   {
     "id": "international-lounge",
     "label": "International lounge",
-    "description": "Compare cards providing international airport lounge access and review network or programme conditions.",
+    "description": "Compare Indian credit cards with international airport lounge access, Priority Pass rules, visit quotas, spend gates and annual fees.",
     "keywords": [
       "international lounge",
       "priority pass"
@@ -75,7 +75,7 @@
   {
     "id": "low-forex",
     "label": "Low forex markup",
-    "description": "Compare cards designed to reduce foreign-currency transaction costs for international purchases and travel.",
+    "description": "Compare low- and zero-forex markup Indian credit cards for overseas travel and foreign-currency spends, including fees and exclusions.",
     "keywords": [
       "forex",
       "foreign-currency",
@@ -102,7 +102,7 @@
   {
     "id": "hotel",
     "label": "Hotel & Stay Credit Cards",
-    "description": "Compare cards offering hotel rewards, memberships, room benefits and accelerated hotel booking value.",
+    "description": "Compare Indian hotel credit cards—loyalty points, elite status, stay milestones, renewal benefits, annual fees with 18% GST and caps.",
     "keywords": [
       "hotel",
       "marriott",
@@ -125,7 +125,7 @@
   {
     "id": "online-shopping",
     "label": "Online shopping",
-    "description": "Compare cards rewarding online purchases across marketplaces, brand partners and general e-commerce spending.",
+    "description": "Compare Indian credit cards rewarding online shopping across Amazon, Flipkart and everyday e-commerce, with caps, exclusions and GST-inclusive fees.",
     "keywords": [
       "online",
       "flipkart",
@@ -160,7 +160,7 @@
   {
     "id": "utilities",
     "label": "Utility Bill Payment Credit Cards",
-    "description": "Compare cards that reward eligible electricity, water, gas, telecom and other recurring utility payments.",
+    "description": "Compare Indian credit cards that earn on electricity, gas, water, broadband and telecom bills—plus monthly caps, exclusions and surcharges.",
     "keywords": [
       "utilities",
       "utility",
@@ -204,7 +204,7 @@
   {
     "id": "rupay-upi",
     "label": "RuPay and UPI",
-    "description": "Compare RuPay credit cards that may be linked to supported UPI apps, alongside their fees and rewards.",
+    "description": "Compare RuPay credit cards you can link to supported UPI apps—merchant rules, reward rates, monthly caps, exclusions and annual fees.",
     "keywords": [
       "rupay",
       "upi"
@@ -213,7 +213,7 @@
   {
     "id": "secured",
     "label": "Secured and FD-backed",
-    "description": "Compare cards issued against a fixed deposit for customers building or rebuilding their credit profile.",
+    "description": "Compare FD-backed secured credit cards in India for building or rebuilding credit, including minimum deposit, fees, rewards and exclusions.",
     "secured": true,
     "keywords": [
       "fixed deposit",
@@ -223,7 +223,7 @@
   {
     "id": "beginner",
     "label": "First-Time & Beginner Credit Cards",
-    "description": "Compare accessible starter cards with simpler fees and rewards for customers beginning their credit journey.",
+    "description": "Compare beginner-friendly Indian credit cards with straightforward annual fees, FD-backed options, simple rewards and sourced issuer terms.",
     "keywords": [
       "starter",
       "beginner",
@@ -234,7 +234,7 @@
   {
     "id": "student",
     "label": "Student Credit Cards",
-    "description": "Explore cards and secured options relevant to students or customers without an established credit history.",
+    "description": "Explore student-friendly and FD-backed secured credit cards in India for applicants with no credit history, alongside fees and key rules.",
     "keywords": [
       "student",
       "no credit history"
@@ -274,7 +274,7 @@
   {
     "id": "education",
     "label": "Education & School Fee Credit Cards",
-    "description": "Compare cards whose terms specifically address school, college or education-payment rewards and exclusions.",
+    "description": "Compare Indian credit cards disclosing how school, college and education fee payments are treated for rewards, third-party fees and caps.",
     "keywords": [
       "education",
       "school"
@@ -283,7 +283,7 @@
   {
     "id": "rent",
     "label": "Rent Payment Credit Cards",
-    "description": "Compare cards whose published terms disclose how rent transactions are treated for rewards or exclusions.",
+    "description": "Compare Indian credit cards disclosing rent payment exclusions, convenience surcharges, reward caps and spend-waiver eligibility in issuer MITCs.",
     "keywords": [
       "rent",
       "rental"

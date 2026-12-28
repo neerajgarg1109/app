@@ -212,7 +212,7 @@ def render_index(posts, origin, share):
         {'@type': 'ListItem', 'position': 2, 'name': 'Guides & News', 'item': f'{origin}/guides/'},
     ]}
     script = '<script>' + (TEMPLATES / 'guide-blog.js').read_text() + '</script>'
-    return shell('Credit Card Guides & News (2026) | FindMyBest.cards', description, f'{origin}/guides/', content, origin, schema, script, extra_schema=guides_crumb)
+    return shell('Credit Card Guides & News | FindMyBest.cards', description, f'{origin}/guides/', content, origin, schema, script, extra_schema=guides_crumb)
 
 
 def render_article(post, posts, origin, share):
@@ -283,13 +283,13 @@ def render_article(post, posts, origin, share):
     crumb_items.append({'@type': 'ListItem', 'position': len(crumb_items) + 1, 'name': post['title'], 'item': post['url']})
     article_crumb = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': crumb_items}
     title_base = post.get('seoTitle') or post['title']
-    if post['slug'].startswith('best-') and '2026' not in title_base and len(f'{title_base} (2026) | FindMyBest.cards') <= 60:
-        title_base = f'{title_base} (2026)'
-    elif post['slug'].startswith('best-') and '2026' not in title_base and len(f'{title_base} (2026) | FindMyBest') <= 60:
-        title_base = f'{title_base} (2026)'
     full_title = f'{title_base} | FindMyBest.cards'
     if len(full_title) > 60:
         full_title = f'{title_base} | FindMyBest'
     if len(full_title) > 60:
         full_title = title_base[:60].rstrip(' :|-—')
-    return shell(full_title, post.get('standfirst', post['description']), post['url'], content, origin, schema, image_url=article_image, extra_schema=article_crumb)
+    meta_desc = post.get('standfirst', post['description'])
+    if post.get('category') == 'Card updates' and len(meta_desc) < 110:
+        suffix = ' Check official issuer terms, caps and effective dates on FindMyBest.cards.'
+        meta_desc = (meta_desc.rstrip('.') + '.' + suffix)[:158]
+    return shell(full_title, meta_desc, post['url'], content, origin, schema, image_url=article_image, extra_schema=article_crumb)

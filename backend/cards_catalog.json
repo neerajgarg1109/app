@@ -6788,9 +6788,9 @@
     "annualFeeAmount": 4999,
     "joiningFee": "₹4,999 + 18% GST",
     "joiningFeeAmount": 4999,
-    "rewardLine": "2 points per ₹100 on eligible travel, dining and foreign-currency purchases",
+    "rewardLine": "2 points per ₹100 on eligible domestic travel and dining purchases",
     "highlights": [
-      "1 point per ₹100 on other eligible spending; 1 point = ₹1 redemption value. Utility & telecom, insurance, education & government, and rent each cap at 1,000 points.",
+      "1 point per ₹100 on other eligible domestic spending; 1 point = ₹1 redemption value. Effective 1 December 2026, international spends earn no reward points. Utility & telecom, insurance, education & government, and rent each cap at 1,000 points.",
       "Up to 16 domestic and 16 international lounge visits annually (max 4 of each per quarter, Priority Pass), plus 4 airport Meet & Assist visits per year (1 per quarter); issuer access conditions apply.",
       "Effective 1 December 2026, zero (0%) forex markup applies on international transactions and the ₹12 lakh annual retail-spend milestone upgrades to complimentary Taj Epicure Preferred Membership (1 complimentary stay).",
       "Welcome ₹5,000 voucher or 5,000 points on activation; 1,000 bonus points at ₹75,000 retail spend per statement cycle; 1% fuel surcharge waiver capped at ₹1,000 per cycle."
@@ -6815,7 +6815,7 @@
       "https://www.au.bank.in/blogs/zenith-plus-credit-card-zero-forex-markup-taj-epicure-preferred",
       "https://www.au.bank.in/pdf/zenith-plus-credit-card/epicure-membership-taj-for-zenith-plus.pdf"
     ],
-    "verifiedOn": "2026-12-27",
+    "verifiedOn": "2026-12-28",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -6832,15 +6832,15 @@
         "People whose normal usage can recover the annual fee through relevant benefits."
       ],
       "strengths": [
-        "2 points per ₹100 on eligible travel, dining and foreign-currency purchases.",
+        "2 points per ₹100 on eligible domestic travel and dining purchases.",
         "Up to 16 domestic and 16 international lounge visits annually, maximum 4 of each per quarter, subject to access conditions."
       ],
       "tradeoffs": [
         "1 point per ₹100 on other eligible spending; 1 point = ₹1 redemption value. Utility & telecom, insurance, education & government, and rent each cap at 1,000 points.",
-        "Effective 1 December 2026, zero (0%) forex markup applies on international transactions; confirm merchant exclusions and network conversion rates with AU before an overseas transaction.",
+        "Effective 1 December 2026, zero (0%) forex markup applies on international transactions, but international spends earn no reward points; confirm merchant exclusions and network conversion rates with AU before an overseas transaction.",
         "Monthly milestone bonus (1,000 points) requires ₹75,000 retail spend per statement cycle, and Taj Epicure Preferred Membership requires ₹12 lakh annual retail spend."
       ],
-      "verdict": "It deserves a place on the shortlist when your normal spending makes 2 points per ₹100 on eligible travel, dining and foreign-currency purchases valuable enough to clear the fee. Factor in this condition: 1 point per ₹100 on other eligible spending; 1 point = ₹1 redemption value. Certain special categories have point caps.",
+      "verdict": "It deserves a place on the shortlist when your domestic travel and dining spends clear the ₹4,999 + 18% GST fee or when 0% forex markup abroad saves more than the fee (note: international spends earn no reward points from 1 December 2026). Factor in this condition: 1 point per ₹100 on other eligible domestic spending; 1 point = ₹1 redemption value, with point caps on utility, insurance, education, government and rent.",
       "alternatives": [
         {
           "id": "sbi-elite",
@@ -24863,7 +24863,7 @@
     "applyUrl": "https://www.hdfc.bank.in/credit-cards/pixel-times-credit-card",
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/pixel-times-credit-card",
-      "https://www.hdfc.bank.in/hindi/content/dam/hdfcbankpws/in/en/pdf/pixel-times-card-faq-updated.pdf"
+      "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/pixel-times-card-faq-updated.pdf"
     ],
     "verifiedOn": "2026-12-25",
     "applicationsOpen": true,
@@ -24893,7 +24893,7 @@
     "rewardCalculationNote": "Issuer earning terms are listed above. The calculator cannot reliably model all caps, tiers and redemption rules for this card, so no reward estimate is shown.",
     "verifiedRewardTerms": {
       "summary": "Up to 10X points on selected brand packs. Eligible base and UPI transactions earn 2 points per ₹200, with a 500-point UPI cap. Check pack and SmartBuy limits.",
-      "source": "https://www.hdfc.bank.in/hindi/content/dam/hdfcbankpws/in/en/pdf/pixel-times-card-faq-updated.pdf",
+      "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/pixel-times-card-faq-updated.pdf",
       "verifiedOn": "2026-12-25"
     }
   },
@@ -24932,7 +24932,7 @@
     "applyUrl": "https://www.hdfc.bank.in/credit-cards/pixel-times-credit-card",
     "sourceUrls": [
       "https://www.hdfc.bank.in/credit-cards/pixel-times-credit-card",
-      "https://www.hdfc.bank.in/hindi/content/dam/hdfcbankpws/in/en/pdf/pixel-times-card-faq-updated.pdf"
+      "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/pixel-times-card-faq-updated.pdf"
     ],
     "verifiedOn": "2026-12-25",
     "applicationsOpen": true,
@@ -24962,7 +24962,7 @@
     "rewardCalculationNote": "Issuer earning terms are listed above. The calculator cannot reliably model all caps, tiers and redemption rules for this card, so no reward estimate is shown.",
     "verifiedRewardTerms": {
       "summary": "Up to 5X points on selected brand packs. Eligible base and UPI transactions earn 2 points per ₹200, with a 500-point UPI cap. Check pack and SmartBuy limits.",
-      "source": "https://www.hdfc.bank.in/hindi/content/dam/hdfcbankpws/in/en/pdf/pixel-times-card-faq-updated.pdf",
+      "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/pixel-times-card-faq-updated.pdf",
       "verifiedOn": "2026-12-25"
     }
   },

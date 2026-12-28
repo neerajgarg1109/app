@@ -168,7 +168,7 @@
     "status": "upcoming",
     "statusLabel": "Effective 25 Nov 2026",
     "availabilityNote": "New claim flow applies to eligible card-spend NeuCoins. Promotions and welcome benefits keep their own terms; see the bank’s claim and redemption guide.",
-    "sourceUrl": "https://www.hdfc.bank.in/kannada/content/dam/hdfcbankpws/in/en/pdfs/TataNeuCC_neucoins_Claim.pdf",
+    "sourceUrl": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdfs/TataNeuCC_neucoins_Claim.pdf",
     "sourceLabel": "HDFC Bank",
     "verifiedOn": "2026-11-15",
     "active": true
@@ -208,12 +208,12 @@
     "issuer": "SBI Card",
     "headline": "SBI revises Google Pay Flex EMI terms",
     "summary": "SBI Card lists a 10.25%–25% annual interest range for eligible Google Pay Flex Pay in EMI customers from 15 Dec 2026. It also lists a promotional processing-fee waiver for 18-, 24- and 36-month bookings.",
-    "status": "upcoming",
+    "status": "effective",
     "statusLabel": "Effective 15 Dec 2026",
     "availabilityNote": "The facility is limited to eligible primary Google Pay Flex SBI cardholders using Google Pay. SBI says rates and fees can vary. Other tenures carry a processing fee of 1% of the booking amount or ₹2,000, whichever is lower.",
     "sourceUrl": "https://www.sbicard.com/en/pay-in-emi-tnc.page",
     "sourceLabel": "SBI Card Pay in EMI terms",
-    "verifiedOn": "2026-10-19",
+    "verifiedOn": "2026-12-28",
     "active": true
   }
 ]

@@ -907,7 +907,7 @@ closure_issuers = {slug(item["issuer"]) for item in ISSUER_SUPPORT}
 for issuer in issuers:
     matches = [card for card in CARDS if card["issuer"] == issuer]
     count = len(matches)
-    description = f"Compare {count} currently catalogued {issuer} credit cards, fees, rewards and sourced benefits on FindMyBest.cards."
+    description = f"Compare {count} {issuer} credit cards—annual fees with 18% GST, reward caps, exclusions and official issuer terms on FindMyBest.cards."
     destination = f'{ORIGIN}/compare/'
     matches.sort(key=lambda card: (card.get("annualFeeAmount") is None, card.get("annualFeeAmount") or 0, card["name"]))
     issuer_slug = slug(issuer)
@@ -965,12 +965,12 @@ for issuer in issuers:
     write(Path("issuers") / issuer_slug, page(f"{issuer} credit cards | FindMyBest.cards", description, f'{ORIGIN}/issuers/{issuer_slug}/', destination, body))
 
 GUIDE_FOR_CATEGORY = {
-    "cashback": ("best-cashback-credit-cards-india", "Best cashback credit cards in India (2026)"),
-    "lifetime-free": ("best-lifetime-free-credit-cards-india", "Best lifetime-free credit cards in India (2026)"),
-    "travel": ("best-travel-credit-cards-india", "Best travel credit cards in India (2026)"),
-    "fuel": ("best-fuel-credit-cards-india", "Best fuel credit cards in India (2026)"),
-    "rupay-upi": ("best-rupay-upi-credit-cards-india", "Best RuPay credit cards for UPI in India (2026)"),
-    "beginner": ("best-first-credit-cards-india", "Best first credit cards in India (2026)"),
+    "cashback": ("best-cashback-credit-cards-india", "Best cashback credit cards in India"),
+    "lifetime-free": ("best-lifetime-free-credit-cards-india", "Best lifetime-free credit cards in India"),
+    "travel": ("best-travel-credit-cards-india", "Best travel credit cards in India"),
+    "fuel": ("best-fuel-credit-cards-india", "Best fuel credit cards in India"),
+    "rupay-upi": ("best-rupay-upi-credit-cards-india", "Best RuPay credit cards for UPI in India"),
+    "beginner": ("best-first-credit-cards-india", "Best first credit cards in India"),
 }
 published_categories = []
 for category in CATEGORIES:
@@ -1004,7 +1004,44 @@ for category in CATEGORIES:
         cat_page_title = f'{category_title(category)} in India | FindMyBest.cards'
         if len(cat_page_title) > 60:
             cat_page_title = f'{category_title(category)} in India | FindMyBest'
-    cat_tools_line = f'<p class="muted">Spot excluded merchant categories with the <a href="{ORIGIN}/mcc-checker/">MCC &amp; QR checker</a>, check lounge eligibility in the <a href="{ORIGIN}/lounge-checker/">lounge checker</a>, or track recent issuer revisions on <a href="{ORIGIN}/guides/news/">card news &amp; updates</a>.</p>'
+    related_cat_map = {
+        "cashback": ("online-shopping", "grocery", "utilities", "fintech", "rupay-upi"),
+        "lifetime-free": ("beginner", "student", "secured", "rupay-upi", "fintech"),
+        "travel": ("airline", "hotel", "railway", "low-forex", "domestic-lounge"),
+        "fuel": ("railway", "co-branded", "utilities", "low-fee", "cashback"),
+        "rewards": ("co-branded", "hotel", "insurance", "education", "premium"),
+        "beginner": ("student", "secured", "lifetime-free", "fintech", "rupay-upi"),
+        "utilities": ("rent", "insurance", "education", "cashback", "rupay-upi"),
+        "premium": ("super-premium", "hotel", "airline", "international-lounge", "low-forex"),
+        "rupay-upi": ("fintech", "cashback", "lifetime-free", "grocery", "co-branded"),
+        "online-shopping": ("cashback", "co-branded", "fintech", "entertainment", "dining"),
+        "domestic-lounge": ("international-lounge", "travel", "railway", "airline", "hotel"),
+        "low-forex": ("travel", "airline", "hotel", "international-lounge", "secured"),
+        "dining": ("entertainment", "cashback", "grocery", "rewards", "travel"),
+        "health-wellness": ("insurance", "utilities", "grocery", "cashback"),
+        "secured": ("student", "beginner", "lifetime-free", "low-forex"),
+        "co-branded": ("airline", "hotel", "railway", "fintech", "online-shopping"),
+        "education": ("utilities", "rent", "insurance", "student"),
+        "rent": ("utilities", "insurance", "education", "rewards"),
+        "insurance": ("utilities", "rent", "education", "health-wellness"),
+        "railway": ("travel", "fuel", "co-branded", "domestic-lounge"),
+        "grocery": ("cashback", "dining", "utilities", "rupay-upi"),
+        "hotel": ("airline", "travel", "premium", "co-branded"),
+        "student": ("beginner", "secured", "lifetime-free", "education"),
+        "fintech": ("rupay-upi", "co-branded", "cashback", "beginner"),
+    }
+    cat_by_id = {c["id"]: c for c in CATEGORIES}
+    published_ids = {c["id"] for c in CATEGORIES if any(category_match(card, c) for card in CARDS)}
+    rel_links = [f'<a href="{ORIGIN}/categories/{cid}/">{html.escape(category_title(cat_by_id[cid]))}</a>' for cid in related_cat_map.get(category["id"], ()) if cid in cat_by_id and cid in published_ids and cid != category["id"]]
+    rel_html = f'<p class="muted"><strong>Related categories:</strong> {" · ".join(rel_links)}</p>' if rel_links else ""
+    extra_guide_note = ""
+    if category["id"] == "rupay-upi":
+        extra_guide_note = f'<p class="muted"><strong>Upcoming change:</strong> <a href="{ORIGIN}/guides/news/hdfc-upi-rupay-cashpoints-jan-2027/">HDFC UPI RuPay CashPoints change effective 1 Jan 2027</a> · <a href="{ORIGIN}/guides/best-rupay-upi-credit-cards-india/">RuPay UPI guide</a></p>'
+    elif category["id"] in ("fintech", "student", "secured"):
+        extra_guide_note = f'<p class="muted"><strong>Popular guides:</strong> <a href="{ORIGIN}/guides/best-first-credit-cards-india/">Best first credit cards</a> · <a href="{ORIGIN}/guides/best-rupay-upi-credit-cards-india/">Best RuPay UPI cards</a></p>'
+    elif category["id"] in ("premium", "super-premium"):
+        extra_guide_note = f'<p class="muted"><strong>Access guide:</strong> <a href="{ORIGIN}/restricted-cards/">Invite-only card directory</a> · <a href="{ORIGIN}/guides/invite-only-credit-cards/">How invite-only cards work</a></p>'
+    cat_tools_line = f'<p class="muted">Spot excluded merchant categories with the <a href="{ORIGIN}/mcc-checker/">MCC &amp; QR checker</a>, check lounge eligibility in the <a href="{ORIGIN}/lounge-checker/">lounge checker</a>, or track recent issuer revisions on <a href="{ORIGIN}/guides/news/">card news &amp; updates</a>.</p>{rel_html}{extra_guide_note}'
     crumb_parent = f'<a href="{ORIGIN}/lounges/">Airport lounge cards</a> / Domestic' if category["id"] == "domestic-lounge" else f'<a href="{ORIGIN}/catalog/">Credit cards</a> / {html.escape(category_title(category))}'
     body = (f'<nav class="card-breadcrumb" aria-label="Breadcrumb">{crumb_parent}</nav>'
             f'<h1>{html.escape(cat_h1)}</h1><p>{html.escape(description)}</p>{intent_callout}'
@@ -1516,6 +1553,7 @@ methodology_body = '''<h1>How FindMyBest.cards researches and ranks credit cards
 <h2>Corrections</h2><p>Benefits can change. Customers should verify the linked issuer terms before applying and can <a href="mailto:hi@findmybest.cards">email our editorial team</a> to report outdated information. Read more on our <a href="{ORIGIN}/about/">About page</a>, <a href="{ORIGIN}/privacy/">Privacy policy</a>, <a href="{ORIGIN}/terms/">Terms of use</a>, or follow updates on <a href="{SOCIAL_X_URL}" target="_blank" rel="noopener noreferrer me">X (@findMyBestCards)</a>.</p>
 <h2>Recent research &amp; corrections log</h2>
 <div class="table-scroll"><table><caption>Selected factual and methodology updates recorded in version control</caption><thead><tr><th scope="col">Date</th><th scope="col">Update</th></tr></thead><tbody>
+<tr><td><time datetime="2026-12-28">28 Dec 2026</time></td><td>Corrected AU Zenith+ to note that international spends earn no reward points alongside 0% forex markup effective 1 Dec 2026 (verified against AU Bank’s 24 Dec 2026 announcement), replaced 3 regional HDFC PDF URLs (Malayalam, Kannada, Hindi) with canonical English PDFs, re-verified SBI Card Google Pay Flex Pay-in-EMI terms (10.25%–25% p.a.), made 27 guide/comparison/tool titles evergreen ahead of 2027, expanded short category/issuer/news meta descriptions, and added contextual related-category links.</td></tr>
 <tr><td><time datetime="2026-12-27">27 Dec 2026</time></td><td>Removed an erroneous “+ 18% GST” suffix from the ₹10,000 annual Samsung cashback cap on Samsung Axis Bank Signature, and flagged the live joining-fee discrepancy on IndusInd Bank Platinum RuPay (MITC lists ₹10,000; product page markets lifetime free).</td></tr>
 <tr><td><time datetime="2026-12-27">27 Dec 2026</time></td><td>Replaced the HDFC /telugu/ Swiggy MITC link on Infinia &amp; Diners Club Black Metal with HDFC’s canonical English personal MITC PDF, pruned 3 exact City Union Bank SRH affinity clones (noindex, follow), tightened homepage/ELITE/2026–2027 report titles to ≤ 60 chars, enriched the Amex India issuer hub, cross-linked 6 specialty categories, and converted 17 heavy card images to WebP.</td></tr>
 <tr><td><time datetime="2026-12-27">27 Dec 2026</time></td><td>Expanded indicative Indian MCC lookup to 106 apps/merchants and 10 everyday shop types with Hinglish aliases, and replaced templated verdicts on 40 top-searched card pages with card-specific fee, cap and trade-off takeaways.</td></tr>
@@ -1795,10 +1833,10 @@ _top_lounge_rows = "".join(
     if cid in cards_by_id
 )
 lounge_checker_body = f'''<p class="card-breadcrumb"><a href="{ORIGIN}/lounges/">← All airport lounge credit cards</a></p>
-<h1>Airport lounge eligibility checker (2026)</h1>
+<h1>Airport lounge eligibility checker</h1>
 <p>Check whether your card qualifies for domestic or international lounge visits and how much you need to spend first. Runs completely in your browser using your selected cards or saved wallet.</p>
 <p class="card"><strong>Privacy:</strong> Wallet card IDs and lounge spend inputs stay in browser localStorage. Nothing is uploaded. Always confirm eligible lounge terminals and transaction settlement timing before travel.</p>
-<section class="card" aria-label="Lounge access checker">{embedded_tool("lounge-checker", "2026 Lounge Access and Spend Criteria Checker", 1450)}</section>
+<section class="card" aria-label="Lounge access checker">{embedded_tool("lounge-checker", "Lounge Access and Spend Criteria Checker", 1450)}</section>
 <section class="card" aria-labelledby="top-25-lounge-heading" style="margin-top:24px">
 <h2 id="top-25-lounge-heading">Top 25 Indian credit cards: lounge spend matrix</h2>
 <p>Published domestic and international visit quotas alongside recorded minimum spend thresholds and windows. Rows marked “Check issuer terms” have unconfirmed or variant-specific criteria—never assume access is unlocked without checking the issuer.</p>
@@ -1808,8 +1846,8 @@ lounge_checker_body = f'''<p class="card-breadcrumb"><a href="{ORIGIN}/lounges/"
 <h2>How spend eligibility is estimated</h2><p>The checker compares your entered amount only with a matching rule window such as the previous calendar quarter or previous three calendar months. It calculates the exact shortfall where a threshold is verified. Unknown thresholds remain marked for issuer confirmation. A qualifying amount does not guarantee entry: settlement buffers, card-network validation, participating terminal lists, visit caps and guest fees can apply. Always check current issuer terms before travel.</p>
 <p>Sources: <a href="https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf">Axis Bank lounge programme terms</a> · <a href="https://www.sbicard.com/en/personal/credit-cards/tata-neu-infinity-sbi-card.html">SBI Tata Neu Infinity card terms</a> · <a href="https://www.sbicard.com/en/personal/sbi-credit-card.page">SBI card terms and benefits</a>.</p>
 <p><a href="{ORIGIN}/wallet-picker/">Choose cards from your saved wallet</a> · <a href="{ORIGIN}/calculator/">Estimate annual card value after fees</a> · <a href="{ORIGIN}/reward-calculator/">Compare reward points</a> · <a href="{ORIGIN}/mcc-checker/">Check merchant category codes</a> · <a href="{ORIGIN}/methodology/">Read our research methodology</a></p>'''
-lounge_schema = {"@context": "https://schema.org", "@type": "WebApplication", "name": "FindMyBest.cards Lounge Access Checker 2026", "url": f"{ORIGIN}/lounge-checker/", "description": "Compare Indian credit card lounge access rules, spend thresholds, windows and visit quotas using a client-side checker.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript for personalized spend eligibility estimates.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": ORG_SCHEMA}
-write(Path("lounge-checker"), page("Lounge Access & Spend Checker 2026 | FindMyBest.cards", "Check Indian credit card lounge access, spend thresholds, visit quotas and eligibility windows. Your wallet and spend stay in your browser.", f"{ORIGIN}/lounge-checker/", f"{ORIGIN}/lounge-checker/", lounge_checker_body, structured_data=lounge_schema, include_affiliate=False))
+lounge_schema = {"@context": "https://schema.org", "@type": "WebApplication", "name": "FindMyBest.cards Lounge Access Checker", "url": f"{ORIGIN}/lounge-checker/", "description": "Compare Indian credit card lounge access rules, spend thresholds, windows and visit quotas using a client-side checker.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript for personalized spend eligibility estimates.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "publisher": ORG_SCHEMA}
+write(Path("lounge-checker"), page("Lounge Access & Spend Checker | FindMyBest.cards", "Check Indian credit card lounge access, spend thresholds, visit quotas and eligibility windows. Your wallet and spend stay in your browser.", f"{ORIGIN}/lounge-checker/", f"{ORIGIN}/lounge-checker/", lounge_checker_body, structured_data=lounge_schema, include_affiliate=False))
 
 alerts_body = f'''<h1>Card change alerts</h1>
 <p>Choose whether to receive important FindMyBest.cards card and issuer updates. You can follow all major changes, a specific issuer or a selected card.</p>
@@ -1973,7 +2011,7 @@ sitemap_lastmod = {
     f"{ORIGIN}/about/": "2026-12-27",
     f"{ORIGIN}/privacy/": "2026-12-27",
     f"{ORIGIN}/terms/": "2026-12-27",
-    f"{ORIGIN}/methodology/": "2026-12-27",
+    f"{ORIGIN}/methodology/": "2026-12-28",
     f"{ORIGIN}/calculator/": cards_latest,
     f"{ORIGIN}/reward-calculator/": cards_latest,
     f"{ORIGIN}/mcc-checker/": "2026-12-27",

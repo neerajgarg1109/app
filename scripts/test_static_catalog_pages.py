@@ -678,7 +678,7 @@ class StaticCatalogTests(unittest.TestCase):
         self.assertIn('₹6,000</strong> before redemption charges', cashback)
         self.assertIn('₹12,000</strong>', cashback)
         self.assertIn('https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf', cashback)
-        self.assertIn('https://www.hdfc.bank.in/malayalam/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf', cashback)
+        self.assertIn('https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/pdf/millennia-tnc-20th-jul26.pdf', cashback)
         free_html = (BUILD / 'guides/best-lifetime-free-credit-cards-india/index.html').read_text()
         self.assertIn('Lifetime-free fees do not make every benefit unconditional', free_html)
         self.assertIn('Optional benefit features cost extra', free_html)
@@ -1852,7 +1852,7 @@ class StaticCatalogTests(unittest.TestCase):
 
     def test_newest_launch_notice_is_hdfc_pixel_times(self):
         items = json.loads((ROOT / "frontend/src/data/cardNews.json").read_text())
-        newest = max((item for item in items if item.get("active")), key=lambda item: item["verifiedOn"])
+        newest = max((item for item in items if item.get("active") and item.get("status") == "announcement"), key=lambda item: item["verifiedOn"])
         self.assertEqual(newest["id"], "hdfc-pixel-times-launch-dec-2026")
         self.assertEqual(newest["sourceUrl"], "https://hdfcbank.timespixel.in/")
         self.assertIn("launched PIXEL Times on 9 Dec 2026", newest["summary"])
