@@ -34,9 +34,12 @@ def explicit_fee_tax(text):
     text = re.sub(r'(₹[\d,]+(?:\.\d+)?)\s*(?:before GST|pre-GST|\+\s*GST)', r'\1 + 18% GST', text, flags=re.I)
 
     def add_gst_when_fee_is_exclusive(match):
+        prefix = re.split(r'[.;]', text[:match.start()])[-1]
         suffix = text[match.end():]
         sentence = re.split(r'[.;]', suffix, maxsplit=1)[0]
         if re.search(r'\b(?:including|inclusive of|incl\.?)\s+(?:18%\s*)?GST\b|\bGST[- ]?(?:inclusive|included)\b|\+\s*18%\s*GST\b', sentence, re.I):
+            return match.group(1)
+        if re.match(r'\s+annually\b', suffix, re.I) and re.search(r'\b(?:capped|cashback|discount|voucher|waiver|rebate|refund|earn|reward|save|limit|spend|spends|up\s+to)\b', prefix, re.I) and not re.search(r'\b(?:charging|charges?|fee|fees|cost|costs|levy)\b', prefix, re.I):
             return match.group(1)
         return f'{match.group(1)} + 18% GST'
 

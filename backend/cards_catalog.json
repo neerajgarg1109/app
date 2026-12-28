@@ -5154,7 +5154,7 @@
     "joiningFeeAmount": 500,
     "rewardLine": "10% cashback on eligible Samsung purchases, including eligible EMI purchases",
     "highlights": [
-      "Samsung cashback capped at ₹2,500 monthly and ₹10,000 + 18% GST annually.",
+      "Samsung cashback capped at ₹2,500 monthly and ₹10,000 annually.",
       "10 EDGE REWARD points per ₹100 with listed preferred partners; 5 points per ₹100 on other eligible purchases.",
       "4 domestic lounge visits annually require ₹50,000 eligible spending in the preceding 3 months."
     ],
@@ -5176,7 +5176,7 @@
       "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/tnc-for-samsung-signature.pdf?sfvrsn=c7d860d1_7",
       "https://www.axis.bank.in/docs/default-source/default-document-library/axis-bank-airport-lounge-access-program.pdf?sfvrsn=843429b3_11"
     ],
-    "verifiedOn": "2026-12-20",
+    "verifiedOn": "2026-12-27",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -5199,7 +5199,7 @@
         "4 domestic lounge visits annually require ₹50,000 eligible spending in the preceding 3 months."
       ],
       "tradeoffs": [
-        "Samsung cashback capped at ₹2,500 monthly and ₹10,000 + 18% GST annually.",
+        "Samsung cashback capped at ₹2,500 monthly and ₹10,000 annually.",
         "10 EDGE REWARD points per ₹100 with listed preferred partners; 5 points per ₹100 on other eligible purchases.",
         "4 domestic lounge visits annually require ₹50,000 eligible spending in the preceding 3 months."
       ],
@@ -14000,13 +14000,14 @@
     "accent": "#fde68a",
     "annualFee": "No fee",
     "annualFeeAmount": 0,
-    "joiningFee": "₹10,000 + 18% GST",
+    "joiningFee": "₹10,000 + 18% GST (MITC; product page markets lifetime free — confirm in writing)",
     "joiningFeeAmount": 10000,
     "rewardLine": "2 points per ₹100 on eligible UPI transactions; 1 on other eligible purchases",
     "highlights": [
       "Specified categories earn 0.7 points per ₹100; fuel earns no points.",
       "1 point = ₹0.60 for eligible non-cash redemptions excluding air miles.",
-      "Distinct fee and reward programme from the Platinum Visa product; not a duplicated network listing."
+      "Distinct fee and reward programme from the Platinum Visa product; not a duplicated network listing.",
+      "Fee discrepancy: IndusInd’s consolidated MITC_Premium.pdf lists a ₹10,000 one-time joining fee with nil annual fee, while its product page and Sep 2026 blog advertise the card as lifetime free. Confirm the exact joining fee in writing before accepting."
     ],
     "bestFor": [
       "shopping",
@@ -14020,9 +14021,10 @@
     "applyUrl": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/platinum-rupay-credit-card.html",
     "sourceUrls": [
       "https://www.indusind.bank.in/in/en/personal/cards/credit-card/platinum-rupay-credit-card.html",
-      "https://www.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf"
+      "https://www.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf",
+      "https://www.indusind.bank.in/iblogs/credit-card/what-are-the-benefits-of-indusind-bank-rupay-credit-card/"
     ],
-    "verifiedOn": "2026-12-20",
+    "verifiedOn": "2026-12-27",
     "applicationsOpen": true,
     "availabilityNote": "Subject to issuer availability and approval.",
     "secured": false,
@@ -14045,9 +14047,10 @@
         "Distinct fee and reward programme from the Platinum Visa product; not a duplicated network listing."
       ],
       "tradeoffs": [
-        "1 point = ₹0.60 for eligible non-cash redemptions excluding air miles."
+        "1 point = ₹0.60 for eligible non-cash redemptions excluding air miles.",
+        "Fee discrepancy: IndusInd’s consolidated MITC_Premium.pdf lists a ₹10,000 one-time joining fee with nil annual fee, while its product page and Sep 2026 blog advertise the card as lifetime free. Confirm the exact joining fee in writing before accepting."
       ],
-      "verdict": "Low-friction UPI option with no renewal fee and 2 pts/₹100 on eligible UPI (1 pt = ₹0.60 non-cash), though watch the separate listed joining fee and 0.7 pt/₹100 rate on specified categories.",
+      "verdict": "Low-friction UPI option with nil renewal fee and 2 pts/₹100 on eligible UPI (1 pt = ₹0.60 non-cash), but confirm the joining fee in writing—IndusInd’s MITC lists ₹10,000 + 18% GST while its product page markets it as lifetime free.",
       "alternatives": [
         {
           "id": "au-lit-credit-card",

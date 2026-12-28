@@ -118,6 +118,7 @@ class ComparisonEngineTests(unittest.TestCase):
         self.assertEqual(fee_copy({'annualFeeAmount':999,'annualFee':'₹999 + GST (waived at ₹2 lakh spend)'}), '₹999 + 18% GST (waived at ₹2 lakh spend)')
         self.assertEqual(fee_copy({'annualFeeAmount':0,'annualFee':'No annual fee'}), 'No annual fee')
         self.assertEqual(explicit_fee_tax('Earn ₹1,000 cashback on ₹20,000 spend'), 'Earn ₹1,000 cashback on ₹20,000 spend')
+        self.assertEqual(explicit_fee_tax('Samsung cashback capped at ₹2,500 monthly and ₹10,000 annually.'), 'Samsung cashback capped at ₹2,500 monthly and ₹10,000 annually.')
         self.assertEqual(explicit_fee_tax('₹999 + 18% GST'), '₹999 + 18% GST')
         self.assertEqual(explicit_fee_tax('₹999 annual fee plus GST'), '₹999 + 18% GST annual fee')
         self.assertEqual(explicit_fee_tax('₹999 annually'), '₹999 + 18% GST annually')
